@@ -531,7 +531,7 @@
       <div class="summary-pill mono" id="totalPill">183대</div>
     </div>
 
-    <a class="yt-channel" href="https://www.youtube.com/@usedexcavatorinkorea2013" target="_blank" rel="noopener">
+    <a class="yt-channel" href="https://www.youtube.com/@usedexcavatorinkorea2013">
       <span class="yt-badge">▶</span>
       <span>유튜브 작동영상</span>
       <span class="yt-handle">@usedexcavatorinkorea2013 ↗</span>
@@ -572,7 +572,7 @@
         <div class="modal-sub" id="modalSub"></div>
         <div class="vid-box" id="modalVids"></div>
         <div class="modal-actions">
-          <a class="modal-btn primary" id="modalBlog" href="#" target="_blank" rel="noopener">🔗 블로그 사진 더보기</a>
+          <a class="modal-btn primary" id="modalBlog" href="#">🔗 블로그 사진 더보기</a>
           <button class="modal-btn" id="modalClose" type="button">닫기</button>
         </div>
       </div>
@@ -638,8 +638,6 @@ function renderVideos(box, it) {
     const a = document.createElement("a");
     a.className = "vid-btn";
     a.href = shortestUrl(list[0]);
-    a.target = "_blank";
-    a.rel = "noopener";
     a.textContent = "▶ 작동 영상";
     box.appendChild(a);
     return;
@@ -654,8 +652,6 @@ function renderVideos(box, it) {
     const a = document.createElement("a");
     a.className = "vid-chip";
     a.href = shortestUrl(id);
-    a.target = "_blank";
-    a.rel = "noopener";
     a.textContent = `영상${i + 1}`;
     chips.appendChild(a);
   });
@@ -866,9 +862,7 @@ function render() {
       const a = document.createElement("a");
       a.className = "blog-link";
       a.href = it.blogUrl;
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.textContent = `🔗 상세 사진 더보기 (${it.blogDate || "블로그"})`;
+          a.textContent = `🔗 상세 사진 더보기 (${it.blogDate || "블로그"})`;
       card.appendChild(a);
     }
 
