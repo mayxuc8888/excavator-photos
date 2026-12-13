@@ -44,7 +44,7 @@ body {
   line-height: 1.62;
   padding-bottom: 40px;
 }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 a { color: var(--accent); }
 
 /* ---------- top bar ---------- */
@@ -238,6 +238,7 @@ h1.post-title {
 .hero { margin: 18px 0 0; }
 .hero img {
   width: 100%;
+  height: auto;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   background: var(--surface-2);
@@ -316,6 +317,7 @@ h1.post-title {
 }
 .gallery img {
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   background: var(--surface-2);
@@ -396,7 +398,7 @@ h1.post-title {
   text-decoration: none;
   color: var(--text);
 }
-.card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--surface-2); }
+.card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--surface-2); }
 .card-body { padding: 15px 17px 17px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .card-tag {
   align-self: flex-start;
