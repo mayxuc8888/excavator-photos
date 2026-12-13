@@ -51,12 +51,18 @@
   <div class="gallery-head">
     <h2 style="margin:0;font-size:clamp(19px,2.8vw,23px);letter-spacing:-0.01em;">{{ ui.galleryAll }} · {{ post.photos | length }}</h2>
   </div>
+</div>
+
+<div class="wrap">
   <div class="gallery">
 {% for p in galleryPhotos %}    <figure>
       <img src="{{ assetBase }}{{ post.assetKey }}/{{ p.file }}" width="1400" height="1050" alt="{{ p.cap[lang] }}" loading="lazy">
       <figcaption>{{ p.cap[lang] }}</figcaption>
     </figure>
 {% endfor %}  </div>
+</div>
+
+<div class="wrap narrow">
 
   <section class="contact">
     <h2>{{ ui.contactTitle }}</h2>

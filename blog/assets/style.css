@@ -184,7 +184,7 @@ h1.post-title {
   box-shadow: var(--shadow);
   padding: 18px 20px;
 }
-.pricebox .was { font-size: 14px; color: var(--muted); }
+.pricebox .was { font-size: 14px; color: var(--sub); }
 .pricebox .was s { text-decoration-thickness: 1.5px; }
 .pricebox .now {
   margin-top: 2px;
