@@ -196,7 +196,7 @@ def main() -> int:
                     "description": ui["listLead"],
                     "url": list_url(site, code),
                     "inLanguage": lang_meta[code]["htmlLang"],
-                    "isPartOf": {"@type": "WebSite", "name": site["siteName"], "url": f"{base}/blog/"},
+                    "isPartOf": {"@type": "WebSite", "name": ui["siteName"], "url": f"{base}/blog/"},
                 }
             ),
         }
@@ -340,7 +340,7 @@ def main() -> int:
             {
                 "@context": "https://schema.org",
                 "@type": "WebSite",
-                "name": site["siteName"],
+                "name": ui["siteName"],
                 "url": f"{base}/blog/",
                 "inLanguage": LANGS,
             }

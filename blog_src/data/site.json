@@ -1,7 +1,7 @@
 {
   "baseUrl": "https://mayxuc8888.github.io/excavator-photos",
   "mainSitePath": "index.html",
-  "siteName": "Geumjo Used Excavators — Blog",
+  "siteName": "현대 음성중고유통센터 — 중고 굴삭기 매물 블로그",
   "contact": {
     "nameKo": "박현민 팀장",
     "nameEn": "Park Hyeonmin (Team Leader)",
@@ -67,8 +67,9 @@
   ],
   "ui": {
     "ko": {
-      "brand": "금조 중고굴삭기",
-      "brandSub": "음성 중고유통지원센터",
+      "siteName": "현대 음성중고유통센터",
+      "brand": "현대 음성중고유통센터",
+      "brandSub": "중고 굴삭기 직거래 · 수출",
       "navAll": "전체 매물 보기",
       "navBlog": "블로그",
       "langAria": "언어 선택",
@@ -102,8 +103,9 @@
       "galleryAll": "현장 사진"
     },
     "en": {
-      "brand": "Geumjo Excavators",
-      "brandSub": "Eumseong Used Equipment Center",
+      "siteName": "Hyundai Eumseong Used Equipment Center",
+      "brand": "Hyundai Eumseong Used Equipment Center",
+      "brandSub": "Used excavators · direct sales & export",
       "navAll": "All machines",
       "navBlog": "Blog",
       "langAria": "Select language",
@@ -137,8 +139,9 @@
       "galleryAll": "All photos"
     },
     "uz": {
-      "brand": "Geumjo ekskavatorlar",
-      "brandSub": "Eumseong texnika markazi",
+      "siteName": "Hyundai Eumseong texnika markazi",
+      "brand": "Hyundai Eumseong texnika markazi",
+      "brandSub": "Ishlatilgan ekskavatorlar · savdo va eksport",
       "navAll": "Barcha texnikalar",
       "navBlog": "Blog",
       "langAria": "Tilni tanlash",
@@ -172,8 +175,9 @@
       "galleryAll": "Barcha suratlar"
     },
     "tg": {
-      "brand": "Geumjo экскаваторҳо",
-      "brandSub": "Маркази техникаи Eumseong",
+      "siteName": "Hyundai Eumseong техника маркази",
+      "brand": "Hyundai Eumseong техника маркази",
+      "brandSub": "Экскаваторҳои истифодашуда · фурӯш ва содирот",
       "navAll": "Ҳамаи техника",
       "navBlog": "Блог",
       "langAria": "Интихоби забон",
@@ -207,8 +211,9 @@
       "galleryAll": "Ҳамаи суратҳо"
     },
     "ky": {
-      "brand": "Geumjo экскаваторлор",
-      "brandSub": "Eumseong техника борбору",
+      "siteName": "Hyundai Eumseong техника борбору",
+      "brand": "Hyundai Eumseong техника борбору",
+      "brandSub": "Колдонулган экскаваторлор · сатуу жана экспорт",
       "navAll": "Бардык техникалар",
       "navBlog": "Блог",
       "langAria": "Тилди тандоо",
