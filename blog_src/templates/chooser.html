@@ -2,16 +2,17 @@
 {% block body %}
 <div class="wrap">
   <div class="chooser">
-    <span class="eyebrow">★ {{ ui.listEyebrow }}</span>
-    <h1>중고 굴삭기 매물 소개<br>Used excavators for sale<br><span style="font-size:.68em;font-weight:700;">Экскаваторы в продаже</span></h1>
+    <span class="eyebrow">★ {{ ui.listEyebrow }} · 10개 국어</span>
+    <h1>중고 굴삭기 매물 소개<br>Used excavators for sale<br><span class="h1-sub" lang="ru">Экскаваторы в продаже</span> <span class="h1-sub" lang="ar" dir="rtl">حفارات مستعملة للبيع</span></h1>
     <p class="lead">
       {{ ui.chooserLead }}
       <span class="ru" lang="ru">{{ ui.chooserLeadRu }}</span>
+      <span class="ru" lang="ar" dir="rtl">{{ ui.chooserLeadAr }}</span>
     </p>
   </div>
 
   <div class="langgrid">
-{% for l in langLinks %}    <a href="{{ l.href }}" hreflang="{{ l.code }}" lang="{{ l.htmlLang }}">
+{% for l in langLinks %}    <a href="{{ l.href }}" hreflang="{{ l.code }}" lang="{{ l.htmlLang }}"{% if l.code == 'ar' %} dir="rtl"{% endif %}>
       <span class="native">{{ l.label }}</span>
       <span class="en">{{ l.english }}</span>
     </a>
@@ -30,7 +31,7 @@
     <h2>상담·문의 · Contact</h2>
     <div class="who">{{ contact.name }}</div>
     <div class="where">{{ contact.center }}</div>
-    <div class="num"><a href="tel:{{ contact.tel }}">{{ contact.phone }} · {{ contact.intl }}</a></div>
+    <div class="num"><a href="tel:{{ contact.tel }}" dir="ltr">{{ contact.phone }} · {{ contact.intl }}</a></div>
     <div class="contact-row">
       <a class="btn btn-call" href="tel:{{ contact.tel }}">전화 · Call</a>
       <a class="btn btn-wa" href="https://wa.me/{{ contact.whatsapp }}" rel="nofollow noopener" target="_blank">WhatsApp</a>

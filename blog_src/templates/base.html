@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ htmlLang }}">
+<html lang="{{ htmlLang }}" dir="{{ langDir }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -38,16 +38,16 @@
   <div class="topbar-inner">
     <a class="brand" href="{{ nav.list }}">
       <span class="mark" aria-hidden="true">🚜</span>
-      <span class="name">{{ ui.brand }}</span>
-      <span class="sub">{{ ui.brandSub }}</span>
+      <span class="name" dir="ltr">{{ ui.brand }}</span>
+      <span class="sub" dir="ltr">{{ ui.brandSub }}</span>
     </a>
     <span class="spacer"></span>
-    <a class="toplink" href="{{ nav.all }}">{{ ui.navAll }} →</a>
+    <a class="toplink" href="{{ nav.all }}">{{ ui.navAll }} <span class="arw">{{ arrow }}</span></a>
   </div>
 </header>
 <nav class="langbar" aria-label="{{ ui.langAria }}">
   <div class="langbar-inner">
-{% for l in langLinks %}    <a href="{{ l.href }}" hreflang="{{ l.code }}" lang="{{ l.htmlLang }}"{% if l.current %} aria-current="true"{% endif %}>{{ l.label }}</a>
+{% for l in langLinks %}    <a href="{{ l.href }}" hreflang="{{ l.code }}" lang="{{ l.htmlLang }}"{% if l.code == 'ar' %} dir="rtl"{% endif %}{% if l.current %} aria-current="true"{% endif %}>{{ l.label }}</a>
 {% endfor %}  </div>
 </nav>
 <main>
@@ -55,7 +55,7 @@
 </main>
 <footer class="site">
   <div class="wrap">
-    <span>{{ contact.center }} · {{ contact.name }} {{ contact.phone }}</span>
+    <span><bdi>{{ contact.center }}</bdi> · <bdi>{{ contact.name }}</bdi> <bdi dir="ltr">{{ contact.phone }}</bdi></span>
     <a href="{{ nav.all }}">{{ ui.footerAll }}</a>
     <a href="{{ nav.home }}">{{ ui.footerBlog }}</a>
     <span>{{ ui.footerNote }}</span>

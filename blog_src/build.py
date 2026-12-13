@@ -4,7 +4,7 @@
 Source of truth
 ---------------
 - blog_src/data/site.json                 brand, contact, languages, UI strings
-- blog_src/data/posts/<slug>/meta.json    slug, photos, captions (5 languages)
+- blog_src/data/posts/<slug>/meta.json    slug, photos, captions (one per language)
 - blog_src/data/posts/<slug>/<lang>.json  title, price, spec rows, body blocks
 - blog_src/templates/*.html               Jinja2 templates
 - blog/assets/style.css                   shared stylesheet (copied as-is)
@@ -29,6 +29,7 @@ the build and commit `blog/`, `robots.txt` and `sitemap.xml`.
 from __future__ import annotations
 
 import argparse
+import html as html_lib
 import json
 import re
 import shutil
@@ -44,7 +45,7 @@ BLOG = ROOT / "blog"
 DATA = SRC / "data"
 TEMPLATES = SRC / "templates"
 
-LANGS = ["ko", "en", "uz", "tg", "ky"]
+LANGS = ["ko", "en", "uz", "tg", "ky", "mn", "kk", "ru", "vi", "ar"]
 
 
 def load_json(path: Path) -> dict:
@@ -83,6 +84,31 @@ def jsonld(obj: dict) -> str:
     return json.dumps(obj, ensure_ascii=False, indent=1)
 
 
+def direction(lang_meta: dict, code: str) -> str:
+    return lang_meta[code].get("dir", "ltr")
+
+
+def arrows(dir_: str) -> dict:
+    """Reading-direction-aware arrows for links."""
+    if dir_ == "rtl":
+        return {"arrow": "←", "arrowBack": "→"}
+    return {"arrow": "→", "arrowBack": "←"}
+
+
+def lang_links(langs: list[dict], code: str, href_for) -> list[dict]:
+    return [
+        {
+            "code": l["code"],
+            "label": l["label"],
+            "htmlLang": l["htmlLang"],
+            "english": l["english"],
+            "href": href_for(l),
+            "current": l["code"] == code,
+        }
+        for l in langs
+    ]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="verify the generated files")
@@ -97,6 +123,10 @@ def main() -> int:
     base = site["baseUrl"]
     langs = site["languages"]
     lang_meta = {l["code"]: l for l in langs}
+    codes = [l["code"] for l in langs]
+    if codes != LANGS:
+        print(f"site.json languages {codes} do not match build.py LANGS {LANGS}")
+        return 2
 
     # ---------- optional photo import ----------
     if args.photos_from:
@@ -158,19 +188,12 @@ def main() -> int:
             "site": site,
             "lang": code,
             "htmlLang": lang_meta[code]["htmlLang"],
+            "langDir": direction(lang_meta, code),
             "ogLocale": lang_meta[code]["ogLocale"],
             "langs": langs,
-            "langLinks": [
-                {
-                    "code": l["code"],
-                    "label": l["label"],
-                    "htmlLang": l["htmlLang"],
-                    "english": l["english"],
-                    "href": f"../{l['code']}/",
-                    "current": l["code"] == code,
-                }
-                for l in langs
-            ],
+            "langLinks": lang_links(langs, code, lambda l: f"../{l['code']}/"),
+            "arrow": arrows(direction(lang_meta, code))["arrow"],
+            "arrowBack": arrows(direction(lang_meta, code))["arrowBack"],
             "ui": ui,
             "contact": contact,
             "cssUrl": "../assets/style.css",
@@ -215,19 +238,14 @@ def main() -> int:
                 "site": site,
                 "lang": code,
                 "htmlLang": lang_meta[code]["htmlLang"],
+                "langDir": direction(lang_meta, code),
                 "ogLocale": lang_meta[code]["ogLocale"],
                 "langs": langs,
-                "langLinks": [
-                    {
-                        "code": l["code"],
-                        "label": l["label"],
-                        "htmlLang": l["htmlLang"],
-                        "english": l["english"],
-                        "href": f"../{l['code']}/{meta['slug']}.html",
-                        "current": l["code"] == code,
-                    }
-                    for l in langs
-                ],
+                "langLinks": lang_links(
+                    langs, code, lambda l: f"../{l['code']}/{meta['slug']}.html"
+                ),
+                "arrow": arrows(direction(lang_meta, code))["arrow"],
+                "arrowBack": arrows(direction(lang_meta, code))["arrowBack"],
                 "ui": ui,
                 "contact": contact,
                 "cssUrl": "../assets/style.css",
@@ -306,19 +324,12 @@ def main() -> int:
         "site": site,
         "lang": "ko",
         "htmlLang": "ko",
+        "langDir": "ltr",
         "ogLocale": "ko_KR",
         "langs": langs,
-        "langLinks": [
-            {
-                "code": l["code"],
-                "label": l["label"],
-                "htmlLang": l["htmlLang"],
-                "english": l["english"],
-                "href": f"{l['code']}/",
-                "current": False,
-            }
-            for l in langs
-        ],
+        "langLinks": lang_links(langs, "ko", lambda l: f"{l['code']}/"),
+        "arrow": "→",
+        "arrowBack": "←",
         "ui": ui,
         "contact": contact,
         "cssUrl": "assets/style.css",
@@ -326,13 +337,13 @@ def main() -> int:
         "nav": {"all": "../index.html", "home": "index.html", "list": "ko/index.html"},
         "items": chooser_items,
         "page": {
-            "title": "중고 굴삭기 매물 소개 (한국어·English·O'zbek·Тоҷикӣ·Кыргызча)",
-            "description": "현대 음성중고유통센터의 중고 굴삭기 특가 매물 소개를 5개 국어로 제공합니다. HX400L 2026년식 188시간 2억 6,500만 원, HX520A 2022년식 5,674시간 2억 원.",
+            "title": "중고 굴삭기 매물 소개 (한국어·English·O'zbek·Тоҷикӣ·Кыргызча·Монгол·Қазақша·Русский·Tiếng Việt·العربية)",
+            "description": "현대 음성중고유통센터의 중고 굴삭기 특가 매물 소개를 10개 국어로 제공합니다. HX400L 2026년식 188시간 2억 6,500만 원, HX520A 2022년식 5,674시간 2억 원.",
             "canonical": f"{base}/blog/",
             "alternates": alternates(base, lambda c: f"/blog/{c}/"),
             "xdefault": f"{base}/blog/",
             "ogType": "website",
-            "ogTitle": "중고 굴삭기 매물 소개 — 5개 국어",
+            "ogTitle": "중고 굴삭기 매물 소개 — 10개 국어",
             "ogImage": f"{base}/blog/assets/{posts[0]['meta']['assetKey']}/{posts[0]['meta']['hero']}",
             "ogImageAlt": "Hyundai used excavator",
         },
@@ -406,41 +417,138 @@ ICON = (
 
 def check(site: dict, posts: list[dict]) -> int:
     problems = []
+    langs = site["languages"]
+    lang_meta = {l["code"]: l for l in langs}
+    n_lang = len(LANGS)
+    hreflang_need = n_lang + 1  # one per language + x-default
+
+    # main site + chooser
+    if not (ROOT / "index.html").is_file():
+        problems.append("missing main index.html")
+    chooser = BLOG / "index.html"
+    if not chooser.is_file():
+        problems.append(f"missing {chooser}")
+    else:
+        html = chooser.read_text(encoding="utf-8")
+        if html.count('hreflang="') < hreflang_need:
+            problems.append(f"{chooser} has fewer than {hreflang_need} hreflang links")
+        for l in langs:
+            if f'href="{l["code"]}/"' not in html:
+                problems.append(f"{chooser} does not link to {l['code']}/")
+
+    post_pages = 0
     for code in LANGS:
+        lm = lang_meta[code]
+        expect_dir = lm.get("dir", "ltr")
+        html_open = f'<html lang="{lm["htmlLang"]}" dir="{expect_dir}">'
+
+        # --- list page ---
+        idx = BLOG / code / "index.html"
+        if not idx.is_file():
+            problems.append(f"missing {idx}")
+        else:
+            html = idx.read_text(encoding="utf-8")
+            if html_open not in html:
+                problems.append(f"{idx} does not open with {html_open}")
+            if html.count('rel="alternate" hreflang="') != hreflang_need:
+                problems.append(
+                    f"{idx} hreflang count {html.count('rel="alternate" hreflang="')} != {hreflang_need}"
+                )
+            if code != "ko":
+                if "음성중고유통센터" in html:
+                    problems.append(f"{idx} still shows the Korean center name")
+                if "KEEC" not in html or "HYUNDAI ROBEX PARK, Sales Director" not in html:
+                    problems.append(f"{idx} lacks KEEC / HYUNDAI ROBEX PARK, Sales Director")
+
+        # --- post pages ---
         for p in posts:
             f = BLOG / code / f"{p['meta']['slug']}.html"
             if not f.is_file():
                 problems.append(f"missing {f}")
                 continue
+            post_pages += 1
             html = f.read_text(encoding="utf-8")
+            plain = html_lib.unescape(html)
             c = p["content"][code]
-            for needle in (c["price"]["now"], c["seoTitle"], 'hreflang="x-default"', f'"price": "{c["price"]["num"]}"'):
-                if needle not in html:
+            for needle in (
+                c["price"]["now"],
+                c["seoTitle"],
+                c["ctaNote"],
+                p["meta"]["photos"][0]["cap"][code],
+                'hreflang="x-default"',
+                f'"price": "{c["price"]["num"]}"',
+                f"https://wa.me/{site['contact']['whatsapp']}",
+                f"tel:{site['contact']['tel']}",
+                html_open,
+            ):
+                if needle not in plain:
                     problems.append(f"{f.name} ({code}) lacks {needle!r}")
+            if html.count('rel="alternate" hreflang="') != hreflang_need:
+                problems.append(
+                    f"{f.name} ({code}) hreflang count {html.count('rel="alternate" hreflang="')} != {hreflang_need}"
+                )
+            if "rel=\"canonical\"" not in html:
+                problems.append(f"{f} has no canonical")
+            if code != "ko":
+                if "음성중고유통센터" in html:
+                    problems.append(f"{f.name} ({code}) still shows the Korean center name")
+                if "KEEC" not in html or "HYUNDAI ROBEX PARK, Sales Director" not in html:
+                    problems.append(f"{f.name} ({code}) lacks KEEC / HYUNDAI ROBEX PARK, Sales Director")
+                if "Hyunmin Park" in html:
+                    problems.append(f"{f.name} ({code}) still shows the old director name")
             for ph in p["meta"]["photos"]:
                 img = BLOG / "assets" / p["meta"]["assetKey"] / ph["file"]
                 if not img.is_file():
                     problems.append(f"missing photo {img}")
                     break
-            if 'rel="canonical"' not in html:
-                problems.append(f"{f} has no canonical")
-        idx = BLOG / code / "index.html"
-        if not idx.is_file():
-            problems.append(f"missing {idx}")
-    for extra in (ROOT / "robots.txt", ROOT / "sitemap.xml", BLOG / "index.html"):
+
+    for extra in (ROOT / "robots.txt", ROOT / "sitemap.xml"):
         if not extra.is_file():
             problems.append(f"missing {extra}")
+
+    # --- sitemap.json-like checks ---
     sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
-    for needle in ("/blog/ko/", "/blog/en/", "/blog/uz/", "/blog/tg/", "/blog/ky/", "/excavator-photos/"):
-        if needle not in sm:
-            problems.append(f"sitemap lacks {needle}")
+    expected_urls = 2 + n_lang + len(posts) * n_lang  # main + /blog/ + lists + posts
+    url_count = sm.count("<url>")
+    if url_count != expected_urls:
+        problems.append(f"sitemap has {url_count} urls, expected {expected_urls}")
+    for code in LANGS:
+        if f"{site['baseUrl']}/blog/{code}/</loc>" not in sm:
+            problems.append(f"sitemap lacks /blog/{code}/")
+    for p in posts:
+        for code in LANGS:
+            if f"{site['baseUrl']}/blog/{code}/{p['meta']['slug']}.html</loc>" not in sm:
+                problems.append(f"sitemap lacks {code}/{p['meta']['slug']}.html")
+    if sm.count('hreflang="x-default"') != url_count:
+        problems.append("sitemap: not every url carries an x-default alternate")
+    # every url except the Korean-only main page lists all languages + x-default
+    blocks = sm.split("  <url>")[1:]
+    main_block = blocks[0] if blocks else ""
+    if f'<loc>{site["baseUrl"]}/</loc>' not in main_block:
+        problems.append("sitemap: first url is not the main page")
+    if main_block.count('hreflang="') != 2:
+        problems.append("sitemap: main page should list ko + x-default only")
+    for b in blocks[1:]:
+        if b.count('hreflang="') != hreflang_need:
+            loc = b.split("<loc>")[1].split("</loc>")[0] if "<loc>" in b else "?"
+            problems.append(f"sitemap: {loc} has {b.count('hreflang="')} hreflang links, expected {hreflang_need}")
+    expected_links = 2 + (url_count - 1) * hreflang_need
+    if sm.count('hreflang="') != expected_links:
+        problems.append(
+            f"sitemap: {sm.count('hreflang="')} hreflang links, expected {expected_links}"
+        )
 
     if problems:
         print("\nCHECK FAILED:")
         for pr in problems:
             print(" -", pr)
         return 1
-    print("CHECK OK: every page, caption, price and sitemap entry is in place")
+    print(
+        f"CHECK OK: {2 + n_lang + post_pages} pages "
+        f"(main + /blog/ + {n_lang} lists + {post_pages} posts), "
+        f"{hreflang_need} hreflang links + x-default per page, "
+        f"sitemap {url_count} urls, ar pages render dir=rtl"
+    )
     return 0
 
 

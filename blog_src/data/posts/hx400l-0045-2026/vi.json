@@ -1,0 +1,55 @@
+{
+  "h1": "Máy xúc đã qua sử dụng HX400L, đời 2026, 188 giờ — giá đặc biệt 265.000.000 KRW",
+  "seoTitle": "Máy xúc HX400L đời 2026, 188 giờ — 265.000.000 KRW | Máy xúc 40 tấn",
+  "description": "Máy xúc Hyundai HX400L 40 tấn đã qua sử dụng, đời 2026, 188 giờ hoạt động. Giảm từ 280.000.000 KRW xuống 265.000.000 KRW (giảm 15.000.000 KRW). Xem máy và ký hợp đồng tại KEEC (Korea Excavator Export Center), Hàn Quốc. HYUNDAI ROBEX PARK, Sales Director, +82-10-2503-5642.",
+  "summary": "Đời 2026, 188 giờ — máy 40 tấn gần như mới. 280.000.000 KRW → 265.000.000 KRW.",
+  "badge": "Giá đặc biệt · giảm 15.000.000 KRW",
+  "quick": [["Năm sản xuất", "2026"], ["Giờ hoạt động", "188 giờ"], ["Số khung", "0045"]],
+  "price": { "was": "280.000.000 KRW", "now": "265.000.000 KRW", "save": "giảm 15.000.000 KRW", "num": 265000000 },
+  "specRows": [
+    ["Mẫu máy", "Hyundai HX400L (máy xúc 40 tấn)"],
+    ["Năm sản xuất", "2026"],
+    ["Giờ hoạt động", "188 giờ"],
+    ["Số khung", "0045 (đóng trên khung, có thể kiểm tra)"],
+    ["Công suất động cơ", "254 kW (khoảng 345 mã lực)"],
+    ["Giá", "280.000.000 KRW → giá đặc biệt 265.000.000 KRW"],
+    ["Vị trí", "KEEC (Korea Excavator Export Center), Hàn Quốc"]
+  ],
+  "blocks": [
+    { "t": "p", "text": "<b>Máy xúc HX400L đời 2026 mới chạy 188 giờ</b> đang được chào với <b>giá đặc biệt 265.000.000 KRW</b>, giảm 15.000.000 KRW so với 280.000.000 KRW. Trong nhóm máy xúc 40 tấn, máy chưa tới 200 giờ rất hiếm, và chiếc này đáp ứng gần như đủ mọi điều kiện mà người mua máy xúc quan tâm trước tiên." },
+    { "t": "p", "text": "Hyundai HX400L (HD Hyundai Construction Equipment) là mẫu máy xúc 40 tấn được dùng nhiều nhất trên các công trường giao thông và xây dựng tại Hàn Quốc nhờ tiết kiệm nhiên liệu, làm việc ổn định và dễ bảo dưỡng. Máy này đời 2026, đồng hồ chỉ 188 giờ nên có thể xem là gần như mới." },
+    { "t": "h2", "text": "Thông số máy" },
+    { "t": "spec" },
+    { "t": "h2", "text": "188 giờ trên máy đời 2026 nói lên điều gì" },
+    { "t": "ul", "items": [
+      "<b>Chu kỳ thay thế vật tư hao mòn vẫn còn ở phía trước.</b> Xích, nhông xích và con lăn gần như chưa mòn nên chưa cần dự trù chi phí sửa hệ thống di chuyển.",
+      "<b>Cabin sạch đến mức ghế vẫn còn nguyên nilon của nhà máy.</b> Người vận hành ngồi cả ngày trên ghế này, nên tình trạng cabin ảnh hưởng trực tiếp đến cảm giác làm việc tại công trường.",
+      "<b>Khoang động cơ và đường ống thủy lực gọn gàng.</b> Ảnh không thấy rò rỉ dầu hay bẩn, nên khi xem máy thực tế cũng khó có điểm gì đáng ngại.",
+      "<b>Số khung 0045 vẫn đóng nguyên trên khung máy.</b> Việc kiểm tra lịch sử và giấy tờ rõ ràng."
+    ] },
+    { "t": "h2", "text": "Tình trạng máy qua ảnh" },
+    { "t": "ul", "items": [
+      "<b>Ngoại thất</b> — thân máy, cần và gầu nhìn từ sau, trước và góc ba phần tư bên hông",
+      "<b>Hệ thống di chuyển</b> — mắt xích, nhông xích, con lăn, bánh dẫn hướng",
+      "<b>Khoang động cơ</b> — động cơ HYUNDAI, đường nạp và xả, DPF và lọc",
+      "<b>Cabin</b> — ghế, cần điều khiển, màn hình, nội thất",
+      "<b>Khung</b> — số khung 0045 đóng trên thân máy"
+    ] },
+    { "t": "h2", "text": "Phù hợp với công việc nào" },
+    { "t": "ul", "items": [
+      "Công trình dân dụng, xây dựng chính với khối lượng đào và chở đất lớn",
+      "Công trường cần hơn 30 tấn nhưng 50 tấn là quá lớn",
+      "Người dự định dùng máy lâu dài và đặt năm sản xuất, giờ hoạt động lên hàng đầu",
+      "Khách mua xuất khẩu sang Trung Đông, Trung Á, Đông Nam Á"
+    ] },
+    { "t": "h2", "text": "Thông tin mua hàng" },
+    { "t": "ul", "items": [
+      "Anh/chị có thể đến trực tiếp xem máy rồi ký hợp đồng.",
+      "Nhân viên phụ trách giải thích điều kiện đặt cọc và thanh toán phần còn lại, giấy xác nhận mua hàng và việc áp thuế GTGT 0% khi xuất khẩu.",
+      "Với đơn xuất khẩu, chúng tôi hỗ trợ vận chuyển đến cảng và xếp lên tàu.",
+      "Giá có thể thay đổi theo thị trường, vui lòng xác nhận mức cuối cùng khi gọi điện."
+    ] }
+  ],
+  "ctaNote": "Anh/chị cho biết số khung 0045, chúng tôi sẽ trả lời ngay. Điện thoại, SMS và WhatsApp đều dùng được.",
+  "tags": ["#mayxucdacquasudung", "#HX400L", "#Hyundai", "#40tan", "#maycongtrinh", "#thietbixaydung", "#HanQuoc"]
+}

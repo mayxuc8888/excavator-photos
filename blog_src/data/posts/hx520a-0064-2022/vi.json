@@ -1,0 +1,58 @@
+{
+  "h1": "Máy xúc đã qua sử dụng HX520A, đời 2022, 5.674 giờ — giá đặc biệt 200.000.000 KRW",
+  "seoTitle": "Máy xúc HX520A đời 2022, 5.674 giờ — 200.000.000 KRW | Máy xúc 50 tấn",
+  "description": "Máy xúc Hyundai HX520A 50 tấn đã qua sử dụng, đời 2022, 5.674 giờ hoạt động. Giảm từ 250.000.000 KRW xuống 200.000.000 KRW (giảm 50.000.000 KRW). Trọng lượng 54.785 kg, X12 405 mã lực. Xem máy tại KEEC (Korea Excavator Export Center), Hàn Quốc. HYUNDAI ROBEX PARK, Sales Director, +82-10-2503-5642.",
+  "summary": "Đời 2022, 5.674 giờ, phân khúc 50 tấn. 250.000.000 KRW → 200.000.000 KRW, thông số lấy từ bảng trên máy.",
+  "badge": "Giá đặc biệt · giảm 50.000.000 KRW",
+  "quick": [["Năm sản xuất", "2022"], ["Giờ hoạt động", "5.674 giờ"], ["Số khung", "0064"]],
+  "price": { "was": "250.000.000 KRW", "now": "200.000.000 KRW", "save": "giảm 50.000.000 KRW", "num": 200000000 },
+  "specRows": [
+    ["Mẫu máy", "Hyundai HX520A (máy xúc hạng nặng 50 tấn)"],
+    ["Năm sản xuất", "2022"],
+    ["Giờ hoạt động", "5.674 giờ"],
+    ["Số khung", "0064 (đóng trên khung, có thể kiểm tra)"],
+    ["Trọng lượng máy", "54.785 kg"],
+    ["Động cơ", "X12, 405 mã lực / 2.100 vòng/phút"],
+    ["Gầu", "tiêu chuẩn 1,19 m³ (đầy 1,81 m³)"],
+    ["Độ sâu / bán kính đào tối đa", "7.920 mm / 12.340 mm"],
+    ["Tốc độ di chuyển / độ dốc leo được / chiều rộng xích", "5,3 km/h / 35° / 600 mm"],
+    ["Giá", "250.000.000 KRW → giá đặc biệt 200.000.000 KRW"],
+    ["Vị trí", "KEEC (Korea Excavator Export Center), Hàn Quốc"]
+  ],
+  "blocks": [
+    { "t": "p", "text": "<b>Máy xúc HX520A đời 2022 chạy 5.674 giờ</b> đang được chào với <b>giá đặc biệt 200.000.000 KRW</b>, giảm 50.000.000 KRW so với 250.000.000 KRW. Nếu anh/chị đang tìm máy xúc 50 tấn với ngân sách quanh 200 triệu KRW, đây là một trong những máy có tình trạng tốt nhất năm nay." },
+    { "t": "p", "text": "Hyundai HX520A (HD Hyundai Construction Equipment) là máy xúc hạng nặng 50 tấn với trọng lượng 54,8 tấn, là máy chủ lực tại các công trường giao thông, xây dựng lớn có khối lượng đào và vận chuyển đất cao, cũng như tại mỏ và cảng. Máy đời 2022 với 5.674 giờ tương đương khoảng 1.100 giờ mỗi năm — mức sử dụng bình thường, kể cả với máy hạng nặng." },
+    { "t": "h2", "text": "Thông số máy" },
+    { "t": "spec" },
+    { "t": "h2", "text": "Vì sao chiếc máy này đáng 200.000.000 KRW" },
+    { "t": "ul", "items": [
+      "<b>Giá thấp hơn nhiều so với máy mới cùng phân khúc.</b> Đời 2022 và 5.674 giờ nghĩa là với máy cỡ này vẫn còn nhiều thời gian sử dụng phía trước.",
+      "<b>Xích, nhông xích và con lăn trông sạch trong ảnh.</b> Hệ thống di chuyển là nơi phát sinh chi phí sửa lớn nhất ở máy hạng nặng, nhưng hiện không thấy điểm nào cần xử lý.",
+      "<b>Khoang bơm thủy lực và đường ống khoang động cơ gọn gàng.</b> Thủy lực là phần tốn kém nhất khi máy hạng nặng gặp sự cố, nên chúng tôi khuyên anh/chị xem ảnh trước và kiểm tra lại trực tiếp một lần.",
+      "<b>Số khung 0064 đóng trên khung máy.</b> Lịch sử và giấy tờ rõ ràng."
+    ] },
+    { "t": "h2", "text": "Tình trạng máy qua ảnh" },
+    { "t": "ul", "items": [
+      "<b>Ngoại thất</b> — nhìn từ sau, trước và bên hông, cần và gầu",
+      "<b>Hệ thống di chuyển</b> — mắt xích, nhông xích, con lăn, độ căng xích",
+      "<b>Thủy lực</b> — bánh răng quay, đường ống thủy lực, khoang bơm",
+      "<b>Khoang động cơ</b> — động cơ X12, hệ thống lọc, hệ thống xả",
+      "<b>Khung</b> — số khung 0064 đóng trên thân máy và bảng thông số"
+    ] },
+    { "t": "h2", "text": "Phù hợp với công việc nào" },
+    { "t": "ul", "items": [
+      "Công trường giao thông, xây dựng lớn cần máy chủ lực",
+      "Công việc mỏ, vật liệu hay cảng cần năng suất 50 tấn",
+      "Khách mua xuất khẩu sang Trung Đông, Trung Á, Đông Nam Á"
+    ] },
+    { "t": "h2", "text": "Thông tin mua hàng" },
+    { "t": "ul", "items": [
+      "Anh/chị có thể đến trực tiếp xem máy rồi ký hợp đồng.",
+      "Nhân viên phụ trách giải thích điều kiện đặt cọc và thanh toán phần còn lại, giấy xác nhận mua hàng và việc áp thuế GTGT 0% khi xuất khẩu.",
+      "Với đơn xuất khẩu, chúng tôi hỗ trợ vận chuyển đến cảng và xếp lên tàu.",
+      "Giá có thể thay đổi theo thị trường, vui lòng xác nhận mức cuối cùng khi gọi điện."
+    ] }
+  ],
+  "ctaNote": "Anh/chị cho biết số khung 0064, chúng tôi sẽ trả lời ngay. Điện thoại, SMS và WhatsApp đều dùng được.",
+  "tags": ["#mayxucdacquasudung", "#HX520A", "#Hyundai", "#50tan", "#52tan", "#maycongtrinh", "#HanQuoc"]
+}

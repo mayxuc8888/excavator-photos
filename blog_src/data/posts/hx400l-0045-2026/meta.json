@@ -4,25 +4,288 @@
   "date": "2026-12-13",
   "sort": 1,
   "hero": "01.jpg",
-  "photoNote": { "ko": "2026년 12월 촬영 · 실물 사진", "en": "Photographed December 2026 — actual machine", "uz": "2026-yil dekabrda olingan — haqiqiy texnika", "tg": "Суратгирӣ декабри 2026 — техникаи воқеӣ", "ky": "2026-жылдын декабрында тартылган — чыныгы техника" },
+  "photoNote": {
+    "ko": "2026년 12월 촬영 · 실물 사진",
+    "en": "Photographed December 2026 — actual machine",
+    "uz": "2026-yil dekabrda olingan — haqiqiy texnika",
+    "tg": "Суратгирӣ декабри 2026 — техникаи воқеӣ",
+    "ky": "2026-жылдын декабрында тартылган — чыныгы техника",
+    "mn": "2026 оны 12-р сард авсан — бодит техник",
+    "kk": "2026 жылдың желтоқсанында түсірілген — нақты техника",
+    "ru": "Снято в декабре 2026 г. — реальная машина",
+    "vi": "Chụp tháng 12/2026 — máy thực tế",
+    "ar": "صُوّرت في ديسمبر 2026 — المعدة نفسها"
+  },
   "photos": [
-    { "file": "01.jpg", "cap": { "ko": "HX400L 2026년식, 후방 3/4 외관", "en": "HX400L 2026, rear three-quarter view", "uz": "HX400L 2026, orqa tomondan umumiy ko'rinish", "tg": "HX400L соли 2026, намоиши умумӣ аз қафо", "ky": "HX400L 2026-жыл, арткы жагынан жалпы көрүнүш" } },
-    { "file": "02.jpg", "cap": { "ko": "전방 3/4, 붐·버킷 상태", "en": "Front three-quarter: boom and bucket", "uz": "Old tomondan: strela va kovsh", "tg": "Аз пеш: тир ва бел", "ky": "Алды жагынан: стрела жана ковш" } },
-    { "file": "03.jpg", "cap": { "ko": "측면, 차체와 하부 전체", "en": "Side view: body and undercarriage", "uz": "Yon tomondan: kuzov va yurish qismi", "tg": "Аз паҳлу: бадан ва қисми поёнӣ", "ky": "Капталынан: кузов жана жүрүү бөлүгү" } },
-    { "file": "04.jpg", "cap": { "ko": "후면, HYUNDAI 로고와 카운터웨이트", "en": "Rear: HYUNDAI logo and counterweight", "uz": "Orqa tomon: HYUNDAI logotipi va qarshi og'irlik", "tg": "Қафо: логотипи HYUNDAI ва вазни муқобил", "ky": "Арткы бет: HYUNDAI логотиби жана каршы салмак" } },
-    { "file": "05.jpg", "cap": { "ko": "하부 트랙·스프로킷 마모 상태", "en": "Undercarriage: track and sprocket wear", "uz": "Yurish qismi: gusenitsa va yulduzcha yeyilishi", "tg": "Қисми поёнӣ: фарсудашавии занҷир ва ситорача", "ky": "Жүрүү бөлүгү: чынжыр жана жылдызчанын эскириши" } },
-    { "file": "06.jpg", "cap": { "ko": "트랙 슈와 롤러 상태", "en": "Track shoes and rollers", "uz": "Gusenitsa tagliklari va roliklar", "tg": "Пойҳои занҷир ва роликҳо", "ky": "Чынжыр тамандары жана роликтер" } },
-    { "file": "07.jpg", "cap": { "ko": "아이들러와 트랙 장력", "en": "Idler and track tension", "uz": "Yo'naltiruvchi g'ildirak va gusenitsa tarangligi", "tg": "Чархи роҳнамо ва тарангии занҷир", "ky": "Баштоочу дөңгөлөк жана чынжырдын тартылышы" } },
-    { "file": "08.jpg", "cap": { "ko": "제원 명판 (엔진 출력 254 kW)", "en": "Specification plate (254 kW engine)", "uz": "Texnik ko'rsatkichlar jadvali (254 kW dvigatel)", "tg": "Лавҳаи хусусиятҳо (муҳаррики 254 kW)", "ky": "Мүнөздөмө тактасы (254 kW кыймылдаткыч)" } },
-    { "file": "09.jpg", "cap": { "ko": "차대번호 0045 실물 각인", "en": "Serial number 0045 stamped on the frame", "uz": "Shassi raqami 0045 — ramaga o'yilgan", "tg": "Рақами шасси 0045 — дар рама нақш шудааст", "ky": "Шасси номери 0045 — рамага оюлган" } },
-    { "file": "10.jpg", "cap": { "ko": "유압 배관·호스 상태", "en": "Hydraulic lines and hoses", "uz": "Gidravlika quvurlari va shlanglari", "tg": "Хатҳои гидравликӣ ва шлангҳо", "ky": "Гидравлика түтүктөрү жана шлангдар" } },
-    { "file": "11.jpg", "cap": { "ko": "엔진룸 상부", "en": "Top of the engine compartment", "uz": "Dvigatel bo'limining yuqori qismi", "tg": "Қисми болоии ҷои муҳаррик", "ky": "Кыймылдаткыч бөлүгүнүн үстү" } },
-    { "file": "12.jpg", "cap": { "ko": "HYUNDAI 엔진", "en": "HYUNDAI engine", "uz": "HYUNDAI dvigateli", "tg": "Муҳаррики HYUNDAI", "ky": "HYUNDAI кыймылдаткычы" } },
-    { "file": "13.jpg", "cap": { "ko": "배기·DPF 계통", "en": "Exhaust and DPF system", "uz": "Chiqindi gaz va DPF tizimi", "tg": "Системаи ихроҷ ва DPF", "ky": "Чыгаруу жана DPF системасы" } },
-    { "file": "14.jpg", "cap": { "ko": "운전석 실내", "en": "Operator cab interior", "uz": "Kabinaning ichki ko'rinishi", "tg": "Дохили кабинаи ронанда", "ky": "Айдоочу кабинасынын ичи" } },
-    { "file": "15.jpg", "cap": { "ko": "시트 비닐이 그대로 남은 실내", "en": "Seat still in its factory plastic", "uz": "O'rindiq zavod plyonkasida", "tg": "Курсӣ дар плёнкаи корхона", "ky": "Отургуч завод пленкасында" } },
-    { "file": "16.jpg", "cap": { "ko": "조작 패널과 모니터", "en": "Control panel and monitor", "uz": "Boshqaruv paneli va monitor", "tg": "Панели идора ва монитор", "ky": "Башкаруу панели жана монитор" } },
-    { "file": "17.jpg", "cap": { "ko": "유압 펌프룸", "en": "Hydraulic pump room", "uz": "Gidravlik nasos bo'limi", "tg": "Ҳуҷраи насоси гидравликӣ", "ky": "Гидравликалык насос бөлүмү" } },
-    { "file": "18.jpg", "cap": { "ko": "엔진룸 우측 디테일", "en": "Engine bay, right-hand detail", "uz": "Dvigatel bo'limi, o'ng tomon tafsiloti", "tg": "Ҷои муҳаррик, тафсилоти тарафи рост", "ky": "Кыймылдаткыч бөлүгү, оң жактагы детал" } }
+    {
+      "file": "01.jpg",
+      "cap": {
+        "ko": "HX400L 2026년식, 후방 3/4 외관",
+        "en": "HX400L 2026, rear three-quarter view",
+        "uz": "HX400L 2026, orqa tomondan umumiy ko'rinish",
+        "tg": "HX400L соли 2026, намоиши умумӣ аз қафо",
+        "ky": "HX400L 2026-жыл, арткы жагынан жалпы көрүнүш",
+        "mn": "HX400L 2026, ар талаас гурван дөрөвний харагдац",
+        "kk": "HX400L 2026, артқы жақтан үш ширек көрініс",
+        "ru": "HX400L 2026 г., вид сзади-сбоку (три четверти)",
+        "vi": "HX400L 2026, góc nhìn sau ba phần tư",
+        "ar": "HX400L موديل 2026، منظر خلفي ثلاثي الأرباع"
+      }
+    },
+    {
+      "file": "02.jpg",
+      "cap": {
+        "ko": "전방 3/4, 붐·버킷 상태",
+        "en": "Front three-quarter: boom and bucket",
+        "uz": "Old tomondan: strela va kovsh",
+        "tg": "Аз пеш: тир ва бел",
+        "ky": "Алды жагынан: стрела жана ковш",
+        "mn": "Урд талаас гурван дөрөв: сум ба шанага",
+        "kk": "Алдыңғы жақтан үш ширек: жебе мен қауға",
+        "ru": "Вид спереди-сбоку: стрела и ковш",
+        "vi": "Góc trước ba phần tư: cần và gầu",
+        "ar": "من الأمام ثلاثي الأرباع: الذراع والجرافة"
+      }
+    },
+    {
+      "file": "03.jpg",
+      "cap": {
+        "ko": "측면, 차체와 하부 전체",
+        "en": "Side view: body and undercarriage",
+        "uz": "Yon tomondan: kuzov va yurish qismi",
+        "tg": "Аз паҳлу: бадан ва қисми поёнӣ",
+        "ky": "Капталынан: кузов жана жүрүү бөлүгү",
+        "mn": "Хажуу талаас: бие ба гүйлтийн хэсэг",
+        "kk": "Бүйірден көрініс: шанақ және жүріс бөлігі",
+        "ru": "Вид сбоку: корпус и ходовая часть",
+        "vi": "Nhìn ngang: thân máy và hệ thống di chuyển",
+        "ar": "من الجانب: الهيكل ونظام السير"
+      }
+    },
+    {
+      "file": "04.jpg",
+      "cap": {
+        "ko": "후면, HYUNDAI 로고와 카운터웨이트",
+        "en": "Rear: HYUNDAI logo and counterweight",
+        "uz": "Orqa tomon: HYUNDAI logotipi va qarshi og'irlik",
+        "tg": "Қафо: логотипи HYUNDAI ва вазни муқобил",
+        "ky": "Арткы бет: HYUNDAI логотиби жана каршы салмак",
+        "mn": "Ар талаас: HYUNDAI лого ба эсрэг жин",
+        "kk": "Артқы жақ: HYUNDAI логотипі және қарсы салмақ",
+        "ru": "Сзади: логотип HYUNDAI и противовес",
+        "vi": "Phía sau: logo HYUNDAI và đối trọng",
+        "ar": "من الخلف: شعار HYUNDAI والثقل الموازن"
+      }
+    },
+    {
+      "file": "05.jpg",
+      "cap": {
+        "ko": "하부 트랙·스프로킷 마모 상태",
+        "en": "Undercarriage: track and sprocket wear",
+        "uz": "Yurish qismi: gusenitsa va yulduzcha yeyilishi",
+        "tg": "Қисми поёнӣ: фарсудашавии занҷир ва ситорача",
+        "ky": "Жүрүү бөлүгү: чынжыр жана жылдызчанын эскириши",
+        "mn": "Гүйлтийн хэсэг: гинжин ба гинжийн одны элэгдэл",
+        "kk": "Жүріс бөлігі: шынжыр мен жұлдызшаның тозуы",
+        "ru": "Ходовая часть: износ гусениц и ведущей звездочки",
+        "vi": "Hệ thống di chuyển: độ mòn xích và nhông xích",
+        "ar": "نظام السير: تآكل الجنزير والترس المسنن"
+      }
+    },
+    {
+      "file": "06.jpg",
+      "cap": {
+        "ko": "트랙 슈와 롤러 상태",
+        "en": "Track shoes and rollers",
+        "uz": "Gusenitsa tagliklari va roliklar",
+        "tg": "Пойҳои занҷир ва роликҳо",
+        "ky": "Чынжыр тамандары жана роликтер",
+        "mn": "Гинжин тавцан ба ролууд",
+        "kk": "Шынжыр табандары мен роликтер",
+        "ru": "Гусеничные башмаки и катки",
+        "vi": "Mắt xích và con lăn",
+        "ar": "أحذية الجنزير والبكرات"
+      }
+    },
+    {
+      "file": "07.jpg",
+      "cap": {
+        "ko": "아이들러와 트랙 장력",
+        "en": "Idler and track tension",
+        "uz": "Yo'naltiruvchi g'ildirak va gusenitsa tarangligi",
+        "tg": "Чархи роҳнамо ва тарангии занҷир",
+        "ky": "Баштоочу дөңгөлөк жана чынжырдын тартылышы",
+        "mn": "Чиглүүлэгч дугуй ба гинжийн чангалалт",
+        "kk": "Бағыттаушы дөңгелек және шынжыр керілуі",
+        "ru": "Направляющее колесо и натяжение гусеницы",
+        "vi": "Bánh dẫn hướng và độ căng xích",
+        "ar": "عجلة التوجيه وشد الجنزير"
+      }
+    },
+    {
+      "file": "08.jpg",
+      "cap": {
+        "ko": "제원 명판 (엔진 출력 254 kW)",
+        "en": "Specification plate (254 kW engine)",
+        "uz": "Texnik ko'rsatkichlar jadvali (254 kW dvigatel)",
+        "tg": "Лавҳаи хусусиятҳо (муҳаррики 254 kW)",
+        "ky": "Мүнөздөмө тактасы (254 kW кыймылдаткыч)",
+        "mn": "Үзүүлэлтийн хавтан (254 кВт хөдөлгүүр)",
+        "kk": "Сипаттама тақтасы (254 кВт қозғалтқыш)",
+        "ru": "Заводская табличка (двигатель 254 кВт)",
+        "vi": "Bảng thông số (động cơ 254 kW)",
+        "ar": "لوحة المواصفات (محرك 254 كيلوواط)"
+      }
+    },
+    {
+      "file": "09.jpg",
+      "cap": {
+        "ko": "차대번호 0045 실물 각인",
+        "en": "Serial number 0045 stamped on the frame",
+        "uz": "Shassi raqami 0045 — ramaga o'yilgan",
+        "tg": "Рақами шасси 0045 — дар рама нақш шудааст",
+        "ky": "Шасси номери 0045 — рамага оюлган",
+        "mn": "Хүрээ дээр сийлсэн шассийн дугаар 0045",
+        "kk": "Рамаға басылған шасси нөмірі 0045",
+        "ru": "Номер шасси 0045, выбитый на раме",
+        "vi": "Số khung 0045 đóng trên khung máy",
+        "ar": "رقم الشاسيه 0045 محفور على الهيكل"
+      }
+    },
+    {
+      "file": "10.jpg",
+      "cap": {
+        "ko": "유압 배관·호스 상태",
+        "en": "Hydraulic lines and hoses",
+        "uz": "Gidravlika quvurlari va shlanglari",
+        "tg": "Хатҳои гидравликӣ ва шлангҳо",
+        "ky": "Гидравлика түтүктөрү жана шлангдар",
+        "mn": "Гидравликийн шугам ба хоолой",
+        "kk": "Гидравлика желілері мен шлангтар",
+        "ru": "Гидравлические линии и шланги",
+        "vi": "Đường ống và ống thủy lực",
+        "ar": "خطوط وخراطيم الهيدروليك"
+      }
+    },
+    {
+      "file": "11.jpg",
+      "cap": {
+        "ko": "엔진룸 상부",
+        "en": "Top of the engine compartment",
+        "uz": "Dvigatel bo'limining yuqori qismi",
+        "tg": "Қисми болоии ҷои муҳаррик",
+        "ky": "Кыймылдаткыч бөлүгүнүн үстү",
+        "mn": "Хөдөлгүүрийн тасалгааны дээд хэсэг",
+        "kk": "Қозғалтқыш бөлігінің үстіңгі жағы",
+        "ru": "Верхняя часть моторного отсека",
+        "vi": "Phần trên khoang động cơ",
+        "ar": "الجزء العلوي من حجرة المحرك"
+      }
+    },
+    {
+      "file": "12.jpg",
+      "cap": {
+        "ko": "HYUNDAI 엔진",
+        "en": "HYUNDAI engine",
+        "uz": "HYUNDAI dvigateli",
+        "tg": "Муҳаррики HYUNDAI",
+        "ky": "HYUNDAI кыймылдаткычы",
+        "mn": "HYUNDAI хөдөлгүүр",
+        "kk": "HYUNDAI қозғалтқышы",
+        "ru": "Двигатель HYUNDAI",
+        "vi": "Động cơ HYUNDAI",
+        "ar": "محرك HYUNDAI"
+      }
+    },
+    {
+      "file": "13.jpg",
+      "cap": {
+        "ko": "배기·DPF 계통",
+        "en": "Exhaust and DPF system",
+        "uz": "Chiqindi gaz va DPF tizimi",
+        "tg": "Системаи ихроҷ ва DPF",
+        "ky": "Чыгаруу жана DPF системасы",
+        "mn": "Ялгарал ба DPF систем",
+        "kk": "Шығарынды және DPF жүйесі",
+        "ru": "Система выпуска и DPF",
+        "vi": "Hệ thống xả và DPF",
+        "ar": "نظام العادم وDPF"
+      }
+    },
+    {
+      "file": "14.jpg",
+      "cap": {
+        "ko": "운전석 실내",
+        "en": "Operator cab interior",
+        "uz": "Kabinaning ichki ko'rinishi",
+        "tg": "Дохили кабинаи ронанда",
+        "ky": "Айдоочу кабинасынын ичи",
+        "mn": "Операторын кабины дотоод",
+        "kk": "Оператор кабинасының іші",
+        "ru": "Интерьер кабины оператора",
+        "vi": "Nội thất cabin người vận hành",
+        "ar": "مقصورة المشغل من الداخل"
+      }
+    },
+    {
+      "file": "15.jpg",
+      "cap": {
+        "ko": "시트 비닐이 그대로 남은 실내",
+        "en": "Seat still in its factory plastic",
+        "uz": "O'rindiq zavod plyonkasida",
+        "tg": "Курсӣ дар плёнкаи корхона",
+        "ky": "Отургуч завод пленкасында",
+        "mn": "Суудал нь үйлдвэрийн плёнкотойгоо хэвээр",
+        "kk": "Орындық әлі зауыт пленкасында",
+        "ru": "Сиденье всё ещё в заводской плёнке",
+        "vi": "Ghế vẫn còn nguyên nilon của nhà máy",
+        "ar": "المقعد لا يزال بغلاف المصنع"
+      }
+    },
+    {
+      "file": "16.jpg",
+      "cap": {
+        "ko": "조작 패널과 모니터",
+        "en": "Control panel and monitor",
+        "uz": "Boshqaruv paneli va monitor",
+        "tg": "Панели идора ва монитор",
+        "ky": "Башкаруу панели жана монитор",
+        "mn": "Удирдлагын самбар ба дэлгэц",
+        "kk": "Басқару панелі мен монитор",
+        "ru": "Панель управления и монитор",
+        "vi": "Bảng điều khiển và màn hình",
+        "ar": "لوحة التحكم والشاشة"
+      }
+    },
+    {
+      "file": "17.jpg",
+      "cap": {
+        "ko": "유압 펌프룸",
+        "en": "Hydraulic pump room",
+        "uz": "Gidravlik nasos bo'limi",
+        "tg": "Ҳуҷраи насоси гидравликӣ",
+        "ky": "Гидравликалык насос бөлүмү",
+        "mn": "Гидравликийн насосны тасалгаа",
+        "kk": "Гидравликалық сорғы бөлімі",
+        "ru": "Отсек гидронасосов",
+        "vi": "Khoang bơm thủy lực",
+        "ar": "حجرة مضخة الهيدروليك"
+      }
+    },
+    {
+      "file": "18.jpg",
+      "cap": {
+        "ko": "엔진룸 우측 디테일",
+        "en": "Engine bay, right-hand detail",
+        "uz": "Dvigatel bo'limi, o'ng tomon tafsiloti",
+        "tg": "Ҷои муҳаррик, тафсилоти тарафи рост",
+        "ky": "Кыймылдаткыч бөлүгү, оң жактагы детал",
+        "mn": "Хөдөлгүүрийн тасалгаа, баруун талын нарийн хэсэг",
+        "kk": "Қозғалтқыш бөлімі, оң жақтағы деталь",
+        "ru": "Моторный отсек, правая сторона",
+        "vi": "Khoang động cơ, chi tiết bên phải",
+        "ar": "حجرة المحرك، تفصيل الجهة اليمنى"
+      }
+    }
   ]
 }

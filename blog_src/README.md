@@ -8,9 +8,9 @@
 ```
 blog_src/
   build.py                       # 정적 페이지·robots.txt·sitemap.xml 생성
-  data/site.json                 # 브랜드, 연락처, 5개 언어, 화면 문구(ui)
-  data/posts/<slug>/meta.json    # 슬러그, 사진 목록, 사진 캡션(5개 언어)
-  data/posts/<slug>/ko|en|uz|tg|ky.json
+  data/site.json                 # 브랜드, 연락처, 10개 언어, 화면 문구(ui)
+  data/posts/<slug>/meta.json    # 슬러그, 사진 목록, 사진 캡션(10개 언어)
+  data/posts/<slug>/ko|en|uz|tg|ky|mn|kk|ru|vi|ar.json
                                  # 언어별 제목·설명·가격·제원표·본문 블록
   templates/base.html            # <head> SEO(hreflang·OG·JSON-LD), 상단 바, 언어 바, 푸터
   templates/post.html            # 매물 상세
@@ -18,8 +18,8 @@ blog_src/
   templates/chooser.html         # /blog/ 언어 선택 + 최신 매물
 blog/
   index.html                     # 언어 선택 (x-default)
-  ko|en|uz|tg|ky/index.html      # 언어별 목록
-  ko|en|uz|tg|ky/<slug>.html     # 글 1편 = 1파일
+  ko|en|uz|tg|ky|mn|kk|ru|vi|ar/index.html   # 언어별 목록
+  ko|en|uz|tg|ky|mn|kk|ru|vi|ar/<slug>.html  # 글 1편 = 1파일
   assets/style.css               # 공용 스타일
   assets/hx400l/01~18.jpg        # 매물 사진(1400px, 캡션 순서와 동일)
   assets/hx520a/01~19.jpg
@@ -38,23 +38,29 @@ python3 blog_src/build.py --photos-from /path/to/work/blog_2026-12-13   # 업로
 
 1. 사진을 `blog/assets/<assetKey>/01.jpg …` 로 복사한다(권장 1400px, 4:3, 82% 품질).
 2. `blog_src/data/posts/<model>-<serial>-<year>/` 폴더를 만들고 `meta.json` 작성
-   (`slug`, `assetKey`, `date`, `sort`, `hero`, `photoNote`, `photos[{file, cap{ko,en,uz,tg,ky}}]`).
-3. 같은 폴더에 `ko.json` `en.json` `uz.json` `tg.json` `ky.json` 작성
+   (`slug`, `assetKey`, `date`, `sort`, `hero`, `photoNote`, `photos[{file, cap{ko,en,uz,tg,ky,mn,kk,ru,vi,ar}}]`).
+3. 같은 폴더에 `ko.json` `en.json` `uz.json` `tg.json` `ky.json` `mn.json` `kk.json` `ru.json` `vi.json` `ar.json` 작성
    (`h1`, `seoTitle`, `description`, `summary`, `badge`, `quick`, `price{was,now,save,num}`, `specRows`, `blocks`, `ctaNote`, `tags`).
 4. `python3 blog_src/build.py --check` → 통과하면 `blog/`, `robots.txt`, `sitemap.xml`을 함께 커밋·푸시.
 
 `blocks`에 쓸 수 있는 타입: `p`(문단, `<b>` 허용), `h2`(소제목), `ul`(목록, `items`), `spec`(제원표 — `specRows`를 표로 출력).
 
+## 언어 규칙
+
+- 한국어: `현대 음성중고유통센터` · `박현민 세일즈 디렉터`
+- 한국어를 뺀 9개 언어: `KEEC` · `Korea Excavator Export Center` · `HYUNDAI ROBEX PARK, Sales Director`
+- 아랍어(`ar`)는 `dir="rtl"`, 나머지는 `dir="ltr"`
+
 ## 가격 표기 규칙
 
 - `price.num`은 숫자만(예: `265000000`) — JSON-LD와 `KRW 265,000,000` 표기에 쓰입니다.
 - `price.was/now/save`는 언어별 완성 문장(예: `2억 8,000만 원 → 특가 2억 6,500만 원`).
-- 한국어는 `2억 6,500만 원`처럼 만/억 단위, 그 외 언어는 `265 000 000 KRW`처럼 숫자+KRW로 씁니다.
+- 한국어는 `2억 6,500만 원`처럼 만/억 단위, 외국어는 `265,000,000 KRW` 또는 현지 표기(예: `265,000,000 вон`, `265.000.000 KRW`)로 씁니다.
 
 ## SEO 체크리스트 (build.py가 자동 처리)
 
 - `<title>`, `<meta name="description">`, `<link rel="canonical">`
-- 5개 언어 `hreflang` + `x-default`(한국어)
+- 10개 언어 `hreflang` + `x-default`(한국어) — 아랍어 페이지는 `dir="rtl"`
 - Open Graph / Twitter 카드, `og:locale` 및 대체 로케일
 - JSON-LD: 글은 `Product` + `Offer`(KRW), 목록은 `CollectionPage`
 - `sitemap.xml`의 `xhtml:link` 대체 언어, `robots.txt`의 Sitemap 경로
