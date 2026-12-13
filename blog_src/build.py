@@ -274,7 +274,7 @@ def main() -> int:
                             "url": canonical,
                             "seller": {
                                 "@type": "Organization",
-                                "name": site["contact"]["centerEn"],
+                                "name": contact["center"],
                                 "telephone": site["contact"]["phoneIntl"],
                             },
                         },
