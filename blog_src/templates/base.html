@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="{{ htmlLang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+<link rel="canonical" href="{{ page.canonical }}">
+{% for alt in page.alternates %}<link rel="alternate" hreflang="{{ alt.hreflang }}" href="{{ alt.href }}">
+{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ page.xdefault }}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="{{ page.ogType }}">
+<meta property="og:site_name" content="{{ site.siteName }}">
+<meta property="og:title" content="{{ page.ogTitle }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ page.canonical }}">
+<meta property="og:image" content="{{ page.ogImage }}">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="1050">
+<meta property="og:image:alt" content="{{ page.ogImageAlt }}">
+<meta property="og:locale" content="{{ ogLocale }}">
+{% for l in langs if l.code != lang %}<meta property="og:locale:alternate" content="{{ l.ogLocale }}">
+{% endfor %}<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page.ogTitle }}">
+<meta name="twitter:description" content="{{ page.description }}">
+<meta name="twitter:image" content="{{ page.ogImage }}">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="{{ iconUrl }}">
+<link rel="stylesheet" href="{{ cssUrl }}">
+{% if jsonld %}<script type="application/ld+json">
+{{ jsonld | safe }}
+</script>
+{% endif %}
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="{{ nav.list }}">
+      <span class="mark" aria-hidden="true">🚜</span>
+      <span class="name">{{ ui.brand }}</span>
+      <span class="sub">{{ ui.brandSub }}</span>
+    </a>
+    <span class="spacer"></span>
+    <a class="toplink" href="{{ nav.all }}">{{ ui.navAll }} →</a>
+  </div>
+</header>
+<nav class="langbar" aria-label="{{ ui.langAria }}">
+  <div class="langbar-inner">
+{% for l in langLinks %}    <a href="{{ l.href }}" hreflang="{{ l.code }}" lang="{{ l.htmlLang }}"{% if l.current %} aria-current="true"{% endif %}>{{ l.label }}</a>
+{% endfor %}  </div>
+</nav>
+<main>
+{% block body %}{% endblock %}
+</main>
+<footer class="site">
+  <div class="wrap">
+    <span>{{ contact.center }} · {{ contact.name }} {{ contact.phone }}</span>
+    <a href="{{ nav.all }}">{{ ui.footerAll }}</a>
+    <a href="{{ nav.home }}">{{ ui.footerBlog }}</a>
+    <span>{{ ui.footerNote }}</span>
+  </div>
+</footer>
+</body>
+</html>

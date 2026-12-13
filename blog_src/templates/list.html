@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="wrap">
+  <div class="list-head">
+    <span class="eyebrow">★ {{ ui.listEyebrow }}</span>
+    <h1>{{ ui.listTitle }}</h1>
+    <p>{{ ui.listLead }}</p>
+  </div>
+
+  <div class="cards">
+{% for it in items %}    <a class="card" href="{{ it.href }}">
+      <img src="{{ it.thumb }}" width="1400" height="1050" alt="{{ it.alt }}" loading="lazy">
+      <div class="card-body">
+        <span class="card-tag">{{ it.badge }}</span>
+        <h2>{{ it.title }}</h2>
+        <p class="sum">{{ it.summary }}</p>
+        <div class="price"><s>{{ ui.was }} {{ it.priceWas }}</s>{{ it.priceNow }}</div>
+        <span class="more">{{ ui.viewDetails }} →</span>
+      </div>
+    </a>
+{% endfor %}  </div>
+
+  <section class="contact">
+    <h2>{{ ui.contactTitle }}</h2>
+    <div class="who">{{ contact.name }}</div>
+    <div class="where">{{ contact.center }}</div>
+    <div class="num"><a href="tel:{{ contact.tel }}">{{ contact.phone }}</a></div>
+    <div class="contact-row">
+      <a class="btn btn-call" href="tel:{{ contact.tel }}">{{ ui.call }}</a>
+      <a class="btn btn-wa" href="https://wa.me/{{ contact.whatsapp }}" rel="nofollow noopener" target="_blank">{{ ui.whatsapp }}</a>
+    </div>
+    <p class="note">{{ ui.contactNote }}</p>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{
+  "slug": "hx520a-0064-2022",
+  "assetKey": "hx520a",
+  "date": "2026-12-13",
+  "sort": 2,
+  "hero": "01.jpg",
+  "photoNote": { "ko": "2026년 12월 촬영 · 실물 사진", "en": "Photographed December 2026 — actual machine", "uz": "2026-yil dekabrda olingan — haqiqiy texnika", "tg": "Суратгирӣ декабри 2026 — техникаи воқеӣ", "ky": "2026-жылдын декабрында тартылган — чыныгы техника" },
+  "photos": [
+    { "file": "01.jpg", "cap": { "ko": "HX520A 2022년식, 후방 3/4 외관", "en": "HX520A 2022, rear three-quarter view", "uz": "HX520A 2022, orqa tomondan umumiy ko'rinish", "tg": "HX520A соли 2022, намоиши умумӣ аз қафо", "ky": "HX520A 2022-жыл, арткы жагынан жалпы көрүнүш" } },
+    { "file": "02.jpg", "cap": { "ko": "전방 3/4, 붐·버킷", "en": "Front three-quarter: boom and bucket", "uz": "Old tomondan: strela va kovsh", "tg": "Аз пеш: тир ва бел", "ky": "Алды жагынан: стрела жана ковш" } },
+    { "file": "03.jpg", "cap": { "ko": "측면 전체", "en": "Full side view", "uz": "Yon tomondan to'liq ko'rinish", "tg": "Намоиши пурраи паҳлӯ", "ky": "Капталынан толук көрүнүш" } },
+    { "file": "04.jpg", "cap": { "ko": "후면, HYUNDAI 로고와 카운터웨이트", "en": "Rear: HYUNDAI logo and counterweight", "uz": "Orqa tomon: HYUNDAI logotipi va qarshi og'irlik", "tg": "Қафо: логотипи HYUNDAI ва вазни муқобил", "ky": "Арткы бет: HYUNDAI логотиби жана каршы салмак" } },
+    { "file": "05.jpg", "cap": { "ko": "하부 트랙·스프로킷", "en": "Undercarriage: track and sprocket", "uz": "Yurish qismi: gusenitsa va yulduzcha", "tg": "Қисми поёнӣ: занҷир ва ситорача", "ky": "Жүрүү бөлүгү: чынжыр жана жылдызча" } },
+    { "file": "06.jpg", "cap": { "ko": "트랙 슈·롤러 마모 상태", "en": "Track shoes and roller wear", "uz": "Gusenitsa tagliklari va roliklar yeyilishi", "tg": "Фарсудашавии пойҳои занҷир ва роликҳо", "ky": "Чынжыр тамандары жана роликтердин эскириши" } },
+    { "file": "07.jpg", "cap": { "ko": "제원 명판 (자중 54,785 kg / 405 ps)", "en": "Specification plate (54,785 kg / 405 ps)", "uz": "Texnik ko'rsatkichlar jadvali (54 785 kg / 405 ps)", "tg": "Лавҳаи хусусиятҳо (54 785 кг / 405 ps)", "ky": "Мүнөздөмө тактасы (54 785 кг / 405 ps)" } },
+    { "file": "08.jpg", "cap": { "ko": "하부 선회부와 트랙 프레임", "en": "Slew area and track frames", "uz": "Burilish qismi va gusenitsa ramalari", "tg": "Қисми гардиш ва рамаҳои занҷир", "ky": "Айлануу бөлүгү жана чынжыр рамалары" } },
+    { "file": "09.jpg", "cap": { "ko": "스윙 기어와 선회 모터", "en": "Swing gear and swing motor", "uz": "Burilish tishli g'ildiragi va motori", "tg": "Чархи дандонаи гардиш ва муҳаррики гардиш", "ky": "Айлануу тиштүү дөңгөлөгү жана мотору" } },
+    { "file": "10.jpg", "cap": { "ko": "제작 명판", "en": "Manufacturer plate", "uz": "Ishlab chiqaruvchi yorlig'i", "tg": "Лавҳаи истеҳсолкунанда", "ky": "Өндүрүүчүнүн тактасы" } },
+    { "file": "11.jpg", "cap": { "ko": "차대번호 0064 실물 각인", "en": "Serial number 0064 stamped on the frame", "uz": "Shassi raqami 0064 — ramaga o'yilgan", "tg": "Рақами шасси 0064 — дар рама нақш шудааст", "ky": "Шасси номери 0064 — рамага оюлган" } },
+    { "file": "12.jpg", "cap": { "ko": "유압 배관과 밸브", "en": "Hydraulic lines and valves", "uz": "Gidravlika quvurlari va klapanlar", "tg": "Хатҳои гидравликӣ ва клапанҳо", "ky": "Гидравлика түтүктөрү жана клапандар" } },
+    { "file": "13.jpg", "cap": { "ko": "엔진룸 상부, 엔진과 배관", "en": "Engine room: engine and piping", "uz": "Dvigatel bo'limi: dvigatel va quvurlar", "tg": "Ҷои муҳаррик: муҳаррик ва қубурҳо", "ky": "Кыймылдаткыч бөлүгү: кыймылдаткыч жана түтүктөр" } },
+    { "file": "14.jpg", "cap": { "ko": "엔진룸 우측, 필터 하우징", "en": "Engine bay right side: filter housings", "uz": "Dvigatel bo'limi o'ng tomoni: filtr korpuslari", "tg": "Тарафи рости ҷои муҳаррик: корпуси филтрҳо", "ky": "Кыймылдаткыч бөлүгүнүн оң жагы: фильтр корпустары" } },
+    { "file": "15.jpg", "cap": { "ko": "붐·암 실린더", "en": "Boom and arm cylinders", "uz": "Strela va tutqich gidrotsilindrlari", "tg": "Силиндрҳои тир ва даста", "ky": "Стрела жана тутка цилиндрлери" } },
+    { "file": "16.jpg", "cap": { "ko": "붐·암 유압 호스", "en": "Boom and arm hydraulic hoses", "uz": "Strela va tutqich gidravlik shlanglari", "tg": "Шлангҳои гидравликии тир ва даста", "ky": "Стрела жана тутка гидравликалык шлангдары" } },
+    { "file": "17.jpg", "cap": { "ko": "엔진룸 필터·배기 계통", "en": "Engine room: filters and exhaust", "uz": "Dvigatel filtrlari va chiqindi tizimi", "tg": "Филтрҳо ва системаи ихроҷи муҳаррик", "ky": "Кыймылдаткыч фильтрлери жана чыгаруу системасы" } },
+    { "file": "18.jpg", "cap": { "ko": "하부 프레임 하면", "en": "Underside of the lower frame", "uz": "Pastki ramaning tag qismi", "tg": "Қисми поёнии рамаи асосӣ", "ky": "Төмөнкү раманын асты" } },
+    { "file": "19.jpg", "cap": { "ko": "운전석 실내", "en": "Operator cab interior", "uz": "Kabinaning ichki ko'rinishi", "tg": "Дохили кабинаи ронанда", "ky": "Айдоочу кабинасынын ичи" } }
+  ]
+}

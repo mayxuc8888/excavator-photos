@@ -1,0 +1,55 @@
+{
+  "h1": "Used Excavator HX400L, 2026 Model Year, 188 Hours — Special Price KRW 265,000,000",
+  "seoTitle": "Used HX400L 2026, 188 hours — KRW 265,000,000 | 40-ton excavator",
+  "description": "Hyundai HX400L 40-ton used excavator, 2026 model year, 188 working hours. Reduced from KRW 280,000,000 to KRW 265,000,000 (KRW 15,000,000 off). Inspect and contract at the Hyundai Eumseong Used Equipment Distribution Center, South Korea. Park Hyeonmin, +82-10-2503-5642.",
+  "summary": "2026 model year, 188 hours — effectively a new 40-ton machine. KRW 280,000,000 → KRW 265,000,000.",
+  "badge": "Special price · KRW 15,000,000 off",
+  "quick": [["Model year", "2026"], ["Working hours", "188 h"], ["Serial no.", "0045"]],
+  "price": { "was": "KRW 280,000,000", "now": "KRW 265,000,000", "save": "KRW 15,000,000 off", "num": 265000000 },
+  "specRows": [
+    ["Model", "Hyundai HX400L (40-ton class excavator)"],
+    ["Model year", "2026"],
+    ["Working hours", "188 hours"],
+    ["Serial number", "0045 (stamped on the frame, verifiable)"],
+    ["Engine output", "254 kW (about 345 hp)"],
+    ["Price", "KRW 280,000,000 → special price KRW 265,000,000"],
+    ["Location", "Hyundai Eumseong Used Equipment Distribution Center, South Korea"]
+  ],
+  "blocks": [
+    { "t": "p", "text": "This <b>HX400L, 2026 model year, 188 working hours</b>, has been reduced from KRW 280,000,000 to a <b>special price of KRW 265,000,000</b> — KRW 15,000,000 off. Among 40-ton excavators, machines with under 200 hours are rare, and this one meets nearly every condition a used-excavator buyer checks first." },
+    { "t": "p", "text": "The Hyundai HX400L (HD Hyundai Construction Equipment) is the most widely used 40-ton excavator on civil and building sites in Korea, thanks to its fuel economy, working stability and easy service access. This unit is a 2026 model with 188 hours on the hour meter, so it can be treated as effectively new." },
+    { "t": "h2", "text": "Machine details" },
+    { "t": "spec" },
+    { "t": "h2", "text": "What 188 hours on a 2026 machine actually means" },
+    { "t": "ul", "items": [
+      "<b>The consumable replacement cycle is still ahead of you.</b> Track, sprocket and roller wear is almost nil, so no undercarriage repair budget is needed at this point.",
+      "<b>The cab is clean enough that the seat is still in its factory plastic.</b> Operators spend the whole day in that seat, and cab condition drives how the machine feels on site.",
+      "<b>The engine bay and hydraulic lines are tidy.</b> No leaks or build-up of dirt are visible in the photos, and we expect nothing serious to come up during an inspection.",
+      "<b>Serial number 0045 is stamped on the frame.</b> History checks and paperwork are straightforward."
+    ] },
+    { "t": "h2", "text": "Condition in photos" },
+    { "t": "ul", "items": [
+      "<b>Exterior</b> — body, boom and bucket from rear, front and side three-quarter angles",
+      "<b>Undercarriage</b> — track shoes, sprocket, rollers and idler wear",
+      "<b>Engine bay</b> — HYUNDAI engine, intake and exhaust piping, DPF and filters",
+      "<b>Cab</b> — seat, control levers, monitor, interior trim",
+      "<b>Frame</b> — serial number 0045 stamped on the chassis"
+    ] },
+    { "t": "h2", "text": "Where this machine fits" },
+    { "t": "ul", "items": [
+      "Civil and building main works with heavy excavation and spoil haulage",
+      "Sites that need more than 30 tons but do not justify a 50-ton machine",
+      "Buyers who plan to keep the machine for years and put model year and hours first",
+      "Export buyers looking for machines for the Middle East, Central Asia or Southeast Asia"
+    ] },
+    { "t": "h2", "text": "Purchase information" },
+    { "t": "ul", "items": [
+      "You are welcome to visit, inspect the machine in person and then sign.",
+      "Our team explains deposit and balance terms, the purchase confirmation letter, and zero-rate VAT for exports.",
+      "For exports we can support transport to the port and loading on the vessel.",
+      "Prices can move with the market, so please confirm the final figure by phone."
+    ] }
+  ],
+  "ctaNote": "Mention serial number 0045 and we will answer right away. Phone, SMS and WhatsApp all work.",
+  "tags": ["#usedexcavator", "#HX400L", "#Hyundai", "#40ton", "#usedmachinery", "#constructionequipment", "#Korea"]
+}

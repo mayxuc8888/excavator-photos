@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="wrap narrow">
+  <div class="post-head">
+    <span class="eyebrow">★ {{ c.badge }}</span>
+    <h1 class="post-title">{{ c.h1 }}</h1>
+    <div class="post-meta">
+{% for q in c.quick %}      <span class="mchip">{{ q[0] }} <b>{{ q[1] }}</b></span>
+{% endfor %}      <span class="mchip">{{ ui.updated }} <b>{{ post.date }}</b></span>
+    </div>
+  </div>
+
+  <div class="pricebox">
+    <div>
+      <div class="was">{{ ui.was }} <s>{{ c.price.was }}</s></div>
+      <div class="now">{{ c.price.now }}</div>
+      <span class="save">{{ c.price.save }}</span>
+{% if lang != 'ko' %}      <div class="kwnum">KRW {{ '{:,}'.format(c.price.num) }}</div>
+{% endif %}
+    </div>
+    <div class="cta-col">
+      <a class="btn btn-call" href="tel:{{ contact.tel }}">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
+        {{ ui.call }} · {{ contact.phone }}
+      </a>
+      <a class="btn btn-wa" href="https://wa.me/{{ contact.whatsapp }}?text={{ waText }}" rel="nofollow noopener" target="_blank">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 1.67c2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.25 8.24-1.52 0-3.01-.41-4.3-1.18l-.31-.18-3.12.82.83-3.04-.2-.32a8.2 8.2 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.37-8.24m-3.6 4.13c-.17 0-.45.06-.68.31-.23.25-.9.88-.9 2.15s.92 2.5 1.05 2.67c.13.17 1.79 2.86 4.39 3.9 2.16.86 2.6.69 3.07.65.47-.04 1.52-.62 1.73-1.22.21-.6.21-1.11.15-1.22-.06-.11-.23-.17-.48-.29-.25-.13-1.52-.75-1.75-.83-.23-.09-.4-.13-.57.13-.17.25-.66.83-.81 1-.15.17-.3.19-.55.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.25-1.49-1.4-1.74-.15-.25-.02-.39.11-.51.11-.11.25-.29.38-.44.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.57-1.41-.79-1.93-.2-.48-.4-.5-.57-.51z"/></svg>
+        {{ ui.whatsapp }}
+      </a>
+    </div>
+  </div>
+
+  <figure class="hero">
+    <img src="{{ assetBase }}{{ post.assetKey }}/{{ post.hero }}" width="1400" height="1050" alt="{{ heroCaption }}" loading="eager">
+    <figcaption>{{ heroCaption }} · {{ post.photoNote[lang] }}</figcaption>
+  </figure>
+
+  <div class="prose">
+{% for b in c.blocks %}{% if b.t == 'p' %}    <p>{{ b.text | safe }}</p>
+{% elif b.t == 'h2' %}    <h2>{{ b.text }}</h2>
+{% elif b.t == 'ul' %}    <ul>
+{% for it in b['items'] %}      <li>{{ it | safe }}</li>
+{% endfor %}    </ul>
+{% elif b.t == 'spec' %}    <table class="spec">
+      <tbody>
+{% for row in c.specRows %}        <tr><th scope="row">{{ row[0] }}</th><td>{{ row[1] }}</td></tr>
+{% endfor %}      </tbody>
+    </table>
+{% endif %}{% endfor %}  </div>
+
+  <div class="gallery-head">
+    <h2 style="margin:0;font-size:clamp(19px,2.8vw,23px);letter-spacing:-0.01em;">{{ ui.galleryAll }} · {{ post.photos | length }}</h2>
+  </div>
+  <div class="gallery">
+{% for p in galleryPhotos %}    <figure>
+      <img src="{{ assetBase }}{{ post.assetKey }}/{{ p.file }}" width="1400" height="1050" alt="{{ p.cap[lang] }}" loading="lazy">
+      <figcaption>{{ p.cap[lang] }}</figcaption>
+    </figure>
+{% endfor %}  </div>
+
+  <section class="contact">
+    <h2>{{ ui.contactTitle }}</h2>
+    <div class="who">{{ contact.name }}</div>
+    <div class="where">{{ contact.center }}</div>
+    <div class="num"><a href="tel:{{ contact.tel }}">{{ contact.phone }}</a></div>
+    <div class="contact-row">
+      <a class="btn btn-call" href="tel:{{ contact.tel }}">{{ ui.call }}</a>
+      <a class="btn btn-wa" href="https://wa.me/{{ contact.whatsapp }}?text={{ waText }}" rel="nofollow noopener" target="_blank">{{ ui.whatsapp }}</a>
+    </div>
+    <p class="note">{{ c.ctaNote }}</p>
+  </section>
+
+  <div class="postnav">
+    <a href="{{ nav.list }}">← {{ ui.blogList }}</a>
+{% if otherPost %}    <a href="{{ nav.other }}">{{ otherPost.h1 }} →</a>
+{% endif %}    <a href="{{ nav.all }}">{{ ui.allItems }} →</a>
+  </div>
+</div>
+{% endblock %}

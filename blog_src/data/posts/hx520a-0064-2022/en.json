@@ -1,0 +1,58 @@
+{
+  "h1": "Used Excavator HX520A, 2022 Model Year, 5,674 Hours — Special Price KRW 200,000,000",
+  "seoTitle": "Used HX520A 2022, 5,674 hours — KRW 200,000,000 | 50-ton excavator",
+  "description": "Hyundai HX520A 50-ton used excavator, 2022 model year, 5,674 working hours, 54,785 kg, X12 405 ps. Reduced from KRW 250,000,000 to KRW 200,000,000 (KRW 50,000,000 off). Inspect at the Hyundai Eumseong Used Equipment Distribution Center, South Korea. Park Hyeonmin, +82-10-2503-5642.",
+  "summary": "2022 model year, 5,674 hours, 50-ton class. KRW 250,000,000 → KRW 200,000,000, specs from the machine's own plate.",
+  "badge": "Special price · KRW 50,000,000 off",
+  "quick": [["Model year", "2022"], ["Working hours", "5,674 h"], ["Serial no.", "0064"]],
+  "price": { "was": "KRW 250,000,000", "now": "KRW 200,000,000", "save": "KRW 50,000,000 off", "num": 200000000 },
+  "specRows": [
+    ["Model", "Hyundai HX520A (50-ton class excavator)"],
+    ["Model year", "2022"],
+    ["Working hours", "5,674 hours"],
+    ["Serial number", "0064 (stamped on the frame, verifiable)"],
+    ["Operating weight", "54,785 kg"],
+    ["Engine", "X12, 405 ps / 2,100 rpm"],
+    ["Bucket", "1.19 m³ standard (1.81 m³ heaped)"],
+    ["Max. dig depth / reach", "7,920 mm / 12,340 mm"],
+    ["Travel speed / gradeability / shoe width", "5.3 km/h / 35° / 600 mm"],
+    ["Price", "KRW 250,000,000 → special price KRW 200,000,000"],
+    ["Location", "Hyundai Eumseong Used Equipment Distribution Center, South Korea"]
+  ],
+  "blocks": [
+    { "t": "p", "text": "This <b>HX520A, 2022 model year, 5,674 working hours</b>, has been reduced from KRW 250,000,000 to a <b>special price of KRW 200,000,000</b> — KRW 50,000,000 off. If you are shopping for a 50-ton excavator on a budget in the low KRW 200 millions, this is one of the better-equipped machines available this year." },
+    { "t": "p", "text": "The Hyundai HX520A (HD Hyundai Construction Equipment) is a 50-ton excavator with an operating weight of 54.8 t, the mainstay of large civil works with heavy cut-and-fill and of aggregate and mining sites. At 5,674 hours on a 2022 machine, it has averaged around 1,100 hours a year — a comfortable workload even by large-machine standards." },
+    { "t": "h2", "text": "Machine details" },
+    { "t": "spec" },
+    { "t": "h2", "text": "Why this machine at KRW 200,000,000" },
+    { "t": "ul", "items": [
+      "<b>The price is far below a new machine of the same class.</b> A 2022 unit at 5,674 hours still has a long service life ahead of it for a machine of this size.",
+      "<b>Track, sprocket and rollers look clean in the photos.</b> The undercarriage is where the biggest repair bills come from on large machines, and nothing there needs attention now.",
+      "<b>The hydraulic pump room and engine bay piping are tidy.</b> Hydraulic trouble is the most expensive kind on a large excavator, so we recommend checking the photos ahead of time and looking again in person.",
+      "<b>Serial number 0064 is stamped on the frame.</b> History and paperwork are unambiguous."
+    ] },
+    { "t": "h2", "text": "Condition in photos" },
+    { "t": "ul", "items": [
+      "<b>Exterior</b> — rear, front and side views of the body, boom and bucket",
+      "<b>Undercarriage</b> — track shoes, sprocket, rollers and track tension",
+      "<b>Hydraulics</b> — swing gear, hydraulic lines, pump room",
+      "<b>Engine bay</b> — X12 engine, filters, exhaust system",
+      "<b>Frame</b> — serial number 0064 stamped on the chassis, specification plate"
+    ] },
+    { "t": "h2", "text": "Where this machine fits" },
+    { "t": "ul", "items": [
+      "Large civil and building sites that need a main production machine",
+      "Aggregate, mining or port work that calls for 50-ton capacity",
+      "Export buyers for the Middle East, Central Asia or Southeast Asia"
+    ] },
+    { "t": "h2", "text": "Purchase information" },
+    { "t": "ul", "items": [
+      "You are welcome to visit, inspect the machine in person and then sign.",
+      "Our team explains deposit and balance terms, the purchase confirmation letter, and zero-rate VAT for exports.",
+      "For exports we can support transport to the port and loading on the vessel.",
+      "Prices can move with the market, so please confirm the final figure by phone."
+    ] }
+  ],
+  "ctaNote": "Mention serial number 0064 and we will answer right away. Phone, SMS and WhatsApp all work.",
+  "tags": ["#usedexcavator", "#HX520A", "#Hyundai", "#50ton", "#usedmachinery", "#constructionequipment", "#Korea"]
+}

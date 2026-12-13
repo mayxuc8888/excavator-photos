@@ -1,0 +1,448 @@
+#!/usr/bin/env python3
+"""Build the static multilingual blog under `blog/`.
+
+Source of truth
+---------------
+- blog_src/data/site.json                 brand, contact, languages, UI strings
+- blog_src/data/posts/<slug>/meta.json    slug, photos, captions (5 languages)
+- blog_src/data/posts/<slug>/<lang>.json  title, price, spec rows, body blocks
+- blog_src/templates/*.html               Jinja2 templates
+- blog/assets/style.css                   shared stylesheet (copied as-is)
+- blog/assets/<assetKey>/<file>.jpg       photos (copied from the upload folder)
+
+Output (committed, served by GitHub Pages)
+------------------------------------------
+- blog/index.html                         language chooser + latest posts
+- blog/<lang>/index.html                  post list per language
+- blog/<lang>/<slug>.html                 one page per post per language
+- robots.txt, sitemap.xml                 at the repository root
+
+Usage
+-----
+    python3 blog_src/build.py            # build everything
+    python3 blog_src/build.py --check    # build, then verify output
+
+To publish a new machine: copy its photos into blog/assets/<assetKey>/, add
+blog_src/data/posts/<slug>/ with meta.json + one JSON per language, then run
+the build and commit `blog/`, `robots.txt` and `sitemap.xml`.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+from urllib.parse import quote_plus
+
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+SRC = Path(__file__).resolve().parent
+ROOT = SRC.parent                      # repository root (gh-pages branch)
+BLOG = ROOT / "blog"
+DATA = SRC / "data"
+TEMPLATES = SRC / "templates"
+
+LANGS = ["ko", "en", "uz", "tg", "ky"]
+
+
+def load_json(path: Path) -> dict:
+    with path.open(encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def env() -> Environment:
+    return Environment(
+        loader=FileSystemLoader(str(TEMPLATES)),
+        autoescape=select_autoescape(["html"]),
+        trim_blocks=False,
+        lstrip_blocks=False,
+    )
+
+
+def view(env_: Environment, name: str, ctx: dict) -> str:
+    html = env_.get_template(name).render(**ctx)
+    # strip trailing whitespace on lines that templates leave empty
+    return re.sub(r"[ \t]+\n", "\n", html)
+
+
+def post_url(site: dict, lang: str, slug: str) -> str:
+    return f"{site['baseUrl']}/blog/{lang}/{slug}.html"
+
+
+def list_url(site: dict, lang: str) -> str:
+    return f"{site['baseUrl']}/blog/{lang}/"
+
+
+def alternates(base: str, path_fn) -> list[dict]:
+    return [{"hreflang": code, "href": base + path_fn(code)} for code in LANGS]
+
+
+def jsonld(obj: dict) -> str:
+    return json.dumps(obj, ensure_ascii=False, indent=1)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true", help="verify the generated files")
+    parser.add_argument(
+        "--photos-from",
+        help="copy photos from this folder (work/blog_2026-12-13/{hx400l,hx520a}_upload) "
+        "into blog/assets/<assetKey>/ before building",
+    )
+    args = parser.parse_args()
+
+    site = load_json(DATA / "site.json")
+    base = site["baseUrl"]
+    langs = site["languages"]
+    lang_meta = {l["code"]: l for l in langs}
+
+    # ---------- optional photo import ----------
+    if args.photos_from:
+        src_root = Path(args.photos_from)
+        for meta_path in sorted((DATA / "posts").glob("*/meta.json")):
+            meta = load_json(meta_path)
+            src_dir = src_root / f"{meta['assetKey']}_upload"
+            if not src_dir.is_dir():
+                continue
+            dst_dir = BLOG / "assets" / meta["assetKey"]
+            dst_dir.mkdir(parents=True, exist_ok=True)
+            for photo in meta["photos"]:
+                shutil.copy2(src_dir / photo["file"], dst_dir / photo["file"])
+            print(f"photos: {src_dir} -> {dst_dir} ({len(meta['photos'])} files)")
+
+    # ---------- load posts ----------
+    posts = []
+    for meta_path in sorted((DATA / "posts").glob("*/meta.json")):
+        meta = load_json(meta_path)
+        folder = meta_path.parent
+        model, serial = meta["slug"].split("-")[:2]
+        content = {code: load_json(folder / f"{code}.json") for code in LANGS}
+        posts.append({"meta": meta, "content": content, "model": model.upper(), "serial": serial})
+    posts.sort(key=lambda p: p["meta"]["sort"])
+
+    templates = env()
+
+    # ---------- per-language pages ----------
+    for code in LANGS:
+        ui = site["ui"][code]
+        contact = {
+            "name": site["contact"]["name" + code.capitalize()],
+            "center": site["contact"]["center" + code.capitalize()],
+            "phone": site["contact"]["phone"],
+            "intl": site["contact"]["phoneIntl"],
+            "tel": site["contact"]["tel"],
+            "whatsapp": site["contact"]["whatsapp"],
+        }
+        out_dir = BLOG / code
+        out_dir.mkdir(parents=True, exist_ok=True)
+
+        # --- list page ---
+        items = []
+        for p in posts:
+            c = p["content"][code]
+            items.append(
+                {
+                    "href": f"{p['meta']['slug']}.html",
+                    "thumb": f"../assets/{p['meta']['assetKey']}/{p['meta']['hero']}",
+                    "alt": p["meta"]["photos"][0]["cap"][code],
+                    "badge": c["badge"],
+                    "title": c["h1"],
+                    "summary": c["summary"],
+                    "priceWas": c["price"]["was"],
+                    "priceNow": c["price"]["now"],
+                }
+            )
+        list_ctx = {
+            "site": site,
+            "lang": code,
+            "htmlLang": lang_meta[code]["htmlLang"],
+            "ogLocale": lang_meta[code]["ogLocale"],
+            "langs": langs,
+            "langLinks": [
+                {
+                    "code": l["code"],
+                    "label": l["label"],
+                    "htmlLang": l["htmlLang"],
+                    "english": l["english"],
+                    "href": f"../{l['code']}/",
+                    "current": l["code"] == code,
+                }
+                for l in langs
+            ],
+            "ui": ui,
+            "contact": contact,
+            "cssUrl": "../assets/style.css",
+            "iconUrl": ICON,
+            "nav": {"all": "../../index.html", "home": "../index.html", "list": "index.html"},
+            "items": items,
+            "page": {
+                "title": ui["listTitle"],
+                "description": ui["listLead"][:300],
+                "canonical": list_url(site, code),
+                "alternates": alternates(base, lambda c: f"/blog/{c}/"),
+                "xdefault": list_url(site, "ko"),
+                "ogType": "website",
+                "ogTitle": ui["listTitle"],
+                "ogImage": f"{base}/blog/assets/{posts[0]['meta']['assetKey']}/{posts[0]['meta']['hero']}",
+                "ogImageAlt": posts[0]["meta"]["photos"][0]["cap"][code],
+            },
+            "jsonld": jsonld(
+                {
+                    "@context": "https://schema.org",
+                    "@type": "CollectionPage",
+                    "name": ui["listTitle"],
+                    "description": ui["listLead"],
+                    "url": list_url(site, code),
+                    "inLanguage": lang_meta[code]["htmlLang"],
+                    "isPartOf": {"@type": "WebSite", "name": site["siteName"], "url": f"{base}/blog/"},
+                }
+            ),
+        }
+        (out_dir / "index.html").write_text(view(templates, "list.html", list_ctx), encoding="utf-8")
+
+        # --- post pages ---
+        for idx, p in enumerate(posts):
+            meta, c = p["meta"], p["content"][code]
+            hero_photo = meta["photos"][0]
+            gallery = [ph for ph in meta["photos"] if ph["file"] != meta["hero"]]
+            other = posts[(idx + 1) % len(posts)]
+            wa_text = quote_plus(f"Inquiry: {p['model']} #{p['serial']}")
+            canonical = post_url(site, code, meta["slug"])
+            images = [f"{base}/blog/assets/{meta['assetKey']}/{ph['file']}" for ph in meta["photos"][:4]]
+            ctx = {
+                "site": site,
+                "lang": code,
+                "htmlLang": lang_meta[code]["htmlLang"],
+                "ogLocale": lang_meta[code]["ogLocale"],
+                "langs": langs,
+                "langLinks": [
+                    {
+                        "code": l["code"],
+                        "label": l["label"],
+                        "htmlLang": l["htmlLang"],
+                        "english": l["english"],
+                        "href": f"../{l['code']}/{meta['slug']}.html",
+                        "current": l["code"] == code,
+                    }
+                    for l in langs
+                ],
+                "ui": ui,
+                "contact": contact,
+                "cssUrl": "../assets/style.css",
+                "assetBase": "../assets/",
+                "iconUrl": ICON,
+                "nav": {
+                    "all": "../../index.html",
+                    "home": "../index.html",
+                    "list": "index.html",
+                    "other": f"{other['meta']['slug']}.html",
+                },
+                "post": meta,
+                "c": c,
+                "heroCaption": hero_photo["cap"][code],
+                "galleryPhotos": gallery,
+                "otherPost": other["content"][code],
+                "waText": wa_text,
+                "page": {
+                    "title": c["seoTitle"],
+                    "description": c["description"],
+                    "canonical": canonical,
+                    "alternates": alternates(base, lambda x: f"/blog/{x}/{meta['slug']}.html"),
+                    "xdefault": post_url(site, "ko", meta["slug"]),
+                    "ogType": "article",
+                    "ogTitle": c["h1"],
+                    "ogImage": f"{base}/blog/assets/{meta['assetKey']}/{meta['hero']}",
+                    "ogImageAlt": hero_photo["cap"][code],
+                },
+                "jsonld": jsonld(
+                    {
+                        "@context": "https://schema.org",
+                        "@type": "Product",
+                        "name": f"Hyundai {p['model']} #{p['serial']}",
+                        "description": c["description"],
+                        "image": images,
+                        "sku": p["serial"],
+                        "brand": {"@type": "Brand", "name": "Hyundai"},
+                        "category": "Used excavator",
+                        "offers": {
+                            "@type": "Offer",
+                            "price": str(c["price"]["num"]),
+                            "priceCurrency": "KRW",
+                            "availability": "https://schema.org/InStock",
+                            "url": canonical,
+                            "seller": {
+                                "@type": "Organization",
+                                "name": site["contact"]["centerEn"],
+                                "telephone": site["contact"]["phoneIntl"],
+                            },
+                        },
+                    }
+                ),
+            }
+            (out_dir / f"{meta['slug']}.html").write_text(view(templates, "post.html", ctx), encoding="utf-8")
+
+    # ---------- chooser (blog/index.html) ----------
+    ui = site["ui"]["ko"]
+    contact = {
+        "name": site["contact"]["nameKo"],
+        "center": site["contact"]["centerKo"],
+        "phone": site["contact"]["phone"],
+        "intl": site["contact"]["phoneIntl"],
+        "tel": site["contact"]["tel"],
+        "whatsapp": site["contact"]["whatsapp"],
+    }
+    chooser_items = [
+        {
+            "href": f"ko/{p['meta']['slug']}.html",
+            "thumb": f"assets/{p['meta']['assetKey']}/{p['meta']['hero']}",
+            "title": p["content"]["ko"]["h1"],
+            "priceNow": p["content"]["ko"]["price"]["now"],
+        }
+        for p in posts
+    ]
+    chooser_ctx = {
+        "site": site,
+        "lang": "ko",
+        "htmlLang": "ko",
+        "ogLocale": "ko_KR",
+        "langs": langs,
+        "langLinks": [
+            {
+                "code": l["code"],
+                "label": l["label"],
+                "htmlLang": l["htmlLang"],
+                "english": l["english"],
+                "href": f"{l['code']}/",
+                "current": False,
+            }
+            for l in langs
+        ],
+        "ui": ui,
+        "contact": contact,
+        "cssUrl": "assets/style.css",
+        "iconUrl": ICON,
+        "nav": {"all": "../index.html", "home": "index.html", "list": "ko/index.html"},
+        "items": chooser_items,
+        "page": {
+            "title": "중고 굴삭기 매물 소개 (한국어·English·O'zbek·Тоҷикӣ·Кыргызча)",
+            "description": "현대중장비㈜ 음성 중고유통지원센터의 중고 굴삭기 특가 매물 소개를 5개 국어로 제공합니다. HX400L 2026년식 188시간 2억 6,500만 원, HX520A 2022년식 5,674시간 2억 원.",
+            "canonical": f"{base}/blog/",
+            "alternates": alternates(base, lambda c: f"/blog/{c}/"),
+            "xdefault": f"{base}/blog/",
+            "ogType": "website",
+            "ogTitle": "중고 굴삭기 매물 소개 — 5개 국어",
+            "ogImage": f"{base}/blog/assets/{posts[0]['meta']['assetKey']}/{posts[0]['meta']['hero']}",
+            "ogImageAlt": "Hyundai used excavator",
+        },
+        "jsonld": jsonld(
+            {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                "name": site["siteName"],
+                "url": f"{base}/blog/",
+                "inLanguage": LANGS,
+            }
+        ),
+    }
+    (BLOG / "index.html").write_text(view(templates, "chooser.html", chooser_ctx), encoding="utf-8")
+
+    # ---------- robots.txt ----------
+    robots = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "\n"
+        f"Sitemap: {base}/sitemap.xml\n"
+    )
+    (ROOT / "robots.txt").write_text(robots, encoding="utf-8")
+
+    # ---------- sitemap.xml ----------
+    entries: list[tuple[str, list[tuple[str, str]], str]] = []
+
+    def add(loc: str, alts: list[tuple[str, str]]) -> None:
+        entries.append((loc, alts, "2026-12-13"))
+
+    add(f"{base}/", [("ko", f"{base}/")])
+    add(f"{base}/blog/", [(c, f"{base}/blog/{c}/") for c in LANGS])
+    for code in LANGS:
+        add(f"{base}/blog/{code}/", [(c, f"{base}/blog/{c}/") for c in LANGS])
+    for p in posts:
+        alts = [(c, post_url(site, c, p["meta"]["slug"])) for c in LANGS]
+        for code in LANGS:
+            add(post_url(site, code, p["meta"]["slug"]), alts)
+
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ]
+    for loc, alts, lastmod in entries:
+        lines.append("  <url>")
+        lines.append(f"    <loc>{loc}</loc>")
+        lines.append(f"    <lastmod>{lastmod}</lastmod>")
+        for hreflang, href in alts:
+            lines.append(f'    <xhtml:link rel="alternate" hreflang="{hreflang}" href="{href}"/>')
+        lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{alts[0][1]}"/>')
+        lines.append("  </url>")
+    lines.append("</urlset>")
+    (ROOT / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    # ---------- report ----------
+    total = sum(1 for _ in BLOG.rglob("*.html"))
+    print(f"built {total} html pages in {BLOG}")
+    print(f"robots.txt, sitemap.xml ({len(entries)} urls) written to {ROOT}")
+
+    if args.check:
+        return check(site, posts)
+    return 0
+
+
+ICON = (
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E"
+    "%3Ctext y='.9em' font-size='88'%3E%F0%9F%9A%9C%3C/text%3E%3C/svg%3E"
+)
+
+
+def check(site: dict, posts: list[dict]) -> int:
+    problems = []
+    for code in LANGS:
+        for p in posts:
+            f = BLOG / code / f"{p['meta']['slug']}.html"
+            if not f.is_file():
+                problems.append(f"missing {f}")
+                continue
+            html = f.read_text(encoding="utf-8")
+            c = p["content"][code]
+            for needle in (f"{c['price']['num']:,}", c["seoTitle"], 'hreflang="x-default"'):
+                if needle not in html:
+                    problems.append(f"{f.name} ({code}) lacks {needle!r}")
+            for ph in p["meta"]["photos"]:
+                img = BLOG / "assets" / p["meta"]["assetKey"] / ph["file"]
+                if not img.is_file():
+                    problems.append(f"missing photo {img}")
+                    break
+            if 'rel="canonical"' not in html:
+                problems.append(f"{f} has no canonical")
+        idx = BLOG / code / "index.html"
+        if not idx.is_file():
+            problems.append(f"missing {idx}")
+    for extra in (ROOT / "robots.txt", ROOT / "sitemap.xml", BLOG / "index.html"):
+        if not extra.is_file():
+            problems.append(f"missing {extra}")
+    sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    for needle in ("/blog/ko/", "/blog/en/", "/blog/uz/", "/blog/tg/", "/blog/ky/", "/excavator-photos/"):
+        if needle not in sm:
+            problems.append(f"sitemap lacks {needle}")
+
+    if problems:
+        print("\nCHECK FAILED:")
+        for pr in problems:
+            print(" -", pr)
+        return 1
+    print("CHECK OK: every page, caption, price and sitemap entry is in place")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
