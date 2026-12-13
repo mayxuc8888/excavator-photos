@@ -12,10 +12,10 @@
 
   <div class="pricebox">
     <div>
-      <div class="was">{{ ui.was }} <s>{{ c.price.was }}</s></div>
-      <div class="now">{{ c.price.now }}</div>
-      <span class="save">{{ c.price.save }}</span>
-{% if lang == 'ko' %}      <div class="kwnum">KRW {{ '{:,}'.format(c.price.num) }}</div>
+{% if c.price.was %}      <div class="was">{{ ui.was }} <s>{{ c.price.was }}</s></div>
+{% endif %}      <div class="now">{{ c.price.now }}</div>
+{% if c.price.save %}      <span class="save">{{ c.price.save }}</span>
+{% endif %}{% if lang == 'ko' %}      <div class="kwnum">KRW {{ '{:,}'.format(c.price.num) }}</div>
 {% endif %}
     </div>
     <div class="cta-col">

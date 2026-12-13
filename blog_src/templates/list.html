@@ -14,7 +14,7 @@
         <span class="card-tag">{{ it.badge }}</span>
         <h2>{{ it.title }}</h2>
         <p class="sum">{{ it.summary }}</p>
-        <div class="price"><s>{{ ui.was }} {{ it.priceWas }}</s>{{ it.priceNow }}</div>
+        <div class="price">{% if it.priceWas %}<s>{{ ui.was }} {{ it.priceWas }}</s>{% endif %}{{ it.priceNow }}</div>
         <span class="more">{{ ui.viewDetails }} <span class="arw">{{ arrow }}</span></span>
       </div>
     </a>
