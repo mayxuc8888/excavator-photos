@@ -20,16 +20,16 @@
     {
       "file": "01.jpg",
       "cap": {
-        "ko": "HX300A 2016년식, 전방 3/4 외관 — 붐과 버킷",
-        "en": "HX300A 2016, front three-quarter view — boom and bucket",
-        "uz": "HX300A 2016, old tomondan umumiy ko'rinish — strela va kovsh",
-        "tg": "HX300A соли 2016, намоиши умумӣ аз пеш — тир ва бел",
-        "ky": "HX300A 2016-жыл, алды жагынан жалпы көрүнүш — стрела жана ковш",
-        "mn": "HX300A 2016 он, урд талаас гурван дөрөвний харагдац — сум ба шанага",
-        "kk": "HX300A 2016 жыл, алдыңғы жақтан үш ширек көрініс — жебе мен қауға",
-        "ru": "HX300A 2016 г., вид спереди-сбоку (три четверти) — стрела и ковш",
-        "vi": "HX300A đời 2016, góc trước ba phần tư — cần và gầu",
-        "ar": "HX300A موديل 2016، منظر أمامي ثلاثي الأرباع — الذراع والجرافة"
+        "ko": "HX300 2016년식, 전방 3/4 외관 — 붐과 버킷",
+        "en": "HX300 2016, front three-quarter view — boom and bucket",
+        "uz": "HX300 2016, old tomondan umumiy ko'rinish — strela va kovsh",
+        "tg": "HX300 соли 2016, намоиши умумӣ аз пеш — тир ва бел",
+        "ky": "HX300 2016-жыл, алды жагынан жалпы көрүнүш — стрела жана ковш",
+        "mn": "HX300 2016 он, урд талаас гурван дөрөвний харагдац — сум ба шанага",
+        "kk": "HX300 2016 жыл, алдыңғы жақтан үш ширек көрініс — жебе мен қауға",
+        "ru": "HX300 2016 г., вид спереди-сбоку (три четверти) — стрела и ковш",
+        "vi": "HX300 đời 2016, góc trước ba phần tư — cần và gầu",
+        "ar": "HX300 موديل 2016، منظر أمامي ثلاثي الأرباع — الذراع والجرافة"
       }
     },
     {
@@ -65,16 +65,16 @@
     {
       "file": "04.jpg",
       "cap": {
-        "ko": "후면, HYUNDAI 레터링과 HX 300A 표기",
-        "en": "Rear: HYUNDAI lettering and HX 300A decal",
-        "uz": "Orqa: HYUNDAI yozuvi va HX 300A belgisi",
-        "tg": "Қафо: навиштаи HYUNDAI ва нишони HX 300A",
-        "ky": "Арты: HYUNDAI жазуусу жана HX 300A белгиси",
-        "mn": "Ар тал: HYUNDAI бичиг ба HX 300A тэмдэглэгээ",
-        "kk": "Арты: HYUNDAI жазуы және HX 300A белгісі",
-        "ru": "Сзади: надпись HYUNDAI и обозначение HX 300A",
-        "vi": "Phía sau: chữ HYUNDAI và ký hiệu HX 300A",
-        "ar": "من الخلف: كتابة HYUNDAI وعلامة HX 300A"
+        "ko": "후면, HYUNDAI 레터링과 모델명 표기",
+        "en": "Rear: HYUNDAI lettering and model decal",
+        "uz": "Orqa: HYUNDAI yozuvi va model belgisi",
+        "tg": "Қафо: навиштаи HYUNDAI ва нишони модел",
+        "ky": "Арты: HYUNDAI жазуусу жана модель белгиси",
+        "mn": "Ар тал: HYUNDAI бичиг ба моделийн тэмдэглэгээ",
+        "kk": "Арты: HYUNDAI жазуы және модель белгісі",
+        "ru": "Сзади: надпись HYUNDAI и обозначение модели",
+        "vi": "Phía sau: chữ HYUNDAI và ký hiệu model",
+        "ar": "من الخلف: كتابة HYUNDAI وعلامة الطراز"
       }
     },
     {
