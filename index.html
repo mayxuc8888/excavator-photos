@@ -22,6 +22,10 @@
     --yt: #dc2626;
     --yt-bg: #fee2e2;
     --yt-text: #b91c1c;
+    --call-bg: #b45309;
+    --call-border: #b45309;
+    --call-text: #ffffff;
+    --call-sub: #fde68a;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -41,6 +45,10 @@
       --yt: #f87171;
       --yt-bg: rgba(239, 68, 68, 0.16);
       --yt-text: #fca5a5;
+      --call-bg: rgba(245, 158, 11, 0.16);
+      --call-border: rgba(245, 158, 11, 0.55);
+      --call-text: #fbbf24;
+      --call-sub: #fcd34d;
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -135,6 +143,51 @@
     font-weight: 500;
     font-size: 11px;
     opacity: 0.8;
+  }
+  .contact-bar {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 7px 12px;
+    margin-bottom: 10px;
+    border-radius: 11px;
+    border: 1px solid var(--call-border);
+    background: var(--call-bg);
+    color: var(--call-text);
+    text-decoration: none;
+  }
+  .contact-bar .c-ico {
+    flex: 0 0 auto;
+    font-size: 17px;
+    line-height: 1;
+  }
+  .contact-bar .c-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+  .contact-bar .c-who {
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .contact-bar .c-sub {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--call-sub);
+    white-space: nowrap;
+  }
+  .contact-bar .c-num {
+    flex: 0 0 auto;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
   }
   .search-row {
     display: flex;
@@ -519,6 +572,25 @@
     border-color: var(--accent);
     color: #fff;
   }
+  .modal-call {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    border: 1px solid var(--call-border);
+    background: var(--call-bg);
+    color: var(--call-text);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .modal-call .c-num {
+    letter-spacing: 0;
+  }
 </style>
 </head>
 <body>
@@ -530,6 +602,15 @@
       </div>
       <div class="summary-pill mono" id="totalPill">183대</div>
     </div>
+
+    <a class="contact-bar" href="tel:010-2503-5642" aria-label="박현민 팀장 문의 전화 010-2503-5642">
+      <span class="c-ico" aria-hidden="true">📞</span>
+      <span class="c-text">
+        <span class="c-who">박현민 팀장</span>
+        <span class="c-sub">매물 문의 · 시세 상담</span>
+      </span>
+      <span class="c-num mono">010-2503-5642</span>
+    </a>
 
     <a class="yt-channel" href="https://www.youtube.com/@usedexcavatorinkorea2013">
       <span class="yt-badge">▶</span>
@@ -571,6 +652,11 @@
         <div class="modal-title" id="modalTitle"></div>
         <div class="modal-sub" id="modalSub"></div>
         <div class="vid-box" id="modalVids"></div>
+        <a class="modal-call" href="tel:010-2503-5642" aria-label="박현민 팀장 문의 전화 010-2503-5642">
+          <span aria-hidden="true">📞</span>
+          <span>문의</span>
+          <span class="c-num mono">010-2503-5642</span>
+        </a>
         <div class="modal-actions">
           <a class="modal-btn primary" id="modalBlog" href="#">🔗 블로그 사진 더보기</a>
           <button class="modal-btn" id="modalClose" type="button">닫기</button>
