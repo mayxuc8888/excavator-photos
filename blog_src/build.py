@@ -414,7 +414,7 @@ def check(site: dict, posts: list[dict]) -> int:
                 continue
             html = f.read_text(encoding="utf-8")
             c = p["content"][code]
-            for needle in (f"{c['price']['num']:,}", c["seoTitle"], 'hreflang="x-default"'):
+            for needle in (c["price"]["now"], c["seoTitle"], 'hreflang="x-default"', f'"price": "{c["price"]["num"]}"'):
                 if needle not in html:
                     problems.append(f"{f.name} ({code}) lacks {needle!r}")
             for ph in p["meta"]["photos"]:
