@@ -338,7 +338,7 @@ def main() -> int:
         "items": chooser_items,
         "page": {
             "title": "중고 굴삭기 매물 소개 (한국어·English·O'zbek·Тоҷикӣ·Кыргызча·Монгол·Қазақша·Русский·Tiếng Việt·العربية)",
-            "description": "현대 음성중고유통센터의 중고 굴삭기 특가 매물 소개를 10개 국어로 제공합니다. HX400L 2026년식 188시간 2억 6,500만 원, HX520A 2022년식 5,674시간 2억 원, HX300 2016년식 16,019.3시간 5,000만 원.",
+            "description": "현대 음성중고유통센터의 중고 굴삭기 주요 매물 소개를 10개 국어로 제공합니다. HX400L 2026년식 188시간 2억 6,500만 원, HX520A 2022년식 5,674시간 2억 원, HX300 2016년식 16,019.3시간 5,000만 원, HW210 2019년식 9,336시간 9,000만 원.",
             "canonical": f"{base}/blog/",
             "alternates": alternates(base, lambda c: f"/blog/{c}/"),
             "xdefault": f"{base}/blog/",
