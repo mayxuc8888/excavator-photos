@@ -340,7 +340,7 @@ def main() -> int:
         "items": chooser_items,
         "page": {
             "title": "중고 굴삭기 매물 소개 — 10개 국어 | 현대 음성중고유통센터",
-            "description": "현대 음성중고유통센터 중고 굴삭기 5대를 10개 국어로 소개. HX400L 2억 6,500만 원, HX520A 2억 원, HX300 5,000만 원, HW210 9,000만 원, HW155 1억 1,700만 원.",
+            "description": "현대 음성중고유통센터 중고 굴삭기 10대를 10개 국어로 소개. HX220A 2023년식 1억 1,500만 원, HX400L 2억 6,500만 원, DX55-5K 2,900만 원 등.",
             "canonical": f"{base}/blog/",
             "alternates": alternates(base, lambda c: f"/blog/{c}/"),
             "xdefault": f"{base}/blog/",
@@ -374,7 +374,7 @@ def main() -> int:
     entries: list[tuple[str, list[tuple[str, str]], str]] = []
 
     def add(loc: str, alts: list[tuple[str, str]]) -> None:
-        entries.append((loc, alts, "2026-12-15"))
+        entries.append((loc, alts, "2026-12-16"))
 
     add(f"{base}/", [("ko", f"{base}/")])
     add(f"{base}/blog/", [(c, f"{base}/blog/{c}/") for c in LANGS])
