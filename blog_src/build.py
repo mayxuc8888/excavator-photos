@@ -203,7 +203,8 @@ def main() -> int:
             "items": items,
             "page": {
                 "title": ui["listTitle"],
-                "description": ui["listLead"][:300],
+                # 검색결과 요약용 짧은 설명(155자 이내). 없으면 본문 리드에서 잘라 쓴다.
+                "description": ui.get("listMetaDesc") or ui["listLead"][:300],
                 "canonical": list_url(site, code),
                 "alternates": alternates(base, lambda c: f"/blog/{c}/"),
                 "xdefault": list_url(site, "ko"),
@@ -338,8 +339,8 @@ def main() -> int:
         "nav": {"all": "../index.html", "home": "index.html", "list": "ko/index.html"},
         "items": chooser_items,
         "page": {
-            "title": "중고 굴삭기 매물 소개 (한국어·English·O'zbek·Тоҷикӣ·Кыргызча·Монгол·Қазақша·Русский·Tiếng Việt·العربية)",
-            "description": "현대 음성중고유통센터의 중고 굴삭기 주요 매물 소개를 10개 국어로 제공합니다. HX400L 2026년식 188시간 2억 6,500만 원, HX520A 2022년식 5,674시간 2억 원, HX300 2016년식 16,019.3시간 5,000만 원, HW210 2019년식 9,336시간 9,000만 원, HW155 2023년식 8,252시간 1억 1,700만 원.",
+            "title": "중고 굴삭기 매물 소개 — 10개 국어 | 현대 음성중고유통센터",
+            "description": "현대 음성중고유통센터 중고 굴삭기 5대를 10개 국어로 소개. HX400L 2억 6,500만 원, HX520A 2억 원, HX300 5,000만 원, HW210 9,000만 원, HW155 1억 1,700만 원.",
             "canonical": f"{base}/blog/",
             "alternates": alternates(base, lambda c: f"/blog/{c}/"),
             "xdefault": f"{base}/blog/",
@@ -373,7 +374,7 @@ def main() -> int:
     entries: list[tuple[str, list[tuple[str, str]], str]] = []
 
     def add(loc: str, alts: list[tuple[str, str]]) -> None:
-        entries.append((loc, alts, "2026-12-14"))
+        entries.append((loc, alts, "2026-12-15"))
 
     add(f"{base}/", [("ko", f"{base}/")])
     add(f"{base}/blog/", [(c, f"{base}/blog/{c}/") for c in LANGS])
@@ -414,6 +415,10 @@ ICON = (
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E"
     "%3Ctext y='.9em' font-size='88'%3E%F0%9F%9A%9C%3C/text%3E%3C/svg%3E"
 )
+
+# 검색결과에서 잘리지 않는 길이(제목 65자·설명 160자)
+TITLE_LIMIT = 65
+DESC_LIMIT = 160
 
 
 def check(site: dict, posts: list[dict]) -> int:
@@ -507,6 +512,30 @@ def check(site: dict, posts: list[dict]) -> int:
         if not extra.is_file():
             problems.append(f"missing {extra}")
 
+    # --- root page technical SEO ---
+    root_html = (ROOT / "index.html").read_text(encoding="utf-8")
+    for needle in (
+        '<meta name="description"',
+        'rel="canonical"',
+        '<meta name="robots"',
+        'property="og:title"',
+        'property="og:url"',
+        'application/ld+json',
+    ):
+        if needle not in root_html:
+            problems.append(f"index.html lacks {needle}")
+
+    # --- 검색결과 잘림 방지(소프트 검경): 제목 65자·설명 160자 이내 ---
+    warnings = []
+    for f in sorted(BLOG.rglob("*.html")):
+        html = f.read_text(encoding="utf-8")
+        t = re.search(r"<title>(.*?)</title>", html, re.S)
+        d = re.search(r'<meta name="description" content="(.*?)">', html, re.S)
+        if t and len(html_lib.unescape(t.group(1)).strip()) > TITLE_LIMIT:
+            warnings.append(f"{f.relative_to(ROOT)}: title {len(html_lib.unescape(t.group(1)).strip())} chars")
+        if d and len(html_lib.unescape(d.group(1)).strip()) > DESC_LIMIT:
+            warnings.append(f"{f.relative_to(ROOT)}: description {len(html_lib.unescape(d.group(1)).strip())} chars")
+
     # --- sitemap.json-like checks ---
     sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     expected_urls = 2 + n_lang + len(posts) * n_lang  # main + /blog/ + lists + posts
@@ -539,6 +568,12 @@ def check(site: dict, posts: list[dict]) -> int:
             f"sitemap: {sm.count('hreflang="')} hreflang links, expected {expected_links}"
         )
 
+    if warnings:
+        print(f"\nWARN: {len(warnings)} meta length warning(s) — search results may cut them")
+        for w in warnings[:10]:
+            print(" -", w)
+        if len(warnings) > 10:
+            print(f" ... and {len(warnings) - 10} more")
     if problems:
         print("\nCHECK FAILED:")
         for pr in problems:
