@@ -1,0 +1,966 @@
+#!/usr/bin/env python3
+"""HW155A (#0516, 2023, 8,252 h) — 10-language post draft generator.
+
+Usage
+-----
+    python3 gen.py                       # list price 117,000,000 KRW
+    python3 gen.py --now 110000000       # a different asking price
+    python3 gen.py --was 125000000       # struck-through "was" price + saving
+
+Only the price numbers are turned into text, so one switch changes all 10
+languages (title, badge, spec row, saving line) consistently.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+SLUG = "hw155a-0516-2023"
+ASSET_KEY = "hw155a"
+DATE = "2026-12-15"
+SORT = 0
+HOURS = "8,252"          # listed working hours (inventory no.141)
+METER_DATE = "2026-12-12"  # photos taken
+
+LANGS = ["ko", "en", "uz", "tg", "ky", "mn", "kk", "ru", "vi", "ar"]
+
+
+# ---------------------------------------------------------------- price text
+def ko_money(n: int) -> str:
+    eok, rest = divmod(n, 100_000_000)
+    man, won = divmod(rest, 10_000)
+    parts = []
+    if eok:
+        parts.append(f"{eok}억")
+    if man:
+        parts.append(f"{man:,}만")
+    if won:
+        parts.append(f"{won:,}")
+    return (" ".join(parts) + " 원") if parts else f"{n:,}원"
+
+
+def money(lang: str, n: int) -> str:
+    if lang == "ko":
+        return ko_money(n)
+    if lang in ("uz", "tg", "ky", "kk"):
+        return f"{n:,} KRW".replace(",", " ")
+    if lang == "ru":
+        return f"{n:,} вон"
+    if lang == "vi":
+        return f"{n:,} KRW".replace(",", ".")
+    if lang == "ar":
+        return f"{n:,}\u00a0وون"
+    return f"{n:,} KRW"
+
+
+# ---------------------------------------------------------------- captions
+CAPS = [
+    ("01", {
+        "ko": "전방 3/4 — 회전링크를 단 붐과 버켓",
+        "en": "Front three-quarter: boom with rotator link and bucket",
+        "uz": "Old tomondan uchdan bir — rotator halqali strela va kovsh",
+        "tg": "Аз пеш, се ҳисса — тир бо ҳалқаи гардиш ва бел",
+        "ky": "Алды жагынан — ротордук звенолуу стрела жана ковш",
+        "mn": "Урд талаас — ротатортой сум ба шанага",
+        "kk": "Алдыңғы жақтан — ротаторы бар жебе және қауға",
+        "ru": "Вид спереди-сбоку — стрела с ротатором и ковш",
+        "vi": "Góc trước ba phần tư — cần có khớp xoay và gầu",
+        "ar": "من الأمام ثلاثي الأرباع — الذراع مع الوصلة الدوارة والجرافة",
+    }),
+    ("02", {
+        "ko": "좌측 후방 3/4 — 붐을 뻗은 모습",
+        "en": "Left-rear three-quarter with the boom extended",
+        "uz": "Orqa chap tomondan uchdan bir — strela cho'zilgan holatda",
+        "tg": "Аз қафои чап, се ҳисса — тир дароз карда шудааст",
+        "ky": "Арткы сол жагынан — стрела сунулган абалда",
+        "mn": "Ард зүүн талаас — сум сунгасан байдалтай",
+        "kk": "Артқы сол жақтан — жебе созылған күйі",
+        "ru": "Вид сзади-слева — стрела вытянута",
+        "vi": "Góc sau bên trái — cần duỗi ra",
+        "ar": "من الخلف إلى اليسار — الذراع ممدودة",
+    }),
+    ("03", {
+        "ko": "후면 3/4 — HYUNDAI 로고, HW 155A 표기와 후방 블레이드",
+        "en": "Rear three-quarter: HYUNDAI logo, HW 155A badge and rear blade",
+        "uz": "Orqa tomondan uchdan bir — HYUNDAI logotipi, HW 155A yozuvi va orqa buldozer",
+        "tg": "Аз қафо, се ҳисса — логотипи HYUNDAI, навиштаи HW 155A ва булдозери қафо",
+        "ky": "Арткы жагынан — HYUNDAI логотиби, HW 155A жазуусу жана арткы бульдозер",
+        "mn": "Ар талаас — HYUNDAI лого, HW 155A бичиг ба арын бульдозер",
+        "kk": "Артқы жақтан — HYUNDAI логотипі, HW 155A жазуы және артқы бульдозер",
+        "ru": "Вид сзади-сбоку: логотип HYUNDAI, шильдик HW 155A и задний отвал",
+        "vi": "Góc sau ba phần tư: logo HYUNDAI, ký hiệu HW 155A và lưỡi ủi sau",
+        "ar": "من الخلف ثلاثي الأرباع: شعار HYUNDAI وكتابة HW 155A والشفرة الخلفية",
+    }),
+    ("04", {
+        "ko": "뒷바퀴와 펜더",
+        "en": "Rear wheel and fender",
+        "uz": "Orqa g'ildirak va qanotcha",
+        "tg": "Чархи қафо ва болопӯш",
+        "ky": "Арткы дөңгөлөк жана капкак",
+        "mn": "Арын дугуй ба халхавч",
+        "kk": "Артқы дөңгелек және қалқан",
+        "ru": "Заднее колесо и крыло",
+        "vi": "Bánh sau và chắn bùn",
+        "ar": "العجلة الخلفية والرفرف",
+    }),
+    ("05", {
+        "ko": "유압 펌프와 오일 필터",
+        "en": "Hydraulic pump and oil filters",
+        "uz": "Gidravlik nasos va moy filtrlari",
+        "tg": "Насоси гидравликӣ ва филтрҳои равған",
+        "ky": "Гидравликалык насос жана май фильтрлери",
+        "mn": "Гидравлик насос ба тосны шүүр",
+        "kk": "Гидравликалық сорғы және май сүзгілері",
+        "ru": "Гидронасос и масляные фильтры",
+        "vi": "Bơm thủy lực và các lọc dầu",
+        "ar": "مضخة الهيدروليك وفلاتر الزيت",
+    }),
+    ("06", {
+        "ko": "뒷바퀴(복륜)와 후방 블레이드 장착부",
+        "en": "Twin rear tyres and the rear blade mounting",
+        "uz": "Orqa qo'sh g'ildiraklar va orqa buldozer mahkamlanishi",
+        "tg": "Чархҳои ҷуфти қафо ва ҷои насби булдозери қафо",
+        "ky": "Арткы кош дөңгөлөктөр жана арткы бульдозердин бекитилиши",
+        "mn": "Арын хос дугуй ба арын бульдозерын бэхлэлт",
+        "kk": "Артқы қос дөңгелек және артқы бульдозер бекітпесі",
+        "ru": "Задние сдвоенные колёса и крепление заднего отвала",
+        "vi": "Bánh sau đôi và vị trí lắp lưỡi ủi sau",
+        "ar": "العجلات الخلفية المزدوجة وتثبيت الشفرة الخلفية",
+    }),
+    ("07", {
+        "ko": "후방 블레이드와 복륜 타이어",
+        "en": "Rear blade between the twin rear tyres",
+        "uz": "Orqa buldozer va qo'sh g'ildiraklar",
+        "tg": "Булдозери қафо дар байни чархҳои ҷуфт",
+        "ky": "Кош дөңгөлөктөрдүн ортосундагы арткы бульдозер",
+        "mn": "Хос арын дугуйн дунд арын бульдозер",
+        "kk": "Қос артқы дөңгелектер арасындағы артқы бульдозер",
+        "ru": "Задний отвал между сдвоенными колёсами",
+        "vi": "Lưỡi ủi sau giữa hai bánh sau đôi",
+        "ar": "الشفرة الخلفية بين العجلات الخلفية المزدوجة",
+    }),
+    ("08", {
+        "ko": "붐 끝의 회전링크와 버켓",
+        "en": "Rotator link and bucket at the end of the boom",
+        "uz": "Strela uchidagi rotator halqa va kovsh",
+        "tg": "Ҳалқаи гардиш ва бел дар нӯги тир",
+        "ky": "Стреланын учундагы ротордук звено жана ковш",
+        "mn": "Сумнын үзүүр дэх ротатор ба шанага",
+        "kk": "Жебе ұшындағы ротатор және қауға",
+        "ru": "Ротатор и ковш на конце стрелы",
+        "vi": "Khớp xoay và gầu ở đầu cần",
+        "ar": "الوصلة الدوارة والجرافة في نهاية الذراع",
+    }),
+    ("09", {
+        "ko": "캐빈 외관과 미러, 붐·암",
+        "en": "Cab exterior with mirrors, boom and arm",
+        "uz": "Kabina tashqi ko'rinishi, oynalar, strela va qo'l",
+        "tg": "Намоиши берунии кабина, оинаҳо, тир ва даст",
+        "ky": "Кабинанын тышкы көрүнүшү, күзгүлөр, стрела жана кол",
+        "mn": "Кабины гадна тал, толь, сум ба гар",
+        "kk": "Кабина сырты, айналар, жебе мен қол",
+        "ru": "Кабина снаружи, зеркала, стрела и рукоять",
+        "vi": "Ngoại thất ca bin, gương, cần và tay gầu",
+        "ar": "المقصورة من الخارج مع المرايا والذراع والكابولي",
+    }),
+    ("10", {
+        "ko": "회전링크·퀵커플러 접사",
+        "en": "Close-up of the rotator link and quick coupler",
+        "uz": "Rotator halqa va tez ulagichning yaqin surati",
+        "tg": "Намоиши наздики ҳалқаи гардиш ва пайвасткунаки тез",
+        "ky": "Ротордук звено жана тез бекиткичтин жакын көрүнүшү",
+        "mn": "Ротатор ба хурдан холбогчийн ойрын зураг",
+        "kk": "Ротатор және жылдам қосқыштың жақын суреті",
+        "ru": "Крупным планом: ротатор и быстросъёмный замок",
+        "vi": "Cận cảnh khớp xoay và bộ nối nhanh",
+        "ar": "لقطة قريبة للوصلة الدوارة والقارنة السريعة",
+    }),
+    ("11", {
+        "ko": f"계기판 아워미터 {HOURS}시간 (2026년 12월 12일 촬영)",
+        "en": f"Hour meter: {HOURS} h (photographed 12 December 2026)",
+        "uz": f"Soat hisoblagichi: {HOURS} soat (2026-yil 12-dekabrda olingan)",
+        "tg": f"Соатсанҷ: {HOURS} соат (12 декабри 2026 гирифта шудааст)",
+        "ky": f"Саат эсептегич: {HOURS} саат (2026-жылдын 12-декабрында тартылган)",
+        "mn": f"Цаг хэмжигч: {HOURS} цаг (2026 оны 12-р сарын 12-нд авсан)",
+        "kk": f"Сағат өлшегіш: {HOURS} сағат (2026 жылғы 12 желтоқсанда түсірілген)",
+        "ru": f"Счётчик моточасов: {HOURS} ч (снято 12.12.2026)",
+        "vi": f"Đồng hồ giờ: {HOURS} giờ (chụp 12/12/2026)",
+        "ar": f"عداد الساعات: {HOURS} ساعة (صُوّر في 12 ديسمبر 2026)",
+    }),
+]
+
+PHOTO_NOTE = {
+    "ko": "2026년 12월 촬영 · 실물 사진",
+    "en": "Photographed December 2026 — actual machine",
+    "uz": "2026-yil dekabrda olingan — haqiqiy texnika",
+    "tg": "Суратгирӣ декабри 2026 — техникаи воқеӣ",
+    "ky": "2026-жылдын декабрында тартылган — чыныгы техника",
+    "mn": "2026 оны 12-р сард авсан — бодит техник",
+    "kk": "2026 жылдың желтоқсанында түсірілген — нақты техника",
+    "ru": "Снято в декабре 2026 г. — реальная машина",
+    "vi": "Chụp tháng 12/2026 — máy thực tế",
+    "ar": "صُوّرت في ديسمبر 2026 — المعدة نفسها",
+}
+
+
+def content(now: int, was: int | None) -> dict[str, dict]:
+    disc = (was - now) if was else 0
+    M = {l: money(l, now) for l in LANGS}
+    W = {l: money(l, was) if was else "" for l in LANGS}
+    D = {l: money(l, disc) if disc else "" for l in LANGS}
+    special = {
+        "ko": "특가 " if disc else "",
+        "en": "Special price " if disc else "",
+        "uz": "Maxsus narx " if disc else "",
+        "tg": "Нархи махсус " if disc else "",
+        "ky": "Атайын баа " if disc else "",
+        "mn": "Тусгай үнэ " if disc else "",
+        "kk": "Арнайы баға " if disc else "",
+        "ru": "Специальная цена " if disc else "",
+        "vi": "Giá đặc biệt " if disc else "",
+        "ar": "سعر خاص " if disc else "",
+    }
+
+    c: dict[str, dict] = {}
+
+    # ---------------------------------------------------------------- Korean
+    c["ko"] = {
+        "h1": f"중고 굴삭기 HW155A 2023년식 {HOURS}시간 · {special['ko']}{M['ko']}",
+        "seoTitle": f"중고굴삭기 HW155A 2023년식 {HOURS}시간 | {special['ko']}{M['ko']} · 15톤 휠굴삭기 회전링크·집게",
+        "description": (
+            f"현대 HW155A 15톤급 휠 굴삭기, 2023년식 {HOURS}시간. 회전링크와 퀵커플러, 집게, 버켓 1개 포함. "
+            f"{special['ko']}{M['ko']}. 현대 음성중고유통센터에서 실물 확인 후 계약. 박현민 세일즈 디렉터 010-2503-5642."
+        ),
+        "summary": f"2023년식 {HOURS}시간, 15톤급 휠 굴삭기. 회전링크·집게·버켓 1개까지 갖춰 바로 현장에 투입할 수 있습니다.",
+        "badge": (f"특가 · {D['ko']} 인하" if disc else "휠 굴삭기 · 15톤급 · 회전링크"),
+        "quick": [["연식", "2023년식"], ["가동시간", f"{HOURS}시간"], ["차대번호", "0516"]],
+        "specRows": [
+            ["모델", "현대 HW155A (15톤급 휠 굴삭기)"],
+            ["연식", "2023년식"],
+            ["가동시간", f"{HOURS}시간 (계기판 사진 확인)"],
+            ["차대번호", "0516"],
+            ["장비 중량", "약 15.6톤 (퀵커플러 장착 시 15.76톤)"],
+            ["엔진", "커민스 B6.7 (Stage V), 158마력 / 116 kW"],
+            ["버켓", "0.58 m³"],
+            ["주행", "앞 단륜·뒤 복륜 6바퀴, 타이어 9.00-20 18PR, 최고 38 km/h"],
+            ["부착물", "회전링크·퀵커플러, 집게, 버켓 1개"],
+            ["가격", f"{special['ko']}{M['ko']}".strip() + f" (KRW {now:,})"],
+            ["보관·출고", "현대 음성중고유통센터"],
+        ],
+        "blocks": [
+            {"t": "p", "text": f"<b>중고 굴삭기 HW155A 2023년식 {HOURS}시간</b> 매물을 소개합니다. 15톤급 휠 굴삭기로, 회전링크와 퀵커플러, 집게, 버켓 1개까지 갖춘 구성입니다. 들여오셔서 바로 현장에 투입하실 수 있습니다. 가격은 {special['ko']}{M['ko']}입니다."},
+            {"t": "p", "text": "현대건설기계(HD현대) HW155A는 2022년에 나온 15톤급 휠 굴삭기입니다. 앞 단륜·뒤 복륜 6바퀴로 도로를 최고 38 km/h까지 달릴 수 있어, 트럭에 싣지 않고 작업 구간을 옮겨 다닐 수 있습니다. 커민스 B6.7 Stage V 엔진에 정격 158마력이 붙고, 버켓 용량은 0.58 m³입니다."},
+            {"t": "h2", "text": "매물 정보"},
+            {"t": "spec"},
+            {"t": "h2", "text": f"2023년식 {HOURS}시간, 여기서 눈여겨볼 점"},
+            {"t": "ul", "items": [
+                "<b>회전링크와 퀵커플러가 달려 있습니다.</b> 버켓과 집게를 작업에 맞춰 갈아 끼울 수 있고, 좁은 곳에서 부착물 각도를 잡기도 쉽습니다.",
+                "<b>집게와 버켓 1개가 함께 나갑니다.</b> 집게 작업과 굴삭 작업을 한 대로 처리하실 수 있어 장비를 따로 구하실 필요가 없습니다.",
+                f"<b>계기판 아워미터를 사진에 그대로 담았습니다.</b> {HOURS}시간(2026년 12월 12일 촬영)으로 기재 가동시간과 같은 값입니다.",
+                "<b>유압 계통이 깔끔합니다.</b> 유압 펌프와 오일 필터, 호스·배관에서 누유 흔적이 보이지 않고 정리가 잘 되어 있습니다.",
+                "<b>후방 블레이드가 있습니다.</b> 가벼운 정지 작업과 작업 중 차체 고정에 쓸 수 있습니다.",
+                "<b>타이어는 마모가 진행된 편입니다.</b> 트레드가 남아 있어 당장 쓰시는 데는 문제가 없지만, 오래 쓰실 계획이면 교체 시기를 함께 보시는 게 좋습니다.",
+                "<b>차대번호 0516.</b> 문의하실 때 이 번호를 말씀하시면 매물을 바로 찾아 드립니다.",
+            ]},
+            {"t": "h2", "text": "사진으로 보는 장비 상태"},
+            {"t": "ul", "items": [
+                "<b>외관</b> — 전방·측면·후면 3/4, HW 155A 표기와 후방 블레이드",
+                "<b>주행부</b> — 앞바퀴, 뒷바퀴 복륜, 액슬과 블레이드 장착부",
+                "<b>부착물</b> — 회전링크·퀵커플러와 버켓, 붐·암 상태",
+                "<b>캐빈</b> — 캐빈 외관과 미러, 붐·암 실린더",
+                f"<b>계기</b> — 아워미터 {HOURS}시간",
+                "<b>엔진룸</b> — 유압 펌프, 오일 필터, 호스와 배관",
+            ]},
+            {"t": "h2", "text": "이런 현장에 맞습니다"},
+            {"t": "ul", "items": [
+                "도로·도심 공사처럼 작업 구간 이동이 잦은 현장 (자가 주행, 최고 38 km/h)",
+                "상하수도·포장·정지 작업 — 블레이드와 회전링크로 마감 작업까지",
+                "집게 작업이 필요한 철거·자재 야적·폐기물 정리 현장",
+                "해외 수출(중앙아시아·중동·동남아)을 준비하시는 바이어",
+            ]},
+            {"t": "h2", "text": "구매 안내"},
+            {"t": "ul", "items": [
+                "장비는 직접 오셔서 실물 확인 후 계약하실 수 있습니다.",
+                "계약금·잔금 조건, 구매확인서 발급, 수출 시 영세율 적용까지 담당자가 안내드립니다.",
+                "수출 건은 항구까지 운송과 선적까지 지원 가능합니다.",
+                "가격은 시장 상황에 따라 변동될 수 있으니 통화 시 최종 금액을 확인해 주세요.",
+            ]},
+        ],
+        "ctaNote": "차대번호 0516으로 문의 주시면 바로 안내드리겠습니다. 전화·문자·WhatsApp 모두 가능합니다.",
+        "tags": ["#중고굴삭기", "#HW155A", "#현대굴삭기", "#휠굴삭기", "#15톤굴삭기", "#회전링크", "#중고건설기계", "#현대음성중고유통센터"],
+    }
+
+    # ---------------------------------------------------------------- English
+    c["en"] = {
+        "h1": f"Used Excavator HW155A, 2023, {HOURS} Hours — {special['en']}{M['en']}",
+        "seoTitle": f"Used HW155A 2023, {HOURS} hours — {special['en']}{M['en']} | 15-ton wheeled excavator, rotator and grapple",
+        "description": (
+            f"Hyundai HW155A 15-ton wheeled excavator, 2023, {HOURS} working hours. Rotator link, quick coupler, "
+            f"grapple and one bucket included. {special['en']}{M['en']}. Inspection at KEEC "
+            "(Korea Excavator Export Center), South Korea. HYUNDAI ROBEX PARK, Sales Director 010-2503-5642."
+        ),
+        "summary": f"2023, {HOURS} hours: a 15-ton wheeled excavator supplied with rotator link, grapple and one bucket, ready for site.",
+        "badge": (f"Special price · {D['en']} off" if disc else "Wheeled excavator · 15 t · rotator"),
+        "quick": [["Model year", "2023"], ["Working hours", HOURS], ["Serial no.", "0516"]],
+        "specRows": [
+            ["Model", "Hyundai HW155A (15-ton wheeled excavator)"],
+            ["Model year", "2023"],
+            ["Working hours", f"{HOURS} (hour meter in the photos)"],
+            ["Serial no.", "0516"],
+            ["Operating weight", "approx. 15.6 t (15.76 t with quick coupler)"],
+            ["Engine", "Cummins B6.7 (Stage V), 158 hp / 116 kW"],
+            ["Bucket", "0.58 m³"],
+            ["Drive", "6 tyres (single front, twin rear), 9.00-20 18PR, 38 km/h"],
+            ["Attachments", "rotator link, quick coupler, grapple, one bucket"],
+            ["Price", f"{special['en']}{M['en']}".strip()],
+            ["Location", "KEEC (Korea Excavator Export Center), South Korea"],
+        ],
+        "blocks": [
+            {"t": "p", "text": f"<b>Used Hyundai HW155A, 2023, {HOURS} hours.</b> A 15-ton wheeled excavator supplied with rotator link, quick coupler, grapple and one bucket — it can go to work straight away. Price {special['en']}{M['en']}."},
+            {"t": "p", "text": "The HW155A is Hyundai Construction Equipment's 15-ton wheeled excavator, introduced in 2022. With single front wheels and twin rear tyres it reaches 38 km/h on the road, so it moves between work fronts without a lowbed. The Cummins B6.7 Stage V engine is rated at 158 hp and the bucket capacity is 0.58 m³."},
+            {"t": "h2", "text": "Machine details"},
+            {"t": "spec"},
+            {"t": "h2", "text": f"What to look at on a 2023 machine with {HOURS} hours"},
+            {"t": "ul", "items": [
+                "<b>Rotator link and quick coupler fitted.</b> Bucket and grapple can be swapped to suit the job, and the rotator makes it easy to set the attachment angle in tight spots.",
+                "<b>Grapple and one bucket come with the machine.</b> One machine covers both grabbing and digging work, so no second carrier is needed.",
+                f"<b>The hour meter is photographed as it is.</b> It reads {HOURS} h (photo of 12 December 2026), the same figure as listed.",
+                "<b>The hydraulics are clean.</b> No sign of leaks at the pump, oil filters, hoses or piping, and the routing is tidy.",
+                "<b>Rear blade fitted.</b> For light levelling and for steadying the machine while digging.",
+                "<b>The tyres are fairly worn.</b> Tread remains, so it can work now, but if you plan to keep the machine long, look at replacement timing too.",
+                "<b>Serial number 0516.</b> Quote it and we will find this machine for you straight away.",
+            ]},
+            {"t": "h2", "text": "Condition in photos"},
+            {"t": "ul", "items": [
+                "<b>Exterior</b> — front, side and rear three-quarter views, HW 155A badge and rear blade",
+                "<b>Running gear</b> — front wheels, twin rear tyres, axle and blade mounting",
+                "<b>Attachments</b> — rotator link, quick coupler and bucket, boom and arm",
+                "<b>Cab</b> — cab exterior and mirrors, boom and arm cylinders",
+                f"<b>Meter</b> — hour meter at {HOURS} h",
+                "<b>Engine bay</b> — hydraulic pump, oil filters, hoses and lines",
+            ]},
+            {"t": "h2", "text": "Where this machine fits"},
+            {"t": "ul", "items": [
+                "Road and urban works where the work front moves often (self-propelled, 38 km/h)",
+                "Water, sewer, paving and levelling jobs — blade and rotator for finishing work",
+                "Demolition, material yards and waste handling where a grapple is needed",
+                "Export buyers in Central Asia, the Middle East and South-East Asia",
+            ]},
+            {"t": "h2", "text": "Buying and shipping"},
+            {"t": "ul", "items": [
+                "You are welcome to come and inspect the machine before signing.",
+                "We explain deposit and balance terms, issue the purchase confirmation and apply zero VAT on exports.",
+                "For export we arrange transport to the port and loading on the vessel.",
+                "Prices move with the market — please confirm the final amount by phone.",
+            ]},
+        ],
+        "ctaNote": "Mention serial number 0516 and we will answer right away. Phone, SMS and WhatsApp all work.",
+        "tags": ["#usedexcavator", "#HW155A", "#HyundaiExcavator", "#wheelexcavator", "#15tonexcavator", "#rotator", "#usedconstructionequipment", "#KEEC"],
+    }
+
+    # ---------------------------------------------------------------- Uzbek
+    c["uz"] = {
+        "h1": f"Ishlatilgan ekskavator HW155A, 2023-yil, {HOURS} soat — {special['uz']}{M['uz']}",
+        "seoTitle": f"HW155A 2023-yil, {HOURS} soat — {special['uz']}{M['uz']} | 15 tonnalik g'ildirakli ekskavator, rotator va qisqich",
+        "description": (
+            f"Hyundai HW155A 15 tonnalik g'ildirakli ekskavator, 2023-yil, {HOURS} ish soati. Rotator halqa, tez ulagich, "
+            f"qisqich va bitta kovsh bilan. {special['uz']}{M['uz']}. Janubiy Koreyadagi KEEC "
+            "(Korea Excavator Export Center) omborida ko'rish mumkin. HYUNDAI ROBEX PARK, Sales Director 010-2503-5642."
+        ),
+        "summary": f"2023-yil, {HOURS} soat — rotator halqa, qisqich va bitta kovsh bilan keladigan 15 tonnalik g'ildirakli ekskavator.",
+        "badge": (f"Maxsus narx · {D['uz']} chegirma" if disc else "G'ildirakli ekskavator · 15 tonna · rotator"),
+        "quick": [["Ishlab chiqarilgan yil", "2023"], ["Ish soati", HOURS], ["Shassi raqami", "0516"]],
+        "specRows": [
+            ["Model", "Hyundai HW155A (15 tonnalik g'ildirakli ekskavator)"],
+            ["Ishlab chiqarilgan yil", "2023"],
+            ["Ish soati", f"{HOURS} (soat hisoblagichi suratlarda)"],
+            ["Shassi raqami", "0516"],
+            ["Og'irligi", "taxminan 15,6 tonna (tez ulagich bilan 15,76 tonna)"],
+            ["Dvigatel", "Cummins B6.7 (Stage V), 158 ot kuchi / 116 kW"],
+            ["Kovsh", "0,58 m³"],
+            ["Yurish qismi", "oldi bitta, orqa qo'sh — 6 g'ildirak; shina 9.00-20 18PR; 38 km/soat"],
+            ["Uskunalar", "rotator halqa va tez ulagich, qisqich, bitta kovsh"],
+            ["Narxi", f"{special['uz']}{M['uz']}".strip()],
+            ["Joylashuv", "KEEC (Korea Excavator Export Center), Janubiy Koreya"],
+        ],
+        "blocks": [
+            {"t": "p", "text": f"<b>Ishlatilgan Hyundai HW155A, 2023-yil, {HOURS} soat.</b> 15 tonnalik g'ildirakli ekskavator: rotator halqa, tez ulagich, qisqich va bitta kovsh bilan — darhol ishga tushirish mumkin. Narxi {special['uz']}{M['uz']}."},
+            {"t": "p", "text": "HW155A — Hyundai Construction Equipment kompaniyasining 2022-yilda chiqqan 15 tonnalik g'ildirakli ekskavatori. Oldida bitta, orqada qo'sh g'ildiraklar bilan yo'lda 38 km/soatgacha yuradi, shuning uchun ish joyini trakka ortimasdan o'zgartiradi. Cummins B6.7 Stage V dvigateli 158 ot kuchi, kovsh hajmi 0,58 m³."},
+            {"t": "h2", "text": "Texnika ma'lumotlari"},
+            {"t": "spec"},
+            {"t": "h2", "text": f"2023-yil, {HOURS} soat — nimaga e'tibor berish kerak"},
+            {"t": "ul", "items": [
+                "<b>Rotator halqa va tez ulagich o'rnatilgan.</b> Kovsh va qisqichni ishga qarab almashtirish mumkin, tor joyda uskuna burchagini sozlash ham oson.",
+                "<b>Qisqich va bitta kovsh birga beriladi.</b> Qisish va qazish ishlarini bitta texnikada bajarish mumkin, ikkinchi mashina kerak emas.",
+                f"<b>Soat hisoblagichi suratga olingan.</b> {HOURS} soat (2026-yil 12-dekabr) — e'lon qilingan soat bilan bir xil.",
+                "<b>Gidravlika toza.</b> Nasos, moy filtrlari, shlang va quvurlarda moy oqishi belgisi yo'q, quvurlar tartibli.",
+                "<b>Orqa buldozer bor.</b> Yengil tekislash va qazish paytida texnikani ushlab turish uchun.",
+                "<b>Shinalar ancha yeyilgan.</b> Protektor qolgan, hozir ishlash uchun yetadi, lekin uzoq muddatga rejalashtirsangiz almashtirish muddatini ham ko'rib chiqing.",
+                "<b>Shassi raqami 0516.</b> Murojaat qilganda shu raqamni aytsangiz, texnikani darhol topib beramiz.",
+            ]},
+            {"t": "h2", "text": "Suratlarda texnikaning holati"},
+            {"t": "ul", "items": [
+                "<b>Tashqi ko'rinish</b> — old, yon va orqa tomondan; HW 155A yozuvi va orqa buldozer",
+                "<b>Yurish qismi</b> — old g'ildiraklar, orqa qo'sh g'ildiraklar, aksel va buldozer mahkamlanishi",
+                "<b>Uskunalar</b> — rotator halqa, tez ulagich va kovsh, strela va qo'l",
+                "<b>Kabina</b> — kabina tashqi ko'rinishi va oynalar, strela va qo'l silindrlari",
+                f"<b>Ko'rsatkich</b> — soat hisoblagichi {HOURS} soat",
+                "<b>Dvigatel bo'limi</b> — gidravlik nasos, moy filtrlari, shlang va quvurlar",
+            ]},
+            {"t": "h2", "text": "Qanday obyektlarga mos keladi"},
+            {"t": "ul", "items": [
+                "Ish joyi tez-tez o'zgaradigan yo'l va shahar qurilishi (o'zi yuradi, 38 km/soat)",
+                "Suv-kanalizatsiya, asfalt va tekislash ishlari — buldozer va rotator bilan",
+                "Qisqich kerak bo'lgan buzish, material omborlari va chiqindini yig'ish ishlari",
+                "Markaziy Osiyo, Yaqin Sharq va Janubi-Sharqiy Osiyodagi eksport xaridorlari",
+            ]},
+            {"t": "h2", "text": "Sotib olish va jo'natish"},
+            {"t": "ul", "items": [
+                "Texnikani kelib o'z ko'zingiz bilan ko'rib, keyin shartnoma tuzishingiz mumkin.",
+                "Zaklad va qoldiq shartlari, xarid tasdiqnomasi, eksportda QQSning nol stavkasi — barchasini mas'ul xodim tushuntiradi.",
+                "Eksport uchun portgacha tashish va kemaga ortishtgacha yordam beramiz.",
+                "Narxlar bozor holatiga qarab o'zgarishi mumkin — yakuniy summani telefon orqali aniqlang.",
+            ]},
+        ],
+        "ctaNote": "Shassi raqami 0516 ni aytsangiz, darhol javob beramiz. Telefon, SMS va WhatsApp orqali bog'lanish mumkin.",
+        "tags": ["#ishlatilganekskavator", "#HW155A", "#Hyundaiekskavator", "#gildirakliekskavator", "#15tonna", "#rotator", "#qurilishtexnikasi", "#KEEC"],
+    }
+
+    # ---------------------------------------------------------------- Tajik
+    c["tg"] = {
+        "h1": f"Экскаватори истифодашуда HW155A, соли 2023, {HOURS} соат — {special['tg']}{M['tg']}",
+        "seoTitle": f"HW155A соли 2023, {HOURS} соат — {special['tg']}{M['tg']} | Экскаватори чархдори 15 тонна, ротатор ва граббер",
+        "description": (
+            f"Экскаватори чархдори Hyundai HW155A, синфи 15 тонна, соли 2023, {HOURS} соати корӣ. Ҳалқаи гардиш, "
+            f"пайвасткунаки тез, граббер ва як бел. {special['tg']}{M['tg']}. Дар анбори KEEC "
+            "(Korea Excavator Export Center) дар Кореяи Ҷанубӣ дидан мумкин аст. HYUNDAI ROBEX PARK, Sales Director 010-2503-5642."
+        ),
+        "summary": f"Соли 2023, {HOURS} соат — экскаватори чархдори 15 тонна бо ҳалқаи гардиш, граббер ва як бел.",
+        "badge": (f"Нархи махсус · {D['tg']} тахфиф" if disc else "Экскаватори чархдор · 15 тонна · ротатор"),
+        "quick": [["Соли истеҳсол", "2023"], ["Соати корӣ", HOURS], ["Рақами шасси", "0516"]],
+        "specRows": [
+            ["Модел", "Hyundai HW155A (экскаватори чархдори 15 тонна)"],
+            ["Соли истеҳсол", "2023"],
+            ["Соати корӣ", f"{HOURS} (соатсанҷ дар суратҳо)"],
+            ["Рақами шасси", "0516"],
+            ["Вазн", "тақрибан 15,6 тонна (бо пайвасткунаки тез 15,76 тонна)"],
+            ["Муҳаррик", "Cummins B6.7 (Stage V), 158 қувваи асп / 116 кВт"],
+            ["Бел", "0,58 м³"],
+            ["Қисми ҳаракат", "пеш як, қафо ҷуфт — 6 чарх; шина 9.00-20 18PR; 38 км/соат"],
+            ["Таҷҳизот", "ҳалқаи гардиш ва пайвасткунаки тез, граббер, як бел"],
+            ["Нарх", f"{special['tg']}{M['tg']}".strip()],
+            ["Ҷойгиршавӣ", "KEEC (Korea Excavator Export Center), Кореяи Ҷанубӣ"],
+        ],
+        "blocks": [
+            {"t": "p", "text": f"<b>Экскаватори истифодашудаи Hyundai HW155A, соли 2023, {HOURS} соат.</b> Экскаватори чархдори 15 тонна бо ҳалқаи гардиш, пайвасткунаки тез, граббер ва як бел — ба кор дарҳол омода аст. Нарх {special['tg']}{M['tg']}."},
+            {"t": "p", "text": "HW155A — экскаватори чархдори 15 тоннаи Hyundai Construction Equipment, ки соли 2022 бароварда шудааст. Дар пеш як чарх ва дар қафо чархҳои ҷуфт имкон медиҳанд, ки дар роҳ то 38 км/соат ҳаракат кунад ва ҷои корро бе трак иваз намояд. Муҳаррики Cummins B6.7 Stage V 158 қувваи асп дорад, ҳаҷми бел 0,58 м³ аст."},
+            {"t": "h2", "text": "Маълумоти техника"},
+            {"t": "spec"},
+            {"t": "h2", "text": f"Соли 2023, {HOURS} соат — ба чӣ диққат додан лозим"},
+            {"t": "ul", "items": [
+                "<b>Ҳалқаи гардиш ва пайвасткунаки тез насб шудааст.</b> Бел ва грабберро вобаста ба кор иваз кардан мумкин, дар ҷои танг кунҷи таҷҳизотро танзим кардан осон аст.",
+                "<b>Граббер ва як бел якҷоя дода мешаванд.</b> Кори гирифтан ва кофтанро бо як техника иҷро кардан мумкин, техникаи дуюм лозим нест.",
+                f"<b>Соатсанҷ дар сурат ҳамон тавре нишон дода шудааст.</b> {HOURS} соат (12 декабри 2026) — бо соати эълоншуда якхела.",
+                "<b>Гидравлика тоза аст.</b> Дар насос, филтрҳои равған, шлангҳо ва хатҳо нишонаи равғанрезӣ нест, хатҳо тартиб доранд.",
+                "<b>Булдозери қафо мавҷуд аст.</b> Барои ҳамворкунии сабук ва устувор нигоҳ доштани техника ҳангоми кофтан.",
+                "<b>Шинаҳо нисбатан фарсуда шудаанд.</b> Протектор боқӣ аст ва ҳоло кор кардан мумкин, аммо агар техникаро дароз истифода баред, вақти ивазкуниро низ дида бароед.",
+                "<b>Рақами шасси 0516.</b> Ҳангоми тамос ҳамин рақамро гӯед, техникаро фавран меёбем.",
+            ]},
+            {"t": "h2", "text": "Ҳолати техника дар суратҳо"},
+            {"t": "ul", "items": [
+                "<b>Намоиши берунӣ</b> — аз пеш, паҳлу ва қафо; навиштаи HW 155A ва булдозери қафо",
+                "<b>Қисми ҳаракат</b> — чархҳои пеш, чархҳои ҷуфти қафо, аксел ва ҷои насби булдозер",
+                "<b>Таҷҳизот</b> — ҳалқаи гардиш, пайвасткунаки тез ва бел, тир ва даст",
+                "<b>Кабина</b> — намоиши берунии кабина ва оинаҳо, силиндрҳои тир ва даст",
+                f"<b>Нишондиҳанда</b> — соатсанҷ {HOURS} соат",
+                "<b>Ҷои муҳаррик</b> — насоси гидравликӣ, филтрҳои равған, шлангҳо ва хатҳо",
+            ]},
+            {"t": "h2", "text": "Барои кадом объектҳо мувофиқ аст"},
+            {"t": "ul", "items": [
+                "Сохтмони роҳ ва шаҳр, ки ҷои кор зуд иваз мешавад (худаш меравад, 38 км/соат)",
+                "Обу канализатсия, асфалтпӯшӣ ва ҳамворкунӣ — бо булдозер ва ротатор",
+                "Кори вайронкунӣ, анбори масолеҳ ва ҷамъоварии партов, ки граббер лозим аст",
+                "Харидорони содиротӣ аз Осиёи Марказӣ, Ховари Миёна ва Осиёи Ҷанубу Шарқӣ",
+            ]},
+            {"t": "h2", "text": "Харид ва интиқол"},
+            {"t": "ul", "items": [
+                "Метавонед техникаро худатон омада бинед ва сипас шартнома бандед.",
+                "Шартҳои пешпардохт ва боқимонда, тасдиқномаи харид, сифри андоз дар содирот — ҳамаро корманди масъул мефаҳмонад.",
+                "Барои содирот то бандар интиқол ва ба киштӣ бор карданро дастгирӣ мекунем.",
+                "Нархҳо вобаста ба бозор тағйир меёбанд — маблағи ниҳоиро бо телефон тасдиқ кунед.",
+            ]},
+        ],
+        "ctaNote": "Рақами шасси 0516-ро гӯед, фавран ҷавоб медиҳем. Телефон, SMS ва WhatsApp дастрас аст.",
+        "tags": ["#экскаватор", "#HW155A", "#Hyundai", "#экскаваторичархдор", "#15тонна", "#ротатор", "#техникаисохтмонӣ", "#KEEC"],
+    }
+
+    # ---------------------------------------------------------------- Kyrgyz
+    c["ky"] = {
+        "h1": f"Колдонулган экскаватор HW155A, 2023-жыл, {HOURS} саат — {special['ky']}{M['ky']}",
+        "seoTitle": f"HW155A 2023-жыл, {HOURS} саат — {special['ky']}{M['ky']} | 15 тонналык дөңгөлөктүү экскаватор, ротатор жана кыскыч",
+        "description": (
+            f"Hyundai HW155A 15 тонналык дөңгөлөктүү экскаватор, 2023-жыл, {HOURS} иш сааты. Ротордук звено, тез бекиткич, "
+            f"кыскыч жана бир ковш менен. {special['ky']}{M['ky']}. Түштүк Кореядагы KEEC "
+            "(Korea Excavator Export Center) кампасында көрүүгө болот. HYUNDAI ROBEX PARK, Sales Director 010-2503-5642."
+        ),
+        "summary": f"2023-жыл, {HOURS} саат — ротордук звено, кыскыч жана бир ковш менен келген 15 тонналык дөңгөлөктүү экскаватор.",
+        "badge": (f"Атайын баа · {D['ky']} арзандатуу" if disc else "Дөңгөлөктүү экскаватор · 15 тонна · ротатор"),
+        "quick": [["Чыгарылган жылы", "2023"], ["Иш сааты", HOURS], ["Шасси номери", "0516"]],
+        "specRows": [
+            ["Модель", "Hyundai HW155A (15 тонналык дөңгөлөктүү экскаватор)"],
+            ["Чыгарылган жылы", "2023"],
+            ["Иш сааты", f"{HOURS} (саат эсептегич сүрөттөрдө)"],
+            ["Шасси номери", "0516"],
+            ["Салмагы", "болжол менен 15,6 тонна (тез бекиткич менен 15,76 тонна)"],
+            ["Кыймылдаткыч", "Cummins B6.7 (Stage V), 158 ат күчү / 116 кВт"],
+            ["Ковш", "0,58 м³"],
+            ["Жүрүү бөлүгү", "алды бир, арты кош — 6 дөңгөлөк; шина 9.00-20 18PR; 38 км/саат"],
+            ["Жабдуулар", "ротордук звено жана тез бекиткич, кыскыч, бир ковш"],
+            ["Баасы", f"{special['ky']}{M['ky']}".strip()],
+            ["Жайгашкан жери", "KEEC (Korea Excavator Export Center), Түштүк Корея"],
+        ],
+        "blocks": [
+            {"t": "p", "text": f"<b>Колдонулган Hyundai HW155A, 2023-жыл, {HOURS} саат.</b> 15 тонналык дөңгөлөктүү экскаватор: ротордук звено, тез бекиткич, кыскыч жана бир ковш менен — ишке дароо киргизүүгө болот. Баасы {special['ky']}{M['ky']}."},
+            {"t": "p", "text": "HW155A — Hyundai Construction Equipment компаниясынын 2022-жылы чыккан 15 тонналык дөңгөлөктүү экскаватору. Алдында бир, артында кош дөңгөлөктөр менен жолдо 38 км/саатка чейин жүрөт, ошондуктан иш ордун тракка жүктөбөстөн алмаштырат. Cummins B6.7 Stage V кыймылдаткычы 158 ат күчүндө, ковштун көлөмү 0,58 м³."},
+            {"t": "h2", "text": "Техника тууралуу маалымат"},
+            {"t": "spec"},
+            {"t": "h2", "text": f"2023-жыл, {HOURS} саат — эмнеге көңүл буруу керек"},
+            {"t": "ul", "items": [
+                "<b>Ротордук звено жана тез бекиткич орнотулган.</b> Ковш менен кыскычты ишке жараша алмаштырууга болот, тар жерде жабдуунун бурчун тууралоо оңой.",
+                "<b>Кыскыч жана бир ковш бирге берилет.</b> Кысуу жана казуу иштерин бир техника менен аткарууга болот, экинчи машина керек эмес.",
+                f"<b>Саат эсептегич сүрөткө тартылган.</b> {HOURS} саат (2026-жылдын 12-декабры) — жарыяланган саат менен бирдей.",
+                "<b>Гидравлика таза.</b> Насосто, май фильтрлеринде, шлангдарда жана түтүктөрдө май агуу белгиси жок, түтүктөр тартипте.",
+                "<b>Арткы бульдозер бар.</b> Жеңил тегиздөө жана казуу учурунда техниканы бекем кармоо үчүн.",
+                "<b>Шиналар бышык эскирген.</b> Протектор калган, азыр иштөөгө жетет, бирок узак убакытка пландасаңыз алмаштыруу убагын да караңыз.",
+                "<b>Шасси номери 0516.</b> Байланышканда ушул номерди айтсаңыз, техниканы дароо табабыз.",
+            ]},
+            {"t": "h2", "text": "Сүрөттөгү техниканын абалы"},
+            {"t": "ul", "items": [
+                "<b>Сырткы көрүнүш</b> — алды, каптал жана арты; HW 155A жазуусу жана арткы бульдозер",
+                "<b>Жүрүү бөлүгү</b> — алдыңкы дөңгөлөктөр, арткы кош дөңгөлөктөр, аксел жана бульдозер бекитилиши",
+                "<b>Жабдуулар</b> — ротордук звено, тез бекиткич жана ковш, стрела менен кол",
+                "<b>Кабина</b> — кабинанын тышкы көрүнүшү жана күзгүлөр, стрела жана кол цилиндрлери",
+                f"<b>Көрсөткүч</b> — саат эсептегич {HOURS} саат",
+                "<b>Кыймылдаткыч бөлүгү</b> — гидравликалык насос, май фильтрлери, шлангдар жана түтүктөр",
+            ]},
+            {"t": "h2", "text": "Кайсы объектилерге ылайыктуу"},
+            {"t": "ul", "items": [
+                "Иш орду тез өзгөргөн жол жана шаар курулушу (өзү жүрөт, 38 км/саат)",
+                "Суу-канализация, асфальт төшөө жана тегиздөө — бульдозер жана ротатор менен",
+                "Кыскыч керектелүүчү бузуу, материал кампасы жана таштанды жыйноо иштери",
+                "Борбордук Азия, Жакынкы Чыгыш жана Түштүк-Чыгыш Азиядагы экспорт сатып алуучулары",
+            ]},
+            {"t": "h2", "text": "Сатып алуу жана жөнөтүү"},
+            {"t": "ul", "items": [
+                "Техниканы өзүңүз келип көрүп, андан кийин келишим түзсөңүз болот.",
+                "Күрөө жана калдык шарттары, сатып алуу ырастамасы, экспортто нөлдүк салык — баарын жооптуу кызматкер түшүндүрөт.",
+                "Экспорт үчүн портко чейин ташуу жана кемеге жүктөөгө көмөк көрсөтөбүз.",
+                "Баалар рынокко жараша өзгөрүшү мүмкүн — акыркы сумманы телефон аркылуу тактаңыз.",
+            ]},
+        ],
+        "ctaNote": "Шасси номери 0516 деп айтсаңыз, дароо жооп беребиз. Телефон, SMS жана WhatsApp аркылуу байланышууга болот.",
+        "tags": ["#экскаватор", "#HW155A", "#Hyundai", "#дөңгөлөктүүэкскаватор", "#15тонна", "#ротатор", "#курулуштехникасы", "#KEEC"],
+    }
+
+    # ---------------------------------------------------------------- Mongolian
+    c["mn"] = {
+        "h1": f"Хэрэглэсэн экскаватор HW155A, 2023 он, {HOURS} цаг — {special['mn']}{M['mn']}",
+        "seoTitle": f"HW155A 2023 он, {HOURS} цаг — {special['mn']}{M['mn']} | 15 тонны дугуйт экскаватор, ротатор ба граббер",
+        "description": (
+            f"Hyundai HW155A 15 тонны дугуйт экскаватор, 2023 он, {HOURS} ажлын цаг. Ротатор, хурдан холбогч, "
+            f"граббер ба нэг шанага. {special['mn']}{M['mn']}. Өмнөд Солонгос дахь KEEC "
+            "(Korea Excavator Export Center)-ийн агуулахад үзэж болно. HYUNDAI ROBEX PARK, Sales Director 010-2503-5642."
+        ),
+        "summary": f"2023 он, {HOURS} цаг — ротатор, граббер ба нэг шанагатай ирдэг 15 тонны дугуйт экскаватор.",
+        "badge": (f"Тусгай үнэ · {D['mn']} хямдрал" if disc else "Дугуйт экскаватор · 15 тонн · ротатор"),
+        "quick": [["Үйлдвэрлэсэн он", "2023"], ["Ажилласан цаг", HOURS], ["Шассийн дугаар", "0516"]],
+        "specRows": [
+            ["Загвар", "Hyundai HW155A (15 тонны дугуйт экскаватор)"],
+            ["Үйлдвэрлэсэн он", "2023"],
+            ["Ажилласан цаг", f"{HOURS} (цаг хэмжигч зурганд)"],
+            ["Шассийн дугаар", "0516"],
+            ["Жин", "ойролцоогоор 15,6 тонн (хурдан холбогчтой 15,76 тонн)"],
+            ["Хөдөлгүүр", "Cummins B6.7 (Stage V), 158 морины хүч / 116 кВт"],
+            ["Шанага", "0,58 м³"],
+            ["Гүйлтийн хэсэг", "урд нэг, ард хос — 6 дугуй; дугуй 9.00-20 18PR; 38 км/цаг"],
+            ["Тоноглол", "ротатор ба хурдан холбогч, граббер, нэг шанага"],
+            ["Үнэ", f"{special['mn']}{M['mn']}".strip()],
+            ["Байршил", "KEEC (Korea Excavator Export Center), Өмнөд Солонгос"],
+        ],
+        "blocks": [
+            {"t": "p", "text": f"<b>Хэрэглэсэн Hyundai HW155A, 2023 он, {HOURS} цаг.</b> 15 тонны дугуйт экскаватор: ротатор, хурдан холбогч, граббер ба нэг шанагатай — ажилд шууд орох боломжтой. Үнэ {special['mn']}{M['mn']}."},
+            {"t": "p", "text": "HW155A бол Hyundai Construction Equipment-ийн 2022 онд гарсан 15 тонны дугуйт экскаватор юм. Урд нэг, ард хос дугуйтай учраас замд 38 км/цаг хүртэл явж, ажлын талбайгаа тракт ачихгүйгээр сольдог. Cummins B6.7 Stage V хөдөлгүүр 158 морины хүчтэй, шанаганы багтаамж 0,58 м³."},
+            {"t": "h2", "text": "Техникийн мэдээлэл"},
+            {"t": "spec"},
+            {"t": "h2", "text": f"2023 он, {HOURS} цаг — юуг анхаарах вэ"},
+            {"t": "ul", "items": [
+                "<b>Ротатор ба хурдан холбогчтой.</b> Шанага, грабберийг ажлаас хамаарч сольж болох бөгөөд нарийн газарт хавсралтын өнцгийг тааруулахад хялбар.",
+                "<b>Граббер ба нэг шанага хамт ирнэ.</b> Барих, ухах ажлыг нэг машинаар хийх боломжтой, өөр техник шаардлагагүй.",
+                f"<b>Цаг хэмжигчийг зурганд байгаагаар нь оруулсан.</b> {HOURS} цаг (2026 оны 12-р сарын 12) — зарласан цагтай ижил.",
+                "<b>Гидравлик цэвэр.</b> Насос, тосны шүүр, хоолой, шугамд тос алдсан шинж байхгүй, шугам эмх цэгцтэй.",
+                "<b>Арын бульдозертой.</b> Хөнгөн тэгшлэлт хийх, ухах үед машиныг тогтвортой барихад.",
+                "<b>Дугуй нэлээд элэгдсэн.</b> Протектор үлдсэн тул одоо ажиллахад хангалттай, гэхдээ удаан хугацаанд ашиглах бол солих хугацааг хамт үзээрэй.",
+                "<b>Шассийн дугаар 0516.</b> Холбогдохдоо энэ дугаарыг хэлээрэй, техникийг шууд олж өгнө.",
+            ]},
+            {"t": "h2", "text": "Зураг дахь техникийн байдал"},
+            {"t": "ul", "items": [
+                "<b>Гадна төрх</b> — урд, хажуу, ард талаас; HW 155A бичиг ба арын бульдозер",
+                "<b>Гүйлтийн хэсэг</b> — урд дугуй, ард хос дугуй, аксел ба бульдозерын бэхлэлт",
+                "<b>Хавсралт</b> — ротатор, хурдан холбогч ба шанага, сум ба гар",
+                "<b>Кабин</b> — кабины гадна тал ба толь, сум ба гарын цилиндр",
+                f"<b>Хэмжигч</b> — цаг хэмжигч {HOURS} цаг",
+                "<b>Хөдөлгүүрийн тасалгаа</b> — гидравлик насос, тосны шүүр, хоолой ба шугам",
+            ]},
+            {"t": "h2", "text": "Ямар ажилд тохирох вэ"},
+            {"t": "ul", "items": [
+                "Ажлын талбай байнга солигддог зам, хотын барилгын ажил (өөрөө явдаг, 38 км/цаг)",
+                "Ус, бохирын шугам, асфальт тавилт, тэгшлэлт — бульдозер ба ротатороор",
+                "Граббер шаардлагатай буулгалт, материалын агуулах, хог цэвэрлэх ажил",
+                "Төв Ази, Ойрхи Дорнод, Зүүн Өмнөд Азийн экспортын худалдан авагчид",
+            ]},
+            {"t": "h2", "text": "Худалдан авалт, тээвэр"},
+            {"t": "ul", "items": [
+                "Техникийг өөрөө ирж үзэж, дараа нь гэрээ байгуулж болно.",
+                "Урьдчилгаа, үлдэгдлийн нөхцөл, худалдан авалтын баталгаа, экспортод тэг татвар — бүгдийг хариуцсан ажилтан тайлбарлана.",
+                "Экспортын хувьд боомт хүртэл тээвэр, хөлөгт ачих хүртэл дэмжинэ.",
+                "Үнэ зах зээлээс хамаарч өөрчлөгдөж болно — эцсийн дүнг утсаар баталгаажуулаарай.",
+            ]},
+        ],
+        "ctaNote": "Шассийн дугаар 0516 гэж хэлээрэй, шууд мэдээлнэ. Утас, SMS, WhatsApp бүгд ажиллана.",
+        "tags": ["#экскаватор", "#HW155A", "#Hyundai", "#дугуйтэкскаватор", "#15тонн", "#ротатор", "#барилгынтехник", "#KEEC"],
+    }
+
+    # ---------------------------------------------------------------- Kazakh
+    c["kk"] = {
+        "h1": f"Пайдаланылған экскаватор HW155A, 2023 жыл, {HOURS} сағат — {special['kk']}{M['kk']}",
+        "seoTitle": f"HW155A 2023 жыл, {HOURS} сағат — {special['kk']}{M['kk']} | 15 тонналық дөңгелекті экскаватор, ротатор және граббер",
+        "description": (
+            f"Hyundai HW155A 15 тонналық дөңгелекті экскаватор, 2023 жыл, {HOURS} жұмыс сағаты. Ротатор, жылдам қосқыш, "
+            f"граббер және бір қауға. {special['kk']}{M['kk']}. Оңтүстік Кореядағы KEEC "
+            "(Korea Excavator Export Center) қоймасында көруге болады. HYUNDAI ROBEX PARK, Sales Director 010-2503-5642."
+        ),
+        "summary": f"2023 жыл, {HOURS} сағат — ротатор, граббер және бір қауғамен келетін 15 тонналық дөңгелекті экскаватор.",
+        "badge": (f"Арнайы баға · {D['kk']} жеңілдік" if disc else "Дөңгелекті экскаватор · 15 тонна · ротатор"),
+        "quick": [["Шығарылған жылы", "2023"], ["Жұмыс сағаты", HOURS], ["Шасси нөмірі", "0516"]],
+        "specRows": [
+            ["Модель", "Hyundai HW155A (15 тонналық дөңгелекті экскаватор)"],
+            ["Шығарылған жылы", "2023"],
+            ["Жұмыс сағаты", f"{HOURS} (сағат өлшегіш суреттерде)"],
+            ["Шасси нөмірі", "0516"],
+            ["Салмағы", "шамамен 15,6 тонна (жылдам қосқышпен 15,76 тонна)"],
+            ["Қозғалтқыш", "Cummins B6.7 (Stage V), 158 ат күші / 116 кВт"],
+            ["Қауға", "0,58 м³"],
+            ["Жүріс бөлігі", "алды біреу, арты қос — 6 дөңгелек; шина 9.00-20 18PR; 38 км/сағ"],
+            ["Жабдық", "ротатор және жылдам қосқыш, граббер, бір қауға"],
+            ["Бағасы", f"{special['kk']}{M['kk']}".strip()],
+            ["Орналасуы", "KEEC (Korea Excavator Export Center), Оңтүстік Корея"],
+        ],
+        "blocks": [
+            {"t": "p", "text": f"<b>Пайдаланылған Hyundai HW155A, 2023 жыл, {HOURS} сағат.</b> 15 тонналық дөңгелекті экскаватор: ротатор, жылдам қосқыш, граббер және бір қауғамен — жұмысқа бірден кіруге болады. Бағасы {special['kk']}{M['kk']}."},
+            {"t": "p", "text": "HW155A — Hyundai Construction Equipment компаниясының 2022 жылы шыққан 15 тонналық дөңгелекті экскаваторы. Алдында бір, артында қос дөңгелек болғандықтан жолда 38 км/сағ дейін жүреді, сондықтан жұмыс алаңын тракқа тиемей ауыстырады. Cummins B6.7 Stage V қозғалтқышы 158 ат күшінде, қауға сыйымдылығы 0,58 м³."},
+            {"t": "h2", "text": "Техника туралы мәлімет"},
+            {"t": "spec"},
+            {"t": "h2", "text": f"2023 жыл, {HOURS} сағат — неге назар аудару керек"},
+            {"t": "ul", "items": [
+                "<b>Ротатор және жылдам қосқыш орнатылған.</b> Қауға мен грабберді жұмысқа қарай ауыстыруға болады, тар жерде жабдық бұрышын реттеу оңай.",
+                "<b>Граббер және бір қауға бірге беріледі.</b> Қысу және қазу жұмыстарын бір техникамен атқаруға болады, екінші машина қажет емес.",
+                f"<b>Сағат өлшегіш суретке түсірілген.</b> {HOURS} сағат (2026 жылғы 12 желтоқсан) — жарияланған сағатпен бірдей.",
+                "<b>Гидравлика таза.</b> Сорғы, май сүзгілері, шлангтар мен желілерде май ағу белгісі жоқ, желілер реттелген.",
+                "<b>Артқы бульдозер бар.</b> Жеңіл тегістеу және қазған кезде техниканы бекем ұстау үшін.",
+                "<b>Шиналар айтарлықтай тозған.</b> Протектор қалған, қазір жұмыс істеуге жетеді, бірақ ұзақ пайдалануды жоспарласаңыз ауыстыру мерзімін де қараңыз.",
+                "<b>Шасси нөмірі 0516.</b> Хабарласқанда осы нөмірді айтсаңыз, техниканы бірден табамыз.",
+            ]},
+            {"t": "h2", "text": "Суреттердегі техника жағдайы"},
+            {"t": "ul", "items": [
+                "<b>Сыртқы көрініс</b> — алды, бүйір және арты; HW 155A жазуы мен артқы бульдозер",
+                "<b>Жүріс бөлігі</b> — алдыңғы дөңгелектер, артқы қос дөңгелектер, аксель және бульдозер бекітпесі",
+                "<b>Жабдық</b> — ротатор, жылдам қосқыш және қауға, жебе мен қол",
+                "<b>Кабина</b> — кабина сырты және айналар, жебе мен қол цилиндрлері",
+                f"<b>Көрсеткіш</b> — сағат өлшегіш {HOURS} сағат",
+                "<b>Қозғалтқыш бөлімі</b> — гидравликалық сорғы, май сүзгілері, шлангтар мен желілер",
+            ]},
+            {"t": "h2", "text": "Қандай жұмыстарға сай келеді"},
+            {"t": "ul", "items": [
+                "Жұмыс алаңы жиі ауысатын жол және қалалық қурылыс (өзі жүреді, 38 км/сағ)",
+                "Су-канализация, асфальт төсеу және тегістеу — бульдозер мен ротатормен",
+                "Граббер қажет бұзу, материал қоймасы және қалдық жинау жұмыстары",
+                "Орталық Азия, Таяу Шығыс және Оңтүстік-Шығыс Азиядағы экспорт сатып алушылары",
+            ]},
+            {"t": "h2", "text": "Сатып алу және жеткізу"},
+            {"t": "ul", "items": [
+                "Техниканы өзіңіз келіп көріп, содан кейін шарт жасай аласыз.",
+                "Кепіл және қалдық шарттары, сатып алу растамасы, экспортта нөлдік салық — барлығын жауапты қызметкер түсіндіреді.",
+                "Экспорт үшін портқа дейін тасымалдау мен кемеге тиеуге қолдау көрсетеміз.",
+                "Бағалар нарық жағдайына қарай өзгеруі мүмкін — соңғы соманы телефон арқылы нақтылаңыз.",
+            ]},
+        ],
+        "ctaNote": "Шасси нөмірі 0516 деп айтсаңыз, бірден жауап береміз. Телефон, SMS және WhatsApp арқылы байланысуға болады.",
+        "tags": ["#экскаватор", "#HW155A", "#Hyundai", "#дөңгелектіэкскаватор", "#15тонна", "#ротатор", "#қурылыстехникасы", "#KEEC"],
+    }
+
+    # ---------------------------------------------------------------- Russian
+    c["ru"] = {
+        "h1": f"Экскаватор HW155A, 2023 г., {HOURS} моточасов — {special['ru']}{M['ru']}",
+        "seoTitle": f"HW155A 2023 г., {HOURS} моточасов — {special['ru']}{M['ru']} | Колёсный экскаватор 15 т с ротатором и грейфером",
+        "description": (
+            f"Колёсный экскаватор Hyundai HW155A, класс 15 т, 2023 г., {HOURS} моточасов. Ротатор, быстросъёмный замок, "
+            f"грейфер и один ковш. {special['ru']}{M['ru']}. Осмотр на площадке KEEC "
+            "(Korea Excavator Export Center) в Южной Корее. HYUNDAI ROBEX PARK, Sales Director 010-2503-5642."
+        ),
+        "summary": f"2023 г., {HOURS} моточасов — колёсный экскаватор 15 т с ротатором, грейфером и одним ковшом.",
+        "badge": (f"Специальная цена · скидка {D['ru']}" if disc else "Колёсный экскаватор · 15 т · ротатор"),
+        "quick": [["Год выпуска", "2023"], ["Моточасы", HOURS], ["Номер шасси", "0516"]],
+        "specRows": [
+            ["Модель", "Hyundai HW155A (колёсный экскаватор, класс 15 т)"],
+            ["Год выпуска", "2023"],
+            ["Моточасы", f"{HOURS} (счётчик на фото)"],
+            ["Номер шасси", "0516"],
+            ["Масса", "около 15,6 т (с быстросъёмным замком 15,76 т)"],
+            ["Двигатель", "Cummins B6.7 (Stage V), 158 л.с. / 116 кВт"],
+            ["Ковш", "0,58 м³"],
+            ["Ходовая часть", "6 колёс (спереди одно, сзади сдвоенные), шины 9.00-20 18PR, 38 км/ч"],
+            ["Оснащение", "ротатор и быстросъёмный замок, грейфер, один ковш"],
+            ["Цена", f"{special['ru']}{M['ru']}".strip()],
+            ["Площадка", "KEEC (Korea Excavator Export Center), Южная Корея"],
+        ],
+        "blocks": [
+            {"t": "p", "text": f"<b>Экскаватор Hyundai HW155A, 2023 г., {HOURS} моточасов.</b> Колёсный экскаватор класса 15 т с ротатором, быстросъёмным замком, грейфером и одним ковшом — можно сразу ставить на объект. Цена {special['ru']}{M['ru']}."},
+            {"t": "p", "text": "HW155A — колёсный экскаватор класса 15 т от Hyundai Construction Equipment, выпускается с 2022 года. Одно переднее колесо и сдвоенные задние позволяют идти по дороге до 38 км/ч, поэтому машина переезжает между участками без трала. Двигатель Cummins B6.7 Stage V развивает 158 л.с., объём ковша — 0,58 м³."},
+            {"t": "h2", "text": "Характеристики"},
+            {"t": "spec"},
+            {"t": "h2", "text": f"2023 г., {HOURS} моточасов — на что смотреть"},
+            {"t": "ul", "items": [
+                "<b>Установлены ротатор и быстросъёмный замок.</b> Ковш и грейфер меняются под задачу, а ротатор помогает выставить угол рабочего органа в тесноте.",
+                "<b>Грейфер и один ковш идут вместе с машиной.</b> Захват и копание выполняются одной единицей техники, вторая машина не нужна.",
+                f"<b>Счётчик моточасов снят как есть.</b> {HOURS} ч (фото от 12 декабря 2026 г.) — совпадает с заявленными моточасами.",
+                "<b>Гидравлика в порядке.</b> На насосе, масляных фильтрах, шлангах и трубках нет следов подтёков, разводка аккуратная.",
+                "<b>Есть задний отвал.</b> Для лёгкой планировки и устойчивости машины при копании.",
+                "<b>Шины заметно изношены.</b> Протектор ещё есть, работать можно сразу, но при долгой эксплуатации стоит учесть срок замены.",
+                "<b>Номер шасси 0516.</b> Назовите его при обращении — мы сразу найдём эту машину.",
+            ]},
+            {"t": "h2", "text": "Состояние техники на фото"},
+            {"t": "ul", "items": [
+                "<b>Экстерьер</b> — вид спереди, сбоку и сзади, шильдик HW 155A и задний отвал",
+                "<b>Ходовая часть</b> — передние колёса, задние сдвоенные колёса, мост и крепление отвала",
+                "<b>Оснащение</b> — ротатор, быстросъёмный замок и ковш, стрела и рукоять",
+                "<b>Кабина</b> — кабина снаружи и зеркала, цилиндры стрелы и рукояти",
+                f"<b>Прибор</b> — счётчик моточасов {HOURS} ч",
+                "<b>Моторный отсек</b> — гидронасос, масляные фильтры, шланги и трубки",
+            ]},
+            {"t": "h2", "text": "Для каких работ подходит"},
+            {"t": "ul", "items": [
+                "Дорожные и городские работы с частой сменой объекта (свой ход, 38 км/ч)",
+                "Водопровод, канализация, асфальт и планировка — с отвалом и ротатором",
+                "Снос, склады материалов и уборка отходов, где нужен грейфер",
+                "Покупатели на экспорт: Центральная Азия, Ближний Восток, Юго-Восточная Азия",
+            ]},
+            {"t": "h2", "text": "Покупка и отправка"},
+            {"t": "ul", "items": [
+                "Вы можете приехать и осмотреть машину лично, а затем подписать договор.",
+                "Условия задатка и остатка, подтверждение покупки, нулевая ставка НДС при экспорте — всё объяснит наш сотрудник.",
+                "По экспорту берём на себя доставку до порта и погрузку на судно.",
+                "Цены меняются вместе с рынком — уточните итоговую сумму по телефону.",
+            ]},
+        ],
+        "ctaNote": "Назовите номер шасси 0516, и мы ответим сразу. Телефон, SMS и WhatsApp — всё работает.",
+        "tags": ["#экскаватор", "#HW155A", "#Hyundai", "#колёсныйэкскаватор", "#15т", "#ротатор", "#спецтехника", "#KEEC"],
+    }
+
+    # ---------------------------------------------------------------- Vietnamese
+    c["vi"] = {
+        "h1": f"Máy xúc đã qua sử dụng HW155A, đời 2023, {HOURS} giờ — {special['vi']}{M['vi']}",
+        "seoTitle": f"HW155A đời 2023, {HOURS} giờ — {special['vi']}{M['vi']} | Máy xúc bánh lốp 15 tấn, khớp xoay và gầu kẹp",
+        "description": (
+            f"Máy xúc bánh lốp Hyundai HW155A, hạng 15 tấn, đời 2023, {HOURS} giờ hoạt động. Khớp xoay, bộ nối nhanh, "
+            f"gầu kẹp và một gầu xúc. {special['vi']}{M['vi']}. Xem máy tại bãi KEEC "
+            "(Korea Excavator Export Center), Hàn Quốc. HYUNDAI ROBEX PARK, Sales Director 010-2503-5642."
+        ),
+        "summary": f"Đời 2023, {HOURS} giờ — máy xúc bánh lốp 15 tấn kèm khớp xoay, gầu kẹp và một gầu xúc, sẵn sàng vào công trình.",
+        "badge": (f"Giá đặc biệt · giảm {D['vi']}" if disc else "Máy xúc bánh lốp · 15 tấn · khớp xoay"),
+        "quick": [["Năm sản xuất", "2023"], ["Giờ hoạt động", HOURS], ["Số khung", "0516"]],
+        "specRows": [
+            ["Mẫu máy", "Hyundai HW155A (máy xúc bánh lốp 15 tấn)"],
+            ["Năm sản xuất", "2023"],
+            ["Giờ hoạt động", f"{HOURS} (đồng hồ giờ có trong ảnh)"],
+            ["Số khung", "0516"],
+            ["Trọng lượng", "khoảng 15,6 tấn (kèm bộ nối nhanh 15,76 tấn)"],
+            ["Động cơ", "Cummins B6.7 (Stage V), 158 mã lực / 116 kW"],
+            ["Gầu", "0,58 m³"],
+            ["Hệ di chuyển", "6 bánh (trước đơn, sau đôi), lốp 9.00-20 18PR, 38 km/h"],
+            ["Trang bị", "khớp xoay và bộ nối nhanh, gầu kẹp, một gầu xúc"],
+            ["Giá", f"{special['vi']}{M['vi']}".strip()],
+            ["Vị trí", "KEEC (Korea Excavator Export Center), Hàn Quốc"],
+        ],
+        "blocks": [
+            {"t": "p", "text": f"<b>Máy xúc Hyundai HW155A, đời 2023, {HOURS} giờ.</b> Máy xúc bánh lốp 15 tấn kèm khớp xoay, bộ nối nhanh, gầu kẹp và một gầu xúc — có thể đưa vào công trình ngay. Giá {special['vi']}{M['vi']}."},
+            {"t": "p", "text": "HW155A là máy xúc bánh lốp hạng 15 tấn của Hyundai Construction Equipment, ra mắt năm 2022. Bánh trước đơn và bánh sau đôi cho phép chạy trên đường tới 38 km/h, nên máy tự chuyển giữa các công trình mà không cần xe chở. Động cơ Cummins B6.7 Stage V đạt 158 mã lực, gầu 0,58 m³."},
+            {"t": "h2", "text": "Thông số máy"},
+            {"t": "spec"},
+            {"t": "h2", "text": f"Đời 2023, {HOURS} giờ — những điểm cần xem"},
+            {"t": "ul", "items": [
+                "<b>Có khớp xoay và bộ nối nhanh.</b> Có thể đổi gầu xúc và gầu kẹp theo công việc, và khớp xoay giúp chỉnh góc thiết bị dễ dàng ở chỗ chật.",
+                "<b>Gầu kẹp và một gầu xúc đi kèm.</b> Một máy làm được cả việc kẹp và việc đào, không cần thêm máy thứ hai.",
+                f"<b>Đồng hồ giờ được chụp nguyên trạng.</b> {HOURS} giờ (ảnh ngày 12/12/2026) — đúng bằng số giờ đã đăng.",
+                "<b>Hệ thủy lực sạch.</b> Bơm, lọc dầu, ống và đường ống không có dấu vết rò dầu, đường ống gọn gàng.",
+                "<b>Có lưỡi ủi sau.</b> Dùng cho san ủi nhẹ và giữ máy chắc khi đào.",
+                "<b>Lốp đã mòn khá.</b> Gai lốp còn nên dùng được ngay, nhưng nếu định dùng lâu nên xem cả thời điểm thay lốp.",
+                "<b>Số khung 0516.</b> Anh/chị cho số này khi liên hệ, chúng tôi tìm máy ngay.",
+            ]},
+            {"t": "h2", "text": "Tình trạng máy qua ảnh"},
+            {"t": "ul", "items": [
+                "<b>Ngoại thất</b> — nhìn trước, ngang và sau; ký hiệu HW 155A và lưỡi ủi sau",
+                "<b>Hệ di chuyển</b> — bánh trước, bánh sau đôi, cầu và vị trí lắp lưỡi ủi",
+                "<b>Trang bị</b> — khớp xoay, bộ nối nhanh và gầu, cần và tay gầu",
+                "<b>Ca bin</b> — ngoại thất ca bin và gương, xy-lanh cần và tay gầu",
+                f"<b>Đồng hồ</b> — đồng hồ giờ {HOURS} giờ",
+                "<b>Khoang động cơ</b> — bơm thủy lực, lọc dầu, ống và đường ống",
+            ]},
+            {"t": "h2", "text": "Phù hợp với công trình nào"},
+            {"t": "ul", "items": [
+                "Công trình đường và đô thị có mặt bằng thay đổi thường xuyên (tự chạy, 38 km/h)",
+                "Cấp thoát nước, thảm nhựa và san ủi — nhờ lưỡi ủi và khớp xoay",
+                "Tháo dỡ, bãi vật liệu và dọn phế thải cần gầu kẹp",
+                "Khách mua xuất khẩu ở Trung Á, Trung Đông và Đông Nam Á",
+            ]},
+            {"t": "h2", "text": "Mua và vận chuyển"},
+            {"t": "ul", "items": [
+                "Anh/chị có thể đến xem máy trực tiếp rồi ký hợp đồng.",
+                "Điều kiện đặt cọc và thanh toán, giấy xác nhận mua hàng, thuế VAT 0% khi xuất khẩu — nhân viên phụ trách sẽ giải thích.",
+                "Với hàng xuất khẩu, chúng tôi hỗ trợ vận chuyển tới cảng và xếp lên tàu.",
+                "Giá thay đổi theo thị trường — vui lòng xác nhận giá cuối qua điện thoại.",
+            ]},
+        ],
+        "ctaNote": "Anh/chị cho biết số khung 0516, chúng tôi trả lời ngay. Điện thoại, SMS và WhatsApp đều dùng được.",
+        "tags": ["#mayxuc", "#HW155A", "#Hyundai", "#mayxucbanhlop", "#15tan", "#khopxoay", "#maycongtrinh", "#KEEC"],
+    }
+
+    # ---------------------------------------------------------------- Arabic
+    c["ar"] = {
+        "h1": f"حفارة مستعملة HW155A موديل 2023 · {HOURS} ساعة · {special['ar']}{M['ar']}",
+        "seoTitle": f"HW155A موديل 2023، {HOURS} ساعة — {special['ar']}{M['ar']} | حفارة بعجلات 15 طناً مع وصلة دوارة وكلّابة",
+        "description": (
+            f"حفارة بعجلات Hyundai HW155A فئة 15 طناً، موديل 2023، {HOURS} ساعة تشغيل. وصلة دوارة وقارنة سريعة "
+            f"وكلّابة وجرافة واحدة. {special['ar']}{M['ar']}. المعاينة في مستودع KEEC "
+            "(Korea Excavator Export Center) في كوريا الجنوبية. HYUNDAI ROBEX PARK, Sales Director 010-2503-5642."
+        ),
+        "summary": f"موديل 2023، {HOURS} ساعة — حفارة بعجلات 15 طناً مع وصلة دوارة وكلّابة وجرافة واحدة، جاهزة للعمل.",
+        "badge": (f"سعر خاص · خصم {D['ar']}" if disc else "حفارة بعجلات · 15 طناً · وصلة دوارة"),
+        "quick": [["سنة الصنع", "2023"], ["ساعات التشغيل", HOURS], ["رقم الشاسيه", "0516"]],
+        "specRows": [
+            ["الموديل", "Hyundai HW155A (حفارة بعجلات فئة 15 طناً)"],
+            ["سنة الصنع", "2023"],
+            ["ساعات التشغيل", f"{HOURS} (عداد الساعات في الصور)"],
+            ["رقم الشاسيه", "0516"],
+            ["الوزن", "حوالي 15.6 طناً (مع القارنة السريعة 15.76 طناً)"],
+            ["المحرك", "Cummins B6.7 (Stage V)، 158 حصاناً / 116 كيلوواط"],
+            ["الجرافة", "0.58 م³"],
+            ["نظام السير", "6 عجلات (أمامية مفردة وخلفية مزدوجة)، إطارات 9.00-20 18PR، 38 كم/سا"],
+            ["التجهيزات", "وصلة دوارة وقارنة سريعة، كلّابة، جرافة واحدة"],
+            ["السعر", f"{special['ar']}{M['ar']}".strip()],
+            ["الموقع", "KEEC (Korea Excavator Export Center)، كوريا الجنوبية"],
+        ],
+        "blocks": [
+            {"t": "p", "text": f"<b>حفارة Hyundai HW155A موديل 2023، {HOURS} ساعة.</b> حفارة بعجلات فئة 15 طناً مع وصلة دوارة وقارنة سريعة وكلّابة وجرافة واحدة — جاهزة للنزول إلى الموقع مباشرة. السعر {special['ar']}{M['ar']}."},
+            {"t": "p", "text": "HW155A هي حفارة Hyundai Construction Equipment بعجلات فئة 15 طناً، طُرحت عام 2022. عجلة أمامية مفردة وعجلات خلفية مزدوجة تسمح لها بالسير على الطريق حتى 38 كم/سا، فتنتقل بين مواقع العمل دون مقطورة. محرك Cummins B6.7 Stage V بقوة 158 حصاناً، وسعة الجرافة 0.58 م³."},
+            {"t": "h2", "text": "بيانات المعدة"},
+            {"t": "spec"},
+            {"t": "h2", "text": f"موديل 2023 و{HOURS} ساعة — ما ينبغي ملاحظته"},
+            {"t": "ul", "items": [
+                "<b>وصلة دوارة وقارنة سريعة مركّبة.</b> يمكن تبديل الجرافة والكلّابة حسب العمل، والوصلة الدوارة تسهّل ضبط زاوية الملحق في الأماكن الضيقة.",
+                "<b>الكلّابة وجرافة واحدة تأتيان مع المعدة.</b> ماكينة واحدة تُنجز أعمال الإمساك والحفر، فلا حاجة إلى معدة ثانية.",
+                f"<b>عداد الساعات مصور كما هو.</b> {HOURS} ساعة (صورة في 12 ديسمبر 2026) — وهو مطابق لساعات التشغيل المعلنة.",
+                "<b>نظام الهيدروليك نظيف.</b> لا آثار تسريب عند المضخة وفلاتر الزيت والخراطيم والخطوط، والتمديدات مرتبة.",
+                "<b>شفرة خلفية موجودة.</b> لأعمال التسوية الخفيفة وتثبيت المعدة أثناء الحفر.",
+                "<b>الإطارات متآكلة نسبياً.</b> نقشة الإطارات باقية ويمكن العمل الآن، لكن إن كانت المدة طويلة فانظروا أيضاً إلى موعد التبديل.",
+                "<b>رقم الشاسيه 0516.</b> اذكروه عند التواصل وسنجد المعدة لكم مباشرة.",
+            ]},
+            {"t": "h2", "text": "حالة المعدة في الصور"},
+            {"t": "ul", "items": [
+                "<b>الشكل الخارجي</b> — من الأمام والجانب والخلف؛ كتابة HW 155A والشفرة الخلفية",
+                "<b>نظام السير</b> — العجلات الأمامية، والعجلات الخلفية المزدوجة، والمحور وتثبيت الشفرة",
+                "<b>الملحقات</b> — الوصلة الدوارة والقارنة السريعة والجرافة، والذراع والكابولي",
+                "<b>المقصورة</b> — المقصورة من الخارج والمرايا، وأسطوانات الذراع والكابولي",
+                f"<b>العداد</b> — عداد الساعات {HOURS} ساعة",
+                "<b>حجرة المحرك</b> — مضخة الهيدروليك، وفلاتر الزيت، والخراطيم والخطوط",
+            ]},
+            {"t": "h2", "text": "لمناسبة أي أعمال"},
+            {"t": "ul", "items": [
+                "أعمال الطرق والمدن التي يتغير فيها موقع العمل كثيراً (تسير بنفسها، 38 كم/سا)",
+                "المياه والصرف الصحي ورصف الأسفلت والتسوية — بالشفرة والوصلة الدوارة",
+                "أعمال الهدم ومخازن المواد وجمع المخلفات التي تحتاج كلّابة",
+                "المشترون للتصدير في آسيا الوسطى والشرق الأوسط وجنوب شرق آسيا",
+            ]},
+            {"t": "h2", "text": "الشراء والشحن"},
+            {"t": "ul", "items": [
+                "يمكنكم الحضور لمعاينة المعدة ثم توقيع العقد.",
+                "شروط الدفعة المقدمة والباقي، وإصدار شهادة الشراء، وتطبيق نسبة صفر في التصدير — يشرحها المسؤول.",
+                "للتصدير نرتب النقل إلى الميناء والشحن على السفينة.",
+                "الأسعار تتحرك مع السوق — يرجى تأكيد المبلغ النهائي هاتفياً.",
+            ]},
+        ],
+        "ctaNote": "اذكروا رقم الشاسيه 0516 وسنجيبكم فوراً. الهاتف والرسائل النصية وواتساب كلها متاحة.",
+        "tags": ["#حفارة", "#HW155A", "#هيونداي", "#حفارة_بعجلات", "#15_طن", "#وصلة_دوارة", "#معدات_ثقيلة", "#KEEC"],
+    }
+
+    # ---------------------------------------------------------------- price block
+    save_text = {
+        "ko": f"{ko_money(disc)} 인하",
+        "en": f"{D['en']} off",
+        "uz": f"{D['uz']} chegirma",
+        "tg": f"{D['tg']} тахфиф",
+        "ky": f"{D['ky']} арзандатуу",
+        "mn": f"{D['mn']} хямдрал",
+        "kk": f"{D['kk']} жеңілдік",
+        "ru": f"скидка {D['ru']}",
+        "vi": f"giảm {D['vi']}",
+        "ar": f"خصم {D['ar']}",
+    } if disc else {l: "" for l in LANGS}
+    for lang in LANGS:
+        c[lang]["price"] = {
+            "was": W[lang] if disc else "",
+            "now": M[lang],
+            "save": save_text[lang],
+            "num": now,
+        }
+
+    return c
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--now", type=int, default=117_000_000)
+    ap.add_argument("--was", type=int, default=None)
+    ap.add_argument("--date", default=DATE)
+    ap.add_argument("--sort", type=int, default=SORT)
+    ap.add_argument("--out", default=str(HERE))
+    args = ap.parse_args()
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+
+    c = content(args.now, args.was)
+    for lang in LANGS:
+        (out / f"{lang}.json").write_text(
+            json.dumps(c[lang], ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+
+    meta = {
+        "slug": SLUG,
+        "assetKey": ASSET_KEY,
+        "date": args.date,
+        "sort": args.sort,
+        "hero": "01.jpg",
+        "photoNote": PHOTO_NOTE,
+        "photos": [{"file": f"{n}.jpg", "cap": caps} for n, caps in CAPS],
+    }
+    (out / "meta.json").write_text(
+        json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    print(f"wrote meta.json + {len(LANGS)} language files to {out} (now={args.now:,}, was={args.was})")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
