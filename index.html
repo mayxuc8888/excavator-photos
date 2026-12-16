@@ -750,8 +750,16 @@
 
     /* 헤더: 제목·검색·필터를 모바일 폭에 맞게 정돈 (연락 줄은 하단 바로 이동) */
     .header { padding: 12px 14px 10px; }
-    .header-top { margin-bottom: 8px; }
-    .title-wrap h1 { font-size: 19px; }
+    .header-top { margin-bottom: 8px; min-width: 0; gap: 8px; }
+    .title-wrap { min-width: 0; }
+    .title-wrap h1 {
+      display: block;
+      font-size: 19px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .summary-pill { flex: 0 0 auto; }
     .title-sub {
       font-size: 11px;
       margin-top: 1px;
