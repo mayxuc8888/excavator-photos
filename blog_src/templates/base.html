@@ -33,7 +33,7 @@
 </script>
 {% endif %}
 </head>
-<body>
+<body{% block bodyclass %}{% endblock %}>
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="{{ nav.list }}" dir="ltr">

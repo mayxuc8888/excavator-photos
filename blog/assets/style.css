@@ -527,3 +527,46 @@ html[dir="rtl"] .num a { unicode-bidi: plaintext; }
 /* numbers and phone links keep LTR order and are isolated from Arabic text */
 html[dir="rtl"] .contact .num a[dir="ltr"] { display: inline-block; }
 
+
+/* ---------- 모바일 하단 고정 문의 바 (블로그 홈) ---------- */
+.qbar { display: none; }
+@media (max-width: 720px) {
+  body.has-qbar { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .qbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.12);
+  }
+  .qbar a {
+    min-height: 54px;
+    padding: 5px 3px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    text-decoration: none;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+  .qbar .q-ico { font-size: 16px; line-height: 1.1; }
+  .qbar .q-t { font-size: 13px; }
+  .qbar .q-s { font-size: 10px; font-weight: 600; opacity: 0.9; }
+  .qbar .q-call { background: var(--accent); color: #fff; }
+  .qbar .q-wa { background: var(--wa); color: #fff; }
+  .qbar .q-all { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+}
+@media (max-width: 720px) and (prefers-color-scheme: dark) {
+  .qbar .q-wa { color: #062a17; }
+}
