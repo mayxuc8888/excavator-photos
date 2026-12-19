@@ -96,6 +96,22 @@ img,svg{display:block}
 /* 첫 인사말(#pomiGreeting): 말풍선 옆/아래 도구 자리(예: 🔊 목소리 버튼)를 비워 둔다 */
 .bot-col .greeting-tools{ display:flex; align-items:center; flex-wrap:wrap; gap:6px; padding:0 2px; }
 .bot-col .greeting-tools:empty{ display:none; }
+/* 포미 목소리 버튼 */
+.voice-btn{
+  appearance:none; -webkit-appearance:none; border:0; cursor:pointer;
+  display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:8px 14px; border-radius:999px;
+  background:var(--card); color:var(--text); font-size:13px; font-weight:700; letter-spacing:-.01em;
+  transition:transform .12s ease-out;
+}
+.voice-btn:active{ transform:scale(.97); }
+.voice-btn.playing{ background:var(--key); color:var(--on-key); }
+.voice-wave{ display:none; align-items:flex-end; gap:2px; height:12px; }
+.voice-wave i{ display:block; width:2.5px; height:100%; border-radius:2px; background:currentColor; transform-origin:50% 100%; animation:voiceBar .7s ease-in-out infinite alternate; }
+.voice-wave i:nth-child(2){ animation-delay:.15s; }
+.voice-wave i:nth-child(3){ animation-delay:.3s; }
+.voice-btn.playing .voice-wave{ display:inline-flex; }
+@keyframes voiceBar{ from{ transform:scaleY(.3); } to{ transform:scaleY(1); } }
+.msg.bot.voice-playing .pomi-avatar{ animation:pomiBob .5s ease-in-out infinite alternate; }
 .step-follow{ display:flex; flex-direction:column; align-items:flex-start; gap:8px; width:100%; min-width:0; padding-left:46px; }
 .step-follow.reveal, .results.reveal{
   opacity:0; transform:translateY(6px);
@@ -115,6 +131,8 @@ img,svg{display:block}
 @media (prefers-reduced-motion: reduce){
   .bubble.typing::after{ animation:none; }
   .msg.bot.typing .pomi-avatar, .msg.bot.is-happy:not(.typing) .pomi-avatar{ animation:none; }
+  .msg.bot.voice-playing .pomi-avatar{ animation:none; }
+  .voice-wave i{ animation:none; }
   .step-follow.reveal, .results.reveal{ transition:none; }
 }
 
@@ -750,19 +768,106 @@ function addBot(text, opts){
    저장된 대화 복원/이미 진행 중인 대화에서는 즉시 표시.
    🔊 목소리 버튼 등은 #pomiGreeting 안의 .greeting-tools 에 붙이면 된다. */
 const POMI_GREETING = '안녕하세요! 현대 음성중고유통센터의 AI 모델 포미입니다 😊';
+/* ---------- 포미 목소리 (photos/pomi-voice-intro.mp3) ----------
+   버튼을 누르면 재생/일시정지. 첫 로드 때 자동재생은 시도만 하고(silent catch),
+   브라우저가 막으면 버튼을 한 번 누를 때 바로 재생된다. */
+const POMI_VOICE_SRC = PHOTO_BASE + 'pomi-voice-intro.mp3';
+const VOICE_LABEL_IDLE = '🔊 포미 목소리 듣기';
+const VOICE_LABEL_PLAYING = '⏸️ 재생 중...';
+let voiceAudio = null, voiceOn = false, voiceBtn = null, voiceLabel = null, greetingEl = null, voiceAutoTried = false;
+function getVoiceAudio(){
+  if (voiceAudio) return voiceAudio;
+  try{
+    if (typeof document === 'undefined' || !document.createElement) return null;
+    const a = document.createElement('audio');
+    a.id = 'pomiVoiceAudio';
+    a.preload = 'auto';
+    a.hidden = true;
+    a.setAttribute('playsinline', '');
+    a.setAttribute('aria-hidden', 'true');
+    a.src = POMI_VOICE_SRC;
+    a.addEventListener('play', function(){ voiceOn = true; syncVoiceUI(); });
+    a.addEventListener('pause', function(){ voiceOn = false; syncVoiceUI(); });
+    a.addEventListener('ended', function(){ voiceOn = false; try{ a.currentTime = 0; }catch(e){} syncVoiceUI(); });
+    a.addEventListener('error', function(){ voiceOn = false; syncVoiceUI(); });
+    if (document.body) document.body.appendChild(a);
+    voiceAudio = a;
+  }catch(e){ voiceAudio = null; }
+  return voiceAudio;
+}
+function setClassToken(node, token, on){
+  if (!node) return;
+  if (on){ if (!node.classList.contains(token)) node.classList.add(token); }
+  else removeClassToken(node, token);
+}
+function syncVoiceUI(){
+  setClassToken(greetingEl, 'voice-playing', !!voiceOn);
+  setClassToken(voiceBtn, 'playing', !!voiceOn);
+  if (voiceBtn) voiceBtn.setAttribute('aria-pressed', voiceOn ? 'true' : 'false');
+  if (voiceLabel) voiceLabel.textContent = voiceOn ? VOICE_LABEL_PLAYING : VOICE_LABEL_IDLE;
+}
+function toggleVoice(ev){
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  const a = getVoiceAudio();
+  if (!a) return;
+  try{
+    if (voiceOn || a.paused === false){
+      a.pause();
+      voiceOn = false;
+      syncVoiceUI();
+    } else {
+      const p = a.play();
+      if (p && typeof p.catch === 'function') p.catch(function(){ voiceOn = false; syncVoiceUI(); });
+    }
+  }catch(e){ voiceOn = false; syncVoiceUI(); }
+}
+function tryAutoVoice(){
+  if (voiceAutoTried) return;
+  voiceAutoTried = true;
+  const a = getVoiceAudio();
+  if (!a || voiceOn) return;
+  try{
+    const p = a.play();
+    if (p && typeof p.catch === 'function') p.catch(function(){ voiceOn = false; syncVoiceUI(); });
+  }catch(e){ voiceOn = false; syncVoiceUI(); }
+}
+function makeVoiceButton(){
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'voice-btn';
+  btn.id = 'pomiVoiceBtn';
+  btn.setAttribute('aria-pressed', 'false');
+  const wave = el('span', 'voice-wave');
+  wave.setAttribute('aria-hidden', 'true');
+  wave.appendChild(el('i'));
+  wave.appendChild(el('i'));
+  wave.appendChild(el('i'));
+  const label = el('span', 'voice-label', VOICE_LABEL_IDLE);
+  btn.appendChild(wave);
+  btn.appendChild(label);
+  btn.addEventListener('click', toggleVoice);
+  voiceBtn = btn;
+  voiceLabel = label;
+  return btn;
+}
 function addGreeting(animate, onDone){
   const g = makeBot({ kind:'happy', id:'pomiGreeting' });
   g.m.classList.add('greeting');
   g.m.setAttribute('data-greeting', 'pomi');
   const tools = el('div', 'greeting-tools');
   tools.id = 'greetingTools';
+  tools.appendChild(makeVoiceButton());
   g.col.appendChild(tools);
+  greetingEl = g.m;
   chat.appendChild(g.m);
+  getVoiceAudio();
+  syncVoiceUI();
   if (animate){
     g.m.classList.add('typing');
     typeInto(g.bub, POMI_GREETING, function(){
       removeClassToken(g.m, 'typing');
       if (onDone) onDone();
+      tryAutoVoice();
     });
   } else {
     g.bub.textContent = POMI_GREETING;
