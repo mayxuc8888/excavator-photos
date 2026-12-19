@@ -810,6 +810,10 @@ const VOICE_TOGGLE_ON = '🔊 음성 켜짐';
 const VOICE_TOGGLE_OFF = '🔇 음소거';
 const VOICE_REPLAY_LABEL = '🔊 다시 듣기';
 const VOICE_REPLAY_FIRST = '🔊 듣기';
+/* 매니페스트(pomi-voice-manifest.json) 키 매핑:
+   intro 인사말 · 01 step1_use(용도 질문) · 02 step2_tonnage · 03 step3_budget · 04 step4_brand · 05 step5_option
+   06 reaction_farm · 07 reaction_city(도심) · 08 reaction_civil · 09 reaction_large(채석장) · 10 reaction_wheel
+   11 result_found · 12 result_none · 13 cta_contact(문의 유도) · 14 browse_more(매일 새 매물) */
 /* 1단계 용도 선택 → 티키타카 리액션 클립 번호 (전체 보기는 바로 2번) */
 const PURPOSE_VOICE_CLIP = { farm:6, urban:7, civil:8, quarry:9, wheel:10 };
 let voiceAudio = null, voiceOn = false, voiceBtn = null, voiceLabel = null, greetingEl = null, voiceAutoTried = false;
@@ -837,6 +841,11 @@ function saveVoiceMuted(){
 }
 voiceMuted = loadVoiceMuted();
 
+function introFollowClips(){
+  if (voiceMuted) return [];
+  if (activeIndex() === 0 && activeStepEl && activeStepEl.parentNode) return [1];
+  return [];
+}
 function pomiClipSrc(n){
   const s = String(n);
   return PHOTO_BASE + 'pomi-' + (s.length < 2 ? '0' + s : s) + '.mp3';
@@ -861,6 +870,11 @@ function getVoiceAudio(){
     });
     a.addEventListener('ended', function(){
       if (voiceQueue.length){ playNextClip(); return; }
+      /* README 추천 흐름: 앱 진입 intro → pomi-01(용도 질문). 아직 첫 단계면 인사말 뒤에 01번을 이어 들려준다. */
+      if (voiceCurrent === 'intro'){
+        const nxt = introFollowClips();
+        if (nxt.length){ voiceQueue = nxt; voiceActiveMsg = activeStepEl; playNextClip(); return; }
+      }
       voiceDesired = false; voiceOn = false; voiceCurrent = null;
       try{ a.currentTime = 0; }catch(e){}
       syncVoiceUI();
