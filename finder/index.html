@@ -567,6 +567,8 @@ function followQuestion(i){
   if (i === 1) return '어느 톤급이 필요하세요?';
   return questionFor(i);
 }
+/* 실제로 보여준 질문 문구(리액션 포함)를 기록해 두어, 다음 단계로 넘어가도 말풍선이 그대로 유지되게 한다. */
+const shownQuestion = {};
 /* 손님이 고른 선택을 받아치는 티키타카 리액션 */
 let pendingReaction = '';
 function endsWithBatchim(word){
@@ -672,6 +674,7 @@ function select(key, id){
   const idx = STEP_KEYS.indexOf(key);
   for (let j = idx + 1; j < STEP_KEYS.length; j++){
     if (state[STEP_KEYS[j]] != null){ state[STEP_KEYS[j]] = null; persist(STEP_KEYS[j]); }
+    delete shownQuestion[j];
   }
   pendingReaction = reactionFor(key, id);
   render({ type:true });
@@ -683,13 +686,14 @@ function back(){
   if (target < 0) return;
   for (let j = target; j < STEP_KEYS.length; j++){
     if (state[STEP_KEYS[j]] != null){ state[STEP_KEYS[j]] = null; persist(STEP_KEYS[j]); }
+    delete shownQuestion[j];
   }
   pendingReaction = '';
   render({ type:true });
   afterRender(true);
 }
 function resetAll(){
-  STEP_KEYS.forEach(function(k){ if (state[k] != null){ state[k] = null; persist(k); } });
+  STEP_KEYS.forEach(function(k, i){ if (state[k] != null){ state[k] = null; persist(k); } delete shownQuestion[i]; });
   pendingReaction = '';
   render({ type:true });
   try{ window.scrollTo({ top:0, behavior:'smooth' }); }catch(e){ window.scrollTo(0, 0); }
@@ -754,7 +758,7 @@ function render(opts){
   for (let i = 0; i < STEP_KEYS.length; i++){
     const key = STEP_KEYS[i];
     if (state[key] == null){ renderActiveStep(i, !!opts.type); return; }
-    addBot(questionFor(i));
+    addBot(shownQuestion[i] != null ? shownQuestion[i] : questionFor(i));
     addUser(answerLabel(key));
   }
   const reaction = pendingReaction;
@@ -767,6 +771,7 @@ function renderActiveStep(i, animate){
   const reaction = pendingReaction;
   pendingReaction = '';
   const qText = reaction ? reaction + ' ' + followQuestion(i) : questionFor(i);
+  shownQuestion[i] = qText;
 
   const b = makeBot({ id:'activeStep' });
   const follow = el('div', 'step-follow reveal');
