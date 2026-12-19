@@ -79,6 +79,41 @@ img,svg{display:block}
   font-size:15px; line-height:1.5;
 }
 .msg.user .bubble{ background:var(--key); color:var(--on-key); font-weight:700; font-size:14.5px; padding:9px 15px; }
+.msg.bot{ align-items:stretch; }
+
+/* 상담사 포미 아바타 */
+.bot-row{ display:flex; align-items:flex-start; gap:8px; min-width:0; max-width:100%; }
+.pomi-avatar{
+  position:relative; flex:none; width:38px; height:38px; border-radius:50%; overflow:hidden;
+  background:#FFD35C; box-shadow:0 0 0 1.5px var(--card), 0 1px 4px rgb(0 0 0 / .14);
+  display:grid; place-items:center; transform-origin:50% 85%;
+}
+.pomi-avatar svg{ width:100%; height:100%; }
+.pomi-avatar .pomi-photo{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top center; }
+.msg.bot .bubble{ max-width:min(100%, 470px); }
+.bot-col{ display:flex; flex-direction:column; align-items:flex-start; gap:3px; min-width:0; flex:1; }
+.bot-name{ font-size:11.5px; font-weight:700; letter-spacing:-.01em; color:var(--quiet); padding:0 4px; line-height:1.25; }
+.step-follow{ display:flex; flex-direction:column; align-items:flex-start; gap:8px; width:100%; min-width:0; padding-left:46px; }
+.step-follow.reveal, .results.reveal{
+  opacity:0; transform:translateY(6px);
+  transition:opacity .24s ease-out, transform .24s ease-out;
+}
+.step-follow.reveal.in, .results.reveal.in{ opacity:1; transform:none; }
+.bubble.typing{ min-height:1.5em; }
+.bubble.typing::after{
+  content:""; display:inline-block; width:2px; height:1.02em; margin-left:2px; vertical-align:-.16em;
+  background:currentColor; border-radius:1px; animation:pomiCaret 1s steps(1) infinite;
+}
+.msg.bot.typing .pomi-avatar{ animation:pomiBob .5s ease-in-out infinite alternate; }
+.msg.bot.is-happy:not(.typing) .pomi-avatar{ animation:pomiPop .55s ease-out 1; }
+@keyframes pomiCaret{ 0%,45%{ opacity:1 } 50%,100%{ opacity:0 } }
+@keyframes pomiBob{ from{ transform:translateY(0) rotate(-2.5deg); } to{ transform:translateY(-3px) rotate(2.5deg); } }
+@keyframes pomiPop{ 0%{ transform:scale(1); } 45%{ transform:scale(1.16) rotate(-4deg); } 100%{ transform:scale(1); } }
+@media (prefers-reduced-motion: reduce){
+  .bubble.typing::after{ animation:none; }
+  .msg.bot.typing .pomi-avatar, .msg.bot.is-happy:not(.typing) .pomi-avatar{ animation:none; }
+  .step-follow.reveal, .results.reveal{ transition:none; }
+}
 
 /* 선택지 */
 .opts{ display:flex; min-width:0; width:100%; }
@@ -410,6 +445,8 @@ const chat = document.getElementById('chat');
 const matchN = document.getElementById('matchN');
 const totalN = document.getElementById('totalN');
 if (totalN) totalN.textContent = ITEMS.length.toLocaleString('ko-KR');
+/* 타이핑 중 화면을 탭하면 남은 문장을 바로 완성한다. */
+chat.addEventListener('click', function(){ if (activeTyping) activeTyping(); });
 
 function el(tag, cls, text){
   const e = document.createElement(tag);
@@ -423,6 +460,96 @@ function glyph(name){
 function fmtNum(n){ return Math.round(Number(n)).toLocaleString('ko-KR'); }
 function promptHref(text){ return 'prompt:' + text.replace(/#/g, '%23'); }
 
+/* ---------- 포미 아바타 (photos/pomi.jpg · pomi-happy.jpg, 없으면 SVG 얼굴) ---------- */
+const POMI_LABEL = '포미 · AI 매물 상담';
+const POMI_FALLBACK = '<svg viewBox="0 0 48 48" aria-hidden="true">'
+  + '<circle cx="24" cy="24" r="24" fill="#FFD35C"/>'
+  + '<circle cx="24" cy="25" r="14" fill="#FFFFFF"/>'
+  + '<circle cx="19" cy="23" r="2.1" fill="#2B2D33"/><circle cx="29" cy="23" r="2.1" fill="#2B2D33"/>'
+  + '<path d="M19.5 28.5c1.3 1.6 2.8 2.4 4.5 2.4s3.2-.8 4.5-2.4" fill="none" stroke="#2B2D33" stroke-width="2" stroke-linecap="round"/>'
+  + '<rect x="22" y="4.5" width="4" height="7" rx="2" fill="#2B2D33"/><circle cx="24" cy="4.5" r="2.6" fill="#FF7A59"/>'
+  + '<circle cx="9.5" cy="27" r="3" fill="#FFB23F"/><circle cx="38.5" cy="27" r="3" fill="#FFB23F"/>'
+  + '</svg>';
+function pomiAvatar(kind){
+  const av = el('div', 'pomi-avatar');
+  av.setAttribute('role', 'img');
+  av.setAttribute('aria-label', POMI_LABEL);
+  av.title = POMI_LABEL;
+  av.innerHTML = POMI_FALLBACK;
+  const img = document.createElement('img');
+  img.className = 'pomi-photo';
+  img.alt = '';
+  img.src = PHOTO_BASE + (kind === 'happy' ? 'pomi-happy.jpg' : 'pomi.jpg');
+  img.addEventListener('error', function(){ if (img.parentNode) img.parentNode.removeChild(img); });
+  av.appendChild(img);
+  return av;
+}
+
+/* ---------- 타이핑 효과 ---------- */
+let activeTyping = null;
+function prefersReducedMotion(){
+  try{ return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  catch(e){ return false; }
+}
+function removeClassToken(node, token){
+  const out = String(node.className || '').split(/\s+/).filter(function(c){ return c && c !== token; });
+  node.className = out.join(' ');
+}
+function typeInto(bubble, text, onDone){
+  const chars = Array.from(text);
+  if (prefersReducedMotion() || typeof setTimeout !== 'function'){
+    bubble.textContent = text;
+    if (onDone) onDone();
+    return;
+  }
+  bubble.classList.add('typing');
+  let i = 0, done = false, timer = null;
+  function complete(){
+    if (done) return;
+    done = true;
+    if (timer != null && typeof clearTimeout === 'function') clearTimeout(timer);
+    bubble.textContent = text;
+    removeClassToken(bubble, 'typing');
+    if (activeTyping === complete) activeTyping = null;
+    if (onDone) onDone();
+  }
+  activeTyping = complete;
+  function step(){
+    if (done) return;
+    if (i >= chars.length){ complete(); return; }
+    i += 1;
+    bubble.textContent = chars.slice(0, i).join('');
+    const ch = chars[i - 1];
+    let delay = 24;
+    if (/[.!?…]/.test(ch)) delay = 120;
+    else if (/[,\n]/.test(ch)) delay = 70;
+    else if (/\s/.test(ch)) delay = 36;
+    timer = setTimeout(step, delay);
+  }
+  timer = setTimeout(step, 160);
+}
+function makeBot(opts){
+  opts = opts || {};
+  const m = el('div', 'msg bot' + (opts.kind === 'happy' ? ' is-happy' : ''));
+  if (opts.id) m.id = opts.id;
+  const row = el('div', 'bot-row');
+  row.appendChild(pomiAvatar(opts.kind));
+  const col = el('div', 'bot-col');
+  col.appendChild(el('div', 'bot-name', POMI_LABEL));
+  const bub = el('div', 'bubble');
+  col.appendChild(bub);
+  row.appendChild(col);
+  m.appendChild(row);
+  return { m: m, bub: bub };
+}
+function startTyping(m, bub, text, onDone){
+  m.classList.add('typing');
+  typeInto(bub, text, function(){
+    removeClassToken(m, 'typing');
+    if (onDone) onDone();
+  });
+}
+
 /* ---------- 대화 문구 ---------- */
 function questionFor(i){
   if (i === 0) return '어떤 현장에 쓸 굴삭기를 찾으세요? 용도를 고르시면 딱 맞는 톤급만 골라드릴게요.';
@@ -434,6 +561,70 @@ function questionFor(i){
   if (i === 3) return '선호하시는 브랜드가 있나요?';
   if (i === 4) return '원하시는 작업 사양이나 옵션이 있나요? 험지·석산용 MT 모델과 회전링크·집게 같은 어태치먼트를 골라드려요.';
   return '';
+}
+/* 리액션이 앞에 붙을 때 이어지는 질문 */
+function followQuestion(i){
+  if (i === 1) return '어느 톤급이 필요하세요?';
+  return questionFor(i);
+}
+/* 손님이 고른 선택을 받아치는 티키타카 리액션 */
+let pendingReaction = '';
+function endsWithBatchim(word){
+  const s = String(word || '');
+  const code = s.length ? s.charCodeAt(s.length - 1) : 0;
+  if (code < 0xAC00 || code > 0xD7A3) return null;
+  return ((code - 0xAC00) % 28) !== 0;
+}
+function reactionFor(key, id){
+  if (key === 'purpose'){
+    const map = {
+      farm: '좋아요, 농장·과수원용이시군요! 🌱 작업하시기 딱 좋은 장비로 추려드릴게요.',
+      urban: '도심·소규모 현장이시군요! 🏙️ 좁은 현장에서도 기동성 좋은 장비를 모아봤어요.',
+      civil: '일반 토목·상차용이시군요! 🏗️ 현장에서 꾸준히 쓰실 장비를 찾아드릴게요.',
+      quarry: '대형·채석장이시군요! ⛰️ 묵직한 힘 좋은 장비로 모아봤어요.',
+      wheel: '바퀴식 이동작업이시군요! 🛞 도로 이동이 편한 휠 굴삭기만 추려드릴게요.',
+      all: '전체 재고를 한번 다 보여드릴게요! 🔍'
+    };
+    return map[id] || '';
+  }
+  if (key === 'tonnage'){
+    const opts = tonOptions(state.purpose);
+    let label = '';
+    for (let i = 0; i < opts.length; i++) if (opts[i].id === id) label = opts[i].label;
+    const n = countWith(state);
+    const sg = (endsWithBatchim(label) === false) ? '시군요!' : '이시군요!';
+    return (label ? label + sg : '좋아요!') + ' 지금 조건에 맞는 매물이 ' + n.toLocaleString('ko-KR') + '대 있어요.';
+  }
+  if (key === 'budget'){
+    const b = byId(BUDGETS, id);
+    const n = countWith(state);
+    let tail;
+    if (id === 'any') tail = '예산은 유연하게 보고 계시군요! 👍';
+    else if (n >= 30) tail = '선택지가 아주 넉넉해요! 👍';
+    else if (n >= 10) tail = '고를 만한 매물이 꽤 많아요! 👍';
+    else if (n >= 3) tail = '알짜 매물이 ' + n.toLocaleString('ko-KR') + '대 있어요! 👍';
+    else tail = '딱 ' + n.toLocaleString('ko-KR') + '대, 조건에 맞는 매물이 있어요! 👍';
+    const ifWord = (b && id !== 'any') ? b.label + (endsWithBatchim(b.label) === false ? '라면 ' : '이라면 ') : '';
+    return ifWord + tail;
+  }
+  if (key === 'brand'){
+    const b = byId(BRANDS, id);
+    if (id === 'any') return '브랜드 상관없이 볼게요! 👍';
+    const label = b ? b.label : '';
+    return label + (endsWithBatchim(label) === true ? '으로' : '로') + ' 찾아볼게요! 👍';
+  }
+  if (key === 'spec'){
+    if (id === 'attach') return '회전링크·집게 어태치먼트 조건이시군요! 🦾';
+    if (id === 'mt') return '험지·석산용 MT 모델이시군요! 🪨';
+    return '일반형으로 볼게요! 🚜';
+  }
+  return '';
+}
+function resultsIntro(count, reaction){
+  const n = count.toLocaleString('ko-KR');
+  const s = reaction ? reaction + ' ' : '';
+  if (count === 0) return s + "조건에 딱 맞는 매물이 없어요. 예산을 조금 넓히거나 브랜드를 '상관없음'으로 볼까요?";
+  return s + '조건에 딱 맞는 매물 ' + n + '대를 찾았어요! 🎉 아래에서 마음에 드는 장비를 골라 보세요.';
 }
 function answerLabel(key){
   if (key === 'purpose'){ const p = getPurpose(state.purpose); return p ? p.label : ''; }
@@ -482,7 +673,8 @@ function select(key, id){
   for (let j = idx + 1; j < STEP_KEYS.length; j++){
     if (state[STEP_KEYS[j]] != null){ state[STEP_KEYS[j]] = null; persist(STEP_KEYS[j]); }
   }
-  render();
+  pendingReaction = reactionFor(key, id);
+  render({ type:true });
   afterRender(true);
 }
 function back(){
@@ -492,17 +684,20 @@ function back(){
   for (let j = target; j < STEP_KEYS.length; j++){
     if (state[STEP_KEYS[j]] != null){ state[STEP_KEYS[j]] = null; persist(STEP_KEYS[j]); }
   }
-  render();
+  pendingReaction = '';
+  render({ type:true });
   afterRender(true);
 }
 function resetAll(){
   STEP_KEYS.forEach(function(k){ if (state[k] != null){ state[k] = null; persist(k); } });
-  render();
+  pendingReaction = '';
+  render({ type:true });
   try{ window.scrollTo({ top:0, behavior:'smooth' }); }catch(e){ window.scrollTo(0, 0); }
 }
 function applyPatch(patch){
   Object.keys(patch).forEach(function(k){ state[k] = patch[k]; persist(k); });
-  render();
+  pendingReaction = '';
+  render({ type:true });
   afterRender(true);
 }
 
@@ -537,11 +732,11 @@ function toolsRow(showBack, showReset){
   }
   return row;
 }
-function addBot(text){
-  const m = el('div', 'msg bot');
-  m.appendChild(el('div', 'bubble', text));
-  chat.appendChild(m);
-  return m;
+function addBot(text, opts){
+  const b = makeBot(opts);
+  b.bub.textContent = text;
+  chat.appendChild(b.m);
+  return b.m;
 }
 function addUser(text){
   const m = el('div', 'msg user');
@@ -550,25 +745,31 @@ function addUser(text){
   return m;
 }
 
-function render(){
+function render(opts){
+  opts = opts || {};
+  if (activeTyping) activeTyping();
   const match = countWith(state);
   matchN.textContent = match.toLocaleString('ko-KR');
   chat.innerHTML = '';
   for (let i = 0; i < STEP_KEYS.length; i++){
     const key = STEP_KEYS[i];
-    if (state[key] == null){ renderActiveStep(i); return; }
+    if (state[key] == null){ renderActiveStep(i, !!opts.type); return; }
     addBot(questionFor(i));
     addUser(answerLabel(key));
   }
-  renderResults();
+  const reaction = pendingReaction;
+  pendingReaction = '';
+  renderResults(!!opts.type, reaction);
 }
 
-function renderActiveStep(i){
+function renderActiveStep(i, animate){
   const key = STEP_KEYS[i];
-  const msg = document.createElement('div');
-  msg.className = 'msg bot';
-  msg.id = 'activeStep';
-  msg.appendChild(el('div', 'bubble', questionFor(i)));
+  const reaction = pendingReaction;
+  pendingReaction = '';
+  const qText = reaction ? reaction + ' ' + followQuestion(i) : questionFor(i);
+
+  const b = makeBot({ id:'activeStep' });
+  const follow = el('div', 'step-follow reveal');
 
   const optsBox = el('div', 'opts list');
   let options;
@@ -591,22 +792,30 @@ function renderActiveStep(i){
       onClick: function(){ select(key, o.id); }
     }));
   });
-  msg.appendChild(optsBox);
+  follow.appendChild(optsBox);
 
   if (key === 'brand'){
-    msg.appendChild(el('div', 'hint', "'쿠보타·얀마 등'에는 히타치(ZX)·CASE·지게차 같은 기타 브랜드도 들어가요."));
+    follow.appendChild(el('div', 'hint', "'쿠보타·얀마 등'에는 히타치(ZX)·CASE·지게차 같은 기타 브랜드도 들어가요."));
   }
   if (key === 'spec'){
-    msg.appendChild(el('div', 'hint', 'MT 모델은 모델명에 MT가 들어간 험지·석산용 사양이에요(HX60MT, HX65AMT, DX65MT-7 등). 어태치먼트는 블로그에서 확인된 매물 기준 ' + attachCount() + '대예요.'));
+    follow.appendChild(el('div', 'hint', 'MT 모델은 모델명에 MT가 들어간 험지·석산용 사양이에요(HX60MT, HX65AMT, DX65MT-7 등). 어태치먼트는 블로그에서 확인된 매물 기준 ' + attachCount() + '대예요.'));
     const askLink = document.createElement('a');
     askLink.className = 'tool-btn';
     askLink.href = promptHref(optionPrompt());
     askLink.textContent = '옵션 희망 조건으로 직접 문의하기';
-    msg.appendChild(askLink);
+    follow.appendChild(askLink);
   }
 
-  if (i > 0 || hasAnyAnswer()) msg.appendChild(toolsRow(i > 0, hasAnyAnswer()));
-  chat.appendChild(msg);
+  if (i > 0 || hasAnyAnswer()) follow.appendChild(toolsRow(i > 0, hasAnyAnswer()));
+  b.m.appendChild(follow);
+  chat.appendChild(b.m);
+
+  if (animate){
+    startTyping(b.m, b.bub, qText, function(){ follow.classList.add('in'); });
+  } else {
+    b.bub.textContent = qText;
+    follow.classList.add('in');
+  }
 }
 
 function buildRelaxations(){
@@ -660,9 +869,12 @@ function sortedItems(list){
   return arr;
 }
 
-function renderResults(){
+function renderResults(animate, reaction){
   const list = ITEMS.filter(function(it){ return matchItem(it, state); });
-  const sec = el('section', 'results');
+  const intro = makeBot({ kind: list.length ? 'happy' : '' });
+  chat.appendChild(intro.m);
+
+  const sec = el('section', 'results' + (animate ? ' reveal' : ''));
 
   const head = el('div', 'result-head');
   head.id = 'resultHead';
@@ -684,7 +896,6 @@ function renderResults(){
 
   if (list.length === 0){
     const z = el('div', 'zero');
-    z.appendChild(el('div', 'bubble', "조건에 딱 맞는 매물이 없어요. 예산을 조금 넓히거나 브랜드를 '상관없음'으로 볼까요?"));
     const ro = el('div', 'opts wrap');
     buildRelaxations().forEach(function(r){
       ro.appendChild(chipButton(r.label, r.countText, { onClick: function(){ applyPatch(r.patch); } }));
@@ -697,43 +908,49 @@ function renderResults(){
     z.appendChild(ro);
     sec.appendChild(z);
     chat.appendChild(sec);
-    return;
-  }
-
-  const sortRow = el('div', 'sortrow');
-  SORTS.forEach(function(s){
-    const b = chipButton(s.label, null, {
-      cls: 'sm' + (state.sort === s.id ? ' on' : ''),
-      onClick: function(){ state.sort = s.id; persist('sort'); render(); afterRender(false); }
+  } else {
+    const sortRow = el('div', 'sortrow');
+    SORTS.forEach(function(s){
+      const b = chipButton(s.label, null, {
+        cls: 'sm' + (state.sort === s.id ? ' on' : ''),
+        onClick: function(){ state.sort = s.id; persist('sort'); render({ type:false }); afterRender(false); }
+      });
+      b.setAttribute('aria-pressed', state.sort === s.id ? 'true' : 'false');
+      sortRow.appendChild(b);
     });
-    b.setAttribute('aria-pressed', state.sort === s.id ? 'true' : 'false');
-    sortRow.appendChild(b);
-  });
-  head.appendChild(sortRow);
+    head.appendChild(sortRow);
 
-  if (state.spec === 'attach'){
-    sec.appendChild(el('div', 'note', '블로그에서 회전링크·집게·삽날 같은 어태치먼트가 확인된 매물만 보여드려요. 확인되지 않은 매물은 문의로 확인해 주세요.'));
-  }
-
-  const sorted = sortedItems(list);
-  const cards = el('div', 'cards');
-  sec.appendChild(cards);
-  let shown = PAGE_SIZE;
-  let moreBtn = null;
-  function paint(){
-    cards.innerHTML = '';
-    sorted.slice(0, shown).forEach(function(it){ cards.appendChild(cardEl(it)); });
-    if (moreBtn){ moreBtn.remove(); moreBtn = null; }
-    if (shown < sorted.length){
-      moreBtn = document.createElement('button');
-      moreBtn.type = 'button'; moreBtn.className = 'more';
-      moreBtn.textContent = '더 보기 · ' + (sorted.length - shown).toLocaleString('ko-KR') + '대 더';
-      moreBtn.addEventListener('click', function(){ shown += MORE_SIZE; paint(); });
-      sec.appendChild(moreBtn);
+    if (state.spec === 'attach'){
+      sec.appendChild(el('div', 'note', '블로그에서 회전링크·집게·삽날 같은 어태치먼트가 확인된 매물만 보여드려요. 확인되지 않은 매물은 문의로 확인해 주세요.'));
     }
+
+    const sorted = sortedItems(list);
+    const cards = el('div', 'cards');
+    sec.appendChild(cards);
+    let shown = PAGE_SIZE;
+    let moreBtn = null;
+    function paint(){
+      cards.innerHTML = '';
+      sorted.slice(0, shown).forEach(function(it){ cards.appendChild(cardEl(it)); });
+      if (moreBtn){ moreBtn.remove(); moreBtn = null; }
+      if (shown < sorted.length){
+        moreBtn = document.createElement('button');
+        moreBtn.type = 'button'; moreBtn.className = 'more';
+        moreBtn.textContent = '더 보기 · ' + (sorted.length - shown).toLocaleString('ko-KR') + '대 더';
+        moreBtn.addEventListener('click', function(){ shown += MORE_SIZE; paint(); });
+        sec.appendChild(moreBtn);
+      }
+    }
+    paint();
+    chat.appendChild(sec);
   }
-  paint();
-  chat.appendChild(sec);
+
+  const introText = resultsIntro(list.length, reaction);
+  if (animate){
+    startTyping(intro.m, intro.bub, introText, function(){ sec.classList.add('in'); });
+  } else {
+    intro.bub.textContent = introText;
+  }
 }
 
 /* ---------- 매물 카드 ---------- */
@@ -1002,7 +1219,9 @@ function afterRender(smooth){
 
 /* ---------- 시작 ---------- */
 restore();
-render();
+/* localStorage에서 복원한 대화는 다시 타이핑하지 않고 바로 보여준다. 새로 시작할 때만 첫 질문이 타이핑된다. */
+const restoredOnLoad = STEP_KEYS.some(function(k){ return state[k] != null; });
+render({ type: !restoredOnLoad });
 if (activeIndex() > 0) afterRender(false);
 
 if (IS_WEB){
