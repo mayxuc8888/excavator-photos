@@ -227,6 +227,12 @@ img,svg{display:block}
 .model-line{ display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px; }
 .model{ font-size:18px; font-weight:800; letter-spacing:-.02em; line-height:1.15; }
 .cat-tag{ font-size:12px; font-weight:650; color:var(--quiet); background:var(--fill); border-radius:999px; padding:4px 9px; white-space:nowrap; }
+.cat-tag.cr{ color:#0B5FD0; background:#E7F1FF; font-weight:750; }
+.cat-tag.mt{ color:#8A4B00; background:#FFF0D6; font-weight:750; }
+@media (prefers-color-scheme: dark){
+  .cat-tag.cr{ color:#8EC0FF; background:rgb(60 130 255 / .18); }
+  .cat-tag.mt{ color:#FFC777; background:rgb(255 170 60 / .16); }
+}
 .price-line{ display:flex; align-items:baseline; gap:4px; }
 .price{ font-size:24px; font-weight:800; letter-spacing:-.02em; line-height:1.1; }
 .price-unit{ font-size:14px; font-weight:650; color:var(--quiet); }
@@ -338,10 +344,16 @@ function brandOf(model){
   if (/^(EC|EW)/.test(model)) return 'volvo';
   return 'other';
 }
+/* 소선회(Compact Radius) 모델: 모델명에 CR이 들어간 장비(HX145CR, HX150ACR, HX235CR 등).
+   후방 돌출(카운터웨이트)이 적어 터널·도심·협소 현장에 적합하다. */
+function isCRModel(model){ return /CR\b/i.test(String(model || '').trim()); }
+function isMTModel(model){ return /MT/i.test(String(model || '')); }
 ITEMS.forEach(function(it){
   it.bucket = bucketOf(it.model);
   it.wheel = /w/i.test(it.cat);
   it.brand = brandOf(it.model);
+  it.cr = isCRModel(it.model);
+  it.mt = isMTModel(it.model);
   if (!it.opts) it.opts = [];
 });
 
@@ -359,7 +371,7 @@ function catLabel(it){
 /* ---------- 대화 단계 선택지 ---------- */
 const PURPOSES = [
   { id:'farm',  label:'🌱 농장·과수원용',     name:'농장·과수원용',     wheel:false, buckets:['mini','t5','t6'],                  tons:['mini','t56'] },
-  { id:'urban', label:'🏙️ 도심·소규모 현장',  name:'도심·소규모 현장',  wheel:false, buckets:['mini','t5','t6','t15'],            tons:['mini','t56','t15'] },
+  { id:'urban', label:'🏙️ 도심·소규모 현장',  name:'도심·소규모 현장',  wheel:false, buckets:['mini','t5','t6','t15'], crExtra:true, tons:['mini','t56','t15','t20'] },
   { id:'civil', label:'🏗️ 일반 토목·상차',    name:'일반 토목·상차',    wheel:false, buckets:['t5','t6','t15','t20','t30'],         tons:['t56','t15','t20','t30'] },
   { id:'quarry',label:'⛰️ 대형·채석장',        name:'대형·채석장',        wheel:false, buckets:['t20','t30','t40'],                    tons:['t20','t30','t40'] },
   { id:'wheel', label:'🛞 바퀴식(이동작업)',   name:'바퀴식(이동작업)',   wheel:true,  buckets:['t5','t6','t15','t20'],             tons:['t56','t15','t20'] },
@@ -397,7 +409,8 @@ const BRANDS = [
   { id:'any',     label:'브랜드 상관없음' }
 ];
 const SPECS = [
-  { id:'mt',     label:'🪨 험지·석산용 (MT 모델)',            short:'험지·석산용 MT',          test:function(it){ return /MT/i.test(it.model); } },
+  { id:'mt',     label:'🪨 험지·석산용 (MT 모델)',            short:'험지·석산용 MT',          test:function(it){ return it.mt; } },
+  { id:'cr',     label:'🔄 소선회·터널/좁은 현장용 (CR 모델)', short:'소선회(CR)',              test:function(it){ return it.cr; } },
   { id:'attach', label:'🦾 회전링크 / 집게 등 어태치먼트',    short:'회전링크·집게 어태치먼트', test:function(it){ return it.opts.some(function(o){ return ATTACH_KEYS.indexOf(o) >= 0; }); } },
   { id:'any',    label:'🚜 일반형 / 상관없음',                short:'일반형/상관없음',          test:function(){ return true; } }
 ];
@@ -420,13 +433,20 @@ function tonOptions(purposeId){
 }
 
 /* ---------- 필터 ---------- */
+function matchPurpose(p, it){
+  if (!p) return false;
+  if (p.wheel === true && !it.wheel) return false;
+  if (p.wheel === false && it.wheel) return false;
+  if (p.buckets && p.buckets.indexOf(it.bucket) < 0){
+    /* 도심·소규모 현장(urban)은 기본 톤급 밖이라도 소선회(CR) 모델은 포함한다(HX235CR 등). */
+    if (!(p.crExtra && it.cr)) return false;
+  }
+  return true;
+}
 function matchItem(it, s){
   if (s.purpose){
     const p = getPurpose(s.purpose);
-    if (!p) return false;
-    if (p.wheel === true && !it.wheel) return false;
-    if (p.wheel === false && it.wheel) return false;
-    if (p.buckets && p.buckets.indexOf(it.bucket) < 0) return false;
+    if (!matchPurpose(p, it)) return false;
   }
   if (s.tonnage && s.tonnage !== 'any'){
     const opts = tonOptions(s.purpose);
@@ -667,6 +687,7 @@ function reactionFor(key, id){
   if (key === 'spec'){
     if (id === 'attach') return '회전링크·집게 어태치먼트 조건이시군요! 🦾';
     if (id === 'mt') return '험지·석산용 MT 모델이시군요! 🪨';
+    if (id === 'cr') return '뒤 돌출이 적은 소선회(CR) 모델이시군요! 🔄 터널이나 좁은 현장 작업에 딱 맞는 장비를 찾아드릴게요.';
     return '일반형으로 볼게요! 🚜';
   }
   return '';
@@ -1187,7 +1208,7 @@ function renderActiveStep(i, animate){
     follow.appendChild(el('div', 'hint', "'쿠보타·얀마 등'에는 히타치(ZX)·CASE·지게차 같은 기타 브랜드도 들어가요."));
   }
   if (key === 'spec'){
-    follow.appendChild(el('div', 'hint', 'MT 모델은 모델명에 MT가 들어간 험지·석산용 사양이에요(HX60MT, HX65AMT, DX65MT-7 등). 어태치먼트는 블로그에서 확인된 매물 기준 ' + attachCount() + '대예요.'));
+    follow.appendChild(el('div', 'hint', 'MT 모델은 모델명에 MT가 들어간 험지·석산용 사양이에요(HX60MT, HX65AMT, DX65MT-7 등). CR 모델은 모델명에 CR이 붙은 소선회(Compact Radius) 장비로 뒤 돌출이 적어 터널·도심·협소 현장에 적합해요(HX145CR, HX150ACR, HX235CR 등). 어태치먼트는 블로그에서 확인된 매물 기준 ' + attachCount() + '대예요.'));
     const askLink = document.createElement('a');
     askLink.className = 'tool-btn';
     askLink.href = promptHref(optionPrompt());
@@ -1326,6 +1347,9 @@ function renderResults(animate, reaction){
 
     if (state.spec === 'attach'){
       sec.appendChild(el('div', 'note', '블로그에서 회전링크·집게·삽날 같은 어태치먼트가 확인된 매물만 보여드려요. 확인되지 않은 매물은 문의로 확인해 주세요.'));
+    }
+    if (state.spec === 'cr'){
+      sec.appendChild(el('div', 'note', '모델명에 CR이 붙은 소선회(Compact Radius) 모델만 보여드려요. 후방 돌출이 적어 터널·도심·협소 현장 작업에 적합해요.'));
     }
 
     const sorted = sortedItems(list);
@@ -1519,6 +1543,8 @@ function cardEl(it){
   const ml = el('div', 'model-line');
   ml.appendChild(el('span', 'model', it.model));
   ml.appendChild(el('span', 'cat-tag', catLabel(it)));
+  if (it.cr) ml.appendChild(el('span', 'cat-tag cr', '🔄 소선회(CR)'));
+  if (it.mt) ml.appendChild(el('span', 'cat-tag mt', '🪨 험지·석산용(MT)'));
   txt.appendChild(ml);
   const pl = el('div', 'price-line');
   pl.appendChild(el('span', 'price', fmtNum(it.price / 10000)));
