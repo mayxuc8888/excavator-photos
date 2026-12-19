@@ -280,11 +280,11 @@ def main() -> int:
                     {
                         "@context": "https://schema.org",
                         "@type": "Product",
-                        "name": f"Hyundai {p['model']} #{p['serial']}",
+                        "name": f"{meta.get('brand', 'Hyundai')} {p['model']} #{p['serial']}",
                         "description": c["description"],
                         "image": images,
                         "sku": p["serial"],
-                        "brand": {"@type": "Brand", "name": "Hyundai"},
+                        "brand": {"@type": "Brand", "name": meta.get('brand', 'Hyundai')},
                         "category": "Used excavator",
                         "offers": {
                             "@type": "Offer",
