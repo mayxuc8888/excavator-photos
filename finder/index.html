@@ -25,12 +25,15 @@
   --faint:#9AA0A8;
   --key:#000000;
   --on-key:#FFFFFF;
+  --line:#D5D9E0;
+  --line-strong:#111214;
 }
 @media (prefers-color-scheme: dark){
   :root{
     --ground:#101114; --card:#1B1D22; --fill:rgb(255 255 255 / .07);
     --text:#F4F5F7; --quiet:#B6BAC4; --faint:#7E8490;
     --key:#F4F5F7; --on-key:#111214;
+    --line:rgb(255 255 255 / .22); --line-strong:#F4F5F7;
   }
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -68,10 +71,26 @@ img,svg{display:block}
 }
 .count-badge b{ font-size:15px; font-weight:800; color:var(--text); letter-spacing:-.02em; }
 
+/* 상단 고정 단계 이동 바 (2단계 이상·결과 화면에서 표시) */
+.top-nav{ padding:0 16px 10px; }
+.top-nav[hidden]{ display:none !important; }
+.top-nav-in{ max-width:640px; margin:0 auto; display:flex; gap:8px; }
+.nav-btn{
+  appearance:none; -webkit-appearance:none; cursor:pointer; flex:1 1 0; min-width:0;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  min-height:42px; padding:9px 14px; border-radius:999px;
+  font-size:14px; font-weight:800; letter-spacing:-.01em; line-height:1.2; white-space:nowrap;
+  transition:transform .12s ease-out; box-shadow:0 2px 6px rgb(0 0 0 / .10);
+}
+.nav-btn:active{ transform:scale(.97); }
+.nav-btn .nav-ic{ font-size:15px; font-weight:800; line-height:1; }
+.nav-btn.back{ background:var(--key); color:var(--on-key); border:1.5px solid var(--key); }
+.nav-btn.reset{ background:var(--card); color:var(--text); border:1.5px solid var(--line-strong); }
+
 /* ---------- 대화 영역 ---------- */
 .wrap{ max-width:640px; margin:0 auto; padding:14px 16px calc(36px + env(safe-area-inset-bottom)); }
 .chat{ display:flex; flex-direction:column; gap:10px; min-width:0; }
-.msg{ display:flex; flex-direction:column; align-items:flex-start; gap:8px; min-width:0; scroll-margin-top:110px; scroll-margin-bottom:24px; }
+.msg{ display:flex; flex-direction:column; align-items:flex-start; gap:8px; min-width:0; scroll-margin-top:180px; scroll-margin-bottom:24px; }
 .msg.user{ align-items:flex-end; }
 .bubble{
   background:var(--card); color:var(--text);
@@ -187,24 +206,45 @@ img,svg{display:block}
 .chip.notify-chip{ background:var(--key); color:var(--on-key); justify-content:center; }
 
 .hint{ font-size:12.5px; color:var(--quiet); line-height:1.55; padding:0 4px; max-width:36em; }
-.tools{ display:flex; flex-wrap:wrap; align-items:center; gap:0 4px; margin-left:-8px; }
+.tools{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:2px 0 0; }
 .tool-btn{
-  appearance:none; border:0; background:transparent; color:var(--quiet);
-  display:inline-flex; align-items:center; gap:4px; min-height:44px; padding:0 8px;
-  font-size:13px; font-weight:650; cursor:pointer; border-radius:10px; text-decoration:none;
-  width:auto;
+  appearance:none; -webkit-appearance:none; cursor:pointer; text-decoration:none;
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  min-height:44px; padding:9px 16px; border-radius:999px; width:auto;
+  background:var(--card); color:var(--text); border:1.5px solid var(--line-strong);
+  font-size:13.5px; font-weight:750; letter-spacing:-.01em; line-height:1.2;
+  box-shadow:0 1px 2px rgb(0 0 0 / .07); transition:transform .12s ease-out;
 }
-.tool-btn:active{ opacity:.55; }
+.tool-btn:active{ transform:scale(.96); }
+.tool-btn .tool-ic{ font-size:14px; font-weight:800; line-height:1; }
+.tool-btn.back{ background:var(--key); color:var(--on-key); border-color:var(--key); }
+.tool-btn.reset{ background:var(--card); color:var(--text); border-color:var(--line-strong); }
+.tool-btn.ask{ background:var(--fill); color:var(--text); border-color:var(--line); font-weight:700; box-shadow:none; }
 
 /* ---------- 결과 ---------- */
 .results{ display:flex; flex-direction:column; gap:12px; margin-top:4px; min-width:0; }
-.result-head{ display:flex; flex-direction:column; gap:10px; scroll-margin-top:92px; }
+.result-head{ display:flex; flex-direction:column; gap:10px; scroll-margin-top:170px; }
 .result-count{ display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; }
 .rc-label{ font-size:13px; font-weight:650; color:var(--quiet); }
 .rc-num{ font-size:28px; font-weight:800; letter-spacing:-.02em; line-height:1.1; }
 .rc-num > span{ font-size:16px; font-weight:700; color:var(--quiet); margin-left:2px; }
 .conds{ display:flex; flex-wrap:wrap; gap:6px; }
 .cond{ font-size:12.5px; font-weight:600; color:var(--quiet); background:var(--card); border-radius:999px; padding:5px 10px; }
+/* 결과 화면 조건 요약 칩 — 누르면 해당 단계로 바로 점프 */
+.cond-btn{
+  appearance:none; -webkit-appearance:none; cursor:pointer; font:inherit;
+  display:inline-flex; align-items:center; gap:6px; min-height:40px;
+  padding:4px 5px 4px 12px; border-radius:999px;
+  background:var(--card); color:var(--text); border:1.5px solid var(--line);
+  box-shadow:0 1px 3px rgb(0 0 0 / .07); transition:transform .12s ease-out, border-color .12s ease-out;
+}
+.cond-btn .cond{ background:transparent; padding:0; font-size:13px; font-weight:700; color:var(--text); }
+.cond-btn .cond-edit{
+  display:inline-flex; align-items:center; justify-content:center; flex:none;
+  width:24px; height:24px; border-radius:50%; background:var(--key); color:var(--on-key);
+  font-size:12px; font-weight:800; line-height:1;
+}
+.cond-btn:active{ transform:scale(.96); border-color:var(--line-strong); }
 .sortrow{ display:flex; flex-wrap:wrap; gap:6px; }
 .note{ background:var(--card); border-radius:12px; padding:10px 14px; font-size:12.5px; color:var(--quiet); line-height:1.55; }
 .zero{ display:flex; flex-direction:column; gap:8px; }
@@ -302,6 +342,12 @@ details.shorts.btn-details[open]{ width:100%; }
       <button type="button" class="voice-toggle" id="voiceToggle" aria-pressed="true" title="포미 음성 안내 켜기·끄기">🔊 음성 켜짐</button>
     </div>
   </div>
+  <nav class="top-nav" id="topNav" aria-label="단계 이동" hidden>
+    <div class="top-nav-in">
+      <button type="button" class="nav-btn back" id="topNavBack" aria-label="이전 단계로 돌아가기"><span class="nav-ic" aria-hidden="true">←</span><span>이전 단계</span></button>
+      <button type="button" class="nav-btn reset" id="topNavReset" aria-label="처음부터 다시 고르기"><span class="nav-ic" aria-hidden="true">↺</span><span>처음부터</span></button>
+    </div>
+  </nav>
 </header>
 <main class="wrap">
   <div class="chat" id="chat"></div>
@@ -514,6 +560,8 @@ function persist(key){
 const chat = document.getElementById('chat');
 const matchN = document.getElementById('matchN');
 const totalN = document.getElementById('totalN');
+let topNavEl = null;
+try{ topNavEl = document.getElementById('topNav'); }catch(e){ topNavEl = null; }
 if (totalN) totalN.textContent = ITEMS.length.toLocaleString('ko-KR');
 /* 타이핑 중 화면을 탭하면 남은 문장을 바로 완성한다. */
 chat.addEventListener('click', function(){ if (activeTyping) activeTyping(); });
@@ -716,6 +764,17 @@ function condParts(s){
   if (s.spec){ const sp = byId(SPECS, s.spec); if (sp) arr.push(sp.short); }
   return arr;
 }
+/* 결과 화면 조건 요약 칩 — 각 조건이 몇 번째 단계 키인지(dir idx)와 표시 문구를 함께 돌려준다. */
+const STEP_LABELS = ['용도', '톤급', '예산', '브랜드', '사양·옵션'];
+function condChips(s){
+  const arr = [];
+  if (s.purpose){ const p = getPurpose(s.purpose); if (p) arr.push({ idx:0, text:p.name }); }
+  if (s.tonnage){ const opts = tonOptions(s.purpose); for (let i = 0; i < opts.length; i++) if (opts[i].id === s.tonnage){ arr.push({ idx:1, text:opts[i].label }); break; } }
+  if (s.budget){ const b = byId(BUDGETS, s.budget); if (b) arr.push({ idx:2, text:b.label }); }
+  if (s.brand){ const b = byId(BRANDS, s.brand); if (b) arr.push({ idx:3, text:b.label }); }
+  if (s.spec){ const sp = byId(SPECS, s.spec); if (sp) arr.push({ idx:4, text:sp.short }); }
+  return arr;
+}
 function attachCount(){
   return ITEMS.filter(function(it){ return it.opts.some(function(o){ return ATTACH_KEYS.indexOf(o) >= 0; }); }).length;
 }
@@ -790,6 +849,25 @@ function applyPatch(patch){
   render({ type:true });
   afterRender(true);
 }
+/* 결과 화면의 조건 요약 칩 → 해당 단계로 바로 점프. 그 단계부터 이후 선택은 단계 이동 규칙대로 초기화된다. */
+function jumpToStep(idx){
+  if (!(idx >= 0 && idx < STEP_KEYS.length)) return;
+  for (let j = idx; j < STEP_KEYS.length; j++){
+    if (state[STEP_KEYS[j]] != null){ state[STEP_KEYS[j]] = null; persist(STEP_KEYS[j]); }
+    delete shownQuestion[j];
+  }
+  pendingReaction = '';
+  render({ type:true });
+  afterRender(true);
+}
+/* 상단 고정 단계 이동 바: 2단계 이상 또는 결과 화면에서만 보이고, 1단계 첫 화면에서는 숨긴다. */
+function updateTopNav(){
+  if (!topNavEl) return;
+  const show = activeIndex() > 0;
+  topNavEl.hidden = !show;
+  if (topNavEl.classList) topNavEl.classList.toggle('show', show);
+  if (topNavEl.setAttribute) topNavEl.setAttribute('aria-hidden', show ? 'false' : 'true');
+}
 
 /* ---------- 그리기 ---------- */
 function chipButton(label, countText, opts){
@@ -808,15 +886,17 @@ function toolsRow(showBack, showReset){
   const row = el('div', 'tools');
   if (showBack){
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'tool-btn';
-    b.innerHTML = glyph('chevron-left') + '<span>이전 단계</span>';
+    b.type = 'button'; b.className = 'tool-btn back';
+    b.setAttribute('aria-label', '이전 단계로 돌아가기');
+    b.innerHTML = '<span class="tool-ic" aria-hidden="true">←</span><span>이전 단계</span>';
     b.addEventListener('click', back);
     row.appendChild(b);
   }
   if (showReset){
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'tool-btn';
-    b.innerHTML = glyph('rotate-ccw') + '<span>처음부터</span>';
+    b.type = 'button'; b.className = 'tool-btn reset';
+    b.setAttribute('aria-label', '처음부터 다시 고르기');
+    b.innerHTML = '<span class="tool-ic" aria-hidden="true">↺</span><span>처음부터</span>';
     b.addEventListener('click', resetAll);
     row.appendChild(b);
   }
@@ -1199,6 +1279,7 @@ function render(opts){
   if (activeTyping) activeTyping();
   const match = countWith(state);
   matchN.textContent = match.toLocaleString('ko-KR');
+  updateTopNav();
   chat.innerHTML = '';
   let open = STEP_KEYS.length;
   for (let i = 0; i < STEP_KEYS.length; i++){
@@ -1264,7 +1345,7 @@ function renderActiveStep(i, animate){
   if (key === 'spec'){
     follow.appendChild(el('div', 'hint', 'MT 모델은 모델명에 MT가 들어간 험지·석산용 사양이에요(HX60MT, HX65AMT, DX65MT-7 등). CR 모델은 모델명에 CR이 붙은 소선회(Compact Radius) 장비로 뒤 돌출이 적어 터널·도심·협소 현장에 적합해요(HX145CR, HX150ACR, HX235CR 등). 어태치먼트는 네이버 블로그 auctioneer2020 글 제목에 적힌 매물 기준이에요 — 회전링크 ' + optCount('회전링크') + '대 · 집게 ' + optCount('집게') + '대 · 삽날 ' + optCount('삽날') + '대(중복 포함), 통합 확인 ' + attachCount() + '대.'));
     const askLink = document.createElement('a');
-    askLink.className = 'tool-btn';
+    askLink.className = 'tool-btn ask';
     askLink.href = promptHref(optionPrompt());
     askLink.textContent = '옵션 희망 조건으로 직접 문의하기';
     follow.appendChild(askLink);
@@ -1366,7 +1447,19 @@ function renderResults(animate, reaction){
   head.appendChild(rc);
 
   const conds = el('div', 'conds');
-  condParts(state).forEach(function(t){ conds.appendChild(el('span', 'cond', t)); });
+  condChips(state).forEach(function(c){
+    const cb = document.createElement('button');
+    cb.type = 'button';
+    cb.className = 'cond-btn';
+    cb.setAttribute('aria-label', STEP_LABELS[c.idx] + ' 조건 다시 고르기: ' + c.text + ' (누르면 ' + (c.idx + 1) + '단계로 이동)');
+    cb.title = STEP_LABELS[c.idx] + ' 다시 고르기';
+    cb.appendChild(el('span', 'cond', c.text));
+    const ic = el('span', 'cond-edit', '✎');
+    ic.setAttribute('aria-hidden', 'true');
+    cb.appendChild(ic);
+    cb.addEventListener('click', function(){ jumpToStep(c.idx); });
+    conds.appendChild(cb);
+  });
   head.appendChild(conds);
   head.appendChild(toolsRow(true, true));
 
@@ -1713,6 +1806,13 @@ function afterRender(smooth){
 try{ voiceToggleEl = document.getElementById('voiceToggle'); }catch(e){ voiceToggleEl = null; }
 if (voiceToggleEl) voiceToggleEl.addEventListener('click', toggleVoiceMuted);
 updateVoiceToggleUI();
+/* 상단 고정 단계 이동 바 버튼 연결 */
+try{
+  const backBtn = topNavEl ? document.getElementById('topNavBack') : null;
+  const resetBtn = topNavEl ? document.getElementById('topNavReset') : null;
+  if (backBtn) backBtn.addEventListener('click', back);
+  if (resetBtn) resetBtn.addEventListener('click', resetAll);
+}catch(e){}
 restore();
 /* localStorage에서 복원한 대화는 다시 타이핑하지 않고 바로 보여준다. 새로 시작할 때만 첫 인사말과 첫 질문이 차례로 타이핑된다. */
 const restoredOnLoad = STEP_KEYS.some(function(k){ return state[k] != null; });
