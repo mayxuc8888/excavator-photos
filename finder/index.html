@@ -93,6 +93,9 @@ img,svg{display:block}
 .msg.bot .bubble{ max-width:min(100%, 470px); }
 .bot-col{ display:flex; flex-direction:column; align-items:flex-start; gap:3px; min-width:0; flex:1; }
 .bot-name{ font-size:11.5px; font-weight:700; letter-spacing:-.01em; color:var(--quiet); padding:0 4px; line-height:1.25; }
+/* 첫 인사말(#pomiGreeting): 말풍선 옆/아래 도구 자리(예: 🔊 목소리 버튼)를 비워 둔다 */
+.bot-col .greeting-tools{ display:flex; align-items:center; flex-wrap:wrap; gap:6px; padding:0 2px; }
+.bot-col .greeting-tools:empty{ display:none; }
 .step-follow{ display:flex; flex-direction:column; align-items:flex-start; gap:8px; width:100%; min-width:0; padding-left:46px; }
 .step-follow.reveal, .results.reveal{
   opacity:0; transform:translateY(6px);
@@ -540,7 +543,7 @@ function makeBot(opts){
   col.appendChild(bub);
   row.appendChild(col);
   m.appendChild(row);
-  return { m: m, bub: bub };
+  return { m: m, bub: bub, col: col };
 }
 function startTyping(m, bub, text, onDone){
   m.classList.add('typing');
@@ -742,6 +745,31 @@ function addBot(text, opts){
   chat.appendChild(b.m);
   return b.m;
 }
+/* ---------- 포미 첫 인사말 ----------
+   새 첫 방문(reset 포함)에서는 인사말 말풍선 → 첫 질문 말풍선 → 용도 칩 순서로 차례로 나타난다.
+   저장된 대화 복원/이미 진행 중인 대화에서는 즉시 표시.
+   🔊 목소리 버튼 등은 #pomiGreeting 안의 .greeting-tools 에 붙이면 된다. */
+const POMI_GREETING = '안녕하세요! 현대 음성중고유통센터의 AI 모델 포미입니다 😊';
+function addGreeting(animate, onDone){
+  const g = makeBot({ kind:'happy', id:'pomiGreeting' });
+  g.m.classList.add('greeting');
+  g.m.setAttribute('data-greeting', 'pomi');
+  const tools = el('div', 'greeting-tools');
+  tools.id = 'greetingTools';
+  g.col.appendChild(tools);
+  chat.appendChild(g.m);
+  if (animate){
+    g.m.classList.add('typing');
+    typeInto(g.bub, POMI_GREETING, function(){
+      removeClassToken(g.m, 'typing');
+      if (onDone) onDone();
+    });
+  } else {
+    g.bub.textContent = POMI_GREETING;
+    if (onDone) onDone();
+  }
+  return g.m;
+}
 function addUser(text){
   const m = el('div', 'msg user');
   m.appendChild(el('div', 'bubble', text));
@@ -755,15 +783,26 @@ function render(opts){
   const match = countWith(state);
   matchN.textContent = match.toLocaleString('ko-KR');
   chat.innerHTML = '';
+  let open = STEP_KEYS.length;
   for (let i = 0; i < STEP_KEYS.length; i++){
+    if (state[STEP_KEYS[i]] == null){ open = i; break; }
+  }
+  /* 첫 인사말은 맨 위에. 새 시작(첫 질문 단계 + 타이핑)일 때만 인사말부터 차례로 타이핑한다. */
+  const animateGreeting = !!opts.type && open === 0;
+  if (!animateGreeting) addGreeting(false);
+  for (let i = 0; i < open; i++){
     const key = STEP_KEYS[i];
-    if (state[key] == null){ renderActiveStep(i, !!opts.type); return; }
     addBot(shownQuestion[i] != null ? shownQuestion[i] : questionFor(i));
     addUser(answerLabel(key));
   }
-  const reaction = pendingReaction;
-  pendingReaction = '';
-  renderResults(!!opts.type, reaction);
+  function next(){
+    if (open < STEP_KEYS.length){ renderActiveStep(open, !!opts.type); return; }
+    const reaction = pendingReaction;
+    pendingReaction = '';
+    renderResults(!!opts.type, reaction);
+  }
+  if (animateGreeting) addGreeting(true, next);
+  else next();
 }
 
 function renderActiveStep(i, animate){
@@ -1224,7 +1263,7 @@ function afterRender(smooth){
 
 /* ---------- 시작 ---------- */
 restore();
-/* localStorage에서 복원한 대화는 다시 타이핑하지 않고 바로 보여준다. 새로 시작할 때만 첫 질문이 타이핑된다. */
+/* localStorage에서 복원한 대화는 다시 타이핑하지 않고 바로 보여준다. 새로 시작할 때만 첫 인사말과 첫 질문이 차례로 타이핑된다. */
 const restoredOnLoad = STEP_KEYS.some(function(k){ return state[k] != null; });
 render({ type: !restoredOnLoad });
 if (activeIndex() > 0) afterRender(false);
