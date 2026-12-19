@@ -138,6 +138,13 @@
     align-items: center;
     gap: 6px;
   }
+  .title-wrap h1 .exc-ico {
+    width: 25px;
+    height: 19px;
+    flex: none;
+    vertical-align: -3px;
+    margin-right: 2px;
+  }
   .title-sub {
     font-size: 12px;
     color: var(--text-sub);
@@ -236,7 +243,8 @@
   }
   .ai-finder-banner:hover { filter: brightness(1.06); }
   .ai-finder-banner:active { transform: scale(0.99); }
-  .ai-finder-banner .ai-ico { flex: 0 0 auto; font-size: 22px; line-height: 1; }
+  .ai-finder-banner .ai-ico { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 9px; background: rgba(255, 255, 255, 0.95); line-height: 1; }
+  .ai-finder-banner .ai-ico svg { width: 25px; height: 19px; display: block; }
   .ai-finder-banner .ai-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; line-height: 1.25; }
   .ai-finder-banner .ai-title { font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; }
   .ai-finder-banner .ai-sub { font-size: 11px; font-weight: 600; opacity: 0.92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -842,7 +850,8 @@
     .yt-channel { height: 40px; }
     .blog-nav-link { height: 40px; }
     .ai-finder-banner { min-height: 52px; padding: 8px 11px; gap: 9px; }
-    .ai-finder-banner .ai-ico { font-size: 20px; }
+    .ai-finder-banner .ai-ico { width: 30px; height: 30px; }
+    .ai-finder-banner .ai-ico svg { width: 23px; height: 17px; }
     .ai-finder-banner .ai-title { font-size: 14px; }
     .ai-finder-banner .ai-sub { font-size: 10.5px; }
     .search-row { margin-bottom: 8px; }
@@ -905,14 +914,14 @@
   <div class="header">
     <div class="header-top">
       <div class="title-wrap">
-        <h1>🚜 현대 음성중고유통센터</h1>
+        <h1><svg class="exc-ico" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M15.5 13.5L22.5 4.5" fill="none" stroke="#F5B400" stroke-width="3.4" stroke-linecap="round"/><path d="M22.5 4.5L27.5 12.5" fill="none" stroke="#F5B400" stroke-width="2.8" stroke-linecap="round"/><path d="M27.5 12.5c2.2.4 3.4 1.8 3.4 3.8-2.2 1.1-4.4.9-6.2-.6z" fill="#374151"/><rect x="2" y="16.5" width="20" height="6" rx="3" fill="#2b2f36"/><circle cx="7" cy="19.5" r="1.5" fill="#F5B400"/><circle cx="12" cy="19.5" r="1.5" fill="#F5B400"/><circle cx="17" cy="19.5" r="1.5" fill="#F5B400"/><path d="M4 12h10.5a2.4 2.4 0 0 1 2.4 2.4V16.5H4z" fill="#F5B400"/><rect x="10.2" y="5.4" width="7" height="8.4" rx="1.6" fill="#F5B400"/><rect x="11.8" y="7" width="4" height="3.8" rx=".7" fill="#DBEAFE"/><rect x="4" y="12.4" width="3.2" height="4.1" rx=".8" fill="#374151"/></svg>현대 음성중고유통센터</h1>
         <div class="title-sub" id="titleSub">보유 장비 실시간 검색 · 26.12.18 기준</div>
       </div>
       <div class="summary-pill mono" id="totalPill">178대</div>
     </div>
 
     <a class="ai-finder-banner" href="./finder/" aria-label="🤖 AI 매물 찾기 — 용도·톤급·예산을 대화로 골라 딱 맞는 중고 굴삭기 찾기">
-      <span class="ai-ico" aria-hidden="true">🤖</span>
+      <span class="ai-ico" aria-hidden="true"><svg class="exc-ico-banner" viewBox="0 0 32 24" focusable="false"><path d="M15.5 13.5L22.5 4.5" fill="none" stroke="#F5B400" stroke-width="3.4" stroke-linecap="round"/><path d="M22.5 4.5L27.5 12.5" fill="none" stroke="#F5B400" stroke-width="2.8" stroke-linecap="round"/><path d="M27.5 12.5c2.2.4 3.4 1.8 3.4 3.8-2.2 1.1-4.4.9-6.2-.6z" fill="#374151"/><rect x="2" y="16.5" width="20" height="6" rx="3" fill="#2b2f36"/><circle cx="7" cy="19.5" r="1.5" fill="#F5B400"/><circle cx="12" cy="19.5" r="1.5" fill="#F5B400"/><circle cx="17" cy="19.5" r="1.5" fill="#F5B400"/><path d="M4 12h10.5a2.4 2.4 0 0 1 2.4 2.4V16.5H4z" fill="#F5B400"/><rect x="10.2" y="5.4" width="7" height="8.4" rx="1.6" fill="#F5B400"/><rect x="11.8" y="7" width="4" height="3.8" rx=".7" fill="#DBEAFE"/><rect x="4" y="12.4" width="3.2" height="4.1" rx=".8" fill="#374151"/></svg></span>
       <span class="ai-txt">
         <span class="ai-title">AI 매물 찾기</span>
         <span class="ai-sub">용도·톤급·예산을 대화로 고르면 딱 맞는 굴삭기를 찾아드려요</span>

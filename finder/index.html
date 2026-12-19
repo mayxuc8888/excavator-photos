@@ -63,7 +63,12 @@ img,svg{display:block}
   max-width:640px; margin:0 auto; padding:11px 16px 10px;
   display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 12px;
 }
-.brand-name{ font-size:13px; font-weight:700; letter-spacing:-.01em; color:var(--quiet); }
+.brand-name{ display:inline-flex; align-items:center; gap:5px; font-size:13px; font-weight:700; letter-spacing:-.01em; color:var(--quiet); }
+.brand-name .ic-exc{ width:20px; height:15px; flex:none; }
+.ic{ display:inline-block; width:16px; height:16px; flex:none; }
+.ic-exc{ width:22px; height:17px; }
+.ic-wrap{ display:inline-flex; align-items:center; gap:1px; flex:none; }
+.ic-wrap .ic-wrap{ gap:1px; }
 .count-badge{
   display:inline-flex; align-items:baseline; flex-wrap:wrap;
   background:var(--card); border-radius:999px; padding:8px 13px;
@@ -195,7 +200,8 @@ img,svg{display:block}
 }
 .opts.list .chip{ width:100%; min-height:52px; }
 .chip:active{ transform:scale(.97); }
-.chip .chip-l{ min-width:0; }
+.chip .chip-l{ min-width:0; display:inline-flex; align-items:center; gap:6px; }
+.chip .chip-l .lbl{ min-width:0; }
 .chip .cnt{ font-size:12.5px; font-weight:650; color:var(--quiet); white-space:nowrap; flex:none; }
 .chip[disabled]{ opacity:.48; cursor:default; }
 .chip[disabled]:active{ transform:none; }
@@ -253,7 +259,7 @@ img,svg{display:block}
   box-shadow:0 1px 3px rgb(0 0 0 / .05);
 }
 .attach-head{ display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 8px; padding:0 2px; }
-.attach-title{ font-size:13px; font-weight:800; letter-spacing:-.01em; color:var(--text); }
+.attach-title{ display:inline-flex; align-items:center; gap:5px; font-size:13px; font-weight:800; letter-spacing:-.01em; color:var(--text); }
 .attach-sub{ font-size:11.5px; font-weight:600; color:var(--quiet); }
 .attach-row{ display:flex; flex-wrap:wrap; gap:6px; }
 .attach-chip{
@@ -304,7 +310,8 @@ img,svg{display:block}
 .price-unit{ font-size:14px; font-weight:650; color:var(--quiet); }
 .specs{ display:flex; flex-wrap:wrap; gap:6px; }
 .spec{ font-size:12.5px; font-weight:600; color:var(--quiet); background:var(--fill); border-radius:999px; padding:5px 10px; white-space:nowrap; }
-.spec.opt{ color:var(--text); font-weight:700; }
+.spec.opt{ display:inline-flex; align-items:center; gap:4px; color:var(--text); font-weight:700; }
+.spec.opt .ic{ width:14px; height:14px; }
 .links{ display:flex; flex-wrap:wrap; align-items:center; gap:0 14px; }
 .link{
   appearance:none; border:0; background:transparent; padding:0; cursor:pointer;
@@ -405,7 +412,7 @@ details.shorts.btn-details .mini-link:active{ transform:scale(.97); }
 <body>
 <header class="top">
   <div class="top-in">
-    <div class="brand-name">현대 음성중고유통센터 · KEEC</div>
+    <div class="brand-name"><svg class="ic-exc" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M15.5 13.5L22.5 4.5" fill="none" stroke="#F5B400" stroke-width="3.4" stroke-linecap="round"/><path d="M22.5 4.5L27.5 12.5" fill="none" stroke="#F5B400" stroke-width="2.8" stroke-linecap="round"/><path d="M27.5 12.5c2.2.4 3.4 1.8 3.4 3.8-2.2 1.1-4.4.9-6.2-.6z" fill="#374151"/><rect x="2" y="16.5" width="20" height="6" rx="3" fill="#2b2f36"/><circle cx="7" cy="19.5" r="1.5" fill="#F5B400"/><circle cx="12" cy="19.5" r="1.5" fill="#F5B400"/><circle cx="17" cy="19.5" r="1.5" fill="#F5B400"/><path d="M4 12h10.5a2.4 2.4 0 0 1 2.4 2.4V16.5H4z" fill="#F5B400"/><rect x="10.2" y="5.4" width="7" height="8.4" rx="1.6" fill="#F5B400"/><rect x="11.8" y="7" width="4" height="3.8" rx=".7" fill="#DBEAFE"/><rect x="4" y="12.4" width="3.2" height="4.1" rx=".8" fill="#374151"/></svg><span>현대 음성중고유통센터 · KEEC</span></div>
     <div class="top-actions">
       <div class="count-badge" id="countBadge" aria-live="polite"><span>전체 <span id="totalN">178</span>대 중</span> <b id="matchN">178</b><span>대 일치</span></div>
       <button type="button" class="voice-toggle" id="voiceToggle" aria-pressed="true" title="포미 음성 안내 켜기·끄기">🔊 음성 켜짐</button>
@@ -432,7 +439,15 @@ const ITEMS = [{"no":1,"cat":"미니","model":"ZX35U-5B","serial":"0561","year":
 
 const ATTACH_KEYS = ['회전링크', '집게', '삽날', '뿌레카', '퀵커플러'];
 const ATTACH_TOGGLE_KEYS = ['회전링크', '집게', '삽날'];
-const ATTACH_ICON = { '회전링크':'🦾', '집게':'🦀', '삽날':'🚜', '뿌레카':'🔨', '퀵커플러':'🔗' };
+/* 어태치먼트 아이콘 — 회전링크(360° 회전 링크)·집게(버켓+톱니 유압 집게발)·삽날(블레이드)·굴삭기는 인라인 SVG, 나머지는 이모지 */
+const ICON_SVG = {
+  rot: '<svg class="ic ic-rot" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3.6 8.4C4.1 5.4 6.4 3.4 9.1 3.4c2 0 3.7.9 4.9 2.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12.5 6.2L15.6 7.5L14.7 4.3z" fill="currentColor"/><path d="M14.4 9.6c-.5 3-2.8 5-5.5 5-2 0-3.7-.9-4.9-2.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M6 11.9L2.9 10.6L3.8 13.8z" fill="currentColor"/><circle cx="9" cy="9" r="2.3" fill="#F5B400"/><circle cx="9" cy="9" r=".85" fill="currentColor"/></svg>',
+  claw: '<svg class="ic ic-claw" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M2.8 4.2C6.2 2.2 10.6 2.4 13.8 4.5C15.2 5.5 16.1 6.9 16.4 8.5L14.4 8.0L13.8 9.6L12.0 8.7L11.3 10.3L9.6 9.4L8.8 10.9L7.3 9.9L6.4 11.0L5.3 10.1C4.1 8.7 3.2 6.6 2.8 4.2Z" fill="currentColor"/><path d="M3.8 11.2C4.2 13.5 5.8 15.4 8.2 16.0C11.2 16.6 14.0 15.3 15.4 12.8L13.8 12.0L13.0 10.4L11.5 11.7L10.4 10.3L8.9 11.8L7.8 10.5L6.4 11.6Z" fill="currentColor"/><circle cx="4.4" cy="6.1" r="1.15" fill="#F5B400"/><circle cx="5.6" cy="14.0" r="1.05" fill="#F5B400"/></svg>',
+  blade: '<svg class="ic ic-blade" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M6.4 2.4h5.2M6.4 2.4v3.6M11.6 2.4v3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M2 6.4h14v4.2c0 2.2-1.5 3.4-3.4 3.4H5.4C3.5 14 2 12.8 2 10.6z" fill="#F5B400" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M4.4 6.5v7.1M13.6 6.5v7.1" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>',
+  excavator: '<svg class="ic ic-exc" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M15.5 13.5L22.5 4.5" fill="none" stroke="#F5B400" stroke-width="3.4" stroke-linecap="round"/><path d="M22.5 4.5L27.5 12.5" fill="none" stroke="#F5B400" stroke-width="2.8" stroke-linecap="round"/><path d="M27.5 12.5c2.2.4 3.4 1.8 3.4 3.8-2.2 1.1-4.4.9-6.2-.6z" fill="#374151"/><rect x="2" y="16.5" width="20" height="6" rx="3" fill="#2b2f36"/><circle cx="7" cy="19.5" r="1.5" fill="#F5B400"/><circle cx="12" cy="19.5" r="1.5" fill="#F5B400"/><circle cx="17" cy="19.5" r="1.5" fill="#F5B400"/><path d="M4 12h10.5a2.4 2.4 0 0 1 2.4 2.4V16.5H4z" fill="#F5B400"/><rect x="10.2" y="5.4" width="7" height="8.4" rx="1.6" fill="#F5B400"/><rect x="11.8" y="7" width="4" height="3.8" rx=".7" fill="#DBEAFE"/><rect x="4" y="12.4" width="3.2" height="4.1" rx=".8" fill="#374151"/></svg>'
+};
+const ATTACH_ICON = { '회전링크':'rot', '집게':'claw', '삽날':'blade' };
+const OPT_EMOJI = { '뿌레카':'🔨', '퀵커플러':'🔗' };
 const SITE_URL = 'https://mayxuc8888.github.io/excavator-photos/';
 const TEL_URL = 'tel:010-2503-5642';
 const PAGE_SIZE = 12;
@@ -528,14 +543,14 @@ const BRANDS = [
 ];
 const SPECS = [
   { id:'mt',     label:'🪨 험지·석산용 (MT 모델)',            short:'험지·석산용 MT',  test:function(it){ return it.mt; } },
-  { id:'cr',     label:'🔄 소선회·터널/좁은 현장용 (CR 모델)', short:'소선회(CR)',      test:function(it){ return it.cr; } },
-  { id:'rot',    label:'🦾 회전링크 달린 매물',                short:'회전링크',        test:function(it){ return it.opts.indexOf('회전링크') >= 0; } },
-  { id:'claw',   label:'🦀 집게 달린 매물',                    short:'집게',            test:function(it){ return it.opts.indexOf('집게') >= 0; } },
-  { id:'both',   label:'✨ 회전링크 + 집게 둘 다',             short:'회전링크+집게',   test:function(it){ return it.opts.indexOf('회전링크') >= 0 && it.opts.indexOf('집게') >= 0; } },
-  { id:'any',    label:'🚜 일반형 / 상관없음',                short:'일반형/상관없음',  test:function(){ return true; } }
+  { id:'cr',     label:'📐 소선회·터널/좁은 현장용 (CR 모델)', short:'소선회(CR)',      test:function(it){ return it.cr; } },
+  { id:'rot',    icon:'rot',     label:'회전링크 달린 매물',   short:'회전링크',        test:function(it){ return it.opts.indexOf('회전링크') >= 0; } },
+  { id:'claw',   icon:'claw',    label:'집게 달린 매물',       short:'집게',            test:function(it){ return it.opts.indexOf('집게') >= 0; } },
+  { id:'both',   icon:'both',    label:'회전링크 + 집게 둘 다', short:'회전링크+집게',   test:function(it){ return it.opts.indexOf('회전링크') >= 0 && it.opts.indexOf('집게') >= 0; } },
+  { id:'any',    label:'✅ 일반형 / 상관없음',                short:'일반형/상관없음',  test:function(){ return true; } }
 ];
 /* 예전 버전에서 저장된 단일 어태치먼트 조건(spec='attach')은 그대로 호환한다. */
-const LEGACY_SPEC_ATTACH = { id:'attach', label:'🦾 회전링크 / 집게 등 어태치먼트', short:'회전링크·집게 어태치먼트', test:function(it){ return it.opts.some(function(o){ return ATTACH_KEYS.indexOf(o) >= 0; }); } };
+const LEGACY_SPEC_ATTACH = { id:'attach', label:'회전링크 / 집게 등 어태치먼트', short:'회전링크·집게 어태치먼트', test:function(it){ return it.opts.some(function(o){ return ATTACH_KEYS.indexOf(o) >= 0; }); } };
 function getSpec(id){ return byId(SPECS, id) || (id === 'attach' ? LEGACY_SPEC_ATTACH : null); }
 /* 5단계에서 고른 어태치먼트 계열 사양이 요구하는 옵션 키 */
 function specAttachKeys(specId){
@@ -678,6 +693,22 @@ function el(tag, cls, text){
   if (cls) e.className = cls;
   if (text != null) e.textContent = text;
   return e;
+}
+function iconNode(key){
+  const w = el('span', 'ic-wrap');
+  if (key === 'both'){
+    w.appendChild(iconNode('rot'));
+    w.appendChild(iconNode('claw'));
+  } else if (ICON_SVG[key]){
+    w.innerHTML = ICON_SVG[key];
+  }
+  return w;
+}
+function textWithIcon(cls, iconKey, text){
+  const s = el('span', cls);
+  if (iconKey && (iconKey === 'both' || ICON_SVG[iconKey])) s.appendChild(iconNode(iconKey));
+  s.appendChild(el('span', 'lbl', text));
+  return s;
 }
 function glyph(name){
   return '<svg class="glyph" aria-hidden="true"><use href="#glyph-' + name + '"></use></svg>';
@@ -841,12 +872,12 @@ function reactionFor(key, id){
     return label + (endsWithBatchim(label) === true ? '으로' : '로') + ' 찾아볼게요! 👍';
   }
   if (key === 'spec'){
-    if (id === 'attach' || id === 'rot') return '회전링크 달린 매물 조건이시군요! 🦾';
-    if (id === 'claw') return '집게 달린 매물 조건이시군요! 🦀';
+    if (id === 'attach' || id === 'rot') return '회전링크 달린 매물 조건이시군요! 🔄';
+    if (id === 'claw') return '집게 달린 매물 조건이시군요!';
     if (id === 'both') return '회전링크와 집게를 둘 다 갖춘 매물 조건이시군요! ✨';
     if (id === 'mt') return '험지·석산용 MT 모델이시군요! 🪨';
-    if (id === 'cr') return '뒤 돌출이 적은 소선회(CR) 모델이시군요! 🔄 터널이나 좁은 현장 작업에 딱 맞는 장비를 찾아드릴게요.';
-    return '일반형으로 볼게요! 🚜';
+    if (id === 'cr') return '뒤 돌출이 적은 소선회(CR) 모델이시군요! 📐 터널이나 좁은 현장 작업에 딱 맞는 장비를 찾아드릴게요.';
+    return '일반형으로 볼게요! ✅';
   }
   return '';
 }
@@ -1047,7 +1078,7 @@ function chipButton(label, countText, opts){
   const b = document.createElement('button');
   b.type = 'button';
   b.className = 'chip' + (opts.cls ? ' ' + opts.cls : '');
-  const l = el('span', 'chip-l', label);
+  const l = opts.icon ? textWithIcon('chip-l', opts.icon, label) : el('span', 'chip-l', label);
   b.appendChild(l);
   if (countText != null){ b.appendChild(el('span', 'cnt', countText)); }
   if (opts.disabled) b.disabled = true;
@@ -1494,7 +1525,7 @@ function renderActiveStep(i, animate){
   else if (key === 'tonnage') options = tonOptions(state.purpose).map(function(t){ return { id:t.id, label:t.label }; });
   else if (key === 'budget') options = BUDGETS.map(function(x){ return { id:x.id, label:x.label }; });
   else if (key === 'brand') options = BRANDS.map(function(x){ return { id:x.id, label:x.label }; });
-  else options = SPECS.map(function(x){ return { id:x.id, label:x.label }; });
+  else options = SPECS.map(function(x){ return { id:x.id, label:x.label, icon:x.icon }; });
 
   options.forEach(function(o){
     const probe = Object.assign({}, state);
@@ -1505,6 +1536,7 @@ function renderActiveStep(i, animate){
     /* 예산 이하 단계는 0대 구간을 비활성화. 사양(5단계)은 0대여도 희망 조건으로 고를 수 있게 두되, 회전링크+집게 둘 다는 0대면 비활성화 */
     const blockZero = (n === 0) && (key !== 'spec' || o.id === 'both');
     optsBox.appendChild(chipButton(o.label, countText, {
+      icon: o.icon,
       disabled: blockZero,
       onClick: function(){ select(key, o.id); }
     }));
@@ -1515,7 +1547,7 @@ function renderActiveStep(i, animate){
     follow.appendChild(el('div', 'hint', "'쿠보타·얀마 등'에는 히타치(ZX)·CASE·지게차 같은 기타 브랜드도 들어가요."));
   }
   if (key === 'spec'){
-    follow.appendChild(el('div', 'hint', 'MT 모델은 모델명에 MT가 들어간 험지·석산용 사양이에요(HX60MT, HX65AMT, DX65MT-7 등). CR 모델은 모델명에 CR이 붙은 소선회(Compact Radius) 장비로 뒤 돌출이 적어 터널·도심·협소 현장에 적합해요(HX145CR, HX150ACR, HX235CR 등). 어태치먼트는 네이버 블로그 auctioneer2020 글 제목에 적힌 매물 기준이에요 — 회전링크 ' + optCount('회전링크') + '대 · 집게 ' + optCount('집게') + '대 · 삽날 ' + optCount('삽날') + '대(중복 포함) · 둘 다 ' + bothCount() + '대, 통합 확인 ' + attachCount() + '대. 결과 화면에서는 🦾 회전링크 · 🦀 집게 · 🚜 삽날을 여러 개 켜서 교집합으로 좁힐 수 있어요.'));
+    follow.appendChild(el('div', 'hint', 'MT 모델은 모델명에 MT가 들어간 험지·석산용 사양이에요(HX60MT, HX65AMT, DX65MT-7 등). CR 모델은 모델명에 CR이 붙은 소선회(Compact Radius) 장비로 뒤 돌출이 적어 터널·도심·협소 현장에 적합해요(HX145CR, HX150ACR, HX235CR 등). 어태치먼트는 네이버 블로그 auctioneer2020 글 제목에 적힌 매물 기준이에요 — 회전링크 ' + optCount('회전링크') + '대 · 집게 ' + optCount('집게') + '대 · 삽날 ' + optCount('삽날') + '대(중복 포함) · 둘 다 ' + bothCount() + '대, 통합 확인 ' + attachCount() + '대. 결과 화면에서는 회전링크 · 집게 · 삽날 아이콘 토글을 여러 개 켜서 교집합으로 좁힐 수 있어요.'));
     const askLink = document.createElement('a');
     askLink.className = 'tool-btn ask';
     askLink.href = promptHref(optionPrompt());
@@ -1673,15 +1705,16 @@ function renderResults(animate, reaction){
     /* 결과 화면 어태치먼트 교집합 토글 바 — 여러 개 켜면 모두 가진 매물만 남긴다 */
     const attachBar = el('div', 'attach-bar');
     const attachHead = el('div', 'attach-head');
-    attachHead.appendChild(el('span', 'attach-title', '🦾 어태치먼트 교집합 필터'));
+    attachHead.appendChild(textWithIcon('attach-title', 'excavator', '어태치먼트 교집합 필터'));
     attachHead.appendChild(el('span', 'attach-sub', '여러 개 켜면 모두 가진 매물만'));
     attachBar.appendChild(attachHead);
     const attachRow = el('div', 'attach-row');
     ATTACH_TOGGLE_KEYS.forEach(function(k){
       const on = attachKeysOf(state).indexOf(k) >= 0;
       const n = countWithAttach(k);
-      const b = chipButton(ATTACH_ICON[k] + ' ' + k, n.toLocaleString('ko-KR') + '대', {
+      const b = chipButton(k, n.toLocaleString('ko-KR') + '대', {
         cls: 'sm attach-chip' + (on ? ' on' : ''),
+        icon: ATTACH_ICON[k],
         onClick: function(){ toggleAttachKey(k); }
       });
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -1733,7 +1766,6 @@ function renderResults(animate, reaction){
 }
 
 /* ---------- 매물 카드 ---------- */
-const OPT_ICON = { '회전링크':'🦾', '집게':'🦀', '삽날':'🚜', '뿌레카':'🔨', '퀵커플러':'🔗' };
 const THUMB = {
   crawler: '<svg viewBox="0 0 80 56" aria-hidden="true">'
     + '<rect x="2" y="39" width="46" height="13" rx="6.5" fill="currentColor"/>'
@@ -1905,7 +1937,7 @@ function cardEl(it){
   const ml = el('div', 'model-line');
   ml.appendChild(el('span', 'model', it.model));
   ml.appendChild(el('span', 'cat-tag', catLabel(it)));
-  if (it.cr) ml.appendChild(el('span', 'cat-tag cr', '🔄 소선회(CR)'));
+  if (it.cr) ml.appendChild(el('span', 'cat-tag cr', '📐 소선회(CR)'));
   if (it.mt) ml.appendChild(el('span', 'cat-tag mt', '🪨 험지·석산용(MT)'));
   txt.appendChild(ml);
   const pl = el('div', 'price-line');
@@ -1920,7 +1952,12 @@ function cardEl(it){
   specs.appendChild(el('span', 'spec', it.hours == null ? '가동시간 문의' : '가동 ' + fmtNum(it.hours) + 'h'));
   specs.appendChild(el('span', 'spec', '차대 ' + it.serial));
   if (it.branch) specs.appendChild(el('span', 'spec', '출고 ' + it.branch));
-  it.opts.forEach(function(o){ specs.appendChild(el('span', 'spec opt', (OPT_ICON[o] ? OPT_ICON[o] + ' ' : '') + o)); });
+  it.opts.forEach(function(o){
+    const sp = el('span', 'spec opt');
+    if (ATTACH_ICON[o]) sp.appendChild(iconNode(ATTACH_ICON[o]));
+    sp.appendChild(el('span', 'lbl', (OPT_EMOJI[o] ? OPT_EMOJI[o] + ' ' : '') + o));
+    specs.appendChild(sp);
+  });
   card.appendChild(specs);
 
   if (IS_WEB){
