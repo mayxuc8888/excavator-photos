@@ -110,6 +110,31 @@ img,svg{display:block}
 .voice-wave i:nth-child(2){ animation-delay:.15s; }
 .voice-wave i:nth-child(3){ animation-delay:.3s; }
 .voice-btn.playing .voice-wave{ display:inline-flex; }
+/* 상단 헤더: 음성 ON/OFF 토글 */
+.top-actions{ display:flex; align-items:center; flex-wrap:wrap; gap:6px 8px; }
+.voice-toggle{
+  appearance:none; -webkit-appearance:none; border:0; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center; gap:4px;
+  min-height:36px; padding:7px 12px; border-radius:999px;
+  background:var(--card); color:var(--text);
+  font-size:12.5px; font-weight:700; letter-spacing:-.01em; white-space:nowrap;
+  transition:transform .12s ease-out;
+}
+.voice-toggle:active{ transform:scale(.96); }
+.voice-toggle.muted{ background:var(--fill); color:var(--quiet); }
+/* 봇 말풍선 아래 작은 다시 듣기 버튼 */
+.voice-replay{
+  appearance:none; -webkit-appearance:none; border:0; background:transparent; cursor:pointer;
+  display:inline-flex; align-items:center; min-height:34px; padding:2px 8px; margin-left:-4px;
+  color:var(--quiet); font-size:12px; font-weight:650; letter-spacing:-.01em; border-radius:10px;
+}
+.voice-replay:active{ opacity:.55; }
+/* 결과 하단: 13·14번 안내 음성 버튼 */
+.results-voice{ display:flex; flex-direction:column; gap:8px; background:var(--card); border-radius:16px; padding:12px; }
+.results-voice-title{ font-size:12.5px; font-weight:700; color:var(--quiet); padding:0 2px; }
+.results-voice-row{ display:flex; flex-wrap:wrap; gap:6px; }
+.voice-btn.voice-extra{ background:var(--fill); font-size:12.5px; min-height:44px; padding:8px 13px; }
+.voice-btn.voice-extra.playing{ background:var(--key); color:var(--on-key); }
 @keyframes voiceBar{ from{ transform:scaleY(.3); } to{ transform:scaleY(1); } }
 .msg.bot.voice-playing .pomi-avatar{ animation:pomiBob .5s ease-in-out infinite alternate; }
 .step-follow{ display:flex; flex-direction:column; align-items:flex-start; gap:8px; width:100%; min-width:0; padding-left:46px; }
@@ -265,7 +290,10 @@ details.shorts.btn-details[open]{ width:100%; }
 <header class="top">
   <div class="top-in">
     <div class="brand-name">현대 음성중고유통센터 · KEEC</div>
-    <div class="count-badge" id="countBadge" aria-live="polite"><span>전체 <span id="totalN">178</span>대 중</span> <b id="matchN">178</b><span>대 일치</span></div>
+    <div class="top-actions">
+      <div class="count-badge" id="countBadge" aria-live="polite"><span>전체 <span id="totalN">178</span>대 중</span> <b id="matchN">178</b><span>대 일치</span></div>
+      <button type="button" class="voice-toggle" id="voiceToggle" aria-pressed="true" title="포미 음성 안내 켜기·끄기">🔊 음성 켜짐</button>
+    </div>
   </div>
 </header>
 <main class="wrap">
@@ -700,6 +728,7 @@ function select(key, id){
   pendingReaction = reactionFor(key, id);
   render({ type:true });
   afterRender(true);
+  playVoiceForSelect(key, id);
 }
 function back(){
   const a = activeIndex();
@@ -768,13 +797,52 @@ function addBot(text, opts){
    저장된 대화 복원/이미 진행 중인 대화에서는 즉시 표시.
    🔊 목소리 버튼 등은 #pomiGreeting 안의 .greeting-tools 에 붙이면 된다. */
 const POMI_GREETING = '안녕하세요! 현대 음성중고유통센터의 AI 모델 포미입니다 😊';
-/* ---------- 포미 목소리 (photos/pomi-voice-intro.mp3) ----------
-   버튼을 누르면 재생/일시정지. 첫 로드 때 자동재생은 시도만 하고(silent catch),
-   브라우저가 막으면 버튼을 한 번 누를 때 바로 재생된다. */
+/* ---------- 포미 목소리 (인사말 + 대본 01~14번 클립) ----------
+   <audio id="pomiVoiceAudio"> 하나를 재사용해 인사말과 01~14번 클립을 차례로 재생한다.
+   칩을 탭한 클릭 이벤트 안에서 바로 play()를 불러 모바일 자동재생 차단을 피하고,
+   새 소리를 시작할 때는 이전에 재생 중이던 소리를 멈춘 뒤 넘긴다.
+   헤더의 🔊 음성 켜짐/🔇 음소거 토글은 localStorage(finder.voiceMuted)에 저장된다. */
 const POMI_VOICE_SRC = PHOTO_BASE + 'pomi-voice-intro.mp3';
 const VOICE_LABEL_IDLE = '🔊 포미 목소리 듣기';
 const VOICE_LABEL_PLAYING = '⏸️ 재생 중...';
+const VOICE_MUTED_KEY = 'finder.voiceMuted';
+const VOICE_TOGGLE_ON = '🔊 음성 켜짐';
+const VOICE_TOGGLE_OFF = '🔇 음소거';
+const VOICE_REPLAY_LABEL = '🔊 다시 듣기';
+const VOICE_REPLAY_FIRST = '🔊 듣기';
+/* 1단계 용도 선택 → 티키타카 리액션 클립 번호 (전체 보기는 바로 2번) */
+const PURPOSE_VOICE_CLIP = { farm:6, urban:7, civil:8, quarry:9, wheel:10 };
 let voiceAudio = null, voiceOn = false, voiceBtn = null, voiceLabel = null, greetingEl = null, voiceAutoTried = false;
+let voiceMuted = false;
+let voiceQueue = [];        // 이어서 재생할 클립 목록
+let voiceCurrent = null;    // 지금 재생 중인 클립: 'intro' | 1..14 | null
+let voiceActiveMsg = null;  // 지금 말하고 있는 말풍선(.msg) — 아바타 voice-playing
+let voiceMarkedEl = null;
+let voiceDesired = false;   // 다음 클립으로 넘어가는 중에는 pause 이벤트를 무시
+let voiceSeq = 0;
+let voiceToggleEl = null;
+let voiceExtraBtns = [];
+let activeStepEl = null;
+let resultsIntroEl = null;
+let resultsCount = 0;
+
+function loadVoiceMuted(){
+  try{ return localStorage.getItem(VOICE_MUTED_KEY) === '1'; }catch(e){ return false; }
+}
+function saveVoiceMuted(){
+  try{
+    if (voiceMuted) localStorage.setItem(VOICE_MUTED_KEY, '1');
+    else localStorage.removeItem(VOICE_MUTED_KEY);
+  }catch(e){}
+}
+voiceMuted = loadVoiceMuted();
+
+function pomiClipSrc(n){
+  const s = String(n);
+  return PHOTO_BASE + 'pomi-' + (s.length < 2 ? '0' + s : s) + '.mp3';
+}
+function clipSrcOf(id){ return id === 'intro' ? POMI_VOICE_SRC : pomiClipSrc(id); }
+
 function getVoiceAudio(){
   if (voiceAudio) return voiceAudio;
   try{
@@ -787,9 +855,20 @@ function getVoiceAudio(){
     a.setAttribute('aria-hidden', 'true');
     a.src = POMI_VOICE_SRC;
     a.addEventListener('play', function(){ voiceOn = true; syncVoiceUI(); });
-    a.addEventListener('pause', function(){ voiceOn = false; syncVoiceUI(); });
-    a.addEventListener('ended', function(){ voiceOn = false; try{ a.currentTime = 0; }catch(e){} syncVoiceUI(); });
-    a.addEventListener('error', function(){ voiceOn = false; syncVoiceUI(); });
+    a.addEventListener('pause', function(){
+      if (voiceDesired) return;   /* 다른 클립으로 넘기는 중의 일시정지는 무시 */
+      voiceOn = false; voiceQueue = []; voiceCurrent = null; syncVoiceUI();
+    });
+    a.addEventListener('ended', function(){
+      if (voiceQueue.length){ playNextClip(); return; }
+      voiceDesired = false; voiceOn = false; voiceCurrent = null;
+      try{ a.currentTime = 0; }catch(e){}
+      syncVoiceUI();
+    });
+    a.addEventListener('error', function(){
+      voiceDesired = false; voiceOn = false; voiceCurrent = null; voiceQueue = [];
+      syncVoiceUI();
+    });
     if (document.body) document.body.appendChild(a);
     voiceAudio = a;
   }catch(e){ voiceAudio = null; }
@@ -801,35 +880,178 @@ function setClassToken(node, token, on){
   else removeClassToken(node, token);
 }
 function syncVoiceUI(){
-  setClassToken(greetingEl, 'voice-playing', !!voiceOn);
-  setClassToken(voiceBtn, 'playing', !!voiceOn);
-  if (voiceBtn) voiceBtn.setAttribute('aria-pressed', voiceOn ? 'true' : 'false');
-  if (voiceLabel) voiceLabel.textContent = voiceOn ? VOICE_LABEL_PLAYING : VOICE_LABEL_IDLE;
+  const nextMarked = (voiceOn && voiceActiveMsg && voiceActiveMsg.parentNode) ? voiceActiveMsg : null;
+  if (voiceMarkedEl && voiceMarkedEl !== nextMarked) removeClassToken(voiceMarkedEl, 'voice-playing');
+  voiceMarkedEl = nextMarked;
+  if (voiceMarkedEl) setClassToken(voiceMarkedEl, 'voice-playing', true);
+  const introOn = !!(voiceOn && voiceCurrent === 'intro');
+  setClassToken(voiceBtn, 'playing', introOn);
+  if (voiceBtn) voiceBtn.setAttribute('aria-pressed', introOn ? 'true' : 'false');
+  if (voiceLabel) voiceLabel.textContent = introOn ? VOICE_LABEL_PLAYING : VOICE_LABEL_IDLE;
+  for (let i = 0; i < voiceExtraBtns.length; i++){
+    const item = voiceExtraBtns[i];
+    setClassToken(item.btn, 'playing', !!(voiceOn && voiceCurrent === item.clip));
+  }
+}
+function stopVoicePlayback(){
+  voiceDesired = false;
+  voiceQueue = [];
+  voiceCurrent = null;
+  voiceOn = false;
+  voiceSeq++;
+  const a = voiceAudio;
+  if (a){ try{ a.pause(); }catch(e){} try{ a.currentTime = 0; }catch(e){} }
+  syncVoiceUI();
+}
+function startVoiceQueue(ids, msgEl){
+  const a = getVoiceAudio();
+  if (!a || !ids || !ids.length) return;
+  voiceDesired = true;
+  voiceQueue = ids.slice();
+  voiceActiveMsg = msgEl || null;
+  voiceSeq++;
+  if (a.paused === false || voiceOn){
+    try{ a.pause(); }catch(e){}
+  }
+  playNextClip();
+}
+function playNextClip(){
+  const a = getVoiceAudio();
+  if (!a) return;
+  if (!voiceQueue.length){
+    voiceDesired = false; voiceOn = false; voiceCurrent = null;
+    try{ a.currentTime = 0; }catch(e){}
+    syncVoiceUI();
+    return;
+  }
+  const id = voiceQueue.shift();
+  voiceCurrent = id;
+  voiceDesired = true;
+  const gen = ++voiceSeq;
+  try{ if (a.paused === false || voiceOn) a.pause(); }catch(e){}
+  try{ a.currentTime = 0; }catch(e){}
+  try{ a.src = clipSrcOf(id); }catch(e){}
+  let p;
+  try{ p = a.play(); }
+  catch(e){
+    if (gen === voiceSeq){ voiceDesired = false; voiceOn = false; voiceCurrent = null; syncVoiceUI(); }
+    return;
+  }
+  if (p && typeof p.catch === 'function'){
+    p.catch(function(){
+      if (gen !== voiceSeq) return;
+      voiceDesired = false; voiceOn = false; voiceCurrent = null; voiceQueue = [];
+      syncVoiceUI();
+    });
+  }
 }
 function toggleVoice(ev){
   if (ev && ev.stopPropagation) ev.stopPropagation();
   const a = getVoiceAudio();
   if (!a) return;
-  try{
-    if (voiceOn || a.paused === false){
-      a.pause();
-      voiceOn = false;
-      syncVoiceUI();
-    } else {
-      const p = a.play();
-      if (p && typeof p.catch === 'function') p.catch(function(){ voiceOn = false; syncVoiceUI(); });
-    }
-  }catch(e){ voiceOn = false; syncVoiceUI(); }
+  if (voiceOn && voiceCurrent === 'intro'){
+    stopVoicePlayback();
+    return;
+  }
+  startVoiceQueue(['intro'], greetingEl);
 }
 function tryAutoVoice(){
   if (voiceAutoTried) return;
   voiceAutoTried = true;
-  const a = getVoiceAudio();
-  if (!a || voiceOn) return;
-  try{
-    const p = a.play();
-    if (p && typeof p.catch === 'function') p.catch(function(){ voiceOn = false; syncVoiceUI(); });
-  }catch(e){ voiceOn = false; syncVoiceUI(); }
+  if (voiceMuted) return;
+  if (voiceOn || voiceCurrent != null) return;
+  startVoiceQueue(['intro'], greetingEl);
+}
+function updateVoiceToggleUI(){
+  if (!voiceToggleEl) return;
+  voiceToggleEl.textContent = voiceMuted ? VOICE_TOGGLE_OFF : VOICE_TOGGLE_ON;
+  voiceToggleEl.setAttribute('aria-pressed', voiceMuted ? 'false' : 'true');
+  setClassToken(voiceToggleEl, 'muted', voiceMuted);
+}
+function setVoiceMuted(m){
+  voiceMuted = !!m;
+  saveVoiceMuted();
+  if (voiceMuted) stopVoicePlayback();
+  updateVoiceToggleUI();
+}
+function toggleVoiceMuted(ev){
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  setVoiceMuted(!voiceMuted);
+  if (!voiceMuted){
+    const cur = currentBubbleVoice();
+    if (cur && cur.ids && cur.ids.length) startVoiceQueue(cur.ids, cur.msg);
+  }
+}
+/* 봇 말풍선의 🔊 다시 듣기 버튼 — 직접 누른 버튼은 음소거 여부와 관계없이 들려준다. */
+function replayVoice(ev, ids, msgEl){
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  if (ev && ev.preventDefault) ev.preventDefault();
+  if (ids && ids.length) startVoiceQueue(ids, msgEl);
+}
+function makeReplayButton(label, idsFn, msgEl){
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'voice-replay';
+  btn.setAttribute('aria-label', '포미 목소리 다시 듣기');
+  btn.textContent = label;
+  btn.addEventListener('click', function(ev){ replayVoice(ev, idsFn(), msgEl); });
+  return btn;
+}
+function makeExtraClipButton(label, clip){
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'voice-btn voice-extra';
+  btn.setAttribute('data-clip', String(clip));
+  const wave = el('span', 'voice-wave');
+  wave.setAttribute('aria-hidden', 'true');
+  wave.appendChild(el('i'));
+  wave.appendChild(el('i'));
+  wave.appendChild(el('i'));
+  btn.appendChild(wave);
+  btn.appendChild(el('span', 'voice-label', label));
+  btn.addEventListener('click', function(ev){ replayVoice(ev, [clip], resultsIntroEl); });
+  voiceExtraBtns.push({ btn: btn, clip: clip });
+  return btn;
+}
+function replayClipsForStep(i){
+  if (i === 0) return [1];
+  if (i === 1){
+    const p = state.purpose;
+    const r = (p && p !== 'all' && PURPOSE_VOICE_CLIP[p]) ? [PURPOSE_VOICE_CLIP[p]] : [];
+    return r.concat([2]);
+  }
+  if (i === 2) return [3];
+  if (i === 3) return [4];
+  if (i === 4) return [5];
+  return [];
+}
+function voiceClipsForSelect(key, id){
+  if (key === 'purpose'){
+    if (id === 'all') return [2];
+    const r = PURPOSE_VOICE_CLIP[id];
+    return r ? [r, 2] : [2];
+  }
+  if (key === 'tonnage') return [3];
+  if (key === 'budget') return [4];
+  if (key === 'brand') return [5];
+  if (key === 'spec') return [countWith(state) > 0 ? 11 : 12];
+  return [];
+}
+function playVoiceForSelect(key, id){
+  if (voiceMuted) return;   /* 음소거 중에는 칩 선택 소리를 자동 재생하지 않는다 */
+  const clips = voiceClipsForSelect(key, id);
+  if (!clips.length) return;
+  const target = (key === 'spec') ? resultsIntroEl : activeStepEl;
+  startVoiceQueue(clips, target);
+}
+function currentBubbleVoice(){
+  const a = activeIndex();
+  if (a >= STEP_KEYS.length){
+    if (resultsIntroEl && resultsIntroEl.parentNode) return { ids: [resultsCount > 0 ? 11 : 12], msg: resultsIntroEl };
+    return null;
+  }
+  if (activeStepEl && activeStepEl.parentNode) return { ids: replayClipsForStep(a), msg: activeStepEl };
+  return null;
 }
 function makeVoiceButton(){
   const btn = document.createElement('button');
@@ -859,6 +1081,7 @@ function addGreeting(animate, onDone){
   tools.appendChild(makeVoiceButton());
   g.col.appendChild(tools);
   greetingEl = g.m;
+  if (voiceOn && voiceCurrent === 'intro') voiceActiveMsg = g.m;
   chat.appendChild(g.m);
   getVoiceAudio();
   syncVoiceUI();
@@ -897,7 +1120,10 @@ function render(opts){
   if (!animateGreeting) addGreeting(false);
   for (let i = 0; i < open; i++){
     const key = STEP_KEYS[i];
-    addBot(shownQuestion[i] != null ? shownQuestion[i] : questionFor(i));
+    const b = makeBot({});
+    b.bub.textContent = shownQuestion[i] != null ? shownQuestion[i] : questionFor(i);
+    b.col.appendChild(makeReplayButton(i === 0 ? VOICE_REPLAY_FIRST : VOICE_REPLAY_LABEL, function(){ return replayClipsForStep(i); }, b.m));
+    chat.appendChild(b.m);
     addUser(answerLabel(key));
   }
   function next(){
@@ -956,8 +1182,11 @@ function renderActiveStep(i, animate){
   }
 
   if (i > 0 || hasAnyAnswer()) follow.appendChild(toolsRow(i > 0, hasAnyAnswer()));
+  follow.appendChild(makeReplayButton(i === 0 ? VOICE_REPLAY_FIRST : VOICE_REPLAY_LABEL, function(){ return replayClipsForStep(i); }, b.m));
   b.m.appendChild(follow);
   chat.appendChild(b.m);
+  activeStepEl = b.m;
+  if (voiceOn && voiceCurrent !== 'intro'){ voiceActiveMsg = b.m; syncVoiceUI(); }
 
   if (animate){
     startTyping(b.m, b.bub, qText, function(){ follow.classList.add('in'); });
@@ -1021,7 +1250,18 @@ function sortedItems(list){
 function renderResults(animate, reaction){
   const list = ITEMS.filter(function(it){ return matchItem(it, state); });
   const intro = makeBot({ kind: list.length ? 'happy' : '' });
+  resultsIntroEl = intro.m;
+  resultsCount = list.length;
+  intro.col.appendChild(makeReplayButton(VOICE_REPLAY_LABEL, function(){ return [resultsCount > 0 ? 11 : 12]; }, intro.m));
   chat.appendChild(intro.m);
+  if (voiceOn && (voiceCurrent === 11 || voiceCurrent === 12)){ voiceActiveMsg = intro.m; syncVoiceUI(); }
+  voiceExtraBtns = [];
+  const extras = el('div', 'results-voice');
+  extras.appendChild(el('div', 'results-voice-title', '🎧 포미 목소리로 더 듣기'));
+  const extrasRow = el('div', 'results-voice-row');
+  extrasRow.appendChild(makeExtraClipButton('🔊 전화·문자 문의 안내', 13));
+  extrasRow.appendChild(makeExtraClipButton('🔊 매일 새 매물 입고 안내', 14));
+  extras.appendChild(extrasRow);
 
   const sec = el('section', 'results' + (animate ? ' reveal' : ''));
 
@@ -1056,6 +1296,7 @@ function renderResults(animate, reaction){
     ro.appendChild(ask);
     z.appendChild(ro);
     sec.appendChild(z);
+    sec.appendChild(extras);
     chat.appendChild(sec);
   } else {
     const sortRow = el('div', 'sortrow');
@@ -1089,6 +1330,8 @@ function renderResults(animate, reaction){
         moreBtn.addEventListener('click', function(){ shown += MORE_SIZE; paint(); });
         sec.appendChild(moreBtn);
       }
+      if (extras.parentNode) extras.parentNode.removeChild(extras);
+      sec.appendChild(extras);
     }
     paint();
     chat.appendChild(sec);
@@ -1367,6 +1610,9 @@ function afterRender(smooth){
 }
 
 /* ---------- 시작 ---------- */
+try{ voiceToggleEl = document.getElementById('voiceToggle'); }catch(e){ voiceToggleEl = null; }
+if (voiceToggleEl) voiceToggleEl.addEventListener('click', toggleVoiceMuted);
+updateVoiceToggleUI();
 restore();
 /* localStorage에서 복원한 대화는 다시 타이핑하지 않고 바로 보여준다. 새로 시작할 때만 첫 인사말과 첫 질문이 차례로 타이핑된다. */
 const restoredOnLoad = STEP_KEYS.some(function(k){ return state[k] != null; });
