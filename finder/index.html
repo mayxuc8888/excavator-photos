@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<title>🤖 AI 매물 찾기</title>
+<meta name="description" content="중고 굴삭기 183대 매물 — 용도·톤급·예산·브랜드를 대화로 고르면 조건에 맞는 장비를 실제 사진과 함께 바로 보여드립니다. 현대 음성중고유통센터 · KEEC, 박현민 세일즈 디렉터 010-2503-5642.">
+<link rel="canonical" href="https://mayxuc8888.github.io/excavator-photos/finder/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="현대 음성중고유통센터">
+<meta property="og:title" content="🤖 AI 매물 찾기 — 현대 음성중고유통센터">
+<meta property="og:description" content="대화로 고르는 중고 굴삭기 183대 매물 찾기. 실제 장비 사진과 가격·연식을 바로 확인하세요.">
+<meta property="og:url" content="https://mayxuc8888.github.io/excavator-photos/finder/">
+<meta property="og:image" content="https://mayxuc8888.github.io/excavator-photos/photos/sheet1.jpg">
+<meta property="og:locale" content="ko_KR">
+<style>
+:root{
+  --ground:#F6F7F9;
+  --card:#FFFFFF;
+  --fill:#F3F4F6;
+  --text:#111214;
+  --quiet:#6B7078;
+  --faint:#9AA0A8;
+  --key:#000000;
+  --on-key:#FFFFFF;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#101114; --card:#1B1D22; --fill:rgb(255 255 255 / .07);
+    --text:#F4F5F7; --quiet:#B6BAC4; --faint:#7E8490;
+    --key:#F4F5F7; --on-key:#111214;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--ground); color:var(--text);
+  font-family:Pretendard, system-ui, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size:15px; line-height:1.45; font-variant-numeric:tabular-nums;
+  word-break:keep-all; overflow-wrap:break-word; -webkit-tap-highlight-color:transparent;
+  min-height:100dvh;
+}
+button{font:inherit;color:inherit;margin:0}
+a{color:inherit}
+img,svg{display:block}
+.glyph{width:16px;height:16px;flex:none}
+
+/* ---------- 상단 고정 헤더 ---------- */
+.top{
+  position:sticky; top:0; z-index:30;
+  background:var(--ground);
+  padding-top:env(safe-area-inset-top);
+}
+@supports (background: color-mix(in srgb, red 50%, blue)){
+  .top{ background:color-mix(in srgb, var(--ground) 88%, transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+}
+.top-in{
+  max-width:640px; margin:0 auto; padding:11px 16px 10px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 12px;
+}
+.brand-name{ font-size:13px; font-weight:700; letter-spacing:-.01em; color:var(--quiet); }
+.count-badge{
+  display:inline-flex; align-items:baseline; flex-wrap:wrap;
+  background:var(--card); border-radius:999px; padding:8px 13px;
+  font-size:12.5px; font-weight:600; color:var(--quiet); line-height:1.2; white-space:nowrap;
+}
+.count-badge b{ font-size:15px; font-weight:800; color:var(--text); letter-spacing:-.02em; }
+
+/* ---------- 대화 영역 ---------- */
+.wrap{ max-width:640px; margin:0 auto; padding:14px 16px calc(36px + env(safe-area-inset-bottom)); }
+.chat{ display:flex; flex-direction:column; gap:10px; min-width:0; }
+.msg{ display:flex; flex-direction:column; align-items:flex-start; gap:8px; min-width:0; scroll-margin-top:110px; scroll-margin-bottom:24px; }
+.msg.user{ align-items:flex-end; }
+.bubble{
+  background:var(--card); color:var(--text);
+  border-radius:20px; padding:11px 15px; max-width:min(90%, 470px);
+  font-size:15px; line-height:1.5;
+}
+.msg.user .bubble{ background:var(--key); color:var(--on-key); font-weight:700; font-size:14.5px; padding:9px 15px; }
+
+/* 선택지 */
+.opts{ display:flex; min-width:0; width:100%; }
+.opts.list{ flex-direction:column; gap:8px; }
+.opts.wrap{ flex-wrap:wrap; gap:8px; }
+.chip{
+  appearance:none; -webkit-appearance:none; border:0; cursor:pointer; text-decoration:none;
+  display:inline-flex; align-items:center; justify-content:space-between; gap:10px;
+  min-height:46px; padding:10px 18px; border-radius:999px;
+  background:var(--card); color:var(--text);
+  font-size:14.5px; font-weight:650; line-height:1.3; letter-spacing:-.01em;
+  transition:transform .12s ease-out;
+  max-width:100%;
+}
+.opts.list .chip{ width:100%; min-height:52px; }
+.chip:active{ transform:scale(.97); }
+.chip .chip-l{ min-width:0; }
+.chip .cnt{ font-size:12.5px; font-weight:650; color:var(--quiet); white-space:nowrap; flex:none; }
+.chip[disabled]{ opacity:.48; cursor:default; }
+.chip[disabled]:active{ transform:none; }
+.chip.on{ background:var(--key); color:var(--on-key); }
+.chip.on .cnt{ color:var(--on-key); }
+.chip.sm{ min-height:44px; padding:8px 14px; font-size:13.5px; justify-content:center; }
+.chip.ask-chip{ background:var(--key); color:var(--on-key); justify-content:center; }
+
+.hint{ font-size:12.5px; color:var(--quiet); line-height:1.55; padding:0 4px; max-width:36em; }
+.tools{ display:flex; flex-wrap:wrap; align-items:center; gap:0 4px; margin-left:-8px; }
+.tool-btn{
+  appearance:none; border:0; background:transparent; color:var(--quiet);
+  display:inline-flex; align-items:center; gap:4px; min-height:44px; padding:0 8px;
+  font-size:13px; font-weight:650; cursor:pointer; border-radius:10px; text-decoration:none;
+  width:auto;
+}
+.tool-btn:active{ opacity:.55; }
+
+/* ---------- 결과 ---------- */
+.results{ display:flex; flex-direction:column; gap:12px; margin-top:4px; min-width:0; }
+.result-head{ display:flex; flex-direction:column; gap:10px; scroll-margin-top:92px; }
+.result-count{ display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; }
+.rc-label{ font-size:13px; font-weight:650; color:var(--quiet); }
+.rc-num{ font-size:28px; font-weight:800; letter-spacing:-.02em; line-height:1.1; }
+.rc-num > span{ font-size:16px; font-weight:700; color:var(--quiet); margin-left:2px; }
+.conds{ display:flex; flex-wrap:wrap; gap:6px; }
+.cond{ font-size:12.5px; font-weight:600; color:var(--quiet); background:var(--card); border-radius:999px; padding:5px 10px; }
+.sortrow{ display:flex; flex-wrap:wrap; gap:6px; }
+.note{ background:var(--card); border-radius:12px; padding:10px 14px; font-size:12.5px; color:var(--quiet); line-height:1.55; }
+.zero{ display:flex; flex-direction:column; gap:8px; }
+
+/* 매물 카드 */
+.cards{ display:flex; flex-direction:column; gap:12px; }
+.card{ background:var(--card); border-radius:20px; padding:12px 12px 14px; display:flex; flex-direction:column; gap:11px; min-width:0; }
+.card-media{ position:relative; border-radius:14px; overflow:hidden; background:var(--fill); }
+.photo{ position:relative; width:100%; aspect-ratio:4 / 3; background:var(--fill); color:var(--faint); display:grid; place-items:center; overflow:hidden; }
+.photo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+.photo.sprite img{ inset:auto; left:0; top:0; max-width:none; width:400%; height:auto; object-fit:fill; }
+.photo.fallback{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; }
+.photo.fallback svg{ width:40%; max-width:170px; height:auto; opacity:.5; }
+.photo.fallback .ph-note{ font-size:12px; font-weight:600; color:var(--quiet); }
+.media-badges{ position:absolute; left:8px; right:8px; bottom:8px; display:flex; align-items:center; gap:6px; pointer-events:none; }
+.media-badge{ font-size:11.5px; font-weight:700; color:#fff; background:rgba(17,18,20,.62); border-radius:999px; padding:4px 9px; line-height:1.2; white-space:nowrap; -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); }
+.media-badge.yt{ background:rgba(200,30,30,.82); }
+.media-badge.count{ margin-left:auto; }
+.card-head{ display:flex; align-items:center; gap:12px; min-width:0; }
+.head-text{ min-width:0; flex:1; display:flex; flex-direction:column; gap:2px; }
+.model-line{ display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px; }
+.model{ font-size:18px; font-weight:800; letter-spacing:-.02em; line-height:1.15; }
+.cat-tag{ font-size:12px; font-weight:650; color:var(--quiet); background:var(--fill); border-radius:999px; padding:4px 9px; white-space:nowrap; }
+.price-line{ display:flex; align-items:baseline; gap:4px; }
+.price{ font-size:24px; font-weight:800; letter-spacing:-.02em; line-height:1.1; }
+.price-unit{ font-size:14px; font-weight:650; color:var(--quiet); }
+.specs{ display:flex; flex-wrap:wrap; gap:6px; }
+.spec{ font-size:12.5px; font-weight:600; color:var(--quiet); background:var(--fill); border-radius:999px; padding:5px 10px; white-space:nowrap; }
+.spec.opt{ color:var(--text); font-weight:700; }
+.links{ display:flex; flex-wrap:wrap; align-items:center; gap:0 14px; }
+.link{
+  appearance:none; border:0; background:transparent; padding:0; cursor:pointer;
+  color:var(--text); font-size:13.5px; font-weight:700; text-decoration:none;
+  min-height:44px; display:inline-flex; align-items:center; gap:5px;
+}
+.link.quiet{ color:var(--quiet); font-weight:650; }
+.link:active{ opacity:.6; }
+details.shorts{ display:inline-block; }
+details.shorts summary{ list-style:none; }
+details.shorts summary::-webkit-details-marker{ display:none; }
+details.shorts[open]{ width:100%; }
+.shorts-list{ display:flex; flex-wrap:wrap; gap:6px; padding:2px 0 4px; }
+.mini-link{
+  text-decoration:none; font-size:12.5px; font-weight:650; color:var(--text);
+  background:var(--fill); border-radius:999px; padding:8px 12px; min-height:44px;
+  display:inline-flex; align-items:center;
+}
+.actions{ display:flex; gap:8px; }
+.btn{
+  flex:1; min-height:48px; border-radius:14px; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  text-decoration:none; font-size:14.5px; font-weight:750; letter-spacing:-.01em;
+  transition:transform .12s ease-out; text-align:center; min-width:0;
+}
+.btn:active{ transform:scale(.97); }
+.btn.call{ background:var(--key); color:var(--on-key); flex:1.15; }
+.btn.ask{ background:var(--fill); color:var(--text); }
+.btn.soft{ background:var(--fill); color:var(--text); }
+.btn.wide{ flex:1 1 100%; width:100%; min-height:52px; font-size:15.5px; }
+.btn .btn-num{ font-size:13px; font-weight:700; opacity:.82; white-space:nowrap; }
+.web-actions{ display:flex; flex-direction:column; gap:8px; }
+.btn-row{ display:flex; gap:8px; }
+.btn-row .btn{ min-height:48px; }
+details.shorts.btn-details{ display:block; width:100%; }
+details.shorts.btn-details summary.btn{ width:100%; min-height:48px; cursor:pointer; }
+details.shorts.btn-details[open]{ width:100%; }
+.web-links{ display:flex; flex-wrap:wrap; align-items:center; gap:0 14px; }
+.web-foot{ max-width:640px; margin:0 auto; padding:6px 16px calc(30px + env(safe-area-inset-bottom)); display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 12px; font-size:12.5px; font-weight:600; color:var(--quiet); }
+.web-foot a{ color:var(--text); font-weight:700; text-decoration:none; min-height:44px; display:inline-flex; align-items:center; gap:4px; }
+.web-foot a:active{ opacity:.6; }
+.more{
+  appearance:none; border:0; width:100%; min-height:50px; border-radius:14px;
+  background:var(--card); color:var(--text); font-size:14.5px; font-weight:700; cursor:pointer;
+  transition:transform .12s ease-out;
+}
+.more:active{ transform:scale(.985); }
+
+@media (min-width: 760px){
+  .top-in{ padding-top:14px; padding-bottom:13px; }
+  .wrap{ padding-top:22px; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand-name">현대 음성중고유통센터 · KEEC</div>
+    <div class="count-badge" id="countBadge" aria-live="polite"><span>전체 <span id="totalN">183</span>대 중</span> <b id="matchN">183</b><span>대 일치</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="chat" id="chat"></div>
+</main>
+<noscript><p style="padding:24px;text-align:center">이 미니앱은 자바스크립트가 필요해요.</p></noscript>
+<script>
+(function(){
+'use strict';
+
+/* 183대 재고: work/excavator-photos-blog10/index.html 의 ITEMS 에서 추출.
+   opts 는 각 매물 네이버 블로그 글의 '부착물' 표기에서 확인된 어태치먼트만 담았다. */
+const ITEMS = [{"no":1,"cat":"미니","model":"ZX35U-5B","serial":"0561","year":2017,"price":18000000,"branch":"영등포","hours":10877,"blogUrl":"https://m.blog.naver.com/auctioneer2020/223813734819","blogDate":"2025-03-29","shorts":["eCQWFZ7SgAg","xNW4H3CGAUU"],"photo":"photos/sheet1.jpg","photoPos":"0.0% 0.0%","photoCount":4},{"no":2,"cat":"02H","model":"HX60","serial":"0452","year":2016,"price":23000000,"branch":"의정부","hours":null,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224365770009","blogDate":"2026-08-02","shorts":["jpfl-mQXwWg","ZsXwTf7xVGk"],"photo":"photos/sheet1.jpg","photoPos":"33.333% 0.0%","photoCount":5},{"no":3,"cat":"02H","model":"HX60","serial":"0559","year":2016,"price":23000000,"branch":"수원","hours":11316,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224365773197","blogDate":"2026-08-02","photo":"photos/sheet1.jpg","photoPos":"66.667% 0.0%","photoCount":5},{"no":4,"cat":"02H","model":"HX60","serial":"0741","year":2017,"price":25000000,"branch":"광주","hours":9902,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509696563","blogDate":"2026-12-09","photo":"photos/hx60-0741.jpg","photoCount":4},{"no":5,"cat":"02H","model":"HX60","serial":"1129","year":2017,"price":25000000,"branch":"순천","hours":null,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224305831413","blogDate":"2026-06-04","shorts":["bpayImx4_I8","_72vxbrhntQ","VxEzYbQzRSY","XyblXjVPfbw","vsV_s9K_AsQ","3aX3tQ4qrqY"],"photo":"photos/sheet1.jpg","photoPos":"100.0% 0.0%","photoCount":13},{"no":6,"cat":"02H","model":"HX60","serial":"1265","year":2017,"price":25000000,"branch":"광주","hours":6663,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509697659","blogDate":"2026-12-09","photo":"photos/hx60-1265.jpg","photoCount":10},{"no":7,"cat":"02H","model":"HX60","serial":"1374","year":2017,"price":25000000,"branch":"인천","hours":6351,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224413659230","blogDate":"2026-09-16","photo":"photos/sheet1.jpg","photoPos":"0.0% 33.333%","photoCount":5},{"no":8,"cat":"02H","model":"HX60","serial":"1537","year":2018,"price":27000000,"branch":"제주","hours":7196,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509652514","blogDate":"2026-12-09","photo":"photos/hx60-1537.jpg","photoCount":5},{"no":9,"cat":"02H","model":"HX60","serial":"1582","year":2018,"price":27000000,"branch":"의정부","hours":7714.1,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509654203","blogDate":"2026-12-09","photo":"photos/hx60-1582.jpg","photoCount":8},{"no":10,"cat":"02H","model":"HX60","serial":"1639","year":2018,"price":27000000,"branch":"의정부","hours":7749,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509656381","blogDate":"2026-12-09","photo":"photos/hx60-1639.jpg","photoCount":5},{"no":11,"cat":"02H","model":"HX60","serial":"1672","year":2018,"price":27000000,"branch":"의정부","hours":7284,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509658387","blogDate":"2026-12-09","photo":"photos/hx60-1672.jpg","photoCount":5},{"no":12,"cat":"02H","model":"HX60","serial":"2522","year":2018,"price":27000000,"branch":"의정부","hours":6333,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509660094","blogDate":"2026-12-09","photo":"photos/hx60-2522.jpg","photoCount":9},{"no":13,"cat":"02H","model":"HX60","serial":"2681","year":2018,"price":27000000,"branch":"순천","hours":null,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224093989760","blogDate":"2025-12-01","photo":"photos/sheet1.jpg","photoPos":"33.333% 33.333%","photoCount":5},{"no":14,"cat":"02H","model":"HX60","serial":"2839","year":2019,"price":29000000,"branch":"수원","hours":9800,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509585987","blogDate":"2026-12-09","photo":"photos/hx60-2839.jpg","photoCount":5},{"no":15,"cat":"02H","model":"HX60","serial":"2879","year":2019,"price":29000000,"branch":"평택","hours":10182,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509588540","blogDate":"2026-12-09","photo":"photos/hx60-2879.jpg","photoCount":5},{"no":16,"cat":"02H","model":"HX60","serial":"2920","year":2019,"price":29000000,"branch":"의정부","hours":null,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224094047220","blogDate":"2025-12-01","photo":"photos/sheet1.jpg","photoPos":"66.667% 33.333%","photoCount":5},{"no":17,"cat":"02H","model":"HX60","serial":"2923","year":2019,"price":29000000,"branch":"의정부","hours":10930,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224435317039","blogDate":"2026-10-08","shorts":["Pe8E70YVbWI","izKt0hej2U0"],"photo":"photos/sheet1.jpg","photoPos":"100.0% 33.333%","photoCount":10},{"no":18,"cat":"02H","model":"HX60","serial":"3015","year":2019,"price":29000000,"branch":"모든","hours":9056},{"no":19,"cat":"02H","model":"HX60","serial":"3560","year":2020,"price":32000000,"branch":"의정부","hours":null,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224306616007","blogDate":"2026-06-05","shorts":["g9lC7laCFk8"],"photo":"photos/sheet1.jpg","photoPos":"0.0% 66.667%","photoCount":10},{"no":20,"cat":"02H","model":"HX60A","serial":"6310","year":2021,"price":34000000,"branch":"모든","hours":6204},{"no":21,"cat":"02H","model":"HX60A","serial":"6318","year":2021,"price":34000000,"branch":"의정부","hours":7735,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224178890380","blogDate":"2026-02-10","photo":"photos/sheet1.jpg","photoPos":"33.333% 66.667%","photoCount":5},{"no":22,"cat":"02H","model":"HX60AMT","serial":"5003","year":2020,"price":32000000,"branch":"천안","hours":7852,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224431247033","blogDate":"2026-10-04","photo":"photos/sheet1.jpg","photoPos":"66.667% 66.667%","photoCount":4},{"no":23,"cat":"02H","model":"HX60AMT","serial":"5014","year":2020,"price":32000000,"branch":"광주","hours":6526,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224257543419","blogDate":"2026-04-19","shorts":["LLliGEpjYSk","gIwgautNSPg","-_ZR2q6mRVw","dchiMflbM4s","vVsnBrhldig","8OWYupW3CqE"],"photo":"photos/sheet1.jpg","photoPos":"100.0% 66.667%","photoCount":12},{"no":24,"cat":"02H","model":"HX60AMT","serial":"5026","year":2020,"price":32000000,"branch":"전주","hours":5232},{"no":25,"cat":"02H","model":"HX60AMT","serial":"5171","year":2020,"price":32000000,"branch":"광주","hours":6365,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509562542","blogDate":"2026-12-09","photo":"photos/hx60amt-5171.jpg","photoCount":11},{"no":26,"cat":"02H","model":"HX60AMT","serial":"5416","year":2020,"price":32000000,"branch":"광주","hours":11368},{"no":27,"cat":"02H","model":"HX60AMT","serial":"5458","year":2020,"price":32000000,"branch":"강원","hours":5611,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509566271","blogDate":"2026-12-09","photo":"photos/hx60amt-5458.jpg","photoCount":6},{"no":28,"cat":"02H","model":"HX60AMT","serial":"5466","year":2020,"price":32000000,"branch":"용인","hours":5500,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509567518","blogDate":"2026-12-09","photo":"photos/hx60amt-5466.jpg","photoCount":6},{"no":29,"cat":"02H","model":"HX60AMT","serial":"5498","year":2020,"price":32000000,"branch":"순천","hours":6388,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509568696","blogDate":"2026-12-09","photo":"photos/hx60amt-5498.jpg","photoCount":6},{"no":30,"cat":"02H","model":"HX60AMT","serial":"5524","year":2020,"price":32000000,"branch":"세종","hours":5521,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509569631","blogDate":"2026-12-09","photo":"photos/hx60amt-5524.jpg","photoCount":5},{"no":31,"cat":"02H","model":"HX60AMT","serial":"5562","year":2020,"price":32000000,"branch":"용인","hours":6987,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509571461","blogDate":"2026-12-09","photo":"photos/hx60amt-5562.jpg","photoCount":5},{"no":32,"cat":"02H","model":"HX60AMT","serial":"5916","year":2021,"price":34000000,"branch":"수원","hours":9416,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224372827232","blogDate":"2026-08-09","photo":"photos/sheet1.jpg","photoPos":"33.333% 100.0%","photoCount":7},{"no":33,"cat":"02H","model":"HX60AMT","serial":"6041","year":2021,"price":34000000,"branch":"인천","hours":5725,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224409939868","blogDate":"2026-09-13","shorts":["D6Prv3JV22w","1PIxCpeBv08","mCVkNB0l_2Y","5N-hQLwLCuY","V4kirt8evSc"],"photo":"photos/sheet1.jpg","photoPos":"66.667% 100.0%","photoCount":20},{"no":34,"cat":"02H","model":"HX60AMT","serial":"6067","year":2021,"price":34000000,"branch":"세종","hours":10075},{"no":35,"cat":"02H","model":"HX60AMT","serial":"6136","year":2021,"price":34000000,"branch":"순천","hours":4514,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224449894406","blogDate":"2026-10-22","photo":"photos/sheet1.jpg","photoPos":"100.0% 100.0%","photoCount":10},{"no":36,"cat":"02H","model":"HX60AMT","serial":"6213","year":2021,"price":34000000,"branch":"세종","hours":8831,"shorts":["neP9tiaQdLM","16PyTTpj2Dw","1wfTNP81Xvk","6dScDbjIWHY","imwOeJH7rQY"],"ytThumb":"neP9tiaQdLM"},{"no":37,"cat":"02H","model":"HX60AMT","serial":"6597","year":2021,"price":34000000,"branch":"수원","hours":5935},{"no":38,"cat":"02H","model":"HX60AMT","serial":"7762","year":2022,"price":38000000,"branch":"평택","hours":3754},{"no":39,"cat":"02H","model":"HX60AMT","serial":"7844","year":2022,"price":38000000,"branch":"의정부","hours":6747,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224503702320","blogDate":"2026-12-04","shorts":["r4cJDk7yQWQ","mSnxDULipWw","ZHmnMLG7Fpw"],"photo":"photos/sheet2.jpg","photoPos":"0.0% 0.0%","photoCount":12},{"no":40,"cat":"02H","model":"HX60MT","serial":"0514","year":2016,"price":23000000,"branch":"광주","hours":15440,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224494497626","blogDate":"2026-11-27","shorts":["I71NhR5Utgs","ntDj-CmxiZA"],"photo":"photos/sheet2.jpg","photoPos":"33.333% 0.0%","photoCount":12},{"no":41,"cat":"02H","model":"HX60MT","serial":"2153","year":2016,"price":23000000,"branch":"모든","hours":15705,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224484851123","blogDate":"2026-11-20","shorts":["46tm4WfpdP0"],"photo":"photos/sheet2.jpg","photoPos":"66.667% 0.0%","photoCount":12},{"no":42,"cat":"02H","model":"HX60MT","serial":"0736","year":2017,"price":25000000,"branch":"용인","hours":10600,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509698693","blogDate":"2026-12-09","photo":"photos/hx60mt-0736.jpg","photoCount":5},{"no":43,"cat":"02H","model":"HX60MT","serial":"0800","year":2017,"price":25000000,"branch":"모든","hours":8362,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224416021991","blogDate":"2026-09-18","shorts":["FSCXLdcyomU","UoXqO55dKDE","ACfgkWwSDUE"],"photo":"photos/sheet2.jpg","photoPos":"100.0% 0.0%","photoCount":9},{"no":44,"cat":"02H","model":"HX60MT","serial":"0971","year":2017,"price":25000000,"branch":"세종","hours":8643,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224367434024","blogDate":"2026-08-04","photo":"photos/sheet2.jpg","photoPos":"0.0% 33.333%","photoCount":4},{"no":45,"cat":"02H","model":"HX60MT","serial":"1046","year":2017,"price":25000000,"branch":"세종","hours":8321,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224412482461","blogDate":"2026-09-15","shorts":["7Ae9nr8U_T4","vZKQb4JN7cw","zJ5xmQ1djFw","TNim_MFp9fQ","TqoMCB07AoE"],"photo":"photos/sheet2.jpg","photoPos":"33.333% 33.333%","photoCount":23},{"no":46,"cat":"02H","model":"HX60MT","serial":"1169","year":2017,"price":25000000,"branch":"천안","hours":9716},{"no":47,"cat":"02H","model":"HX60MT","serial":"1181","year":2017,"price":25000000,"branch":"영등포","hours":9480},{"no":48,"cat":"02H","model":"HX60MT","serial":"1225","year":2017,"price":25000000,"branch":"순천","hours":7621,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509699933","blogDate":"2026-12-09","photo":"photos/hx60mt-1225.jpg","photoCount":5},{"no":49,"cat":"02H","model":"HX60MT","serial":"1280","year":2017,"price":25000000,"branch":"세종","hours":4474,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509701092","blogDate":"2026-12-09","photo":"photos/hx60mt-1280.jpg","photoCount":9},{"no":50,"cat":"02H","model":"HX60MT","serial":"1412","year":2017,"price":25000000,"branch":"영등포","hours":7400,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509702145","blogDate":"2026-12-09","photo":"photos/hx60mt-1412.jpg","photoCount":8},{"no":51,"cat":"02H","model":"HX60MT","serial":"1816","year":2017,"price":25000000,"branch":"세종","hours":11474,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509703091","blogDate":"2026-12-09","photo":"photos/hx60mt-1816.jpg","photoCount":5},{"no":52,"cat":"02H","model":"HX60MT","serial":"1921","year":2018,"price":27000000,"branch":"용인","hours":11299,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509661781","blogDate":"2026-12-09","photo":"photos/hx60mt-1921.jpg","photoCount":5},{"no":53,"cat":"02H","model":"HX60MT","serial":"2038","year":2018,"price":27000000,"branch":"광주","hours":12435},{"no":54,"cat":"02H","model":"HX60MT","serial":"2102","year":2018,"price":27000000,"branch":"동부","hours":7293},{"no":55,"cat":"02H","model":"HX60MT","serial":"2105","year":2018,"price":27000000,"branch":"세종","hours":12737,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224445605271","blogDate":"2026-10-18","photo":"photos/sheet2.jpg","photoPos":"66.667% 33.333%","photoCount":8},{"no":56,"cat":"02H","model":"HX60MT","serial":"2287","year":2018,"price":27000000,"branch":"광주","hours":11543,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224445608584","blogDate":"2026-10-18","photo":"photos/sheet2.jpg","photoPos":"100.0% 33.333%","photoCount":8},{"no":57,"cat":"02H","model":"HX60MT","serial":"2314","year":2018,"price":27000000,"branch":"인천","hours":11250,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509663322","blogDate":"2026-12-09","photo":"photos/hx60mt-2314.jpg","photoCount":5},{"no":58,"cat":"02H","model":"HX60MT","serial":"2341","year":2018,"price":28000000,"branch":"의정부","hours":13566,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224445609345","blogDate":"2026-10-18","photo":"photos/sheet2.jpg","photoPos":"0.0% 66.667%","photoCount":8},{"no":59,"cat":"02H","model":"HX60MT","serial":"2362","year":2018,"price":27000000,"branch":"세종","hours":5029,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509664763","blogDate":"2026-12-09","photo":"photos/hx60mt-2362.jpg","photoCount":5},{"no":60,"cat":"02H","model":"HX60MT","serial":"2398","year":2018,"price":27000000,"branch":"세종","hours":5754,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224335336874","blogDate":"2026-07-03","shorts":["cTfLp0sBlUw"],"photo":"photos/sheet2.jpg","photoPos":"33.333% 66.667%","photoCount":12},{"no":61,"cat":"02H","model":"HX60MT","serial":"2619","year":2018,"price":27000000,"branch":"세종","hours":10389,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509691861","blogDate":"2026-12-09","photo":"photos/hx60mt-2619.jpg","photoCount":5},{"no":62,"cat":"02H","model":"HX60MT","serial":"2697","year":2019,"price":29000000,"branch":"수원","hours":7007,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509590416","blogDate":"2026-12-09","photo":"photos/hx60mt-2697.jpg","photoCount":6},{"no":63,"cat":"02H","model":"HX60MT","serial":"2810","year":2019,"price":29000000,"branch":"세종","hours":7806,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509597969","blogDate":"2026-12-09","photo":"photos/hx60mt-2810.jpg","photoCount":5},{"no":64,"cat":"02H","model":"HX60MT","serial":"2832","year":2019,"price":29000000,"branch":"광주","hours":9692,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224248819451","blogDate":"2026-04-11","shorts":["FNDiNv5XJhc"],"photo":"photos/sheet2.jpg","photoPos":"66.667% 66.667%","photoCount":12},{"no":65,"cat":"02H","model":"HX60MT","serial":"2856","year":2019,"price":29000000,"branch":"모든","hours":6253,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224368833892","blogDate":"2026-08-05","photo":"photos/sheet2.jpg","photoPos":"100.0% 66.667%","photoCount":6},{"no":66,"cat":"02H","model":"HX60MT","serial":"2858","year":2019,"price":29000000,"branch":"세종","hours":9242,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509599527","blogDate":"2026-12-09","photo":"photos/hx60mt-2858.jpg","photoCount":5},{"no":67,"cat":"02H","model":"HX60MT","serial":"2892","year":2019,"price":29000000,"branch":"수원","hours":6476,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224368837985","blogDate":"2026-08-05","photo":"photos/sheet2.jpg","photoPos":"0.0% 100.0%","photoCount":4},{"no":68,"cat":"02H","model":"HX60MT","serial":"2942","year":2019,"price":29000000,"branch":"광주","hours":10098},{"no":69,"cat":"02H","model":"HX60MT","serial":"3000","year":2019,"price":29000000,"branch":"동부","hours":7529,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509606387","blogDate":"2026-12-09","photo":"photos/hx60mt-3000.jpg","photoCount":6},{"no":70,"cat":"02H","model":"HX60MT","serial":"3010","year":2019,"price":29000000,"branch":"천안","hours":7253,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509612196","blogDate":"2026-12-09","photo":"photos/hx60mt-3010.jpg","photoCount":5},{"no":71,"cat":"02H","model":"HX60MT","serial":"3261","year":2019,"price":29000000,"branch":"세종","hours":7166,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509614402","blogDate":"2026-12-09","photo":"photos/hx60mt-3261.jpg","photoCount":5},{"no":72,"cat":"02H","model":"HX60MT","serial":"3339","year":2019,"price":29000000,"branch":"수원","hours":null,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224445610081","blogDate":"2026-10-18","photo":"photos/sheet2.jpg","photoPos":"33.333% 100.0%","photoCount":8},{"no":73,"cat":"02H","model":"HX60MT","serial":"3376","year":2019,"price":31000000,"branch":"전주","hours":7454,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509615829","blogDate":"2026-12-09","photo":"photos/hx60mt-3376.jpg","photoCount":5},{"no":74,"cat":"02H","model":"HX60MT","serial":"3433","year":2019,"price":29000000,"branch":"모든","hours":11044,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224445601570","blogDate":"2026-10-18","photo":"photos/sheet2.jpg","photoPos":"66.667% 100.0%","photoCount":8},{"no":75,"cat":"02H","model":"HX60MT","serial":"3486","year":2020,"price":32000000,"branch":"강원","hours":7641,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509572624","blogDate":"2026-12-09","photo":"photos/hx60mt-3486.jpg","photoCount":6},{"no":76,"cat":"02H","model":"HX60MT","serial":"3522","year":2020,"price":32000000,"branch":"세종","hours":5051,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509573634","blogDate":"2026-12-09","photo":"photos/hx60mt-3522.jpg","photoCount":5},{"no":77,"cat":"02H","model":"HX60MT","serial":"3524","year":2020,"price":32000000,"branch":"전주","hours":6773},{"no":78,"cat":"02H","model":"HX60MT","serial":"3585","year":2020,"price":32000000,"branch":"영등포","hours":6761,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509575653","blogDate":"2026-12-09","photo":"photos/hx60mt-3585.jpg","photoCount":5},{"no":79,"cat":"02H","model":"HX60MT","serial":"3604","year":2020,"price":32000000,"branch":"세종","hours":9018,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224381276716","blogDate":"2026-08-17","shorts":["5_0O3sltofU"],"photo":"photos/sheet2.jpg","photoPos":"100.0% 100.0%","photoCount":6},{"no":80,"cat":"02H","model":"HX60MT","serial":"3610","year":2020,"price":32000000,"branch":"인천","hours":7361,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509576824","blogDate":"2026-12-09","photo":"photos/hx60mt-3610.jpg","photoCount":6},{"no":81,"cat":"02H","model":"HX60MT","serial":"3612","year":2020,"price":32000000,"branch":"전주","hours":5117,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224381384559","blogDate":"2026-08-17","shorts":["stqfA7C0b9k"],"photo":"photos/sheet3.jpg","photoPos":"0.0% 0.0%","photoCount":5},{"no":82,"cat":"02H","model":"HX60MT","serial":"3624","year":2020,"price":34000000,"branch":"천안","hours":6525,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224437931257","blogDate":"2026-10-11","photo":"photos/sheet3.jpg","photoPos":"33.333% 0.0%","photoCount":7},{"no":83,"cat":"02H","model":"HX60MT","serial":"5041","year":2020,"price":32000000,"branch":"광주","hours":4795,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509578122","blogDate":"2026-12-09","photo":"photos/hx60mt-5041.jpg","photoCount":5},{"no":84,"cat":"02H","model":"HX60MT","serial":"5530","year":2020,"price":32000000,"branch":"광주","hours":5813,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509579265","blogDate":"2026-12-09","photo":"photos/hx60mt-5530.jpg","photoCount":6},{"no":85,"cat":"02H","model":"HX60MT","serial":"5600","year":2020,"price":32000000,"branch":"수원","hours":6147,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509580560","blogDate":"2026-12-09","photo":"photos/hx60mt-5600.jpg","photoCount":5},{"no":86,"cat":"02H","model":"HX60MT","serial":"5605","year":2020,"price":32000000,"branch":"광주","hours":6820,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224445611008","blogDate":"2026-10-18","photo":"photos/sheet3.jpg","photoPos":"66.667% 0.0%","photoCount":8},{"no":87,"cat":"02H","model":"HX60MT","serial":"5631","year":2020,"price":32000000,"branch":"세종","hours":6665},{"no":88,"cat":"02H","model":"HX60MT","serial":"6778","year":2022,"price":38000000,"branch":"의정부","hours":9484},{"no":89,"cat":"02H","model":"HX65AMT","serial":"0052","year":2022,"price":40000000,"branch":"전주","hours":6135,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224499392849","blogDate":"2026-12-01","shorts":["J-SSPC_FrK0"],"photo":"photos/sheet3.jpg","photoPos":"100.0% 0.0%","photoCount":18},{"no":90,"cat":"02H","model":"HX65AMT","serial":"0130","year":2022,"price":38000000,"branch":"광주","hours":5472},{"no":91,"cat":"02H","model":"HX65AMT","serial":"0134","year":2023,"price":50000000,"branch":"천안","hours":6687,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224400972923","blogDate":"2026-09-04","shorts":["bEdOnTgqfdI","yrm5tcyC5AA"],"photo":"photos/sheet3.jpg","photoPos":"0.0% 33.333%","photoCount":8},{"no":92,"cat":"02H","model":"HX65AMT","serial":"0201","year":2023,"price":47000000,"branch":"순천","hours":6040,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224356645031","blogDate":"2026-07-24","shorts":["g-eZDGQaoNM","rKCDcFnyaBQ"],"photo":"photos/sheet3.jpg","photoPos":"33.333% 33.333%","photoCount":11},{"no":93,"cat":"02H","model":"HX65AMT","serial":"0397","year":2023,"price":47000000,"branch":"순천","hours":4656,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224364943505","blogDate":"2026-08-01","shorts":["JYZgV6UCgp8","TFQFxVMkd8I","zggXeIupuHc","yywyhPSbBmM"],"photo":"photos/sheet3.jpg","photoPos":"66.667% 33.333%","photoCount":11},{"no":94,"cat":"02H","model":"HX65AMT","serial":"0486","year":2023,"price":44000000,"branch":"모든","hours":1,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224475576604","blogDate":"2026-11-13","shorts":["A3s4feePGeY","FzDmDH9S0-M"],"photo":"photos/hx65amt-0486.jpg","photoCount":13},{"no":95,"cat":"02H","model":"HX65AMT","serial":"0714","year":2024,"price":55000000,"branch":"더조은","hours":2097,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224480500124","blogDate":"2026-11-17","shorts":["37hqfmXJxGg","PU_u8XDtWtg","wmYWyJNaZ6o","OGxTiGKdF-c"],"opts":["회전링크","집게"],"photo":"photos/sheet3.jpg","photoPos":"100.0% 33.333%","photoCount":13},{"no":96,"cat":"02H","model":"HX65AMT","serial":"0891","year":2024,"price":52000000,"branch":"용인","hours":3410,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224331828936","blogDate":"2026-06-30","shorts":["XBZHNUKs86o","vdk9WhlBCyg"],"opts":["집게","삽날"],"photo":"photos/sheet3.jpg","photoPos":"0.0% 66.667%","photoCount":12},{"no":97,"cat":"02H","model":"R55","serial":"5864","year":2012,"price":18000000,"branch":"광주","hours":111,"shorts":["QeQ3c5Xs0YE","PrJ7IqPqYow","lC-GNxmZAAw","uRFcf52XCWo"],"ytThumb":"QeQ3c5Xs0YE"},{"no":98,"cat":"02H","model":"R55","serial":"8288","year":2014,"price":20000000,"branch":"광주","hours":8929,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224484477237","blogDate":"2026-11-20","shorts":["48eKkI7YQEI","aVS7VaUkwa4","fHBOg8xlrHE"],"photo":"photos/sheet3.jpg","photoPos":"33.333% 66.667%","photoCount":18},{"no":99,"cat":"02D","model":"DX55","serial":"5972","year":2012,"price":17000000,"branch":"모든","hours":15122,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224499321416","blogDate":"2026-12-01","shorts":["sBVZG2oWNbs"],"photo":"photos/sheet3.jpg","photoPos":"66.667% 66.667%","photoCount":22},{"no":100,"cat":"02D","model":"DX55-5","serial":"4845","year":2019,"price":31000000,"branch":"강원","hours":8829,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224319771153","blogDate":"2026-06-18","shorts":["iiTTj5Jamtg","bAp627jQQoc"],"photo":"photos/sheet3.jpg","photoPos":"100.0% 66.667%","photoCount":7},{"no":101,"cat":"02D","model":"DX55-5K","serial":"4347","year":2019,"price":31000000,"branch":"인천","hours":5084,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224258397408","blogDate":"2026-04-20","shorts":["EA8pn2u33jw","XG2L0ExrgEQ","15m5dBXtzVI","oCNDAkIS2ls","-H4OCjqz_1U","EGE83JPQgeg","KPdwX3civc8","rOId6sLYJ54","8QAOLxP-zOY","LtVQFyXAL4Y","mHJM5lvaWLo","TxJZOMpDLDk","HTh7cOoFsKY","M27R8TLO7FY","J4a6XoB4Xq4","XjxybFD4xjU","KALk8X5jI80","LLduODS-ed4"],"photo":"photos/sheet3.jpg","photoPos":"0.0% 100.0%","photoCount":11},{"no":102,"cat":"02D","model":"DX55-5K","serial":"4526","year":2019,"price":31000000,"branch":"모든","hours":7809,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224496866859","blogDate":"2026-11-29","shorts":["26eKcUT9hm0","4dLh8n6u36M","VVLR1Z7K5vY","DmcjEuHb_24"],"opts":["회전링크","집게","퀵커플러"],"photo":"photos/sheet3.jpg","photoPos":"33.333% 100.0%","photoCount":16},{"no":103,"cat":"02D","model":"DX55-5K","serial":"5479","year":2020,"price":37000000,"branch":"동부","hours":8900,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224258385145","blogDate":"2026-04-20","shorts":["PkwDXtl4XVs","POteT_6ptO0","WsREu4HDe6M","Fhz12Kqnx_Y","S_jfWtTiz8A"],"photo":"photos/sheet3.jpg","photoPos":"66.667% 100.0%","photoCount":19},{"no":104,"cat":"02D","model":"DX65-7","serial":"1728","year":2022,"price":45000000,"branch":"세종","hours":6425,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224457519178","blogDate":"2026-10-29","shorts":["lrJlKefh4Hs","DIiBAAraNuY"],"photo":"photos/sheet3.jpg","photoPos":"100.0% 100.0%","photoCount":8},{"no":105,"cat":"02D","model":"DX65MT-7","serial":"1810","year":2022,"price":45000000,"branch":"세종","hours":4481,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224471852503","blogDate":"2026-11-10","opts":["집게"],"photo":"photos/sheet4.jpg","photoPos":"0.0% 0.0%","photoCount":8},{"no":106,"cat":"02V","model":"EC60E","serial":"2283","year":2018,"price":29000000,"branch":"의정부","hours":7828,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224496864936","blogDate":"2026-11-29","shorts":["zehiSOrJeqo","teYXyO9SUZc","VplaM8yUsWY"],"opts":["삽날"],"photo":"photos/sheet4.jpg","photoPos":"33.333% 0.0%","photoCount":18},{"no":107,"cat":"02V","model":"EC60E","serial":"4392","year":2019,"price":30000000,"branch":"영등포","hours":null,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224471752619","blogDate":"2026-11-10","shorts":["eZczj6qCYGQ","tVF-v3HcFw4","f6Q0oXCboeI","vhMCqb06dQY","XQdC4uRbyL8","SXme4X5dmOk"],"photo":"photos/sheet4.jpg","photoPos":"66.667% 0.0%","photoCount":16},{"no":108,"cat":"3wH","model":"HW60","serial":"0014","year":2016,"price":47000000,"branch":"전남","hours":19200,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224457956272","blogDate":"2026-10-29","shorts":["GIJtfM-7ZXM","rdGfANR6fUc","B-7AdzXTzmM","SJFN7bbPxGo","8YKJc1oWWeg","6e4lxap0F2M"],"photo":"photos/sheet4.jpg","photoPos":"100.0% 0.0%","photoCount":20},{"no":109,"cat":"3wH","model":"HW60","serial":"0454","year":2017,"price":50000000,"branch":"광주","hours":16577,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224416843811","blogDate":"2026-09-19","shorts":["Zt5StI6wqos","v23Bv-omnlU","gc3Z5BO15s0","ApEAwXYYhL4","BXEMNDX2jVk","PvPm7HD48yk","5WAa3goVSRU","9F3Bqfw2Ovo","DQMrNDb6wSY","6rdD4k5qjkk"],"photo":"photos/sheet4.jpg","photoPos":"0.0% 33.333%","photoCount":13},{"no":110,"cat":"3wH","model":"HW60","serial":"1446","year":2019,"price":56000000,"branch":"광주","hours":12172,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224416845686","blogDate":"2026-09-19","shorts":["qmu5G6t3tdY","tnXruwU0HDU"],"photo":"photos/sheet4.jpg","photoPos":"33.333% 33.333%","photoCount":12},{"no":111,"cat":"3wH","model":"HW60A","serial":"5110","year":2020,"price":64000000,"branch":"인천","hours":11666,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224437474260","blogDate":"2026-10-10","shorts":["qq3EX-xgJbI","X4GhhhDH3yQ","hGyzk22aO2w","1BuOD7PH6Fw","X6DpH1HHbbc","6wJCSWIOKaE","C1esCwp0l7s","vxJvgy-owD4","7EwzXxV4KGk"],"photo":"photos/sheet4.jpg","photoPos":"66.667% 33.333%","photoCount":10},{"no":112,"cat":"3wH","model":"HW60A","serial":"5121","year":2020,"price":64000000,"branch":"세종","hours":10040,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224416853016","blogDate":"2026-09-19","shorts":["9iH9uiAQsZM","z3G2DiEDNvg","QSsSiquOYhE","EOW1P9KNoP8"],"photo":"photos/sheet4.jpg","photoPos":"100.0% 33.333%","photoCount":16},{"no":113,"cat":"3wH","model":"HW60A","serial":"5136","year":2020,"price":64000000,"branch":"강원","hours":9577,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224452027921","blogDate":"2026-10-24","shorts":["WTvVcVbw7Ug","bXMiGuW5GEY","d7Qk67ZDniQ","I5ClrzUGilQ","tgk-RDBxA-0","waW8JUSBMqI","fgfK1yk-6XE","m3h7ynYq5jo","k98nouQOx7M","-vPyCJswWJM","9dA1fc3zjvY","4mG0xGebTVs"],"photo":"photos/sheet4.jpg","photoPos":"0.0% 66.667%","photoCount":2},{"no":114,"cat":"3wH","model":"HW60A","serial":"5218","year":2020,"price":66000000,"branch":"수원","hours":10267,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224437474958","blogDate":"2026-10-10","shorts":["43H8zbgPfis","43p-qvXP_7c","XorqOXtUNxQ","ajEii2R_LxM","JdghI95-80s"],"photo":"photos/sheet4.jpg","photoPos":"33.333% 66.667%","photoCount":10},{"no":115,"cat":"3wH","model":"HW60A","serial":"5288","year":2020,"price":64000000,"branch":"순천","hours":7090,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224416860834","blogDate":"2026-09-19","shorts":["V_751dsio1g","TTJpi5JKj_w","MuMCGb8RsL0","jSuKOltXd-w","kg1gfYjm8NA","DXKA4rtaRf0","6naOed-fQgE","FZQZpXXLZRc","km2f58BeJKY","DSvLRo2UvSw","NuVcTSn5hfo","2DcwamoA5jg","xVbbABq3980","YHhujSBSrv4","z3C_1XoEPCQ"],"photo":"photos/sheet4.jpg","photoPos":"66.667% 66.667%","photoCount":15},{"no":116,"cat":"3wH","model":"HW60A","serial":"5289","year":2021,"price":62000000,"branch":"영등포","hours":8823,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224452031788","blogDate":"2026-10-24","shorts":["VKN5tQV84GE","UfPd1NRjQ9w","c-PtlHEVVrE","fz1TQC8DxBQ","nonmwk_yxFg","RRKYAjQtAoE","AKMRwIqSVuo","bnAdhrKTlQA","O1urQOszgkA","MZRKKKrL3XA","-WFBe0WPzZ0","ay5mvL4A1rw","zbg1qCIBdjI"],"opts":["집게","삽날"],"photo":"photos/sheet4.jpg","photoPos":"0.0% 100.0%","photoCount":14},{"no":117,"cat":"3wH","model":"HW60A","serial":"7514","year":2022,"price":68000000,"branch":"수원","hours":8059,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224416864047","blogDate":"2026-09-19","shorts":["M9A2N9urhdc","-PH0OBdI2XQ","M6uudtXCYgA","y0pZQrdGaZ4","sJ5rYOJOoM8","GqHtseuObhc","Zl0_notLNvE","8l_bbb86zCk","iUnKD8WxLfQ","W_agrwpINEY","P1WJRKMJ-WE","RbrgP-YQxF4","3DJPZgSbxp0","hLLdeA-aubk"],"opts":["집게","삽날"],"photo":"photos/sheet4.jpg","photoPos":"33.333% 100.0%","photoCount":16},{"no":118,"cat":"3wD","model":"DX55W-5","serial":"3148","year":2019,"price":63000000,"branch":"동부","hours":11601,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224422968694","blogDate":"2026-09-26","shorts":["ZHDsyMCfIXU","ZDtYeZ7q0Mc","pPHbPgtrZ5Q","hBIHFzY028g","JGyWmJFf4F8","ELGSNOX8plc","MTz22OKxpgc","7jj7XKvqvn0","t6I5OjTVfLc","iGfc4M2bi5Y","50JSz_JpIkQ","-T5RjXriEgI","6eov-S3hHUo","XB4zbFdOjFc","pIlGGE4Qmkg","hl1G7uiOSbo","BXJRPEe_TtI","uQc4yJB3C_I","ZClfjVSQ6IQ","m127TQ43x7Y","Ehczm4347jU","ww9f-tQb6A8","JUbs3ERRGDs","BWrGt48n4DI","v8H1l7Rkjrg","VAlCKSs0qFM","RWv5OW4dzi0","-Qh7lGpC6AM"],"photo":"photos/sheet4.jpg","photoPos":"66.667% 100.0%","photoCount":11},{"no":119,"cat":"06H","model":"HX140LC","serial":"0892","year":2020,"price":75000000,"branch":"모든","hours":8406,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224508728669","blogDate":"2026-12-08","shorts":["VHCxfhe9IW4","pALIL7d83Mo","KM8pipuB9Oo","Te_8lHuwe2E"],"photo":"photos/hx140-0892.jpg","photoPos":"center","photoCount":17},{"no":120,"cat":"06H","model":"HX140LC","serial":"0366","year":2021,"price":80000000,"branch":"모든","hours":3279,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224460345519","blogDate":"2026-10-31","shorts":["EK8AoiKmWfQ","-fIpbghnoMc","YBR4hvChm0g","8_sd4-fiaGw","WIZq7xQHz3g","EUUcm04HSS4","XcoKhLcFsm8","W2RQUVnL50U","GKj9XBxVkLw","9svjORxFkDw"],"opts":["집게","삽날"],"photo":"photos/sheet4.jpg","photoPos":"100.0% 100.0%","photoCount":17},{"no":121,"cat":"06H","model":"HX145CR","serial":"0261","year":2016,"price":28000000,"branch":"모든","hours":18346,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224451088463","blogDate":"2026-10-23","shorts":["8MaWjqmvlNE","L76tCm4Diy0","xvc1p8Q-Kr0","BSo_4a_hpgo"],"photo":"photos/sheet5.jpg","photoPos":"0.0% 0.0%","photoCount":13},{"no":122,"cat":"06H","model":"HX145CR","serial":"0262","year":2017,"price":30000000,"branch":"용인","hours":15524,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224398347990","blogDate":"2026-09-02","shorts":["AQVY7fv90co","p3FoPmuAefk","RYOCGQeuegI"],"photo":"photos/sheet5.jpg","photoPos":"33.333% 0.0%","photoCount":17},{"no":123,"cat":"06H","model":"HX145CR","serial":"0735","year":2018,"price":35000000,"branch":"모든","hours":16608,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509493168","blogDate":"2026-12-09","shorts":["0p__ldw6Z_w","7W01Y3E0Ojo"],"photo":"photos/hx145cr-0735.jpg","photoCount":13},{"no":124,"cat":"06H","model":"HX145CR","serial":"0844","year":2018,"price":35000000,"branch":"용인","hours":17285,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224509694403","blogDate":"2026-12-09","photo":"photos/hx145cr-0844.jpg","photoCount":7},{"no":125,"cat":"06H","model":"HX150ACR","serial":"0160","year":2022,"price":65000000,"branch":"영등포","hours":8036,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224503703658","blogDate":"2026-12-04","shorts":["MZeOc04v1Xs","zeFU2honD0Y","cltH8ZdC43I","pdnk6BhvHw4","9Uh1sXb0oco"],"photo":"photos/sheet5.jpg","photoPos":"66.667% 0.0%","photoCount":14},{"no":126,"cat":"06H","model":"HX150ACR","serial":"0192","year":2022,"price":65000000,"branch":"모든","hours":7465,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224409941230","blogDate":"2026-09-13","shorts":["tyrPVtYC1W0"],"photo":"photos/sheet5.jpg","photoPos":"100.0% 0.0%","photoCount":20},{"no":127,"cat":"06H","model":"HX180","serial":"0002","year":2014,"price":55000000,"branch":"모든","hours":null},{"no":128,"cat":"06V","model":"EC140BLC","serial":"3465","year":2009,"price":25000000,"branch":"모든","hours":26418,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224471759943","blogDate":"2026-11-10","shorts":["1trwyGGgGgI","i20zaMWopRM","Vjj1L4c_qak","6fk21oqz9sk","DwWQg3THH_k"],"photo":"photos/sheet5.jpg","photoPos":"0.0% 33.333%","photoCount":13},{"no":129,"cat":"6wH","model":"HW145","serial":"0535","year":2017,"price":75000000,"branch":"제주","hours":19654,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224364684639","blogDate":"2026-08-01","shorts":["0weinfRxYHc","VAi__KciATs","DgoIxG4BZdM","Ko_4_KTvnWI"],"photo":"photos/sheet5.jpg","photoPos":"33.333% 33.333%","photoCount":20},{"no":130,"cat":"6wH","model":"HW145","serial":"0931","year":2017,"price":75000000,"branch":"수원","hours":17603},{"no":131,"cat":"6wH","model":"HW145","serial":"0967","year":2017,"price":75000000,"branch":"용인","hours":19392,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224408440556","blogDate":"2026-09-11","shorts":["ksokNNpS7sg","hDrmliwXGpc"],"photo":"photos/sheet5.jpg","photoPos":"66.667% 33.333%","photoCount":19},{"no":132,"cat":"6wH","model":"HW145","serial":"1054","year":2017,"price":75000000,"branch":"영등포","hours":18569,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224466099027","blogDate":"2026-11-05","photo":"photos/sheet5.jpg","photoPos":"100.0% 33.333%","photoCount":10},{"no":133,"cat":"6wH","model":"HW145","serial":"1061","year":2017,"price":75000000,"branch":"세종","hours":21186,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224408521830","blogDate":"2026-09-11","shorts":["LpnxgMWiqiU","e4Yk1xS0m-I"],"photo":"photos/sheet5.jpg","photoPos":"0.0% 66.667%","photoCount":19},{"no":134,"cat":"6wH","model":"HW145","serial":"1485","year":2018,"price":75000000,"branch":"세종","hours":null},{"no":135,"cat":"6wH","model":"HW145","serial":"1836","year":2018,"price":80000000,"branch":"평택","hours":17006,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224501019577","blogDate":"2026-12-02","shorts":["WR-wh5-9nEw","tu_4lSr_Rvo","VdIr7UMArBM","idNAwJB9aw4","RRw6cWDbGXs","5QSD0tStsmk","b9WeJ4xSfgs"],"photo":"photos/sheet5.jpg","photoPos":"33.333% 66.667%","photoCount":11},{"no":136,"cat":"6wH","model":"HW145","serial":"1920","year":2019,"price":85000000,"branch":"영등포","hours":16868,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224501021469","blogDate":"2026-12-02","shorts":["aIaKFiQln94","ZF_3yQFicMo","gze2SaDvMQo","uyr8zjObAaY","74z1K6Waf1o"],"photo":"photos/sheet5.jpg","photoPos":"66.667% 66.667%","photoCount":12},{"no":137,"cat":"6wH","model":"HW145","serial":"2290","year":2020,"price":82000000,"branch":"동부","hours":17010,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224514206871","blogDate":"2026-12-13","shorts":["efyhk7QmSbg"],"photo":"photos/hw145-2290.jpg","photoCount":10},{"no":138,"cat":"6wH","model":"HW145","serial":"2419","year":2021,"price":98000000,"branch":"동부","hours":9368,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224494833659","blogDate":"2026-11-27","shorts":["cAPJqY-pteI","uu8tGg4YYfo","e60kE3KFGmE","uTnN0ESp_eE","mTaBiLakqJ8","Gg2AZdb41vo","4BKnRFeCAY0","BAEMY-aHZjU","CiKnrZenUyM","UaUQUcnYDVU"],"opts":["회전링크","집게"],"photo":"photos/sheet5.jpg","photoPos":"100.0% 66.667%","photoCount":9},{"no":139,"cat":"6wH","model":"HW145","serial":"3040","year":2021,"price":98000000,"branch":"주제","hours":10304,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224494825814","blogDate":"2026-11-27","shorts":["SaNDbjZ_2ig","37u50UoTu84","_p4_5HqnoVk","BVkU-HqrcZA","mWNufW9Gp5w","y_RL7jKbSTs","JjaivZxeGwQ"],"photo":"photos/sheet5.jpg","photoPos":"0.0% 100.0%","photoCount":16},{"no":140,"cat":"6wH","model":"HW145","serial":"3233","year":2021,"price":98000000,"branch":"주제","hours":7583,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224494802589","blogDate":"2026-11-27","shorts":["s_alAxtbOGA","2IIRjKUq0_8","3zdn30Ior14","JKbzf0a48Gg","cMHV8uhvuQ0","GVMzStQIoeU","YLFXmRGn0J4","FJh1roQqFjg","f_8_Kl2Q6nE"],"opts":["집게","퀵커플러"],"photo":"photos/sheet5.jpg","photoPos":"33.333% 100.0%","photoCount":19},{"no":141,"cat":"6wH","model":"HW155A","serial":"0516","year":2023,"price":117000000,"branch":"영등포","hours":8252,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224514201681","blogDate":"2026-12-13","shorts":["rns4i4jSlRA","CwFkgDKsR9c","VsLOOAJ3SO0","ld6VDl1YHvw","2gk4oWtOBIs","nBxpTSIeVes"],"opts":["회전링크","집게","퀵커플러"],"photo":"photos/hw155a-0516.jpg","photoCount":15},{"no":142,"cat":"6wH","model":"R140W","serial":"8305","year":2015,"price":70000000,"branch":"제주","hours":16701,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224492710093","blogDate":"2026-11-26","photo":"photos/sheet5.jpg","photoPos":"100.0% 100.0%","photoCount":25},{"no":143,"cat":"6wD","model":"DX140W-5K","serial":"5323","year":2019,"price":93000000,"branch":"모든","hours":10515,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224391049266","blogDate":"2026-08-26","photo":"photos/sheet6.jpg","photoPos":"0.0% 0.0%","photoCount":20},{"no":144,"cat":"6wD","model":"DX150W-7","serial":"1710","year":2022,"price":118000000,"branch":"세종","hours":7040,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224473197255","blogDate":"2026-11-11","opts":["도저 블레이드"],"photo":"photos/sheet6.jpg","photoPos":"33.333% 0.0%","photoCount":17},{"no":145,"cat":"6wV","model":"EW140E","serial":"0184","year":2015,"price":70000000,"branch":"동부","hours":17999,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224474423736","blogDate":"2026-11-12","shorts":["J92kSuARhSs","XbPlJM44tt8","SWy32DdLjgk","1Qofry9SxaA","h5OWq8DGV_A","iFwd5KGxJ2c","6c3cpiLo7kM","0W_4AS_KSTQ","48K4_goR-LI"],"photo":"photos/sheet6.jpg","photoPos":"66.667% 0.0%","photoCount":10},{"no":146,"cat":"6WV","model":"EW140EPRO","serial":"5087","year":2021,"price":100000000,"branch":"모든","hours":6841,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224501017283","blogDate":"2026-12-02","shorts":["p-QsjmPA5SQ","Rv76kKJjoZQ","LNLA-6oy2FQ","9hWeg6kMRpw","BDfPTjDw5e0"],"photo":"photos/sheet6.jpg","photoPos":"100.0% 0.0%","photoCount":10},{"no":147,"cat":"08H","model":"HX220A","serial":"1066","year":2023,"price":125000000,"branch":"광주","hours":3115,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224494791266","blogDate":"2026-11-27","shorts":["2bz975ngYfE","jcI8vnDdF5g","ewt7x4PZuM4","z-q30_TPfKY","sfa-S81ABMg","qN70yIIcTjQ","UQxzD8zOSz4","ttz022etxFA"],"photo":"photos/sheet6.jpg","photoPos":"0.0% 33.333%","photoCount":16},{"no":148,"cat":"08H","model":"HX235CR","serial":"0170","year":2017,"price":45000000,"branch":"영등포","hours":18575,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224370845508","blogDate":"2026-08-07","shorts":["OVWBja9Xpu8"],"photo":"photos/sheet6.jpg","photoPos":"33.333% 33.333%","photoCount":8},{"no":149,"cat":"08H","model":"HX235CR","serial":"0343","year":2018,"price":40000000,"branch":"영등포","hours":17153},{"no":150,"cat":"8wH","model":"HW210","serial":"0002","year":2019,"price":90000000,"branch":"전주","hours":9336,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224486730203","blogDate":"2026-11-22","shorts":["8TaSeVWiPQE","I42y51OiTyY","q4AvojxYZqA"],"photo":"photos/sheet6.jpg","photoPos":"66.667% 33.333%","photoCount":23},{"no":151,"cat":"10H","model":"HX300","serial":"0307","year":2016,"price":50000000,"branch":"동부","hours":16014.6,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224449897305","blogDate":"2026-10-22","shorts":["2vTCUaIUDE8","u_LueGoO_mk","e0LqIue5iSU","o8vMd5NzM74","0e0PkPXqCU0","AUM41joAmSA","B8GyBLgkaS4","nV3k9-fbKdQ","-27rVTHGIGk","_aDV0Stu8dg","otVy3dcLdFs","-42CTpqmt04","0tD2jwAM0qM","wpx5Pb5acq4"],"photo":"photos/sheet6.jpg","photoPos":"100.0% 33.333%","photoCount":16},{"no":152,"cat":"10H","model":"HX300","serial":"0677","year":2017,"price":55000000,"branch":"의정부","hours":22358,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224427173573","blogDate":"2026-09-30","photo":"photos/sheet6.jpg","photoPos":"0.0% 66.667%","photoCount":13},{"no":153,"cat":"10H","model":"HX300","serial":"0703","year":2017,"price":55000000,"branch":"인천","hours":21418,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224257547356","blogDate":"2026-04-19","shorts":["M68BPExWYBY","eGORK2M5jUw","WGjSJGLA9OU","YJg3HkisE6I","QTP0MvDfnEc","utvIqhyo-bg"],"photo":"photos/sheet6.jpg","photoPos":"33.333% 66.667%","photoCount":12},{"no":154,"cat":"10H","model":"HX300","serial":"0738","year":2017,"price":55000000,"branch":"세종","hours":20513,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224257537637","blogDate":"2026-04-19","photo":"photos/sheet6.jpg","photoPos":"66.667% 66.667%","photoCount":11},{"no":155,"cat":"10H","model":"HX300","serial":"1100","year":2018,"price":65000000,"branch":"의정부","hours":null,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224257539238","blogDate":"2026-04-19","shorts":["RXdniiePsvQ","eD4ojZA9FVw","xlB6T3afRQM"],"photo":"photos/sheet6.jpg","photoPos":"100.0% 66.667%","photoCount":12},{"no":156,"cat":"10H","model":"HX300","serial":"1225","year":2018,"price":65000000,"branch":"광주","hours":16714,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224257539935","blogDate":"2026-04-19","shorts":["F4T6eDRF12g"],"photo":"photos/sheet6.jpg","photoPos":"0.0% 100.0%","photoCount":9},{"no":157,"cat":"10H","model":"HX300","serial":"1399","year":2018,"price":65000000,"branch":"동부","hours":15855,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224358996234","blogDate":"2026-07-27","shorts":["iuTNowZsrmg","WuCnHCUy2J4","hk4FSHZJThI","6BEnrVrU-4o","wSaR43NJZFk","3Wnx-Sex82s","JqMopdhYmNc","aTR2rperoDU"],"photo":"photos/sheet6.jpg","photoPos":"33.333% 100.0%","photoCount":16},{"no":158,"cat":"10H","model":"HX300","serial":"1718","year":2019,"price":75000000,"branch":"의정부","hours":17580,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224347314230","blogDate":"2026-07-15","shorts":["n9QMwOhuYKY","5F0PA5CH7js","dXa8ZEn1Kg0"],"photo":"photos/sheet6.jpg","photoPos":"66.667% 100.0%","photoCount":13},{"no":159,"cat":"10H","model":"HX300","serial":"1770","year":2019,"price":75000000,"branch":"인천","hours":16222,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224324871698","blogDate":"2026-06-23","shorts":["arIruOJwvno","c2eRDeELVEM","KN4uLgsZOe0","Eb1hCkgySPY","fSnyWkR8ZQc","3YVERJwmdKc","n0p_8f4Ie-U","EVMHVq0MDvs","itaquEo3_eo","71ZV89T4t9Y","0fdhyjESW9s"],"photo":"photos/sheet6.jpg","photoPos":"100.0% 100.0%","photoCount":16},{"no":160,"cat":"10H","model":"HX300A","serial":"0106","year":2020,"price":80000000,"branch":"동부","hours":13247,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224491369008","blogDate":"2026-11-25","photo":"photos/sheet7.jpg","photoPos":"0.0% 0.0%","photoCount":21},{"no":161,"cat":"10H","model":"HX300A","serial":"0360","year":2021,"price":85000000,"branch":"천안","hours":12360},{"no":162,"cat":"10H","model":"HX320A","serial":"0684","year":2022,"price":105000000,"branch":"강원","hours":11087,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224503705152","blogDate":"2026-12-04","photo":"photos/sheet7.jpg","photoPos":"33.333% 0.0%","photoCount":21},{"no":163,"cat":"10H","model":"R300","serial":"5065","year":2010,"price":35000000,"branch":"에스앤케이","hours":23809,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224503664399","blogDate":"2026-12-04","shorts":["1qouKb_ITm4","KXnK_J95DCs","seRtD-QsznI","AS8LCfZaOmY","xrucHwliHXc"],"photo":"photos/sheet7.jpg","photoPos":"100.0% 0.0%","photoCount":18},{"no":164,"cat":"10D","model":"DX300LC-5","serial":"0090","year":2017,"price":68000000,"branch":"에스앤케이","hours":18560,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224460344122","blogDate":"2026-10-31","shorts":["DFV4sWgcCMs","xW806J3cuN8","nTRzOcmG6oA","lXdG10zgCog","Sxye4IWDix0","530juZwvKDk","fHpRGo0arbo","3tRRzg1lX68","qu5xLpabx8w","P78DAgizQrQ","aMd329lm5ZI","aO6CDBtHJ2k","N1QocbukfoM","hZxnK68a1gQ","L_7WsAUVDUw","qkHVWgyOvS0","93vR9S6mzwE","Pyz1hrFG2S0"],"photo":"photos/sheet7.jpg","photoPos":"33.333% 33.333%","photoCount":9},{"no":165,"cat":"10V","model":"EC290BP","serial":"6142","year":2013,"price":35000000,"branch":"모든","hours":19366,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224473910435","blogDate":"2026-11-12","shorts":["CofFCcKPLfs","K5rGu9MMSXc","GOCjQ_8ifqw","4wVX427uXFg","RLhMaR1QqbA","M3uUUbEBIdQ","baJ5BStxsqU","Mq83ivw4ud8"],"photo":"photos/sheet7.jpg","photoPos":"66.667% 33.333%","photoCount":26},{"no":166,"cat":"10V","model":"EC300E","serial":"1500","year":2017,"price":55000000,"branch":"모든","hours":12530,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224501015737","blogDate":"2026-12-02","photo":"photos/sheet7.jpg","photoPos":"100.0% 33.333%","photoCount":29},{"no":167,"cat":"30H","model":"HX400L","serial":"0045","year":2026,"price":280000000,"branch":"광주","hours":188,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224464482957","blogDate":"2026-11-04","shorts":["GFvoAqdt2pk","hj6pubziGh4","5pQz5bXmYkw","p4qtBN0Mi6Q","a5NGZP_lvRs"],"photo":"photos/sheet7.jpg","photoPos":"33.333% 66.667%","photoCount":36},{"no":168,"cat":"30H","model":"HX480","serial":"0012","year":2016,"price":100000000,"branch":"순천","hours":null,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224413771731","blogDate":"2026-09-16","shorts":["O5nKt3ZTELQ","5FJZku9GiBc","wVU_XQte0Ec","_XR2ja612Ao","3D6qItg1RPU"],"photo":"photos/sheet7.jpg","photoPos":"66.667% 66.667%","photoCount":15},{"no":169,"cat":"30H","model":"HX480","serial":"0134","year":2019,"price":110000000,"branch":"모든","hours":33696,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224305842199","blogDate":"2026-06-04","shorts":["MmTQuxkPi4E","fOKTf9c73bg","gKSv9rK-h9c","uYgDdmk2Srw"],"photo":"photos/sheet7.jpg","photoPos":"100.0% 66.667%","photoCount":16},{"no":170,"cat":"30H","model":"HX520A","serial":"0064","year":2022,"price":250000000,"branch":"모든","hours":5674,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224413707645","blogDate":"2026-09-16","shorts":["dBtYXembsG8","HCxgyvSYyjw","khGSshrhUxk","_ANp7MMg62M","Gh6005KtZ90","tB1Ii0kJ0q4","PeeODKeRq2Q","wxh5ZRPJQTc","dLLpXEbEwY0","weiI7SAZU8A","9fFYnrS9-eE","euSftouV9QA","Z0g5OtFdLVg","FpBM_Ha5oDQ","DWKsrXSiQcE"],"photo":"photos/sheet7.jpg","photoPos":"0.0% 100.0%","photoCount":24},{"no":171,"cat":"30H","model":"R380","serial":"8005","year":2014,"price":50000000,"branch":"수원","hours":22138,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224441606372","blogDate":"2026-10-14","shorts":["tsgejHhLORg","dehuYafvJCA","2GTy-i--_fM","h-ncGQ66VAE","qObSgezYR0U"],"photo":"photos/sheet7.jpg","photoPos":"33.333% 100.0%","photoCount":16},{"no":172,"cat":"30H","model":"R380LC","serial":"8001","year":2014,"price":50000000,"branch":"모든","hours":null,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224376531484","blogDate":"2026-08-12","shorts":["12DrHGDZLrQ"],"photo":"photos/sheet7.jpg","photoPos":"66.667% 100.0%","photoCount":29},{"no":173,"cat":"30H","model":"R380LC","serial":"8023","year":2015,"price":55000000,"branch":"모든","hours":18864,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224514190600","blogDate":"2026-12-13","photo":"photos/r380lc-8023.jpg","photoCount":12},{"no":174,"cat":"30H","model":"R520","serial":"5010","year":2012,"price":70000000,"branch":"전주","hours":26462,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224297670021","blogDate":"2026-05-27","shorts":["ZvGz4GDpYdY","HwvWqlkprM0","gNeKUCQeuMM","ynHPDbDpc1c"],"photo":"photos/sheet7.jpg","photoPos":"100.0% 100.0%","photoCount":27},{"no":175,"cat":"30V","model":"EC460","serial":"5059","year":2010,"price":50000000,"branch":"용인","hours":null,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224413673216","blogDate":"2026-09-16","shorts":["ToiZuTp48As","vilHILnagp4","aat_vSxFmT8","kzfsuYJ8gr0","yJ8psvE0cEc"],"photo":"photos/sheet8.jpg","photoPos":"0.0% 0.0%","photoCount":29},{"no":176,"cat":"지게차","model":"180DE","serial":"0001","year":2009,"price":70000000,"branch":"모든","hours":null},{"no":177,"cat":"지게차","model":"25DE","serial":"0545","year":2010,"price":15000000,"branch":"모든","hours":null},{"no":178,"cat":"지게차","model":"25DE","serial":"1253","year":2011,"price":15000000,"branch":"모든","hours":null},{"no":179,"cat":"로더","model":"CASE770","serial":"2962","year":2012,"price":50000000,"branch":"엠앤","hours":null,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224319595508","blogDate":"2026-06-18","shorts":["GyECCBwY9OI","hPfyVVBqJiU","Vz62zIdew_0","1FJmB6urdRQ","4_FaEQ_-5Xg","hMHcEmZ1lMI","UHnv1Qcy-_k","KDPp37kKdi8","nRqcvgxOiGg","Y5kfhoLJCxo","obOfLhIOJpI","xGkv2UcPKV8","YTqsTTK8gLc","-vFAqc2_mv8","UcSzvTUYjU8"],"photo":"photos/sheet8.jpg","photoPos":"33.333% 0.0%","photoCount":16},{"no":180,"cat":"로더","model":"HL760-7S","serial":"0002","year":2010,"price":60000000,"branch":"한국","hours":null,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224045564239","blogDate":"2025-10-18","photo":"photos/sheet8.jpg","photoPos":"66.667% 0.0%","photoCount":28},{"no":181,"cat":"로더","model":"HL960","serial":"0002","year":2015,"price":75000000,"branch":"모든","hours":4027,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224445595154","blogDate":"2026-10-18","photo":"photos/sheet8.jpg","photoPos":"100.0% 0.0%","photoCount":12},{"no":182,"cat":"로더","model":"HL965","serial":"0002","year":2019,"price":120000000,"branch":"엠앤","hours":null,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224351842207","blogDate":"2026-07-20","photo":"photos/sheet8.jpg","photoPos":"0.0% 33.333%","photoCount":33},{"no":183,"cat":"TE","model":"HX180L","serial":"0001","year":2014,"price":60000000,"branch":"모든","hours":null,"blogUrl":"https://m.blog.naver.com/auctioneer2020/224166316529","blogDate":"2026-01-31","photo":"photos/sheet8.jpg","photoPos":"33.333% 33.333%","photoCount":9}]
+
+const ATTACH_KEYS = ['회전링크', '집게', '삽날'];
+const SITE_URL = 'https://mayxuc8888.github.io/excavator-photos/';
+const TEL_URL = 'tel:010-2503-5642';
+const PAGE_SIZE = 12;
+const MORE_SIZE = 24;
+/* 공개 웹(mayxuc8888.github.io/excavator-photos/finder/)인지 피클 미니앱인지 구분.
+   공개 웹은 사진이 ../photos/ 에 있고 전화·문자·사진 더보기 버튼을 보여준다. */
+const IS_WEB = /(^|\.)github\.io$/i.test((typeof location !== 'undefined' && location.hostname) || '');
+const PHOTO_BASE = IS_WEB ? '../photos/' : 'photos/';
+
+/* ---------- 재고 분류 ---------- */
+const BUCKET_RULES = [
+  [/^ZX/, 'mini'],
+  [/^(R55|DX55|EC60|HW60)/, 't5'],
+  [/^(HX60|HX65|DX65)/, 't6'],
+  [/^(HX1|EC140|EW140|HW145|HW155|R140|DX140|DX150)/, 't15'],
+  [/^(HX2|HW210)/, 't20'],
+  [/^(HX3|R300|DX300|EC290|EC300)/, 't30'],
+  [/^(HX4|HX5|R380|R520|EC460)/, 't40']
+];
+function bucketOf(model){
+  for (let i = 0; i < BUCKET_RULES.length; i++) if (BUCKET_RULES[i][0].test(model)) return BUCKET_RULES[i][1];
+  return 'etc';
+}
+function brandOf(model){
+  if (/^(HX|HW|R\d|HL)/.test(model)) return 'hyundai';
+  if (/^DX/.test(model)) return 'doosan';
+  if (/^(EC|EW)/.test(model)) return 'volvo';
+  return 'other';
+}
+ITEMS.forEach(function(it){
+  it.bucket = bucketOf(it.model);
+  it.wheel = /w/i.test(it.cat);
+  it.brand = brandOf(it.model);
+  if (!it.opts) it.opts = [];
+});
+
+const BUCKET_NAME = { mini:'미니 굴삭기', t5:'5톤급', t6:'6톤급', t15:'13~18톤급', t20:'20~25톤급', t30:'30톤급', t40:'35톤 이상' };
+function catLabel(it){
+  if (it.bucket === 'etc'){
+    if (/^\d+DE$/i.test(it.model)) return '지게차';
+    if (/^(HL|CASE)/i.test(it.model)) return '휠로더';
+    return '기타 장비';
+  }
+  if (it.bucket === 'mini') return '미니 굴삭기';
+  return BUCKET_NAME[it.bucket] + (it.wheel ? ' 휠 굴삭기' : ' 궤도 굴삭기');
+}
+
+/* ---------- 대화 단계 선택지 ---------- */
+const PURPOSES = [
+  { id:'farm',  label:'🌱 농장·과수원용',     name:'농장·과수원용',     wheel:false, buckets:['mini','t5','t6'],                  tons:['mini','t56'] },
+  { id:'urban', label:'🏙️ 도심·소규모 현장',  name:'도심·소규모 현장',  wheel:false, buckets:['mini','t5','t6','t15'],            tons:['mini','t56','t15'] },
+  { id:'civil', label:'🏗️ 일반 토목·상차',    name:'일반 토목·상차',    wheel:false, buckets:['t5','t6','t15','t20','t30'],         tons:['t56','t15','t20','t30'] },
+  { id:'quarry',label:'⛰️ 대형·채석장',        name:'대형·채석장',        wheel:false, buckets:['t20','t30','t40'],                    tons:['t20','t30','t40'] },
+  { id:'wheel', label:'🛞 바퀴식(이동작업)',   name:'바퀴식(이동작업)',   wheel:true,  buckets:['t5','t6','t15','t20'],             tons:['t56','t15','t20'] },
+  { id:'all',   label:'🔍 전체 보기',         name:'전체 보기',         wheel:null,  buckets:null,                                tons:['mini','t56','t15','t20','t30','t40','etc'] }
+];
+const TONS = {
+  mini:{ id:'mini', label:'미니(1~3톤)',  buckets:['mini'] },
+  t56: { id:'t56',  label:'5~6톤급',      buckets:['t5','t6'] },
+  t15: { id:'t15',  label:'13~18톤급',    buckets:['t15'] },
+  t20: { id:'t20',  label:'20~25톤급',    buckets:['t20'] },
+  t30: { id:'t30',  label:'30톤급',       buckets:['t30'] },
+  t40: { id:'t40',  label:'35톤 이상',    buckets:['t40'] },
+  etc: { id:'etc',  label:'로더·지게차',  buckets:['etc'] },
+  any: { id:'any',  label:'상관없음',     buckets:null }
+};
+const WHEEL_TONS = {
+  t56:{ id:'t56', label:'5~6톤급 휠',      buckets:['t5','t6'] },
+  t15:{ id:'t15', label:'13~15톤급 휠',    buckets:['t15'] },
+  t20:{ id:'t20', label:'20~25톤급 휠',    buckets:['t20'] },
+  any:TONS.any
+};
+const BUDGETS = [
+  { id:'b1',  label:'2,000만 원 이하',  test:function(p){ return p <= 20000000; } },
+  { id:'b2',  label:'2,000~4,000만 원', test:function(p){ return p > 20000000 && p <= 40000000; } },
+  { id:'b3',  label:'4,000~7,000만 원', test:function(p){ return p > 40000000 && p <= 70000000; } },
+  { id:'b4',  label:'7,000만~1억 원',   test:function(p){ return p > 70000000 && p < 100000000; } },
+  { id:'b5',  label:'1억 원 이상',      test:function(p){ return p >= 100000000; } },
+  { id:'any', label:'예산 상관없음',    test:null }
+];
+const BRANDS = [
+  { id:'hyundai', label:'현대(HX/HW/R)' },
+  { id:'doosan',  label:'두산(DX)' },
+  { id:'volvo',   label:'볼보(EC/EW)' },
+  { id:'other',   label:'쿠보타·얀마 등' },
+  { id:'any',     label:'브랜드 상관없음' }
+];
+const SPECS = [
+  { id:'mt',     label:'🪨 험지·석산용 (MT 모델)',            short:'험지·석산용 MT',          test:function(it){ return /MT/i.test(it.model); } },
+  { id:'attach', label:'🦾 회전링크 / 집게 등 어태치먼트',    short:'회전링크·집게 어태치먼트', test:function(it){ return it.opts.some(function(o){ return ATTACH_KEYS.indexOf(o) >= 0; }); } },
+  { id:'any',    label:'🚜 일반형 / 상관없음',                short:'일반형/상관없음',          test:function(){ return true; } }
+];
+const SORTS = [
+  { id:'new',       label:'최신순' },
+  { id:'priceAsc',  label:'가격 낮은순' },
+  { id:'priceDesc', label:'가격 높은순' },
+  { id:'hoursAsc',  label:'가동시간 적은순' }
+];
+
+function byId(arr, id){ for (let i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i]; return null; }
+function getPurpose(id){ return byId(PURPOSES, id); }
+function tonOptions(purposeId){
+  const p = getPurpose(purposeId);
+  if (!p) return [TONS.any];
+  const map = p.id === 'wheel' ? WHEEL_TONS : TONS;
+  const arr = p.tons.map(function(t){ return map[t] || TONS[t]; });
+  arr.push(TONS.any);
+  return arr;
+}
+
+/* ---------- 필터 ---------- */
+function matchItem(it, s){
+  if (s.purpose){
+    const p = getPurpose(s.purpose);
+    if (!p) return false;
+    if (p.wheel === true && !it.wheel) return false;
+    if (p.wheel === false && it.wheel) return false;
+    if (p.buckets && p.buckets.indexOf(it.bucket) < 0) return false;
+  }
+  if (s.tonnage && s.tonnage !== 'any'){
+    const opts = tonOptions(s.purpose);
+    let opt = null;
+    for (let i = 0; i < opts.length; i++) if (opts[i].id === s.tonnage) opt = opts[i];
+    if (!opt) return false;
+    if (opt.buckets && opt.buckets.indexOf(it.bucket) < 0) return false;
+  }
+  if (s.budget && s.budget !== 'any'){
+    const b = byId(BUDGETS, s.budget);
+    if (b && b.test && !b.test(it.price)) return false;
+  }
+  if (s.brand && s.brand !== 'any' && it.brand !== s.brand) return false;
+  if (s.spec && s.spec !== 'any'){
+    const sp = byId(SPECS, s.spec);
+    if (sp && !sp.test(it)) return false;
+  }
+  return true;
+}
+function countWith(s){
+  let n = 0;
+  for (let i = 0; i < ITEMS.length; i++) if (matchItem(ITEMS[i], s)) n++;
+  return n;
+}
+
+/* ---------- 저장 값 ---------- */
+const STEP_KEYS = ['purpose', 'tonnage', 'budget', 'brand', 'spec'];
+const LS = { purpose:'finder.purpose', tonnage:'finder.tonnage', budget:'finder.budget', brand:'finder.brand', spec:'finder.spec', sort:'finder.sort' };
+const state = { purpose:null, tonnage:null, budget:null, brand:null, spec:null, sort:'new' };
+
+function restore(){
+  try{
+    const get = function(k){ return localStorage.getItem(LS[k]); };
+    const p = get('purpose');
+    if (p && getPurpose(p)){
+      state.purpose = p;
+      const t = get('tonnage');
+      if (t && tonOptions(p).some(function(o){ return o.id === t; })){
+        state.tonnage = t;
+        const b = get('budget');
+        if (b && byId(BUDGETS, b)){
+          state.budget = b;
+          const br = get('brand');
+          if (br && byId(BRANDS, br)){
+            state.brand = br;
+            const sp = get('spec');
+            if (sp && byId(SPECS, sp)) state.spec = sp;
+          }
+        }
+      }
+    }
+    const so = get('sort');
+    if (so && byId(SORTS, so)) state.sort = so;
+  }catch(e){}
+}
+function persist(key){
+  try{
+    if (state[key] == null) localStorage.removeItem(LS[key]);
+    else localStorage.setItem(LS[key], state[key]);
+  }catch(e){}
+}
+
+/* ---------- DOM helpers ---------- */
+const chat = document.getElementById('chat');
+const matchN = document.getElementById('matchN');
+const totalN = document.getElementById('totalN');
+if (totalN) totalN.textContent = ITEMS.length.toLocaleString('ko-KR');
+
+function el(tag, cls, text){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function glyph(name){
+  return '<svg class="glyph" aria-hidden="true"><use href="#glyph-' + name + '"></use></svg>';
+}
+function fmtNum(n){ return Math.round(Number(n)).toLocaleString('ko-KR'); }
+function promptHref(text){ return 'prompt:' + text.replace(/#/g, '%23'); }
+
+/* ---------- 대화 문구 ---------- */
+function questionFor(i){
+  if (i === 0) return '어떤 현장에 쓸 굴삭기를 찾으세요? 용도를 고르시면 딱 맞는 톤급만 골라드릴게요.';
+  if (i === 1){
+    const p = getPurpose(state.purpose);
+    return (p && p.id === 'all') ? '전체 재고에서 톤급을 골라볼게요. 어느 톤급이 필요하세요?' : ((p ? p.name : '') + ' 현장이군요. 어느 톤급이 필요하세요?');
+  }
+  if (i === 2) return '예산은 어느 정도로 보고 계세요? 지금 조건에서 예산별 남은 대수를 함께 보여드릴게요.';
+  if (i === 3) return '선호하시는 브랜드가 있나요?';
+  if (i === 4) return '원하시는 작업 사양이나 옵션이 있나요? 험지·석산용 MT 모델과 회전링크·집게 같은 어태치먼트를 골라드려요.';
+  return '';
+}
+function answerLabel(key){
+  if (key === 'purpose'){ const p = getPurpose(state.purpose); return p ? p.label : ''; }
+  if (key === 'tonnage'){ const opts = tonOptions(state.purpose); for (let i = 0; i < opts.length; i++) if (opts[i].id === state.tonnage) return opts[i].label; return ''; }
+  if (key === 'budget'){ const b = byId(BUDGETS, state.budget); return b ? b.label : ''; }
+  if (key === 'brand'){ const b = byId(BRANDS, state.brand); return b ? b.label : ''; }
+  if (key === 'spec'){ const sp = byId(SPECS, state.spec); return sp ? sp.label : ''; }
+  return '';
+}
+function condParts(s){
+  const arr = [];
+  if (s.purpose){ const p = getPurpose(s.purpose); if (p) arr.push(p.name); }
+  if (s.tonnage){ const opts = tonOptions(s.purpose); for (let i = 0; i < opts.length; i++) if (opts[i].id === s.tonnage){ arr.push(opts[i].label); break; } }
+  if (s.budget){ const b = byId(BUDGETS, s.budget); if (b) arr.push(b.label); }
+  if (s.brand){ const b = byId(BRANDS, s.brand); if (b) arr.push(b.label); }
+  if (s.spec){ const sp = byId(SPECS, s.spec); if (sp) arr.push(sp.short); }
+  return arr;
+}
+function attachCount(){
+  return ITEMS.filter(function(it){ return it.opts.some(function(o){ return ATTACH_KEYS.indexOf(o) >= 0; }); }).length;
+}
+function inquiryPrompt(){
+  return '대화형 매물 찾기에서 찾는 조건은 ' + condParts(state).join(' · ') + '예요. 이 조건에 맞는 중고 굴삭기 매물이 있으면 알려주세요. 어태치먼트 희망 조건도 함께 확인해 주세요.';
+}
+function optionPrompt(){
+  const probe = Object.assign({}, state, { spec:null });
+  return '대화형 매물 찾기에서 고른 조건은 ' + condParts(probe).join(' · ') + '이에요. 여기에 회전링크·집게 같은 어태치먼트 희망 조건을 더해서 가능한 매물을 알려주세요.';
+}
+function cardPrompt(it){
+  let t = '이 매물(' + it.model + ' ' + it.year + '년식 차대 ' + it.serial + ') 상세 정보랑 사진 보여주세요';
+  if (state.spec === 'attach') t += '. 회전링크·집게 등 어태치먼트 옵션도 확인해 주세요';
+  return t + '.';
+}
+
+/* ---------- 상태 동작 ---------- */
+function activeIndex(){
+  for (let i = 0; i < STEP_KEYS.length; i++) if (state[STEP_KEYS[i]] == null) return i;
+  return STEP_KEYS.length;
+}
+function hasAnyAnswer(){ return STEP_KEYS.some(function(k){ return state[k] != null; }); }
+
+function select(key, id){
+  state[key] = id;
+  persist(key);
+  const idx = STEP_KEYS.indexOf(key);
+  for (let j = idx + 1; j < STEP_KEYS.length; j++){
+    if (state[STEP_KEYS[j]] != null){ state[STEP_KEYS[j]] = null; persist(STEP_KEYS[j]); }
+  }
+  render();
+  afterRender(true);
+}
+function back(){
+  const a = activeIndex();
+  const target = (a >= STEP_KEYS.length) ? STEP_KEYS.length - 1 : a - 1;
+  if (target < 0) return;
+  for (let j = target; j < STEP_KEYS.length; j++){
+    if (state[STEP_KEYS[j]] != null){ state[STEP_KEYS[j]] = null; persist(STEP_KEYS[j]); }
+  }
+  render();
+  afterRender(true);
+}
+function resetAll(){
+  STEP_KEYS.forEach(function(k){ if (state[k] != null){ state[k] = null; persist(k); } });
+  render();
+  try{ window.scrollTo({ top:0, behavior:'smooth' }); }catch(e){ window.scrollTo(0, 0); }
+}
+function applyPatch(patch){
+  Object.keys(patch).forEach(function(k){ state[k] = patch[k]; persist(k); });
+  render();
+  afterRender(true);
+}
+
+/* ---------- 그리기 ---------- */
+function chipButton(label, countText, opts){
+  opts = opts || {};
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'chip' + (opts.cls ? ' ' + opts.cls : '');
+  const l = el('span', 'chip-l', label);
+  b.appendChild(l);
+  if (countText != null){ b.appendChild(el('span', 'cnt', countText)); }
+  if (opts.disabled) b.disabled = true;
+  else if (opts.onClick) b.addEventListener('click', opts.onClick);
+  return b;
+}
+function toolsRow(showBack, showReset){
+  const row = el('div', 'tools');
+  if (showBack){
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tool-btn';
+    b.innerHTML = glyph('chevron-left') + '<span>이전 단계</span>';
+    b.addEventListener('click', back);
+    row.appendChild(b);
+  }
+  if (showReset){
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tool-btn';
+    b.innerHTML = glyph('rotate-ccw') + '<span>처음부터</span>';
+    b.addEventListener('click', resetAll);
+    row.appendChild(b);
+  }
+  return row;
+}
+function addBot(text){
+  const m = el('div', 'msg bot');
+  m.appendChild(el('div', 'bubble', text));
+  chat.appendChild(m);
+  return m;
+}
+function addUser(text){
+  const m = el('div', 'msg user');
+  m.appendChild(el('div', 'bubble', text));
+  chat.appendChild(m);
+  return m;
+}
+
+function render(){
+  const match = countWith(state);
+  matchN.textContent = match.toLocaleString('ko-KR');
+  chat.innerHTML = '';
+  for (let i = 0; i < STEP_KEYS.length; i++){
+    const key = STEP_KEYS[i];
+    if (state[key] == null){ renderActiveStep(i); return; }
+    addBot(questionFor(i));
+    addUser(answerLabel(key));
+  }
+  renderResults();
+}
+
+function renderActiveStep(i){
+  const key = STEP_KEYS[i];
+  const msg = document.createElement('div');
+  msg.className = 'msg bot';
+  msg.id = 'activeStep';
+  msg.appendChild(el('div', 'bubble', questionFor(i)));
+
+  const optsBox = el('div', 'opts list');
+  let options;
+  if (key === 'purpose') options = PURPOSES.map(function(p){ return { id:p.id, label:p.label }; });
+  else if (key === 'tonnage') options = tonOptions(state.purpose).map(function(t){ return { id:t.id, label:t.label }; });
+  else if (key === 'budget') options = BUDGETS.map(function(x){ return { id:x.id, label:x.label }; });
+  else if (key === 'brand') options = BRANDS.map(function(x){ return { id:x.id, label:x.label }; });
+  else options = SPECS.map(function(x){ return { id:x.id, label:x.label }; });
+
+  options.forEach(function(o){
+    const probe = Object.assign({}, state);
+    probe[key] = o.id;
+    const n = countWith(probe);
+    let countText = n.toLocaleString('ko-KR') + '대';
+    if (key === 'spec' && o.id === 'attach') countText = '확인 ' + n.toLocaleString('ko-KR') + '대';
+    /* 예산 이하 단계는 0대 구간을 비활성화. 사양(5단계)은 0대여도 희망 조건으로 고를 수 있게 두고 결과에서 완화안내 */
+    const blockZero = (n === 0) && (key !== 'spec');
+    optsBox.appendChild(chipButton(o.label, countText, {
+      disabled: blockZero,
+      onClick: function(){ select(key, o.id); }
+    }));
+  });
+  msg.appendChild(optsBox);
+
+  if (key === 'brand'){
+    msg.appendChild(el('div', 'hint', "'쿠보타·얀마 등'에는 히타치(ZX)·CASE·지게차 같은 기타 브랜드도 들어가요."));
+  }
+  if (key === 'spec'){
+    msg.appendChild(el('div', 'hint', 'MT 모델은 모델명에 MT가 들어간 험지·석산용 사양이에요(HX60MT, HX65AMT, DX65MT-7 등). 어태치먼트는 블로그에서 확인된 매물 기준 ' + attachCount() + '대예요.'));
+    const askLink = document.createElement('a');
+    askLink.className = 'tool-btn';
+    askLink.href = promptHref(optionPrompt());
+    askLink.textContent = '옵션 희망 조건으로 직접 문의하기';
+    msg.appendChild(askLink);
+  }
+
+  if (i > 0 || hasAnyAnswer()) msg.appendChild(toolsRow(i > 0, hasAnyAnswer()));
+  chat.appendChild(msg);
+}
+
+function buildRelaxations(){
+  const out = [];
+  function cnt(patch){ return countWith(Object.assign({}, state, patch)); }
+  function push(label, n, patch){ if (n > 0) out.push({ label: label, countText: n.toLocaleString('ko-KR') + '대', patch: patch }); }
+
+  if (state.brand && state.brand !== 'any') push("브랜드 '상관없음'으로 보기", cnt({ brand:'any' }), { brand:'any' });
+
+  if (state.budget && state.budget !== 'any'){
+    const idx = BUDGETS.findIndex(function(b){ return b.id === state.budget; });
+    const cands = BUDGETS.map(function(b, i){ return { id:b.id, label:b.label, i:i }; })
+      .filter(function(b){ return b.id !== 'any' && b.i !== idx; })
+      .sort(function(a, b){ return Math.abs(a.i - idx) - Math.abs(b.i - idx); });
+    let done = false;
+    for (let i = 0; i < cands.length && !done; i++){
+      const n = cnt({ budget: cands[i].id });
+      if (n > 0){
+        out.push({ label: '예산 ' + cands[i].label + '으로 보기', countText: n.toLocaleString('ko-KR') + '대', patch: { budget: cands[i].id } });
+        done = true;
+      }
+    }
+    if (!done) push('예산 상관없음으로 보기', cnt({ budget:'any' }), { budget:'any' });
+  }
+
+  if (state.tonnage && state.tonnage !== 'any') push('톤급 상관없음으로 보기', cnt({ tonnage:'any' }), { tonnage:'any' });
+  if (state.spec && state.spec !== 'any') push('사양 상관없음으로 보기', cnt({ spec:'any' }), { spec:'any' });
+  if (state.purpose && state.purpose !== 'all') push('전체 재고에서 보기', cnt({ purpose:'all' }), { purpose:'all' });
+  return out;
+}
+
+function sortedItems(list){
+  const arr = list.slice();
+  if (state.sort === 'priceAsc'){
+    arr.sort(function(a, b){ return a.price - b.price || b.year - a.year; });
+  } else if (state.sort === 'priceDesc'){
+    arr.sort(function(a, b){ return b.price - a.price || b.year - a.year; });
+  } else if (state.sort === 'hoursAsc'){
+    arr.sort(function(a, b){
+      const ha = a.hours == null ? Infinity : a.hours;
+      const hb = b.hours == null ? Infinity : b.hours;
+      return ha - hb || b.year - a.year;
+    });
+  } else {
+    arr.sort(function(a, b){
+      const ha = a.hours == null ? Infinity : a.hours;
+      const hb = b.hours == null ? Infinity : b.hours;
+      return b.year - a.year || ha - hb || a.no - b.no;
+    });
+  }
+  return arr;
+}
+
+function renderResults(){
+  const list = ITEMS.filter(function(it){ return matchItem(it, state); });
+  const sec = el('section', 'results');
+
+  const head = el('div', 'result-head');
+  head.id = 'resultHead';
+
+  const rc = el('div', 'result-count');
+  rc.appendChild(el('span', 'rc-label', '조건에 맞는 매물'));
+  const rn = el('span', 'rc-num');
+  rn.appendChild(el('b', null, list.length.toLocaleString('ko-KR')));
+  rn.appendChild(el('span', null, '대'));
+  rc.appendChild(rn);
+  head.appendChild(rc);
+
+  const conds = el('div', 'conds');
+  condParts(state).forEach(function(t){ conds.appendChild(el('span', 'cond', t)); });
+  head.appendChild(conds);
+  head.appendChild(toolsRow(true, true));
+
+  sec.appendChild(head);
+
+  if (list.length === 0){
+    const z = el('div', 'zero');
+    z.appendChild(el('div', 'bubble', "조건에 딱 맞는 매물이 없어요. 예산을 조금 넓히거나 브랜드를 '상관없음'으로 볼까요?"));
+    const ro = el('div', 'opts wrap');
+    buildRelaxations().forEach(function(r){
+      ro.appendChild(chipButton(r.label, r.countText, { onClick: function(){ applyPatch(r.patch); } }));
+    });
+    const ask = document.createElement('a');
+    ask.className = 'chip ask-chip';
+    ask.href = promptHref(inquiryPrompt());
+    ask.textContent = '조건을 그대로 문의하기';
+    ro.appendChild(ask);
+    z.appendChild(ro);
+    sec.appendChild(z);
+    chat.appendChild(sec);
+    return;
+  }
+
+  const sortRow = el('div', 'sortrow');
+  SORTS.forEach(function(s){
+    const b = chipButton(s.label, null, {
+      cls: 'sm' + (state.sort === s.id ? ' on' : ''),
+      onClick: function(){ state.sort = s.id; persist('sort'); render(); afterRender(false); }
+    });
+    b.setAttribute('aria-pressed', state.sort === s.id ? 'true' : 'false');
+    sortRow.appendChild(b);
+  });
+  head.appendChild(sortRow);
+
+  if (state.spec === 'attach'){
+    sec.appendChild(el('div', 'note', '블로그에서 회전링크·집게·삽날 같은 어태치먼트가 확인된 매물만 보여드려요. 확인되지 않은 매물은 문의로 확인해 주세요.'));
+  }
+
+  const sorted = sortedItems(list);
+  const cards = el('div', 'cards');
+  sec.appendChild(cards);
+  let shown = PAGE_SIZE;
+  let moreBtn = null;
+  function paint(){
+    cards.innerHTML = '';
+    sorted.slice(0, shown).forEach(function(it){ cards.appendChild(cardEl(it)); });
+    if (moreBtn){ moreBtn.remove(); moreBtn = null; }
+    if (shown < sorted.length){
+      moreBtn = document.createElement('button');
+      moreBtn.type = 'button'; moreBtn.className = 'more';
+      moreBtn.textContent = '더 보기 · ' + (sorted.length - shown).toLocaleString('ko-KR') + '대 더';
+      moreBtn.addEventListener('click', function(){ shown += MORE_SIZE; paint(); });
+      sec.appendChild(moreBtn);
+    }
+  }
+  paint();
+  chat.appendChild(sec);
+}
+
+/* ---------- 매물 카드 ---------- */
+const THUMB = {
+  crawler: '<svg viewBox="0 0 80 56" aria-hidden="true">'
+    + '<rect x="2" y="39" width="46" height="13" rx="6.5" fill="currentColor"/>'
+    + '<circle cx="11" cy="45.5" r="3.3" fill="var(--card)"/><circle cx="23" cy="45.5" r="3.3" fill="var(--card)"/><circle cx="35" cy="45.5" r="3.3" fill="var(--card)"/>'
+    + '<path d="M14 25h21a4 4 0 0 1 4 4v10H10V29a4 4 0 0 1 4-4z" fill="currentColor"/>'
+    + '<rect x="17" y="27.5" width="12" height="8.5" rx="1.5" fill="var(--card)"/>'
+    + '<path d="M40 32l14-22 7 2-13 23z" fill="currentColor"/>'
+    + '<path d="M54 10l9-1 6 23-5 2z" fill="currentColor"/>'
+    + '<path d="M62 34h10l-2 8c-2.5 1.7-5.5 1.7-8 0z" fill="currentColor"/>'
+    + '</svg>',
+  wheel: '<svg viewBox="0 0 80 56" aria-hidden="true">'
+    + '<circle cx="13" cy="43" r="8" fill="currentColor"/><circle cx="39" cy="43" r="8" fill="currentColor"/>'
+    + '<circle cx="13" cy="43" r="3" fill="var(--card)"/><circle cx="39" cy="43" r="3" fill="var(--card)"/>'
+    + '<path d="M14 25h21a4 4 0 0 1 4 4v10H10V29a4 4 0 0 1 4-4z" fill="currentColor"/>'
+    + '<rect x="17" y="27.5" width="12" height="8.5" rx="1.5" fill="var(--card)"/>'
+    + '<path d="M40 32l14-22 7 2-13 23z" fill="currentColor"/>'
+    + '<path d="M54 10l9-1 6 23-5 2z" fill="currentColor"/>'
+    + '<path d="M62 34h10l-2 8c-2.5 1.7-5.5 1.7-8 0z" fill="currentColor"/>'
+    + '</svg>',
+  loader: '<svg viewBox="0 0 80 56" aria-hidden="true">'
+    + '<circle cx="18" cy="43" r="9" fill="currentColor"/><circle cx="50" cy="43" r="8" fill="currentColor"/>'
+    + '<circle cx="18" cy="43" r="3.4" fill="var(--card)"/><circle cx="50" cy="43" r="3" fill="var(--card)"/>'
+    + '<path d="M8 36v-9a3 3 0 0 1 3-3h15l6 10v2H8z" fill="currentColor"/>'
+    + '<rect x="19" y="27" width="7.5" height="6" rx="1.2" fill="var(--card)"/>'
+    + '<path d="M27 32l26-10 2.5 4.5-26 10z" fill="currentColor"/>'
+    + '<path d="M58 19l15 6-4 12-15-5z" fill="currentColor"/>'
+    + '</svg>',
+  forklift: '<svg viewBox="0 0 80 56" aria-hidden="true">'
+    + '<circle cx="20" cy="44" r="7.5" fill="currentColor"/><circle cx="42" cy="44" r="6.5" fill="currentColor"/>'
+    + '<circle cx="20" cy="44" r="2.8" fill="var(--card)"/><circle cx="42" cy="44" r="2.6" fill="var(--card)"/>'
+    + '<path d="M8 39v-8a3 3 0 0 1 3-3h20a3 3 0 0 1 3 3v8z" fill="currentColor"/>'
+    + '<path d="M17 28V15a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v13z" fill="currentColor"/>'
+    + '<rect x="20" y="16.5" width="8" height="8" rx="1.2" fill="var(--card)"/>'
+    + '<rect x="50" y="9" width="4.5" height="34" rx="1.5" fill="currentColor"/>'
+    + '<rect x="45" y="26" width="10" height="6" rx="1.5" fill="currentColor"/>'
+    + '<rect x="54" y="38" width="20" height="4.5" rx="1.5" fill="currentColor"/>'
+    + '<rect x="54" y="30" width="3" height="13" rx="1.5" fill="currentColor"/>'
+    + '</svg>'
+};
+function thumbFor(it){
+  if (it.bucket === 'etc'){
+    if (/^\d+DE$/i.test(it.model)) return THUMB.forklift;
+    return THUMB.loader;
+  }
+  return it.wheel ? THUMB.wheel : THUMB.crawler;
+}
+
+/* ---------- 실제 장비 사진 ----------
+   ITEMS[].photo 는 공개 사이트와 같은 파일(photos/*.jpg). 단독 사진은 cover,
+   4x4 스프라이트 시트(sheet1~8.jpg)는 photoPos 좌표로 해당 칸만 보여준다. */
+function photoSrc(it){
+  if (it.photo) return PHOTO_BASE + String(it.photo).replace(/^photos\//, '');
+  if (it.ytThumb) return PHOTO_BASE + 'yt-' + it.ytThumb + '.jpg';
+  return '';
+}
+function isSprite(it){ return !!it.photo && it.photo.indexOf('sheet') >= 0; }
+function spriteCell(pos){
+  const parts = String(pos || '0% 0%').trim().split(/\s+/);
+  const step = 100 / 3;
+  const c = Math.round((parseFloat(parts[0]) || 0) / step);
+  const r = Math.round((parseFloat(parts[1]) || 0) / step);
+  return { col: Math.max(0, Math.min(3, c)), row: Math.max(0, Math.min(3, r)) };
+}
+function fallbackPhoto(box, it, note){
+  box.className = 'photo fallback';
+  box.innerHTML = thumbFor(it) + '<span class="ph-note">' + note + '</span>';
+}
+function photoEl(it){
+  const box = el('div', 'photo');
+  const src = photoSrc(it);
+  if (!src){
+    fallbackPhoto(box, it, '사진 준비 중 · 문의 시 사진드려요');
+    return box;
+  }
+  const img = document.createElement('img');
+  img.alt = it.model + ' ' + it.serial + (it.photo ? ' 사진' : ' 쇼츠 미리보기');
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  if (isSprite(it)){
+    box.classList.add('sprite');
+    const cell = spriteCell(it.photoPos);
+    img.style.left = (-cell.col * 100) + '%';
+    img.style.top = (-cell.row * 100) + '%';
+  }
+  img.addEventListener('error', function(){ fallbackPhoto(box, it, '사진을 불러오지 못했어요'); });
+  img.src = src;
+  box.appendChild(img);
+  return box;
+}
+
+/* ---------- 공개 웹(page) 전용 문의 버튼 ---------- */
+function itemSiteUrl(it){ return SITE_URL + '?item=' + encodeURIComponent(it.no); }
+function smsHref(it){
+  const msg = '현대 음성중고유통센터 ' + it.model + ' ' + it.year + '년식 (차대 ' + it.serial + ') 매물 문의드립니다.';
+  const ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : '';
+  const ios = /iPad|iPhone|iPod/.test(ua);
+  return 'sms:010-2503-5642' + (ios ? '&' : '?') + 'body=' + encodeURIComponent(msg);
+}
+function linkBtn(href, cls, html, blank){
+  const a = document.createElement('a');
+  a.className = 'btn ' + cls;
+  a.href = href;
+  if (blank){ a.target = '_blank'; a.rel = 'noopener'; }
+  a.innerHTML = html;
+  return a;
+}
+function webActions(it){
+  const box = el('div', 'web-actions');
+  box.appendChild(linkBtn(TEL_URL, 'call wide', '<span>📞 전화 문의</span><span class="btn-num">010-2503-5642</span>', false));
+
+  const row = el('div', 'btn-row');
+  row.appendChild(linkBtn(smsHref(it), 'soft', '<span>💬 문자 문의</span>', false));
+  if (it.photo) row.appendChild(linkBtn(itemSiteUrl(it), 'soft', '<span>📸 사진 더 보기</span>', true));
+  box.appendChild(row);
+
+  const shorts = (it.shorts && it.shorts.length) ? it.shorts : [];
+  if (shorts.length === 1){
+    box.appendChild(linkBtn('https://www.youtube.com/shorts/' + shorts[0], 'soft', '<span>🎬 유튜브 쇼츠</span>', true));
+  } else if (shorts.length > 1){
+    const d = document.createElement('details');
+    d.className = 'shorts btn-details';
+    const s = document.createElement('summary');
+    s.className = 'btn soft';
+    s.innerHTML = '<span>🎬 유튜브 쇼츠 ' + shorts.length + '편</span>';
+    d.appendChild(s);
+    const list = el('div', 'shorts-list');
+    shorts.forEach(function(id, i){
+      const a = document.createElement('a');
+      a.className = 'mini-link';
+      a.href = 'https://www.youtube.com/shorts/' + id; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = '영상 ' + (i + 1);
+      list.appendChild(a);
+    });
+    d.appendChild(list);
+    box.appendChild(d);
+  }
+  return box;
+}
+
+function cardEl(it){
+  const card = el('article', 'card');
+
+  const media = el('div', 'card-media');
+  media.appendChild(photoEl(it));
+  const nShorts = (it.shorts && it.shorts.length) || 0;
+  if ((it.photo && it.photoCount) || nShorts){
+    const badges = el('div', 'media-badges');
+    if (nShorts) badges.appendChild(el('span', 'media-badge yt', '▶ 영상 ' + nShorts));
+    if (it.photo && it.photoCount) badges.appendChild(el('span', 'media-badge count', '📷 ' + it.photoCount + '장'));
+    else if (it.ytThumb) badges.appendChild(el('span', 'media-badge count', '▶ 영상 미리보기'));
+    media.appendChild(badges);
+  }
+  card.appendChild(media);
+
+  const head = el('div', 'card-head');
+  const txt = el('div', 'head-text');
+  const ml = el('div', 'model-line');
+  ml.appendChild(el('span', 'model', it.model));
+  ml.appendChild(el('span', 'cat-tag', catLabel(it)));
+  txt.appendChild(ml);
+  const pl = el('div', 'price-line');
+  pl.appendChild(el('span', 'price', fmtNum(it.price / 10000)));
+  pl.appendChild(el('span', 'price-unit', '만 원'));
+  txt.appendChild(pl);
+  head.appendChild(txt);
+  card.appendChild(head);
+
+  const specs = el('div', 'specs');
+  specs.appendChild(el('span', 'spec', it.year + '년식'));
+  specs.appendChild(el('span', 'spec', it.hours == null ? '가동시간 문의' : '가동 ' + fmtNum(it.hours) + 'h'));
+  specs.appendChild(el('span', 'spec', '차대 ' + it.serial));
+  if (it.branch) specs.appendChild(el('span', 'spec', '출고 ' + it.branch));
+  it.opts.forEach(function(o){ specs.appendChild(el('span', 'spec opt', o)); });
+  card.appendChild(specs);
+
+  if (IS_WEB){
+    card.appendChild(webActions(it));
+    if (it.blogUrl){
+      const links = el('div', 'web-links');
+      const a = document.createElement('a');
+      a.className = 'link quiet';
+      a.href = it.blogUrl; a.target = '_blank'; a.rel = 'noopener';
+      a.innerHTML = glyph('image') + '<span>매물 상세 글 보기</span>';
+      links.appendChild(a);
+      card.appendChild(links);
+    }
+    return card;
+  }
+
+  const links = el('div', 'links');
+  if (it.blogUrl){
+    const a = document.createElement('a');
+    a.className = 'link';
+    a.href = it.blogUrl; a.target = '_blank'; a.rel = 'noopener';
+    a.innerHTML = glyph('image') + '<span>매물 상세</span>';
+    links.appendChild(a);
+  }
+  const site = document.createElement('a');
+  site.className = 'link quiet';
+  site.href = (it.photo || it.ytThumb) ? itemSiteUrl(it) : SITE_URL;
+  site.target = '_blank'; site.rel = 'noopener';
+  site.innerHTML = glyph('image') + '<span>' + (it.photo ? '사진 더 보기' : (it.ytThumb ? '쇼츠 미리보기' : '전체 매물 보기')) + '</span>';
+  links.appendChild(site);
+
+  if (it.shorts && it.shorts.length){
+    if (it.shorts.length === 1){
+      const a = document.createElement('a');
+      a.className = 'link';
+      a.href = 'https://www.youtube.com/shorts/' + it.shorts[0]; a.target = '_blank'; a.rel = 'noopener';
+      a.innerHTML = glyph('play') + '<span>작동 영상</span>';
+      links.appendChild(a);
+    } else {
+      const d = document.createElement('details');
+      d.className = 'shorts';
+      const s = document.createElement('summary');
+      s.className = 'link';
+      s.innerHTML = glyph('play') + '<span>작동 영상 ' + it.shorts.length + '편</span>';
+      d.appendChild(s);
+      const box = el('div', 'shorts-list');
+      it.shorts.forEach(function(id, i){
+        const a = document.createElement('a');
+        a.className = 'mini-link';
+        a.href = 'https://www.youtube.com/shorts/' + id; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = '영상 ' + (i + 1);
+        box.appendChild(a);
+      });
+      d.appendChild(box);
+      links.appendChild(d);
+    }
+  }
+  card.appendChild(links);
+
+  const actions = el('div', 'actions');
+  const call = document.createElement('a');
+  call.className = 'btn call';
+  call.href = TEL_URL;
+  call.innerHTML = glyph('phone') + '<span>전화 문의</span>';
+  const ask = document.createElement('a');
+  ask.className = 'btn ask';
+  ask.href = promptHref(cardPrompt(it));
+  ask.textContent = '매물 문의';
+  actions.appendChild(call);
+  actions.appendChild(ask);
+  card.appendChild(actions);
+
+  return card;
+}
+
+/* ---------- 스크롤 ---------- */
+function afterRender(smooth){
+  function go(){
+    if (activeIndex() >= STEP_KEYS.length){
+      const head = document.getElementById('resultHead');
+      if (head) head.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block:'start' });
+    } else {
+      const act = document.getElementById('activeStep');
+      if (act) act.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block:'center' });
+    }
+  }
+  if (window.requestAnimationFrame) window.requestAnimationFrame(function(){ window.requestAnimationFrame(go); });
+  else setTimeout(go, 0);
+}
+
+/* ---------- 시작 ---------- */
+restore();
+render();
+if (activeIndex() > 0) afterRender(false);
+
+if (IS_WEB){
+  document.title = '🤖 AI 매물 찾기 — 현대 음성중고유통센터';
+  const foot = document.createElement('footer');
+  foot.className = 'web-foot';
+  foot.innerHTML = '<a href="../">← 전체 매물 사진 목록</a><span>현대 음성중고유통센터 · KEEC</span>';
+  document.body.appendChild(foot);
+}
+
+})();
+</script>
+</body>
+</html>

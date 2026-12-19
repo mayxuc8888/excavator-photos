@@ -221,6 +221,26 @@
     white-space: nowrap;
   }
   .blog-nav-link:hover { border-color: var(--accent); color: var(--accent); }
+  .ai-finder-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: #ffffff;
+    text-decoration: none;
+    box-shadow: var(--shadow);
+  }
+  .ai-finder-banner:hover { filter: brightness(1.06); }
+  .ai-finder-banner:active { transform: scale(0.99); }
+  .ai-finder-banner .ai-ico { flex: 0 0 auto; font-size: 22px; line-height: 1; }
+  .ai-finder-banner .ai-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; line-height: 1.25; }
+  .ai-finder-banner .ai-title { font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; }
+  .ai-finder-banner .ai-sub { font-size: 11px; font-weight: 600; opacity: 0.92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ai-finder-banner .ai-go { flex: 0 0 auto; padding: 5px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); font-size: 12px; font-weight: 800; white-space: nowrap; }
   .contact-bar {
     display: flex;
     align-items: center;
@@ -770,6 +790,10 @@
     .contact-bar { display: none; }
     .yt-channel { height: 40px; }
     .blog-nav-link { height: 40px; }
+    .ai-finder-banner { min-height: 52px; padding: 8px 11px; gap: 9px; }
+    .ai-finder-banner .ai-ico { font-size: 20px; }
+    .ai-finder-banner .ai-title { font-size: 14px; }
+    .ai-finder-banner .ai-sub { font-size: 10.5px; }
     .search-row { margin-bottom: 8px; }
     .search-input { height: 44px; font-size: 15px; }
     .clear-btn { height: 44px; }
@@ -786,6 +810,7 @@
     .header.collapsed .header-top { margin-bottom: 6px; }
     .header.collapsed .title-wrap h1 { font-size: 16px; }
     .header.collapsed .title-sub,
+    .header.collapsed .ai-finder-banner,
     .header.collapsed .link-row,
     .header.collapsed .chips,
     .header.collapsed .controls-row { display: none; }
@@ -834,6 +859,15 @@
       </div>
       <div class="summary-pill mono" id="totalPill">183대</div>
     </div>
+
+    <a class="ai-finder-banner" href="./finder/" aria-label="🤖 AI 매물 찾기 — 용도·톤급·예산을 대화로 골라 딱 맞는 중고 굴삭기 찾기">
+      <span class="ai-ico" aria-hidden="true">🤖</span>
+      <span class="ai-txt">
+        <span class="ai-title">AI 매물 찾기</span>
+        <span class="ai-sub">용도·톤급·예산을 대화로 고르면 딱 맞는 굴삭기를 찾아드려요</span>
+      </span>
+      <span class="ai-go">시작 →</span>
+    </a>
 
     <a class="contact-bar" href="tel:+821025035642" aria-label="박현민 세일즈 디렉터 문의 전화 010-2503-5642">
       <span class="c-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg></span>
@@ -1148,6 +1182,7 @@ function render() {
   filtered.forEach(it => {
     const card = document.createElement("div");
     card.className = "card";
+    card.setAttribute("data-no", String(it.no));
     const hrsText = it.hours !== null ? `${it.hours.toLocaleString()} Hr` : "-";
 
     const media = mediaSrc(it);
@@ -1283,6 +1318,23 @@ syncHeaderCollapse();
 
 initFilters();
 render();
+
+// AI 매물 찾기의 '📸 사진 더 보기' 링크: /?item=142 → 해당 매물 상세(사진) 모달을 바로 연다
+(function openLinkedItem(){
+  try {
+    const q = new URLSearchParams(window.location.search);
+    const no = parseInt(q.get("item") || "", 10);
+    if (!no) return;
+    const it = ITEMS.find(x => x.no === no);
+    if (!it) return;
+    activeCat = "ALL"; activeBranch = "ALL"; onlyMedia = false; searchQuery = "";
+    initFilters();
+    render();
+    const card = document.querySelector(`.card[data-no="${no}"]`);
+    if (card) card.scrollIntoView({ block: "center" });
+    openModal(it);
+  } catch (e) {}
+})();
 </script>
 </body>
 </html>
