@@ -278,6 +278,17 @@ img,svg{display:block}
   .attach-bar{ box-shadow:none; }
 }
 .note{ background:var(--card); border-radius:12px; padding:10px 14px; font-size:12.5px; color:var(--quiet); line-height:1.55; }
+/* 결과 화면 하단: 방문 및 출입 안내 */
+.visit-guide{ background:var(--card); border:1.5px solid var(--line); border-radius:16px; padding:13px 14px 12px; box-shadow:0 1px 3px rgb(0 0 0 / .05); font-size:13px; line-height:1.55; color:var(--quiet); }
+@media (prefers-color-scheme: dark){ .visit-guide{ box-shadow:none; } }
+.visit-guide-title{ margin:0 0 6px; font-size:13.5px; font-weight:800; letter-spacing:-.01em; color:var(--text); }
+.visit-guide ul{ margin:0 0 8px; padding:0; padding-inline-start:18px; list-style:disc; }
+.visit-guide li{ margin:2px 0; }
+.visit-guide li::marker{ color:var(--quiet); }
+.visit-guide-cta{ margin:0; font-weight:600; }
+.visit-guide-phone{ margin:2px 0 0; font-weight:600; }
+.visit-guide-phone a{ color:var(--text); font-weight:800; text-decoration:underline; text-underline-offset:2px; }
+html[dir="rtl"] .visit-guide-title{ letter-spacing:0; }
 .zero{ display:flex; flex-direction:column; gap:8px; }
 
 /* 매물 카드 */
@@ -630,7 +641,16 @@ const L10N = {
     shortItem: '▶ Видео {n}',
     smsBody: 'Здравствуйте! Интересует {model} {year} г. (серийный № {serial}) — центр подержанной техники Hyundai Ымсон.',
     blogLink: 'Подробности', sitePhoto: 'Больше фото', siteYtThumb: 'Превью Shorts', siteAll: 'Все машины',
-    video: 'Видео работы', videoN: 'Видео работы · {n}', videoItem: 'Видео {n}', askCard: 'Запрос по машине'
+    video: 'Видео работы', videoN: 'Видео работы · {n}', videoItem: 'Видео {n}', askCard: 'Запрос по машине',
+    visitTitle: '📌 Информация о посещении и пропускном режиме',
+    visitRules: [
+      'Посещение возможно в будние дни только по предварительной записи.',
+      'При входе необходимо сдать удостоверение личности и получить пропуск.',
+      'После получения пропуска передвигаться можно только в сопровождении сотрудника.',
+      'В выходные дни вход и посещение невозможны.'
+    ],
+    visitCta: 'Для удобной проверки техники обязательно запишитесь по телефону заранее.',
+    visitPhone: 'Центр подержанной техники Hyundai Ымсон'
   },
   ar: {
     docTitle: '🤖 البحث الذكي عن المعدات',
@@ -737,7 +757,16 @@ const L10N = {
     shortItem: '▶ فيديو {n}',
     smsBody: 'مرحبًا، أستفسر عن {model} موديل {year} (الرقم التسلسلي {serial}) لدى مركز هيونداي للمعدات المستعملة بأمسونغ.',
     blogLink: 'التفاصيل', sitePhoto: 'المزيد من الصور', siteYtThumb: 'معاينة Shorts', siteAll: 'كل الماكينات',
-    video: 'فيديو التشغيل', videoN: 'فيديو التشغيل · {n}', videoItem: 'فيديو {n}', askCard: 'استفسار عن الماكينة'
+    video: 'فيديو التشغيل', videoN: 'فيديو التشغيل · {n}', videoItem: 'فيديو {n}', askCard: 'استفسار عن الماكينة',
+    visitTitle: '📌 إرشادات الزيارة والدخول',
+    visitRules: [
+      'الزيارة متاحة أيام الأسبوع (الاثنين إلى الجمعة) بعد الحجز المسبق.',
+      'عند الزيارة يجب تسليم بطاقة الهوية واستلام تصريح الدخول.',
+      'بعد استلام تصريح الدخول يجب التحرك برفقة الموظف المسؤول.',
+      'لا يُسمح بالدخول أو الزيارة في عطلة نهاية الأسبوع (السبت والأحد).'
+    ],
+    visitCta: 'لتسهيل معاينة المعدات، يُرجى الحجز هاتفيًا قبل الزيارة.',
+    visitPhone: 'مركز هيونداي للمعدات المستعملة بأمسونغ'
   },
   vi: {
     docTitle: '🤖 Tìm máy đào bằng AI',
@@ -844,7 +873,16 @@ const L10N = {
     shortItem: '▶ Video {n}',
     smsBody: 'Xin chào, tôi muốn hỏi về máy {model} đời {year} (số khung {serial}) tại Trung tâm máy cũ Hyundai Eumseong.',
     blogLink: 'Chi tiết', sitePhoto: 'Xem thêm ảnh', siteYtThumb: 'Xem trước Shorts', siteAll: 'Toàn bộ máy',
-    video: 'Video vận hành', videoN: 'Video vận hành · {n}', videoItem: 'Video {n}', askCard: 'Hỏi về máy này'
+    video: 'Video vận hành', videoN: 'Video vận hành · {n}', videoItem: 'Video {n}', askCard: 'Hỏi về máy này',
+    visitTitle: '📌 Hướng dẫn tham quan và ra vào',
+    visitRules: [
+      'Chỉ được tham quan vào ngày thường sau khi đặt lịch trước.',
+      'Khi đến phải gửi giấy tờ tùy thân để làm thẻ ra vào.',
+      'Sau khi nhận thẻ ra vào, phải đi cùng nhân viên phụ trách.',
+      'Cuối tuần không được ra vào và tham quan.'
+    ],
+    visitCta: 'Để kiểm tra máy thuận lợi, vui lòng gọi điện đặt lịch trước khi đến.',
+    visitPhone: 'Trung tâm máy cũ Hyundai Eumseong'
   }
 };
 
@@ -2191,6 +2229,40 @@ function sortedItems(list){
   return arr;
 }
 
+/* ---------- 결과 화면 하단: 방문 및 출입 안내 (ko 원문 · ru/ar/vi 는 L10N) ---------- */
+const VISIT_GUIDE_KO = {
+  visitTitle: '📌 방문 및 출입 안내',
+  visitRules: [
+    '평일 사전 예약 후 방문 가능합니다.',
+    '방문 시 신분증을 맡기신 후 출입증을 발급받으셔야 합니다.',
+    '출입증 발급 후에는 담당자와 함께 이동하셔야 합니다.',
+    '주말에는 출입 및 방문이 불가합니다.'
+  ],
+  visitCta: '원활한 장비 확인을 위해 방문 전 반드시 전화로 예약해 주세요.',
+  visitPhone: '현대음성중고유통센터'
+};
+const VISIT_TEL = '010-2503-5642';
+function makeVisitGuide(){
+  const x = Lx();
+  const ko = VISIT_GUIDE_KO;
+  const title = x ? x.visitTitle : ko.visitTitle;
+  const g = el('section', 'visit-guide');
+  g.setAttribute('aria-label', title);
+  g.appendChild(el('div', 'visit-guide-title', title));
+  const ul = document.createElement('ul');
+  (x ? x.visitRules : ko.visitRules).forEach(function(r){ ul.appendChild(el('li', null, r)); });
+  g.appendChild(ul);
+  g.appendChild(el('p', 'visit-guide-cta', x ? x.visitCta : ko.visitCta));
+  const phone = el('p', 'visit-guide-phone', (x ? x.visitPhone : ko.visitPhone) + ': ');
+  const a = document.createElement('a');
+  a.href = TEL_URL;
+  a.className = 'ltr-iso';
+  a.textContent = VISIT_TEL;
+  phone.appendChild(a);
+  g.appendChild(phone);
+  return g;
+}
+
 function renderResults(animate, reaction){
   const lx = Lx();
   const list = ITEMS.filter(function(it){ return matchItem(it, state); });
@@ -2260,6 +2332,7 @@ function renderResults(animate, reaction){
     z.appendChild(ro);
     sec.appendChild(z);
     sec.appendChild(extras);
+    sec.appendChild(makeVisitGuide());
     chat.appendChild(sec);
   } else {
     const sortRow = el('div', 'sortrow');
@@ -2308,6 +2381,7 @@ function renderResults(animate, reaction){
     const sorted = sortedItems(list);
     const cards = el('div', 'cards');
     sec.appendChild(cards);
+    const visitEl = makeVisitGuide();
     let shown = PAGE_SIZE;
     let moreBtn = null;
     function paint(){
@@ -2323,6 +2397,8 @@ function renderResults(animate, reaction){
       }
       if (extras.parentNode) extras.parentNode.removeChild(extras);
       sec.appendChild(extras);
+      if (visitEl.parentNode) visitEl.parentNode.removeChild(visitEl);
+      sec.appendChild(visitEl);
     }
     paint();
     chat.appendChild(sec);

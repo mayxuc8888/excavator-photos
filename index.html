@@ -396,6 +396,40 @@
     border-color: var(--accent);
     color: var(--accent-text);
   }
+  /* 방문 및 출입 안내 (목록 위 안내 박스) */
+  .visit-guide {
+    margin: 8px 14px 2px;
+    padding: 12px 14px 11px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--text-sub);
+  }
+  .visit-guide-title {
+    margin: 0 0 5px;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .visit-guide ul {
+    margin: 0 0 7px;
+    padding-left: 17px;
+    list-style: disc;
+  }
+  .visit-guide li { margin: 2px 0; }
+  .visit-guide li::marker { color: var(--accent); }
+  .visit-guide-cta { margin: 0; font-weight: 600; }
+  .visit-guide-cta a {
+    color: var(--accent-text);
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    white-space: nowrap;
+  }
   .stats-bar {
     padding: 10px 16px 4px;
     display: flex;
@@ -876,6 +910,8 @@
     .header.collapsed .controls-row { display: none; }
 
     /* 매물 카드 가독성 */
+    .visit-guide { margin: 6px 12px 0; padding: 11px 12px 10px; font-size: 12px; }
+    .visit-guide-title { font-size: 13px; }
     .stats-bar { padding: 8px 14px 2px; font-size: 11.5px; }
     .list { padding: 4px 12px 12px; gap: 10px; }
     .card { padding: 12px; border-radius: 13px; gap: 8px; }
@@ -971,6 +1007,17 @@
   <div class="stats-bar">
     <span id="filterSummary">전체 176대</span>
   </div>
+
+  <section class="visit-guide" aria-labelledby="visitGuideTitle">
+    <h2 class="visit-guide-title" id="visitGuideTitle">📌 방문 및 출입 안내</h2>
+    <ul>
+      <li>평일 사전 예약 후 방문 가능합니다.</li>
+      <li>방문 시 신분증을 맡기신 후 출입증을 발급받으셔야 합니다.</li>
+      <li>출입증 발급 후에는 담당자와 함께 이동하셔야 합니다.</li>
+      <li>주말에는 출입 및 방문이 불가합니다.</li>
+    </ul>
+    <p class="visit-guide-cta">원활한 장비 확인을 위해 방문 전 반드시 전화로 예약해 주세요.<br><a href="tel:+821025035642">현대음성중고유통센터: 010-2503-5642</a></p>
+  </section>
 
   <div class="list" id="list"></div>
 
