@@ -776,7 +776,8 @@
   /* ---------- 모바일 레이아웃 ---------- */
   @media (max-width: 719px) {
     /* 헤더: 제목·검색·필터를 모바일 폭에 맞게 정돈 */
-    .header { padding: 12px 14px 10px; }
+    /* 모바일에서는 헤더가 sticky로 붙지 않고 본문과 함께 자연스럽게 스크롤된다 (높이 급변·떨림 방지) */
+    .header { position: static; padding: 12px 14px 10px; }
     .header-top { margin-bottom: 8px; min-width: 0; gap: 8px; }
     .title-wrap { min-width: 0; }
     .title-wrap h1 {
@@ -807,15 +808,6 @@
     .select-box { height: 40px; font-size: 13px; }
     #sortSelect { flex: 1 1 auto; }
     .photo-filter-btn { height: 40px; font-size: 12.5px; }
-
-    /* 스크롤을 내리면 제목·검색창만 남기고 접는다 */
-    .header.collapsed { padding-bottom: 8px; }
-    .header.collapsed .header-top { margin-bottom: 6px; }
-    .header.collapsed .title-wrap h1 { font-size: 16px; }
-    .header.collapsed .title-sub,
-    .header.collapsed .top-links,
-    .header.collapsed .chips,
-    .header.collapsed .controls-row { display: none; }
 
     /* 매물 카드 가독성 */
     .visit-guide { margin: 2px 0 10px; padding: 11px 12px 10px; font-size: 12px; }
@@ -1297,28 +1289,6 @@ document.getElementById("modal").addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeModal();
 });
-
-// 모바일: 스크롤을 내리면 상단 헤더를 접어 목록이 넓게 보이게 한다
-const headerEl = document.querySelector(".header");
-const mqMobile = window.matchMedia("(max-width: 719px)");
-let headerCollapsed = null;
-function syncHeaderCollapse() {
-  if (!mqMobile.matches) {
-    if (headerCollapsed !== null) {
-      headerEl.classList.remove("collapsed");
-      headerCollapsed = null;
-    }
-    return;
-  }
-  const next = window.scrollY > 140;
-  if (next !== headerCollapsed) {
-    headerEl.classList.toggle("collapsed", next);
-    headerCollapsed = next;
-  }
-}
-window.addEventListener("scroll", syncHeaderCollapse, { passive: true });
-if (mqMobile.addEventListener) mqMobile.addEventListener("change", syncHeaderCollapse);
-syncHeaderCollapse();
 
 initFilters();
 render();
