@@ -633,10 +633,6 @@
     background: var(--accent-bg);
     color: var(--accent-text);
   }
-  .badge.branch {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-  }
   .model-name {
     font-size: 17px;
     font-weight: 800;
@@ -659,7 +655,7 @@
   }
   .meta-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
     background: var(--surface-2);
     border-radius: 10px;
@@ -896,7 +892,6 @@
     .chip { height: 34px; font-size: 12.5px; padding: 0 12px; }
     .controls-row { flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .select-box { height: 40px; font-size: 13px; }
-    #branchSelect { flex: 1 1 100%; }
     #sortSelect { flex: 1 1 auto; }
     .photo-filter-btn { height: 40px; font-size: 12.5px; }
 
@@ -985,16 +980,13 @@
     </div>
 
     <div class="search-row">
-      <input id="searchInput" class="search-input" type="search" placeholder="모델명(HX60, R140W), 년식, 지점 검색">
+      <input id="searchInput" class="search-input" type="search" placeholder="모델명(HX60, R140W), 년식, 차대번호 검색">
       <button id="clearBtn" class="clear-btn" type="button">지우기</button>
     </div>
 
     <div class="chips" id="catChips"></div>
 
     <div class="controls-row">
-      <select id="branchSelect" class="select-box">
-        <option value="ALL">지역/지점 전체</option>
-      </select>
       <select id="sortSelect" class="select-box">
         <option value="photoFirst">사진·영상 있는 매물 우선</option>
         <option value="priceAsc">가격 낮은순</option>
@@ -1096,7 +1088,6 @@ function matchGroup(it, gid) {
 }
 
 let activeCat = "ALL";
-let activeBranch = "ALL";
 let activeSort = "photoFirst";
 let onlyMedia = false;
 let searchQuery = "";
@@ -1199,7 +1190,7 @@ function openModal(it) {
   applyPhoto(img, it);
   document.getElementById("modalTitle").textContent = `${it.model} (${it.year}년식)`;
   const hrs = it.hours !== null ? `${it.hours.toLocaleString()}Hr` : "시간 미기재";
-  document.getElementById("modalSub").textContent = `${it.sold ? "판매 완료 · " : ""}${formatMan(it.price)}원 · ${hrs} · ${it.branch || "-"} · 차대 #${it.serial || "-"}`;
+  document.getElementById("modalSub").textContent = `${it.sold ? "판매 완료 · " : ""}${formatMan(it.price)}원 · ${hrs} · 차대 #${it.serial || "-"}`;
   renderVideos(document.getElementById("modalVids"), it);
   document.getElementById("modalWa").href =
     `https://wa.me/821025035642?text=${encodeURIComponent(waMessage(it))}`;
@@ -1241,20 +1232,6 @@ function initFilters() {
     };
     chipsEl.appendChild(btn);
   });
-
-  const branchSel = document.getElementById("branchSelect");
-  if (branchSel.options.length === 1) {
-    const counts = {};
-    ITEMS.forEach(it => {
-      if (it.branch) counts[it.branch] = (counts[it.branch] || 0) + 1;
-    });
-    Object.entries(counts).sort((a, b) => b[1] - a[1]).forEach(([b, c]) => {
-      const opt = document.createElement("option");
-      opt.value = b;
-      opt.textContent = `${b} (${c})`;
-      branchSel.appendChild(opt);
-    });
-  }
 }
 
 function render() {
@@ -1262,11 +1239,10 @@ function render() {
   const videoQuery = ["영상", "쇼츠", "동영상", "video", "shorts"].includes(q);
   let filtered = ITEMS.filter(it => {
     if (!matchGroup(it, activeCat)) return false;
-    if (activeBranch !== "ALL" && it.branch !== activeBranch) return false;
     if (onlyMedia && !hasMedia(it)) return false;
     if (videoQuery) return (it.shorts || []).length > 0;
     if (q) {
-      const hay = `${it.model} ${it.cat} ${it.serial} ${it.branch} ${it.year}`.toLowerCase();
+      const hay = `${it.model} ${it.cat} ${it.serial} ${it.year}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -1359,7 +1335,6 @@ function render() {
         <div class="badges">
           ${it.sold ? '<span class="badge sold">판매 완료</span>' : ''}
           <span class="badge cat">${it.cat || "-"}</span>
-          <span class="badge branch">${it.branch || "-"}</span>
         </div>
         <div class="model-name">${it.model} <span class="mono" style="font-size:13px;font-weight:600;color:var(--text-sub);">${it.year}년</span></div>
       </div>
@@ -1375,7 +1350,6 @@ function render() {
     grid.innerHTML = `
       <div class="meta-item"><label>가동시간</label><span class="mono">${hrsText}</span></div>
       <div class="meta-item"><label>차대번호</label><span class="mono">#${it.serial || "-"}</span></div>
-      <div class="meta-item"><label>지역/지점</label><span>${it.branch || "-"}</span></div>
     `;
     card.appendChild(grid);
 
@@ -1408,10 +1382,6 @@ document.getElementById("clearBtn").addEventListener("click", () => {
   searchQuery = "";
   document.getElementById("searchInput").value = "";
   document.getElementById("clearBtn").classList.remove("show");
-  render();
-});
-document.getElementById("branchSelect").addEventListener("change", (e) => {
-  activeBranch = e.target.value;
   render();
 });
 document.getElementById("sortSelect").addEventListener("change", (e) => {
@@ -1464,7 +1434,7 @@ render();
     if (!no) return;
     const it = ITEMS.find(x => x.no === no);
     if (!it) return;
-    activeCat = it.sold ? "SOLD" : "ALL"; activeBranch = "ALL"; onlyMedia = false; searchQuery = "";
+    activeCat = it.sold ? "SOLD" : "ALL"; onlyMedia = false; searchQuery = "";
     initFilters();
     render();
     const card = document.querySelector(`.card[data-no="${no}"]`);
