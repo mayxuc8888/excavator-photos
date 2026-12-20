@@ -1675,13 +1675,34 @@ function introFollowClips(){
   if (activeIndex() === 0 && activeStepEl && activeStepEl.parentNode) return [1];
   return [];
 }
+/* 피클 미니앱은 폴더에 파일을 80개까지만 담을 수 있어, 음성 84개(ko·vi·ru·ar 각 21개)는
+   photos/pomi-voices-{lang}.js 의 POMI_VOICE_FILES 맵(data URI)에 실어 보낸다(work/excavator-voice-embed.py 생성).
+   맵이 있으면(미니앱) 파일명 대신 임베드된 data URI를, 없으면(공개 웹·테스트) 기존 photos/pomi-*.mp3 경로를 쓴다. */
+function pomiVoiceFileName(lang, s){
+  if (lang !== 'ko') return ['pomi', lang, s].join('-') + '.mp3';
+  if (s === '00') return 'pomi-00-greeting.mp3';
+  return ['pomi', s].join('-') + '.mp3';
+}
+function pomiEmbeddedClip(lang, s){
+  try{
+    if (typeof POMI_VOICE_FILES !== 'undefined' && POMI_VOICE_FILES){
+      const fn = pomiVoiceFileName(lang, s);
+      if (POMI_VOICE_FILES[fn]) return POMI_VOICE_FILES[fn];
+    }
+  }catch(e){}
+  return '';
+}
 function pomiClipSrc(n){
   const s = String(n);
+  const emb = pomiEmbeddedClip(LANG, (s.length < 2 ? '0' + s : s));
+  if (emb) return emb;
   /* ru·ar·vi 는 pomi-{lang}-00.mp3 ~ pomi-{lang}-20.mp3 슬롯을 참조한다(파일이 없으면 조용히 건너뜀). */
   if (LANG !== 'ko') return PHOTO_BASE + ['pomi', LANG, (s.length < 2 ? '0' + s : s)].join('-') + '.mp3';
   return PHOTO_BASE + 'pomi-' + (s.length < 2 ? '0' + s : s) + '.mp3';
 }
 function pomiIntroSrc(){
+  const emb = pomiEmbeddedClip(LANG, '00');
+  if (emb) return emb;
   if (LANG !== 'ko') return PHOTO_BASE + ['pomi', LANG, '00'].join('-') + '.mp3';
   return POMI_VOICE_SRC;
 }
