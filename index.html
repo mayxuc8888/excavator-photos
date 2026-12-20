@@ -396,14 +396,13 @@
     border-color: var(--accent);
     color: var(--accent-text);
   }
-  /* 방문 및 출입 안내 (목록 위 안내 박스) */
+  /* 방문 및 출입 안내 (매물 상세창 연락처 바로 아래) */
   .visit-guide {
-    margin: 8px 14px 2px;
-    padding: 12px 14px 11px;
-    border-radius: 14px;
+    margin: 2px 0 10px;
+    padding: 11px 13px 10px;
+    border-radius: 12px;
     border: 1px solid var(--border);
-    background: var(--surface);
-    box-shadow: var(--shadow);
+    background: var(--surface-2);
     font-size: 12.5px;
     line-height: 1.55;
     color: var(--text-sub);
@@ -720,9 +719,11 @@
   .modal-card {
     width: 100%;
     max-width: 520px;
+    max-height: 92vh;
     background: var(--surface);
     border-radius: 16px;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     border: 1px solid var(--border);
   }
   .modal-img {
@@ -910,7 +911,7 @@
     .header.collapsed .controls-row { display: none; }
 
     /* 매물 카드 가독성 */
-    .visit-guide { margin: 6px 12px 0; padding: 11px 12px 10px; font-size: 12px; }
+    .visit-guide { margin: 2px 0 10px; padding: 11px 12px 10px; font-size: 12px; }
     .visit-guide-title { font-size: 13px; }
     .stats-bar { padding: 8px 14px 2px; font-size: 11.5px; }
     .list { padding: 4px 12px 12px; gap: 10px; }
@@ -1008,17 +1009,6 @@
     <span id="filterSummary">전체 176대</span>
   </div>
 
-  <section class="visit-guide" aria-labelledby="visitGuideTitle">
-    <h2 class="visit-guide-title" id="visitGuideTitle">📌 방문 및 출입 안내</h2>
-    <ul>
-      <li>평일 사전 예약 후 방문 가능합니다.</li>
-      <li>방문 시 신분증을 맡기신 후 출입증을 발급받으셔야 합니다.</li>
-      <li>출입증 발급 후에는 담당자와 함께 이동하셔야 합니다.</li>
-      <li>주말에는 출입 및 방문이 불가합니다.</li>
-    </ul>
-    <p class="visit-guide-cta">원활한 장비 확인을 위해 방문 전 반드시 전화로 예약해 주세요.<br><a href="tel:+821025035642">현대음성중고유통센터: 010-2503-5642</a></p>
-  </section>
-
   <div class="list" id="list"></div>
 
   <div class="modal" id="modal">
@@ -1038,6 +1028,16 @@
           <span>전화 걸기</span>
           <span class="cta-num mono">010-2503-5642</span>
         </a>
+        <section class="visit-guide" id="modalVisitGuide" aria-labelledby="visitGuideTitle">
+          <h2 class="visit-guide-title" id="visitGuideTitle">📌 방문 및 출입 안내</h2>
+          <ul>
+            <li>평일 사전 예약 후 방문 가능합니다.</li>
+            <li>방문 시 신분증을 맡기신 후 출입증을 발급받으셔야 합니다.</li>
+            <li>출입증 발급 후에는 담당자와 함께 이동하셔야 합니다.</li>
+            <li>주말에는 출입 및 방문이 불가합니다.</li>
+          </ul>
+          <p class="visit-guide-cta">원활한 장비 확인을 위해 방문 전 반드시 전화로 예약해 주세요.<br><a href="tel:+821025035642">현대음성중고유통센터: 010-2503-5642</a></p>
+        </section>
         <a class="modal-btn wide" id="modalBlog" href="#">🔗 블로그 사진 더보기</a>
       </div>
     </div>
