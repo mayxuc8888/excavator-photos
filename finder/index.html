@@ -2002,20 +2002,21 @@ function addUser(text){
 
 function updateCountBadge(match){
   const x = Lx();
-  if (!x){
-    if (totalN) totalN.textContent = fmtInt(ITEMS.length);
-    if (matchN) matchN.textContent = fmtInt(match);
+  const m = fmtInt(match), t = fmtInt(ITEMS.length);
+  const badge = document.getElementById('countBadge');
+  if (!badge){
+    if (totalN) totalN.textContent = t;
+    if (matchN) matchN.textContent = m;
     return;
   }
-  const badge = document.getElementById('countBadge');
-  if (!badge){ if (matchN) matchN.textContent = fmtInt(match); return; }
   try{
-    badge.innerHTML = x.countHtml(fmtInt(match), fmtInt(ITEMS.length));
+    badge.innerHTML = x ? x.countHtml(m, t)
+      : ('<span>전체 <span id="totalN">' + t + '</span>대 중</span> <b id="matchN">' + m + '</b><span>대 일치</span>');
     const mn = document.getElementById('matchN'), tn = document.getElementById('totalN');
     if (mn) matchN = mn;
     if (tn) totalN = tn;
-    if (matchN) matchN.textContent = fmtInt(match);
-    if (totalN) totalN.textContent = fmtInt(ITEMS.length);
+    if (matchN) matchN.textContent = m;
+    if (totalN) totalN.textContent = t;
   }catch(e){}
 }
 
