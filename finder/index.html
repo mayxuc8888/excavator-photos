@@ -403,6 +403,41 @@ details.shorts.btn-details .mini-link:active{ transform:scale(.97); }
 }
 .more:active{ transform:scale(.985); }
 
+/* ---------- 언어 선택기 (한국어 · Русский · العربية · Tiếng Việt) ---------- */
+.lang-bar{ padding:0 16px 9px; }
+.lang-bar-in{ max-width:640px; margin:0 auto; display:flex; flex-wrap:wrap; gap:6px; }
+.lang-btn{
+  appearance:none; -webkit-appearance:none; border:0; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:36px; padding:7px 12px; border-radius:999px;
+  background:var(--card); color:var(--text); border:1.5px solid var(--line);
+  font-size:12.5px; font-weight:700; letter-spacing:0; white-space:nowrap; line-height:1.15;
+  transition:transform .12s ease-out, background-color .12s ease-out, border-color .12s ease-out;
+}
+.lang-btn:active{ transform:scale(.96); }
+.lang-btn.on{ background:var(--key); color:var(--on-key); border-color:var(--key); }
+.lang-btn[lang="ar"]{ font-size:13.5px; }
+.lang-btn[lang="vi"]{ font-size:12px; }
+@media (hover:hover){
+  .lang-btn:not(.on):hover{ border-color:var(--line-strong); }
+}
+
+/* 결과 카드 가격 표기: 원화 병기(외국어 모드) */
+.price-line{ flex-wrap:wrap; }
+.price-sub{ font-size:12px; font-weight:650; color:var(--quiet); white-space:nowrap; }
+.ltr-iso{ direction:ltr; unicode-bidi:isolate; }
+
+/* ---------- RTL (العربية) ---------- */
+html[dir="rtl"] body{ word-break:normal; }
+html[dir="rtl"] .step-follow{ padding-left:0; padding-right:46px; }
+html[dir="rtl"] .voice-replay{ margin-left:0; margin-right:-4px; }
+html[dir="rtl"] .media-badge.count{ margin-left:0; margin-right:auto; }
+html[dir="rtl"] .rc-num > span{ margin-left:0; margin-right:2px; }
+html[dir="rtl"] .btn.outline > .btn-label{ text-align:right; }
+html[dir="rtl"] .btn.outline{ text-align:right; }
+html[dir="rtl"] .price-unit{ margin-right:0; }
+html[dir="rtl"] .bot-name{ letter-spacing:0; }
+
 @media (min-width: 760px){
   .top-in{ padding-top:14px; padding-bottom:13px; }
   .wrap{ padding-top:22px; }
@@ -412,12 +447,20 @@ details.shorts.btn-details .mini-link:active{ transform:scale(.97); }
 <body>
 <header class="top">
   <div class="top-in">
-    <div class="brand-name"><svg class="ic-exc" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M15.5 13.5L22.5 4.5" fill="none" stroke="#F5B400" stroke-width="3.4" stroke-linecap="round"/><path d="M22.5 4.5L27.5 12.5" fill="none" stroke="#F5B400" stroke-width="2.8" stroke-linecap="round"/><path d="M27.5 12.5c2.2.4 3.4 1.8 3.4 3.8-2.2 1.1-4.4.9-6.2-.6z" fill="#374151"/><rect x="2" y="16.5" width="20" height="6" rx="3" fill="#2b2f36"/><circle cx="7" cy="19.5" r="1.5" fill="#F5B400"/><circle cx="12" cy="19.5" r="1.5" fill="#F5B400"/><circle cx="17" cy="19.5" r="1.5" fill="#F5B400"/><path d="M4 12h10.5a2.4 2.4 0 0 1 2.4 2.4V16.5H4z" fill="#F5B400"/><rect x="10.2" y="5.4" width="7" height="8.4" rx="1.6" fill="#F5B400"/><rect x="11.8" y="7" width="4" height="3.8" rx=".7" fill="#DBEAFE"/><rect x="4" y="12.4" width="3.2" height="4.1" rx=".8" fill="#374151"/></svg><span>현대 음성중고유통센터 · KEEC</span></div>
+    <div class="brand-name"><svg class="ic-exc" viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M15.5 13.5L22.5 4.5" fill="none" stroke="#F5B400" stroke-width="3.4" stroke-linecap="round"/><path d="M22.5 4.5L27.5 12.5" fill="none" stroke="#F5B400" stroke-width="2.8" stroke-linecap="round"/><path d="M27.5 12.5c2.2.4 3.4 1.8 3.4 3.8-2.2 1.1-4.4.9-6.2-.6z" fill="#374151"/><rect x="2" y="16.5" width="20" height="6" rx="3" fill="#2b2f36"/><circle cx="7" cy="19.5" r="1.5" fill="#F5B400"/><circle cx="12" cy="19.5" r="1.5" fill="#F5B400"/><circle cx="17" cy="19.5" r="1.5" fill="#F5B400"/><path d="M4 12h10.5a2.4 2.4 0 0 1 2.4 2.4V16.5H4z" fill="#F5B400"/><rect x="10.2" y="5.4" width="7" height="8.4" rx="1.6" fill="#F5B400"/><rect x="11.8" y="7" width="4" height="3.8" rx=".7" fill="#DBEAFE"/><rect x="4" y="12.4" width="3.2" height="4.1" rx=".8" fill="#374151"/></svg><span id="brandText">현대 음성중고유통센터 · KEEC</span></div>
     <div class="top-actions">
       <div class="count-badge" id="countBadge" aria-live="polite"><span>전체 <span id="totalN">176</span>대 중</span> <b id="matchN">176</b><span>대 일치</span></div>
       <button type="button" class="voice-toggle" id="voiceToggle" aria-pressed="true" title="포미 음성 안내 켜기·끄기">🔊 음성 켜짐</button>
     </div>
   </div>
+  <nav class="lang-bar" id="langBar" aria-label="언어 선택">
+    <div class="lang-bar-in" id="langBarIn" role="group" aria-label="Language">
+      <button type="button" class="lang-btn" data-lang="ko" lang="ko">한국어</button>
+      <button type="button" class="lang-btn" data-lang="ru" lang="ru">Русский</button>
+      <button type="button" class="lang-btn" data-lang="ar" lang="ar">العربية</button>
+      <button type="button" class="lang-btn" data-lang="vi" lang="vi">Tiếng Việt</button>
+    </div>
+  </nav>
   <nav class="top-nav" id="topNav" aria-label="단계 이동" hidden>
     <div class="top-nav-in">
       <button type="button" class="nav-btn back" id="topNavBack" aria-label="이전 단계로 돌아가기"><span class="nav-ic" aria-hidden="true">←</span><span>이전 단계</span></button>
@@ -457,6 +500,380 @@ const MORE_SIZE = 24;
 const IS_WEB = /(^|\.)github\.io$/i.test((typeof location !== 'undefined' && location.hostname) || '');
 const PHOTO_BASE = IS_WEB ? '../photos/' : 'photos/';
 
+/* ---------- 다국어 UI (기본 ko + ru · ar · vi) ----------
+   ?lang=ru|ar|vi 쿼리 → localStorage(finder.lang) → 기본 ko 순으로 언어를 정한다.
+   ITEMS.opts·cat·branch 와 state 값 같은 내부 데이터는 한국어 키를 그대로 두고,
+   화면에 보이는 글자만 L10N 으로 번역한다. ko 는 기존 문구·동작을 100% 그대로 유지한다. */
+const LANGS = ['ko', 'ru', 'ar', 'vi'];
+const LANG_KEY = 'finder.lang';
+function detectLang(){
+  try{
+    const q = (typeof location !== 'undefined' && location && location.search != null) ? String(location.search) : '';
+    const m = /[?&]lang=([a-zA-Z]{2})(?:&|$)/.exec(q);
+    if (m && LANGS.indexOf(m[1].toLowerCase()) >= 0) return m[1].toLowerCase();
+  }catch(e){}
+  try{
+    const s = localStorage.getItem(LANG_KEY);
+    if (s && LANGS.indexOf(s) >= 0) return s;
+  }catch(e){}
+  return 'ko';
+}
+let LANG = detectLang();
+function Lx(){ return LANG === 'ko' ? null : L10N[LANG]; }
+function tpl(s, vars){
+  return String(s).replace(/\{(\w+)\}/g, function(all, k){ return (vars && vars[k] != null) ? String(vars[k]) : all; });
+}
+
+const L10N = {
+  ru: {
+    docTitle: '🤖 AI-подбор техники',
+    brand: 'Hyundai Ымсон · KEEC',
+    brandFull: 'Центр подержанной техники Hyundai Ымсон',
+    footAll: '← Все фото техники',
+    pomiLabel: 'Поми · AI-консультант по технике',
+    greeting: 'Здравствуйте! Я Поми — AI-консультант центра подержанной техники Hyundai в Ымсоне 😊',
+    voiceIdle: '🔊 Голос Поми', voicePlaying: '⏸️ Играет...',
+    voiceOn: '🔊 Звук вкл.', voiceOff: '🔇 Без звука',
+    voiceReplay: '🔊 Ещё раз', voiceFirst: '🔊 Слушать',
+    voiceReplayAria: 'Прослушать голос Поми ещё раз',
+    voiceToggleTitle: 'Включить или выключить голос Поми',
+    navAria: 'Переход по шагам', navBack: 'Назад', navReset: 'Сначала',
+    navBackAria: 'Вернуться на предыдущий шаг', navResetAria: 'Начать выбор заново',
+    stepLabels: ['Назначение', 'Тоннаж', 'Бюджет', 'Бренд', 'Оснащение'],
+    countUnit: 'шт.',
+    countHtml: function(m, t){ return '<span>Найдено <b id="matchN">' + m + '</b> из <span id="totalN">' + t + '</span></span>'; },
+    q0: 'Для каких работ ищете экскаватор? Выберите назначение — подберу подходящий класс тоннажа.',
+    q1All: 'Покажу весь парк. Какой класс тоннажа нужен?',
+    q1: '{name} — отлично. Какой тоннаж нужен?',
+    q1Follow: 'Какой тоннаж нужен?',
+    q2: 'Какой бюджет планируете? Покажу, сколько машин осталось в каждом диапазоне.',
+    q3: 'Есть предпочтения по бренду?',
+    q4: 'Нужны особые характеристики или навесное оборудование? Подберу модели MT для тяжёлых грунтов и карьеров, с поворотным линком или грейфером.',
+    purposes: {
+      farm: { label: '🌱 Для фермы и сада', name: 'Ферма и сад' },
+      urban: { label: '🏙️ Город и небольшие объекты', name: 'Город и небольшие объекты' },
+      civil: { label: '🏗️ Земляные работы и погрузка', name: 'Земляные работы и погрузка' },
+      quarry: { label: '⛰️ Крупные работы и карьеры', name: 'Крупные работы и карьеры' },
+      wheel: { label: '🛞 Колёсные (частые переезды)', name: 'Колёсные (частые переезды)' },
+      all: { label: '🔍 Показать всё', name: 'Показать всё' }
+    },
+    tons: { mini: 'Мини (1–3 т)', t56: 'класс 5–6 т', t15: 'класс 13–18 т', t20: 'класс 20–25 т', t30: 'класс 30 т', t40: 'от 35 т', etc: 'Погрузчики и вилочные', any: 'Не важно' },
+    wheelTons: { t56: 'класс 5–6 т, колёсный', t15: 'класс 13–15 т, колёсный', t20: 'класс 20–25 т, колёсный' },
+    budgets: { b1: 'до 20 млн вон', b2: '20–40 млн вон', b3: '40–70 млн вон', b4: '70–100 млн вон', b5: 'от 100 млн вон', any: 'Бюджет не важен' },
+    brands: { hyundai: 'Hyundai (HX/HW/R)', doosan: 'Doosan (DX)', volvo: 'Volvo (EC/EW)', other: 'Kubota, Yanmar и др.', any: 'Бренд не важен' },
+    brandHint: "'Kubota, Yanmar и др.' — сюда также входят Hitachi (ZX), CASE, вилочные погрузчики и другие бренды.",
+    specs: {
+      mt: { label: '🪨 Для тяжёлых грунтов и карьеров (MT)', short: 'MT — карьер/тяжёлый грунт' },
+      cr: { label: '📐 Малый радиус: туннели и узкие места (CR)', short: 'Малый радиус (CR)' },
+      rot: { label: 'С поворотным линком', short: 'Поворотный линк' },
+      claw: { label: 'С грейфером', short: 'Грейфер' },
+      both: { label: 'Поворотный линк + грейфер', short: 'Поворотный линк+грейфер' },
+      any: { label: '✅ Стандартная / любая', short: 'Стандарт/любая' },
+      attach: { label: 'Навесное оборудование (линк, грейфер и др.)', short: 'Навесное оборудование' }
+    },
+    specHint: 'Модели MT — исполнение для тяжёлых грунтов и карьеров с «MT» в названии (HX60MT, HX65AMT, DX65MT-7 и др.). Модели CR — короткий радиус (Compact Radius) с «CR» в названии: меньше задний свес, удобно в туннелях, городе и на тесных площадках (HX145CR, HX150ACR, HX235CR и др.). Навесное оборудование указано по заголовкам объявлений в блоге Naver auctioneer2020 — поворотный линк {rot} · грейфер {claw} · отвал {blade} (с учётом повторов) · оба {both}, всего проверено {attach}. В результатах можно включить несколько переключателей — линк · грейфер · отвал — и останутся только машины, где есть всё выбранное.',
+    specAsk: 'Написать по навесному оборудованию',
+    sorts: { new: 'Сначала новые', priceAsc: 'Цена: по возрастанию', priceDesc: 'Цена: по убыванию', hoursAsc: 'Меньше наработка' },
+    attach: { '회전링크': 'Поворотный линк', '집게': 'Грейфер', '삽날': 'Отвал', '뿌레카': 'Гидромолот', '퀵커플러': 'Быстросъёмный переходник', '스윙링크': 'Свинг-линк', '일반링크': 'Обычный линк' },
+    attachTitle: 'Фильтр по навесному (все выбранные)',
+    attachSub: 'Включите несколько — останутся машины, где есть всё',
+    noteAttach: 'Показаны только машины, у которых есть всё выбранное навесное оборудование ({names}) по данным блога. Для остальных уточняйте в запросе.',
+    noteAttachLegacy: 'Показаны только машины, у которых по блогу подтверждено навесное оборудование (поворотный линк, грейфер, отвал и т. п.). Для остальных уточняйте в запросе.',
+    noteCr: 'Показаны только модели с малым радиусом поворота (Compact Radius) и «CR» в названии. Меньший задний свес удобен в туннелях, городе и на тесных площадках.',
+    buckets: { mini: 'Мини-экскаватор', t5: '5 т', t6: '6 т', t15: '13–18 т', t20: '20–25 т', t30: '30 т', t40: 'свыше 35 т', etc: 'Прочая техника' },
+    catWheel: 'Колёсный экскаватор', catCrawler: 'Гусеничный экскаватор',
+    catForklift: 'Вилочный погрузчик', catLoader: 'Фронтальный погрузчик', catOther: 'Прочая техника',
+    reactPurpose: {
+      farm: 'Отлично, для фермы и сада! 🌱 Подберу технику, удобную для такой работы.',
+      urban: 'Город и небольшие объекты! 🏙️ Собрал технику, которая хорошо маневрирует на тесных площадках.',
+      civil: 'Земляные работы и погрузка! 🏗️ Подберу технику, которая надёжно послужит на объекте.',
+      quarry: 'Крупные работы и карьеры! ⛰️ Собрал мощные машины.',
+      wheel: 'Колёсные экскаваторы для частых переездов! 🛞 Оставлю только колёсные машины, которым легко ездить по дорогам.',
+      all: 'Покажу весь парк! 🔍'
+    },
+    reactTonnage: '{label}! По вашим условиям сейчас найдено {n} шт.',
+    reactBudget: { prefix: '{label} — ', any: 'Бюджет не ограничиваем — гибко! 👍', big: 'Выбор очень большой! 👍', mid: 'Достойных вариантов немало! 👍', few: 'Есть отличные варианты: {n} шт.! 👍', one: 'Как раз {n} шт. под ваши условия! 👍' },
+    reactBrandAny: 'Смотрю все бренды! 👍',
+    reactBrand: 'Ищу {label}! 👍',
+    reactSpec: {
+      attach: 'Нужен поворотный линк! 🔄', rot: 'Нужен поворотный линк! 🔄', claw: 'Нужен грейфер!',
+      both: 'И поворотный линк, и грейфер! ✨', mt: 'Исполнение MT для тяжёлых грунтов и карьеров! 🪨',
+      cr: 'Малый радиус (CR) с небольшим задним свесом! 📐 Подберу технику для туннелей и тесных площадок.',
+      any: 'Смотрим стандартные модели! ✅'
+    },
+    resultsFound: '{reaction}Нашёл {n} машин по вашим условиям! 🎉 Выберите подходящую модель ниже.',
+    resultsNone: 'Точного совпадения нет. Немного расширить бюджет или посмотреть любой бренд?',
+    relax: { brandAny: 'Смотреть бренд «Не важно»', budgetAlt: 'Смотреть бюджет {label}', budgetAny: 'Смотреть бюджет «Не важно»', tonAny: 'Смотреть любой тоннаж', specAny: 'Смотреть любые характеристики', attachClear: 'Сбросить условия по навесному', purposeAll: 'Смотреть весь парк' },
+    notifyChipSms: '🔔 Уведомить о поступлении (SMS)', notifyChip: '🔔 Уведомить о поступлении',
+    askChip: 'Отправить запрос с этими условиями',
+    restockText: '[Запрос уведомления о поступлении] Hyundai Ымсон, центр подержанной техники / Пожелания: {conds} — свяжитесь со мной, пожалуйста, по SMS или телефону, когда появится техника по этим условиям.',
+    inquiryPrompt: 'Из AI-подбора техники: ищу такие условия — {conds}. Сообщите, пожалуйста, если есть подходящие подержанные экскаваторы, и проверьте пожелания по навесному оборудованию.',
+    optionPrompt: 'Из AI-подбора техники: выбранные условия — {conds}. Добавьте, пожалуйста, пожелания по навесному оборудованию (поворотный линк, грейфер и т. п.) и покажите подходящие машины.',
+    cardPrompt: 'Покажите подробности и фото этой машины ({model}, {year} г., серийный № {serial}).',
+    cardPromptAttach: ' Проверьте, пожалуйста, навесное оборудование: {attach}.',
+    cardPromptAttachLegacy: ' Проверьте, пожалуйста, навесное оборудование: поворотный линк, грейфер и др.',
+    condEditAria: '{step} — выбрать заново: {text} (переход к шагу {n})',
+    condEditTitle: '{step} — выбрать заново',
+    resultsVoiceTitle: '🎧 Ещё голосовые подсказки Поми',
+    voiceExtra13: '🔊 Как связаться: звонок и SMS', voiceExtra14: '🔊 Новые машины каждое утро',
+    rcLabel: 'Подходящие машины',
+    moreBtn: 'Показать ещё · {n} шт.',
+    badgeVideo: '▶ Видео {n}', badgePhotos: '📷 {n} фото', badgeYtThumb: '▶ Превью видео',
+    fallbackPreparing: 'Фото готовится · пришлём по запросу', fallbackFailed: 'Не удалось загрузить фото',
+    photoAlt: '{model} {serial} — фото', ytAlt: '{model} {serial} — превью Shorts',
+    tagCR: '📐 Малый радиус (CR)', tagMT: '🪨 Карьер/тяжёлый грунт (MT)',
+    specYear: '{year} г.', specHours: 'Наработка {h} ч', specHoursAsk: 'Наработка по запросу',
+    specSerial: 'Серийный № {serial}', specBranch: 'Отгрузка: {branch}',
+    priceUnit: 'млн вон', priceSub: '₩{full}',
+    call: '📞 Позвонить', smsBtn: '💬 SMS', morePhotos: '📸 Больше фото',
+    detailPost: 'Открыть объявление', ytShorts: 'YouTube Shorts', ytShortsN: 'YouTube Shorts · видео: {n}',
+    shortItem: '▶ Видео {n}',
+    smsBody: 'Здравствуйте! Интересует {model} {year} г. (серийный № {serial}) — центр подержанной техники Hyundai Ымсон.',
+    blogLink: 'Подробности', sitePhoto: 'Больше фото', siteYtThumb: 'Превью Shorts', siteAll: 'Все машины',
+    video: 'Видео работы', videoN: 'Видео работы · {n}', videoItem: 'Видео {n}', askCard: 'Запрос по машине'
+  },
+  ar: {
+    docTitle: '🤖 البحث الذكي عن المعدات',
+    brand: 'هيونداي أمسونغ · KEEC',
+    brandFull: 'مركز هيونداي للمعدات المستعملة بأمسونغ',
+    footAll: '← كل صور المعدات',
+    pomiLabel: 'بومي · مستشارة المعدات بالذكاء الاصطناعي',
+    greeting: 'مرحبًا! أنا بومي، مستشارة الذكاء الاصطناعي في مركز هيونداي للمعدات المستعملة بأمسونغ 😊',
+    voiceIdle: '🔊 صوت بومي', voicePlaying: '⏸️ جارٍ التشغيل...',
+    voiceOn: '🔊 الصوت مفعّل', voiceOff: '🔇 كتم الصوت',
+    voiceReplay: '🔊 إعادة الاستماع', voiceFirst: '🔊 استمع',
+    voiceReplayAria: 'إعادة الاستماع إلى صوت بومي',
+    voiceToggleTitle: 'تشغيل صوت بومي أو إيقافه',
+    navAria: 'التنقل بين الخطوات', navBack: 'الخطوة السابقة', navReset: 'من البداية',
+    navBackAria: 'العودة إلى الخطوة السابقة', navResetAria: 'البدء من جديد',
+    stepLabels: ['الاستخدام', 'الفئة الوزنية', 'الميزانية', 'العلامة التجارية', 'المواصفات والخيارات'],
+    countUnit: 'وحدة',
+    countHtml: function(m, t){ return '<span><b id="matchN">' + m + '</b> من <span id="totalN">' + t + '</span> ماكينة مطابقة</span>'; },
+    q0: 'لأي موقع تبحث عن حفارة؟ اختر الاستخدام وسأعرض لك الفئة الوزنية المناسبة.',
+    q1All: 'سأعرض كل المخزون. ما الفئة الوزنية التي تحتاجها؟',
+    q1: '{name} — ممتاز. ما الفئة الوزنية المطلوبة؟',
+    q1Follow: 'ما الفئة الوزنية المطلوبة؟',
+    q2: 'ما الميزانية المتوقعة؟ سأعرض لك عدد الماكينات المتاحة في كل نطاق سعري.',
+    q3: 'هل تفضّل علامة تجارية معيّنة؟',
+    q4: 'هل تحتاج مواصفات أو ملحقات خاصة؟ سأرشّح لك موديلات MT للتربة الصلبة والمحاجر، وكذلك الحفارات المزوّدة بوصلة دوران أو كلّاب هيدروليكي.',
+    purposes: {
+      farm: { label: '🌱 للزراعة والبساتين', name: 'الزراعة والبساتين' },
+      urban: { label: '🏙️ المدينة والمواقع الصغيرة', name: 'المدينة والمواقع الصغيرة' },
+      civil: { label: '🏗️ أعمال الحفر والتحميل العامة', name: 'أعمال الحفر والتحميل العامة' },
+      quarry: { label: '⛰️ المشاريع الكبيرة والمحاجر', name: 'المشاريع الكبيرة والمحاجر' },
+      wheel: { label: '🛞 بعجلات (تنقّل متكرر)', name: 'بعجلات (تنقّل متكرر)' },
+      all: { label: '🔍 عرض الكل', name: 'عرض الكل' }
+    },
+    tons: { mini: 'ميني (1–3 طن)', t56: 'فئة 5–6 طن', t15: 'فئة 13–18 طن', t20: 'فئة 20–25 طن', t30: 'فئة 30 طن', t40: '35 طن فأكثر', etc: 'لوادر ورافعات شوكية', any: 'لا يهم' },
+    wheelTons: { t56: 'فئة 5–6 طن بعجلات', t15: 'فئة 13–15 طن بعجلات', t20: 'فئة 20–25 طن بعجلات' },
+    budgets: { b1: 'حتى 20 مليون وون', b2: '20–40 مليون وون', b3: '40–70 مليون وون', b4: '70–100 مليون وون', b5: 'أكثر من 100 مليون وون', any: 'الميزانية غير مهمة' },
+    brands: { hyundai: 'هيونداي (HX/HW/R)', doosan: 'دوسان (DX)', volvo: 'فولفو (EC/EW)', other: 'كوبوتا ويانمار وغيرها', any: 'أي علامة تجارية' },
+    brandHint: 'يشمل «كوبوتا ويانمار وغيرها» علامات أخرى مثل هيتاشي (ZX) وCASE والرافعات الشوكية.',
+    specs: {
+      mt: { label: '🪨 للتربة الصلبة والمحاجر (موديل MT)', short: 'MT — محاجر/تربة صلبة' },
+      cr: { label: '📐 نصف قطر صغير — للأنفاق والمواقع الضيقة (موديل CR)', short: 'نصف قطر صغير (CR)' },
+      rot: { label: 'مع وصلة دوران', short: 'وصلة دوران' },
+      claw: { label: 'مع كلّاب هيدروليكي', short: 'كلّاب' },
+      both: { label: 'وصلة دوران + كلّاب معًا', short: 'وصلة دوران+كلّاب' },
+      any: { label: '✅ عادية / لا يهم', short: 'عادية/لا يهم' },
+      attach: { label: 'ملحقات (وصلة دوران، كلّاب إلخ)', short: 'ملحقات' }
+    },
+    specHint: 'موديلات MT هي فئة التربة الصلبة والمحاجر التي تحمل الأحرف MT في الاسم (HX60MT، HX65AMT، DX65MT-7 إلخ). موديلات CR هي الحفارات ذات نصف القطر الصغير (Compact Radius) التي تحمل CR في الاسم، وبروزها الخلفي أقل وتناسب الأنفاق والمدينة والمواقع الضيقة (HX145CR، HX150ACR، HX235CR إلخ). الملحقات مأخوذة من عناوين مقالات مدونة Naver auctioneer2020 — وصلة دوران {rot} · كلّاب {claw} · ريشة دفع {blade} (مع التكرار) · الاثنان معًا {both}، والإجمالي المتحقق {attach}. في شاشة النتائج يمكنك تفعيل أكثر من مفتاح (وصلة الدوران · الكلّاب · الريشة) لعرض الماكينات التي تحتوي على جميع الخيارات المحددة.',
+    specAsk: 'اسأل مباشرة عن الملحقات المطلوبة',
+    sorts: { new: 'الأحدث أولًا', priceAsc: 'الأقل سعرًا أولًا', priceDesc: 'الأعلى سعرًا أولًا', hoursAsc: 'الأقل ساعات تشغيل' },
+    attach: { '회전링크': 'وصلة دوران', '집게': 'كلّاب هيدروليكي', '삽날': 'ريشة دفع (بليد)', '뿌레카': 'مطرقة هيدروليكية', '퀵커플러': 'وصلة سريعة', '스윙링크': 'وصلة تأرجح (سوينغ)', '일반링크': 'وصلة عادية' },
+    attachTitle: 'تصفية الملحقات (يجب توفرها جميعًا)',
+    attachSub: 'فعّل أكثر من خيار لعرض الماكينات التي تحتوي عليها جميعًا',
+    noteAttach: 'نعرض فقط الماكينات التي تحتوي على جميع الملحقات المؤكدة في المدونة ({names}). للملحقات غير المؤكدة يُرجى الاستفسار.',
+    noteAttachLegacy: 'نعرض فقط الماكينات التي تأكد وجود ملحقات لها في المدونة (وصلة دوران، كلّاب، ريشة دفع إلخ). للملحقات غير المؤكدة يُرجى الاستفسار.',
+    noteCr: 'نعرض فقط الموديلات ذات نصف القطر الصغير (Compact Radius) التي تحمل CR في الاسم. البروز الخلفي الأقل يناسب الأنفاق والمدينة والمواقع الضيقة.',
+    buckets: { mini: 'حفارة صغيرة', t5: 'حفارة فئة 5 طن', t6: 'حفارة فئة 6 طن', t15: 'حفارة فئة 13–18 طن', t20: 'حفارة فئة 20–25 طن', t30: 'حفارة فئة 30 طن', t40: 'حفارة أكثر من 35 طن', etc: 'معدات أخرى' },
+    catWheel: ' على عجلات', catCrawler: ' مجنزرة',
+    catForklift: 'رافعة شوكية', catLoader: 'لودر عجلي', catOther: 'معدات أخرى',
+    reactPurpose: {
+      farm: 'رائع، للزراعة والبساتين! 🌱 سأرشّح الماكينات المناسبة لهذا العمل.',
+      urban: 'المدينة والمواقع الصغيرة! 🏙️ جمعت لك ماكينات خفيفة الحركة تناسب المواقع الضيقة.',
+      civil: 'أعمال الحفر والتحميل العامة! 🏗️ سأجد لك ماكينات تعمل بكفاءة في الموقع.',
+      quarry: 'المشاريع الكبيرة والمحاجر! ⛰️ جمعت لك ماكينات قوية.',
+      wheel: 'العمل بعجلات للتنقل! 🛞 سأعرض فقط الحفارات ذات العجلات التي تسهل حركتها على الطرق.',
+      all: 'سأعرض لك كل المخزون! 🔍'
+    },
+    reactTonnage: '{label}! لدينا حاليًا {n} وحدة مطابقة لشروطك.',
+    reactBudget: { prefix: '{label}: ', any: 'الميزانية مرنة إذن! 👍', big: 'الخيارات واسعة جدًا! 👍', mid: 'هناك خيارات جيدة كثيرة! 👍', few: 'توجد {n} وحدات مناسبة! 👍', one: 'توجد {n} وحدة بالضبط تناسب شروطك! 👍' },
+    reactBrandAny: 'سأعرض كل العلامات التجارية! 👍',
+    reactBrand: 'سأبحث عن {label}! 👍',
+    reactSpec: {
+      attach: 'تريد وصلة دوران! 🔄', rot: 'تريد وصلة دوران! 🔄', claw: 'تريد كلّابًا هيدروليكيًا!',
+      both: 'وصلة دوران وكلّاب معًا! ✨', mt: 'موديل MT للتربة الصلبة والمحاجر! 🪨',
+      cr: 'موديل نصف القطر الصغير (CR)! 📐 سأجد لك ماكينات مثالية للأنفاق والمواقع الضيقة.',
+      any: 'سنعرض الفئة العادية! ✅'
+    },
+    resultsFound: '{reaction}وجدت {n} وحدة مطابقة لشروطك! 🎉 اختر الماكينة المناسبة أدناه.',
+    resultsNone: 'لا توجد ماكينة مطابقة تمامًا. هل نوسّع الميزانية قليلًا أو نجعل العلامة التجارية «أي علامة»؟',
+    relax: { brandAny: 'عرض «أي علامة تجارية»', budgetAlt: 'عرض ميزانية {label}', budgetAny: 'عرض «الميزانية غير مهمة»', tonAny: 'عرض أي فئة وزنية', specAny: 'عرض أي مواصفات', attachClear: 'مسح شروط الملحقات', purposeAll: 'عرض كل المخزون' },
+    notifyChipSms: '🔔 أبلغني عند توفر هذا الطلب (رسالة نصية)', notifyChip: '🔔 أبلغني عند توفر هذا الطلب',
+    askChip: 'أرسل استفسارًا بهذه الشروط',
+    restockText: '[طلب إشعار عند التوفر] مركز هيونداي للمعدات المستعملة بأمسونغ / الشروط المطلوبة: {conds} — يُرجى التواصل معي برسالة نصية أو هاتف عند توفر ماكينات بهذه الشروط.',
+    inquiryPrompt: 'من البحث الذكي عن المعدات: أبحث عن هذه الشروط — {conds}. يُرجى إبلاغي عند توفر حفارات مستعملة مناسبة، مع التحقق من متطلبات الملحقات.',
+    optionPrompt: 'من البحث الذكي عن المعدات: الشروط المختارة — {conds}. أضف متطلبات الملحقات (وصلة دوران، كلّاب إلخ) واعرض الماكينات المناسبة.',
+    cardPrompt: 'اعرض تفاصيل وصور هذه الماكينة ({model}، موديل {year}، الرقم التسلسلي {serial}).',
+    cardPromptAttach: ' يُرجى التحقق من الملحقات: {attach}.',
+    cardPromptAttachLegacy: ' يُرجى التحقق من الملحقات: وصلة دوران، كلّاب إلخ.',
+    condEditAria: '{step} — تغيير الشرط: {text} (الانتقال إلى الخطوة {n})',
+    condEditTitle: '{step} — تغيير',
+    resultsVoiceTitle: '🎧 المزيد من الرسائل الصوتية من بومي',
+    voiceExtra13: '🔊 معلومات التواصل: هاتف ورسالة نصية', voiceExtra14: '🔊 ماكينات جديدة كل صباح',
+    rcLabel: 'الماكينات المطابقة',
+    moreBtn: 'عرض المزيد · {n} وحدة أخرى',
+    badgeVideo: '▶ فيديو {n}', badgePhotos: '📷 {n} صورة', badgeYtThumb: '▶ معاينة الفيديو',
+    fallbackPreparing: 'الصور قيد التجهيز · نرسلها عند الاستفسار', fallbackFailed: 'تعذر تحميل الصورة',
+    photoAlt: '{model} {serial} — صورة', ytAlt: '{model} {serial} — معاينة Shorts',
+    tagCR: '📐 نصف قطر صغير (CR)', tagMT: '🪨 محاجر/تربة صلبة (MT)',
+    specYear: 'موديل {year}', specHours: 'التشغيل {h} ساعة', specHoursAsk: 'ساعات التشغيل عند الاستفسار',
+    specSerial: 'الرقم التسلسلي {serial}', specBranch: 'الموقع: {branch}',
+    priceUnit: 'مليون وون', priceSub: '₩{full}',
+    call: '📞 اتصال', smsBtn: '💬 رسالة نصية', morePhotos: '📸 المزيد من الصور',
+    detailPost: 'عرض مقال التفاصيل', ytShorts: 'YouTube Shorts', ytShortsN: 'YouTube Shorts · {n} مقاطع',
+    shortItem: '▶ فيديو {n}',
+    smsBody: 'مرحبًا، أستفسر عن {model} موديل {year} (الرقم التسلسلي {serial}) لدى مركز هيونداي للمعدات المستعملة بأمسونغ.',
+    blogLink: 'التفاصيل', sitePhoto: 'المزيد من الصور', siteYtThumb: 'معاينة Shorts', siteAll: 'كل الماكينات',
+    video: 'فيديو التشغيل', videoN: 'فيديو التشغيل · {n}', videoItem: 'فيديو {n}', askCard: 'استفسار عن الماكينة'
+  },
+  vi: {
+    docTitle: '🤖 Tìm máy đào bằng AI',
+    brand: 'Hyundai Eumseong · KEEC',
+    brandFull: 'Trung tâm máy cũ Hyundai Eumseong',
+    footAll: '← Toàn bộ ảnh máy',
+    pomiLabel: 'Pomi · Tư vấn máy bằng AI',
+    greeting: 'Xin chào! Tôi là Pomi — trợ lý AI của Trung tâm máy cũ Hyundai Eumseong 😊',
+    voiceIdle: '🔊 Giọng Pomi', voicePlaying: '⏸️ Đang phát...',
+    voiceOn: '🔊 Bật âm thanh', voiceOff: '🔇 Tắt âm thanh',
+    voiceReplay: '🔊 Nghe lại', voiceFirst: '🔊 Nghe',
+    voiceReplayAria: 'Nghe lại giọng Pomi',
+    voiceToggleTitle: 'Bật hoặc tắt giọng Pomi',
+    navAria: 'Chuyển bước', navBack: 'Bước trước', navReset: 'Làm lại từ đầu',
+    navBackAria: 'Quay lại bước trước', navResetAria: 'Chọn lại từ đầu',
+    stepLabels: ['Mục đích', 'Hạng tấn', 'Ngân sách', 'Thương hiệu', 'Thông số & phụ kiện'],
+    countUnit: 'máy',
+    countHtml: function(m, t){ return '<span><b id="matchN">' + m + '</b>/<span id="totalN">' + t + '</span> máy phù hợp</span>'; },
+    q0: 'Bạn cần máy đào cho công việc gì? Chọn mục đích để tôi lọc đúng hạng tấn.',
+    q1All: 'Tôi sẽ xem toàn bộ kho. Bạn cần hạng tấn nào?',
+    q1: '{name} — tuyệt. Bạn cần hạng tấn nào?',
+    q1Follow: 'Bạn cần hạng tấn nào?',
+    q2: 'Ngân sách dự kiến của bạn là bao nhiêu? Tôi sẽ hiện số máy còn lại theo từng khoảng giá.',
+    q3: 'Bạn có thích thương hiệu nào không?',
+    q4: 'Bạn cần thông số hay phụ kiện đặc biệt nào không? Tôi có thể chọn model MT cho đất cứng, mỏ đá và các dòng có đầu xoay, gầu kẹp.',
+    purposes: {
+      farm: { label: '🌱 Nông trại và vườn cây ăn trái', name: 'Nông trại và vườn cây ăn trái' },
+      urban: { label: '🏙️ Đô thị và công trình nhỏ', name: 'Đô thị và công trình nhỏ' },
+      civil: { label: '🏗️ Đào đắp và bốc xếp thông thường', name: 'Đào đắp và bốc xếp thông thường' },
+      quarry: { label: '⛰️ Công trình lớn và mỏ đá', name: 'Công trình lớn và mỏ đá' },
+      wheel: { label: '🛞 Bánh lốp (di chuyển thường xuyên)', name: 'Bánh lốp (di chuyển thường xuyên)' },
+      all: { label: '🔍 Xem tất cả', name: 'Xem tất cả' }
+    },
+    tons: { mini: 'Mini (1–3 tấn)', t56: 'Hạng 5–6 tấn', t15: 'Hạng 13–18 tấn', t20: 'Hạng 20–25 tấn', t30: 'Hạng 30 tấn', t40: 'Từ 35 tấn trở lên', etc: 'Xe xúc lật và xe nâng', any: 'Không quan trọng' },
+    wheelTons: { t56: 'Hạng 5–6 tấn bánh lốp', t15: 'Hạng 13–15 tấn bánh lốp', t20: 'Hạng 20–25 tấn bánh lốp' },
+    budgets: { b1: 'Dưới 20 triệu won', b2: '20–40 triệu won', b3: '40–70 triệu won', b4: '70–100 triệu won', b5: 'Từ 100 triệu won trở lên', any: 'Ngân sách không quan trọng' },
+    brands: { hyundai: 'Hyundai (HX/HW/R)', doosan: 'Doosan (DX)', volvo: 'Volvo (EC/EW)', other: 'Kubota, Yanmar, v.v.', any: 'Thương hiệu không quan trọng' },
+    brandHint: "'Kubota, Yanmar, v.v.' còn bao gồm các hãng khác như Hitachi (ZX), CASE và xe nâng.",
+    specs: {
+      mt: { label: '🪨 Cho đất cứng, mỏ đá (model MT)', short: 'MT — mỏ đá/đất cứng' },
+      cr: { label: '📐 Bán kính quay nhỏ — hầm và mặt bằng hẹp (model CR)', short: 'Bán kính nhỏ (CR)' },
+      rot: { label: 'Có đầu xoay', short: 'Đầu xoay' },
+      claw: { label: 'Có gầu kẹp thủy lực', short: 'Gầu kẹp' },
+      both: { label: 'Đầu xoay + gầu kẹp', short: 'Đầu xoay+gầu kẹp' },
+      any: { label: '✅ Tiêu chuẩn / không yêu cầu', short: 'Tiêu chuẩn/không yêu cầu' },
+      attach: { label: 'Phụ kiện (đầu xoay, gầu kẹp, v.v.)', short: 'Phụ kiện' }
+    },
+    specHint: 'Model MT là bản dành cho đất cứng, mỏ đá có chữ MT trong tên model (HX60MT, HX65AMT, DX65MT-7…). Model CR là dòng bán kính quay nhỏ (Compact Radius) có chữ CR trong tên model, phần đuôi nhô ra ít, phù hợp hầm, đô thị và mặt bằng hẹp (HX145CR, HX150ACR, HX235CR…). Phụ kiện được xác nhận theo tiêu đề bài đăng blog Naver auctioneer2020 — đầu xoay {rot} · gầu kẹp {claw} · lưỡi gạt {blade} (tính cả trùng lặp) · cả hai {both}, tổng kiểm tra {attach}. Ở màn hình kết quả, bạn có thể bật nhiều nút (đầu xoay · gầu kẹp · lưỡi gạt) để chỉ giữ máy có đủ tất cả phụ kiện đã chọn.',
+    specAsk: 'Hỏi trực tiếp về phụ kiện mong muốn',
+    sorts: { new: 'Mới nhất', priceAsc: 'Giá thấp đến cao', priceDesc: 'Giá cao đến thấp', hoursAsc: 'Giờ hoạt động ít nhất' },
+    attach: { '회전링크': 'Đầu xoay', '집게': 'Gầu kẹp thủy lực', '삽날': 'Lưỡi gạt', '뿌레카': 'Búa thủy lực', '퀵커플러': 'Khớp nối nhanh', '스윙링크': 'Đầu xoay kiểu swing', '일반링크': 'Đầu nối thường' },
+    attachTitle: 'Lọc phụ kiện (phải có đủ tất cả)',
+    attachSub: 'Bật nhiều mục để chỉ giữ máy có đủ tất cả',
+    noteAttach: 'Chỉ hiển thị máy có đầy đủ phụ kiện đã xác nhận trên blog ({names}). Phụ kiện chưa xác nhận, vui lòng liên hệ để kiểm tra.',
+    noteAttachLegacy: 'Chỉ hiển thị máy có phụ kiện đã xác nhận trên blog (đầu xoay, gầu kẹp, lưỡi gạt…). Phụ kiện chưa xác nhận, vui lòng liên hệ để kiểm tra.',
+    noteCr: 'Chỉ hiển thị model bán kính quay nhỏ (Compact Radius) có chữ CR trong tên model. Đuôi máy nhô ra ít, phù hợp hầm, đô thị và mặt bằng hẹp.',
+    buckets: { mini: 'Máy đào mini', t5: 'Máy đào hạng 5 tấn', t6: 'Máy đào hạng 6 tấn', t15: 'Máy đào hạng 13–18 tấn', t20: 'Máy đào hạng 20–25 tấn', t30: 'Máy đào hạng 30 tấn', t40: 'Máy đào trên 35 tấn', etc: 'Thiết bị khác' },
+    catWheel: ' bánh lốp', catCrawler: ' bánh xích',
+    catForklift: 'Xe nâng', catLoader: 'Xe xúc lật', catOther: 'Thiết bị khác',
+    reactPurpose: {
+      farm: 'Tuyệt, dùng cho nông trại và vườn cây ăn trái! 🌱 Tôi sẽ chọn máy phù hợp với công việc này.',
+      urban: 'Đô thị và công trình nhỏ! 🏙️ Đã tổng hợp máy cơ động tốt ở mặt bằng hẹp.',
+      civil: 'Đào đắp và bốc xếp thông thường! 🏗️ Tôi sẽ tìm máy làm việc bền bỉ tại công trình.',
+      quarry: 'Công trình lớn và mỏ đá! ⛰️ Đã tổng hợp máy mạnh mẽ.',
+      wheel: 'Làm việc di chuyển bằng bánh lốp! 🛞 Chỉ chọn máy đào bánh lốp di chuyển đường dễ dàng.',
+      all: 'Tôi sẽ hiển thị toàn bộ kho! 🔍'
+    },
+    reactTonnage: '{label}! Hiện có {n} máy phù hợp điều kiện của bạn.',
+    reactBudget: { prefix: '{label}: ', any: 'Ngân sách linh hoạt nhé! 👍', big: 'Lựa chọn rất nhiều! 👍', mid: 'Có khá nhiều máy để chọn! 👍', few: 'Có {n} máy ngon phù hợp! 👍', one: 'Đúng {n} máy phù hợp điều kiện! 👍' },
+    reactBrandAny: 'Xem tất cả thương hiệu! 👍',
+    reactBrand: 'Tìm theo {label}! 👍',
+    reactSpec: {
+      attach: 'Cần đầu xoay! 🔄', rot: 'Cần đầu xoay! 🔄', claw: 'Cần gầu kẹp thủy lực!',
+      both: 'Có cả đầu xoay và gầu kẹp! ✨', mt: 'Model MT cho đất cứng và mỏ đá! 🪨',
+      cr: 'Model bán kính quay nhỏ (CR)! 📐 Tôi sẽ tìm máy hợp cho hầm và mặt bằng hẹp.',
+      any: 'Xem loại tiêu chuẩn! ✅'
+    },
+    resultsFound: '{reaction}Đã tìm thấy {n} máy khớp điều kiện! 🎉 Chọn máy ưng ý bên dưới nhé.',
+    resultsNone: 'Chưa có máy nào khớp chính xác. Bạn có muốn mở rộng ngân sách một chút hoặc chọn «thương hiệu không quan trọng» không?',
+    relax: { brandAny: 'Xem «Thương hiệu không quan trọng»', budgetAlt: 'Xem ngân sách {label}', budgetAny: 'Xem «Ngân sách không quan trọng»', tonAny: 'Xem mọi hạng tấn', specAny: 'Xem mọi thông số', attachClear: 'Xóa điều kiện phụ kiện', purposeAll: 'Xem toàn bộ kho' },
+    notifyChipSms: '🔔 Thông báo khi có hàng (SMS)', notifyChip: '🔔 Thông báo khi có hàng',
+    askChip: 'Gửi yêu cầu với điều kiện này',
+    restockText: '[Đăng ký thông báo có hàng] Trung tâm máy cũ Hyundai Eumseong / Điều kiện mong muốn: {conds} — xin liên hệ qua SMS hoặc điện thoại khi có máy đáp ứng điều kiện trên.',
+    inquiryPrompt: 'Từ mục Tìm máy đào bằng AI: tôi cần các điều kiện — {conds}. Nếu có máy đào cũ phù hợp, vui lòng cho tôi biết và kiểm tra giúp yêu cầu về phụ kiện.',
+    optionPrompt: 'Từ mục Tìm máy đào bằng AI: điều kiện đã chọn — {conds}. Hãy thêm yêu cầu về phụ kiện (đầu xoay, gầu kẹp…) và cho tôi biết máy phù hợp.',
+    cardPrompt: 'Cho tôi xem thông tin chi tiết và ảnh của máy này ({model} đời {year}, số khung {serial}).',
+    cardPromptAttach: ' Hãy kiểm tra giúp phụ kiện: {attach}.',
+    cardPromptAttachLegacy: ' Hãy kiểm tra giúp phụ kiện: đầu xoay, gầu kẹp, v.v.',
+    condEditAria: '{step} — chọn lại: {text} (chuyển đến bước {n})',
+    condEditTitle: '{step} — chọn lại',
+    resultsVoiceTitle: '🎧 Nghe thêm giọng Pomi',
+    voiceExtra13: '🔊 Hướng dẫn liên hệ: gọi điện và SMS', voiceExtra14: '🔊 Máy mới về mỗi sáng',
+    rcLabel: 'Máy phù hợp',
+    moreBtn: 'Xem thêm · {n} máy nữa',
+    badgeVideo: '▶ Video {n}', badgePhotos: '📷 {n} ảnh', badgeYtThumb: '▶ Ảnh xem trước video',
+    fallbackPreparing: 'Đang chuẩn bị ảnh · sẽ gửi khi liên hệ', fallbackFailed: 'Không tải được ảnh',
+    photoAlt: '{model} {serial} — ảnh', ytAlt: '{model} {serial} — ảnh xem trước Shorts',
+    tagCR: '📐 Bán kính nhỏ (CR)', tagMT: '🪨 Mỏ đá/đất cứng (MT)',
+    specYear: 'Đời {year}', specHours: 'Đã chạy {h} h', specHoursAsk: 'Giờ hoạt động: liên hệ',
+    specSerial: 'Số khung {serial}', specBranch: 'Xuất kho: {branch}',
+    priceUnit: 'triệu won', priceSub: '₩{full}',
+    call: '📞 Gọi điện', smsBtn: '💬 Nhắn tin', morePhotos: '📸 Xem thêm ảnh',
+    detailPost: 'Xem bài đăng chi tiết', ytShorts: 'YouTube Shorts', ytShortsN: 'YouTube Shorts · {n} video',
+    shortItem: '▶ Video {n}',
+    smsBody: 'Xin chào, tôi muốn hỏi về máy {model} đời {year} (số khung {serial}) tại Trung tâm máy cũ Hyundai Eumseong.',
+    blogLink: 'Chi tiết', sitePhoto: 'Xem thêm ảnh', siteYtThumb: 'Xem trước Shorts', siteAll: 'Toàn bộ máy',
+    video: 'Video vận hành', videoN: 'Video vận hành · {n}', videoItem: 'Video {n}', askCard: 'Hỏi về máy này'
+  }
+};
+
+/* 앱(미니앱) 카드의 전화 버튼은 글리프 아이콘과 함께라 이모지를 빼고 쓴다. */
+L10N.ru.callShort = 'Позвонить';
+L10N.ar.callShort = 'اتصال';
+L10N.vi.callShort = 'Gọi điện';
+
+/* ---------- 다국어 라벨 도우미 (ko 는 기존 라벨 그대로) ---------- */
+function purposeLabel(p){ const x = Lx(); return (x && p && x.purposes[p.id]) ? x.purposes[p.id].label : (p ? p.label : ''); }
+function purposeName(p){ const x = Lx(); return (x && p && x.purposes[p.id]) ? x.purposes[p.id].name : (p ? p.name : ''); }
+function tonLabel(t, purposeId){
+  if (!t) return '';
+  const x = Lx();
+  if (!x) return t.label;
+  const pid = purposeId != null ? purposeId : state.purpose;
+  if (pid === 'wheel' && x.wheelTons && x.wheelTons[t.id]) return x.wheelTons[t.id];
+  return x.tons[t.id] || t.label;
+}
+function budgetLabel(b){ const x = Lx(); return (x && b && x.budgets[b.id]) ? x.budgets[b.id] : (b ? b.label : ''); }
+function brandLabel(b){ const x = Lx(); return (x && b && x.brands[b.id]) ? x.brands[b.id] : (b ? b.label : ''); }
+function specLabel(sp){ const x = Lx(); return (x && sp && x.specs[sp.id]) ? x.specs[sp.id].label : (sp ? sp.label : ''); }
+function specShort(sp){ const x = Lx(); return (x && sp && x.specs[sp.id]) ? x.specs[sp.id].short : (sp ? sp.short : ''); }
+function sortLabel(s){ const x = Lx(); return (x && s && x.sorts[s.id]) ? x.sorts[s.id] : (s ? s.label : ''); }
+function attachLabel(k){ const x = Lx(); return (x && x.attach && x.attach[k]) ? x.attach[k] : k; }
+function stepLabel(i){ const x = Lx(); return (x && x.stepLabels && x.stepLabels[i]) ? x.stepLabels[i] : STEP_LABELS[i]; }
+function countLabel(n){ const x = Lx(); return fmtInt(n) + (x ? ' ' + x.countUnit : '대'); }
+function fmtInt(n){ return Math.round(Number(n)).toLocaleString(LANG === 'ko' ? 'ko-KR' : 'en-US'); }
+
 /* ---------- 재고 분류 ---------- */
 const BUCKET_RULES = [
   [/^ZX/, 'mini'],
@@ -492,6 +909,17 @@ ITEMS.forEach(function(it){
 
 const BUCKET_NAME = { mini:'미니 굴삭기', t5:'5톤급', t6:'6톤급', t15:'13~18톤급', t20:'20~25톤급', t30:'30톤급', t40:'35톤 이상' };
 function catLabel(it){
+  const x = Lx();
+  if (x){
+    if (it.bucket === 'etc'){
+      if (/^\d+DE$/i.test(it.model)) return x.catForklift;
+      if (/^(HL|CASE)/i.test(it.model)) return x.catLoader;
+      return x.catOther;
+    }
+    if (it.bucket === 'mini') return x.buckets.mini;
+    if (LANG === 'ru') return (it.wheel ? x.catWheel : x.catCrawler) + ' ' + (x.buckets[it.bucket] || BUCKET_NAME[it.bucket]);
+    return (x.buckets[it.bucket] || BUCKET_NAME[it.bucket]) + (it.wheel ? x.catWheel : x.catCrawler);
+  }
   if (it.bucket === 'etc'){
     if (/^\d+DE$/i.test(it.model)) return '지게차';
     if (/^(HL|CASE)/i.test(it.model)) return '휠로더';
@@ -566,7 +994,7 @@ function attachKeysOf(s){
   for (let i = 0; i < arr.length; i++) if (out.indexOf(arr[i]) < 0) out.push(arr[i]);
   return out;
 }
-function attachNames(keys){ return keys.join(' + '); }
+function attachNames(keys){ return keys.map(function(k){ return attachLabel(k); }).join(' + '); }
 const SORTS = [
   { id:'new',       label:'최신순' },
   { id:'priceAsc',  label:'가격 낮은순' },
@@ -680,11 +1108,11 @@ function clearAttach(){
 
 /* ---------- DOM helpers ---------- */
 const chat = document.getElementById('chat');
-const matchN = document.getElementById('matchN');
-const totalN = document.getElementById('totalN');
+let matchN = document.getElementById('matchN');
+let totalN = document.getElementById('totalN');
 let topNavEl = null;
 try{ topNavEl = document.getElementById('topNav'); }catch(e){ topNavEl = null; }
-if (totalN) totalN.textContent = ITEMS.length.toLocaleString('ko-KR');
+if (totalN) totalN.textContent = fmtInt(ITEMS.length);
 /* 타이핑 중 화면을 탭하면 남은 문장을 바로 완성한다. */
 chat.addEventListener('click', function(){ if (activeTyping) activeTyping(); });
 
@@ -713,11 +1141,11 @@ function textWithIcon(cls, iconKey, text){
 function glyph(name){
   return '<svg class="glyph" aria-hidden="true"><use href="#glyph-' + name + '"></use></svg>';
 }
-function fmtNum(n){ return Math.round(Number(n)).toLocaleString('ko-KR'); }
+function fmtNum(n){ return fmtInt(n); }
 function promptHref(text){ return 'prompt:' + text.replace(/#/g, '%23'); }
 
 /* ---------- 포미 아바타 (photos/pomi.jpg · pomi-happy.jpg, 없으면 SVG 얼굴) ---------- */
-const POMI_LABEL = '포미 · AI 매물 상담';
+let POMI_LABEL = '포미 · AI 매물 상담';
 const POMI_FALLBACK = '<svg viewBox="0 0 48 48" aria-hidden="true">'
   + '<circle cx="24" cy="24" r="24" fill="#FFD35C"/>'
   + '<circle cx="24" cy="25" r="14" fill="#FFFFFF"/>'
@@ -808,6 +1236,18 @@ function startTyping(m, bub, text, onDone){
 
 /* ---------- 대화 문구 ---------- */
 function questionFor(i){
+  const x = Lx();
+  if (x){
+    if (i === 0) return x.q0;
+    if (i === 1){
+      const p = getPurpose(state.purpose);
+      return (p && p.id === 'all') ? x.q1All : tpl(x.q1, { name: purposeName(p) });
+    }
+    if (i === 2) return x.q2;
+    if (i === 3) return x.q3;
+    if (i === 4) return x.q4;
+    return '';
+  }
   if (i === 0) return '어떤 현장에 쓸 굴삭기를 찾으세요? 용도를 고르시면 딱 맞는 톤급만 골라드릴게요.';
   if (i === 1){
     const p = getPurpose(state.purpose);
@@ -820,6 +1260,8 @@ function questionFor(i){
 }
 /* 리액션이 앞에 붙을 때 이어지는 질문 */
 function followQuestion(i){
+  const x = Lx();
+  if (x && i === 1) return x.q1Follow;
   if (i === 1) return '어느 톤급이 필요하세요?';
   return questionFor(i);
 }
@@ -834,6 +1276,36 @@ function endsWithBatchim(word){
   return ((code - 0xAC00) % 28) !== 0;
 }
 function reactionFor(key, id){
+  const x = Lx();
+  if (x){
+    if (key === 'purpose') return x.reactPurpose[id] || '';
+    if (key === 'tonnage'){
+      const opts = tonOptions(state.purpose);
+      let label = '';
+      for (let i = 0; i < opts.length; i++) if (opts[i].id === id) label = tonLabel(opts[i], state.purpose);
+      return tpl(x.reactTonnage, { label: label, n: fmtInt(countWith(state)) });
+    }
+    if (key === 'budget'){
+      const b = byId(BUDGETS, id);
+      const n = countWith(state);
+      const rb = x.reactBudget;
+      let tail;
+      if (id === 'any') tail = rb.any;
+      else if (n >= 30) tail = rb.big;
+      else if (n >= 10) tail = rb.mid;
+      else if (n >= 3) tail = tpl(rb.few, { n: fmtInt(n) });
+      else tail = tpl(rb.one, { n: fmtInt(n) });
+      const pre = (b && id !== 'any') ? tpl(rb.prefix, { label: budgetLabel(b) }) : '';
+      return pre + tail;
+    }
+    if (key === 'brand'){
+      if (id === 'any') return x.reactBrandAny;
+      const b = byId(BRANDS, id);
+      return tpl(x.reactBrand, { label: brandLabel(b) });
+    }
+    if (key === 'spec') return x.reactSpec[id] || x.reactSpec.any;
+    return '';
+  }
   if (key === 'purpose'){
     const map = {
       farm: '좋아요, 농장·과수원용이시군요! 🌱 작업하시기 딱 좋은 장비로 추려드릴게요.',
@@ -882,34 +1354,39 @@ function reactionFor(key, id){
   return '';
 }
 function resultsIntro(count, reaction){
-  const n = count.toLocaleString('ko-KR');
+  const x = Lx();
   const s = reaction ? reaction + ' ' : '';
+  if (x){
+    if (count === 0) return s + x.resultsNone;
+    return s + tpl(x.resultsFound, { n: fmtInt(count) });
+  }
+  const n = count.toLocaleString('ko-KR');
   if (count === 0) return s + "조건에 딱 맞는 매물이 없어요. 예산을 조금 넓히거나 브랜드를 '상관없음'으로 볼까요?";
   return s + '조건에 딱 맞는 매물 ' + n + '대를 찾았어요! 🎉 아래에서 마음에 드는 장비를 골라 보세요.';
 }
 function answerLabel(key){
-  if (key === 'purpose'){ const p = getPurpose(state.purpose); return p ? p.label : ''; }
-  if (key === 'tonnage'){ const opts = tonOptions(state.purpose); for (let i = 0; i < opts.length; i++) if (opts[i].id === state.tonnage) return opts[i].label; return ''; }
-  if (key === 'budget'){ const b = byId(BUDGETS, state.budget); return b ? b.label : ''; }
-  if (key === 'brand'){ const b = byId(BRANDS, state.brand); return b ? b.label : ''; }
-  if (key === 'spec'){ const sp = getSpec(state.spec); return sp ? sp.label : ''; }
+  if (key === 'purpose'){ const p = getPurpose(state.purpose); return p ? purposeLabel(p) : ''; }
+  if (key === 'tonnage'){ const opts = tonOptions(state.purpose); for (let i = 0; i < opts.length; i++) if (opts[i].id === state.tonnage) return tonLabel(opts[i], state.purpose); return ''; }
+  if (key === 'budget'){ const b = byId(BUDGETS, state.budget); return b ? budgetLabel(b) : ''; }
+  if (key === 'brand'){ const b = byId(BRANDS, state.brand); return b ? brandLabel(b) : ''; }
+  if (key === 'spec'){ const sp = getSpec(state.spec); return sp ? specLabel(sp) : ''; }
   return '';
 }
 function condParts(s){
   const arr = [];
-  if (s.purpose){ const p = getPurpose(s.purpose); if (p) arr.push(p.name); }
-  if (s.tonnage){ const opts = tonOptions(s.purpose); for (let i = 0; i < opts.length; i++) if (opts[i].id === s.tonnage){ arr.push(opts[i].label); break; } }
-  if (s.budget){ const b = byId(BUDGETS, s.budget); if (b) arr.push(b.label); }
-  if (s.brand){ const b = byId(BRANDS, s.brand); if (b) arr.push(b.label); }
+  if (s.purpose){ const p = getPurpose(s.purpose); if (p) arr.push(purposeName(p)); }
+  if (s.tonnage){ const opts = tonOptions(s.purpose); for (let i = 0; i < opts.length; i++) if (opts[i].id === s.tonnage){ arr.push(tonLabel(opts[i], s.purpose)); break; } }
+  if (s.budget){ const b = byId(BUDGETS, s.budget); if (b) arr.push(budgetLabel(b)); }
+  if (s.brand){ const b = byId(BRANDS, s.brand); if (b) arr.push(brandLabel(b)); }
   if (s.spec){
     const sp = getSpec(s.spec);
     if (sp){
       const specKeys = specAttachKeys(s.spec);
       if (specKeys.length || s.spec === 'attach'){
         const akeys = attachKeysOf(s);
-        arr.push(akeys.length ? attachNames(akeys) : sp.short);
+        arr.push(akeys.length ? attachNames(akeys) : specShort(sp));
       } else {
-        arr.push(sp.short);
+        arr.push(specShort(sp));
         const extra = (Array.isArray(s.attach) ? s.attach : []).filter(function(k){ return specKeys.indexOf(k) < 0; });
         if (extra.length) arr.push(attachNames(extra));
       }
@@ -921,19 +1398,19 @@ function condParts(s){
 const STEP_LABELS = ['용도', '톤급', '예산', '브랜드', '사양·옵션'];
 function condChips(s){
   const arr = [];
-  if (s.purpose){ const p = getPurpose(s.purpose); if (p) arr.push({ idx:0, text:p.name }); }
-  if (s.tonnage){ const opts = tonOptions(s.purpose); for (let i = 0; i < opts.length; i++) if (opts[i].id === s.tonnage){ arr.push({ idx:1, text:opts[i].label }); break; } }
-  if (s.budget){ const b = byId(BUDGETS, s.budget); if (b) arr.push({ idx:2, text:b.label }); }
-  if (s.brand){ const b = byId(BRANDS, s.brand); if (b) arr.push({ idx:3, text:b.label }); }
+  if (s.purpose){ const p = getPurpose(s.purpose); if (p) arr.push({ idx:0, text:purposeName(p) }); }
+  if (s.tonnage){ const opts = tonOptions(s.purpose); for (let i = 0; i < opts.length; i++) if (opts[i].id === s.tonnage){ arr.push({ idx:1, text:tonLabel(opts[i], s.purpose) }); break; } }
+  if (s.budget){ const b = byId(BUDGETS, s.budget); if (b) arr.push({ idx:2, text:budgetLabel(b) }); }
+  if (s.brand){ const b = byId(BRANDS, s.brand); if (b) arr.push({ idx:3, text:brandLabel(b) }); }
   if (s.spec){
     const sp = getSpec(s.spec);
     if (sp){
       const specKeys = specAttachKeys(s.spec);
       if (specKeys.length || s.spec === 'attach'){
         const akeys = attachKeysOf(s);
-        arr.push({ idx:4, text: akeys.length ? attachNames(akeys) : sp.short });
+        arr.push({ idx:4, text: akeys.length ? attachNames(akeys) : specShort(sp) });
       } else {
-        arr.push({ idx:4, text: sp.short });
+        arr.push({ idx:4, text: specShort(sp) });
         const extra = (Array.isArray(s.attach) ? s.attach : []).filter(function(k){ return specKeys.indexOf(k) < 0; });
         if (extra.length) arr.push({ idx:4, text: attachNames(extra) });
       }
@@ -952,6 +1429,8 @@ function optCount(key){
 }
 /* 0대 결과 화면의 입고 알림 신청 문구 — 용도·톤급·예산·브랜드·사양·옵션 희망 조건을 자동으로 채운다. */
 function restockNotifyText(){
+  const x = Lx();
+  if (x) return tpl(x.restockText, { conds: condParts(state).join(LANG === 'ar' ? '، ' : ', ') });
   return '[입고 알림 신청] 현대 음성중고유통센터 / 희망 조건: ' + condParts(state).join(', ') + ' — 위 조건 매물이 입고되면 문자나 전화로 연락 부탁드립니다.';
 }
 function restockNotifyHref(){
@@ -962,15 +1441,26 @@ function restockNotifyHref(){
   return 'sms:010-2503-5642' + (ios ? '&' : '?') + 'body=' + encodeURIComponent(text);
 }
 function inquiryPrompt(){
+  const x = Lx();
+  if (x) return tpl(x.inquiryPrompt, { conds: condParts(state).join(' · ') });
   return '대화형 매물 찾기에서 찾는 조건은 ' + condParts(state).join(' · ') + '예요. 이 조건에 맞는 중고 굴삭기 매물이 있으면 알려주세요. 어태치먼트 희망 조건도 함께 확인해 주세요.';
 }
 function optionPrompt(){
   const probe = Object.assign({}, state, { spec:null });
+  const x = Lx();
+  if (x) return tpl(x.optionPrompt, { conds: condParts(probe).join(' · ') });
   return '대화형 매물 찾기에서 고른 조건은 ' + condParts(probe).join(' · ') + '이에요. 여기에 회전링크·집게 같은 어태치먼트 희망 조건을 더해서 가능한 매물을 알려주세요.';
 }
 function cardPrompt(it){
-  let t = '이 매물(' + it.model + ' ' + it.year + '년식 차대 ' + it.serial + ') 상세 정보랑 사진 보여주세요';
+  const x = Lx();
   const akeys = attachKeysOf(state);
+  if (x){
+    let t = tpl(x.cardPrompt, { model: it.model, year: it.year, serial: it.serial });
+    if (akeys.length) t += tpl(x.cardPromptAttach, { attach: attachNames(akeys) });
+    else if (state.spec === 'attach') t += x.cardPromptAttachLegacy;
+    return t;
+  }
+  let t = '이 매물(' + it.model + ' ' + it.year + '년식 차대 ' + it.serial + ') 상세 정보랑 사진 보여주세요';
   if (akeys.length) t += '. ' + attachNames(akeys) + ' 어태치먼트 옵션도 확인해 주세요';
   else if (state.spec === 'attach') t += '. 회전링크·집게 등 어태치먼트 옵션도 확인해 주세요';
   return t + '.';
@@ -1087,19 +1577,20 @@ function chipButton(label, countText, opts){
 }
 function toolsRow(showBack, showReset){
   const row = el('div', 'tools');
+  const x = Lx();
   if (showBack){
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'tool-btn back';
-    b.setAttribute('aria-label', '이전 단계로 돌아가기');
-    b.innerHTML = '<span class="tool-ic" aria-hidden="true">←</span><span>이전 단계</span>';
+    b.setAttribute('aria-label', x ? x.navBackAria : '이전 단계로 돌아가기');
+    b.innerHTML = '<span class="tool-ic" aria-hidden="true">←</span><span>' + (x ? x.navBack : '이전 단계') + '</span>';
     b.addEventListener('click', back);
     row.appendChild(b);
   }
   if (showReset){
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'tool-btn reset';
-    b.setAttribute('aria-label', '처음부터 다시 고르기');
-    b.innerHTML = '<span class="tool-ic" aria-hidden="true">↺</span><span>처음부터</span>';
+    b.setAttribute('aria-label', x ? x.navResetAria : '처음부터 다시 고르기');
+    b.innerHTML = '<span class="tool-ic" aria-hidden="true">↺</span><span>' + (x ? x.navReset : '처음부터') + '</span>';
     b.addEventListener('click', resetAll);
     row.appendChild(b);
   }
@@ -1116,19 +1607,31 @@ function addBot(text, opts){
    저장된 대화 복원/이미 진행 중인 대화에서는 즉시 표시.
    🔊 목소리 버튼 등은 #pomiGreeting 안의 .greeting-tools 에 붙이면 된다. */
 const POMI_GREETING = '안녕하세요! 현대 음성중고유통센터의 AI 모델 포미입니다 😊';
+function greetingText(){ return LANG === 'ko' ? POMI_GREETING : (L10N[LANG].greeting || POMI_GREETING); }
 /* ---------- 포미 목소리 (인사말 + 대본 01~20번 클립) ----------
    <audio id="pomiVoiceAudio"> 하나를 재사용해 인사말과 01~20번 클립을 차례로 재생한다.
    칩을 탭한 클릭 이벤트 안에서 바로 play()를 불러 모바일 자동재생 차단을 피하고,
    새 소리를 시작할 때는 이전에 재생 중이던 소리를 멈춘 뒤 넘긴다.
    헤더의 🔊 음성 켜짐/🔇 음소거 토글은 localStorage(finder.voiceMuted)에 저장된다. */
 const POMI_VOICE_SRC = PHOTO_BASE + 'pomi-00-greeting.mp3';
-const VOICE_LABEL_IDLE = '🔊 포미 목소리 듣기';
-const VOICE_LABEL_PLAYING = '⏸️ 재생 중...';
+let VOICE_LABEL_IDLE = '🔊 포미 목소리 듣기';
+let VOICE_LABEL_PLAYING = '⏸️ 재생 중...';
 const VOICE_MUTED_KEY = 'finder.voiceMuted';
-const VOICE_TOGGLE_ON = '🔊 음성 켜짐';
-const VOICE_TOGGLE_OFF = '🔇 음소거';
-const VOICE_REPLAY_LABEL = '🔊 다시 듣기';
-const VOICE_REPLAY_FIRST = '🔊 듣기';
+let VOICE_TOGGLE_ON = '🔊 음성 켜짐';
+let VOICE_TOGGLE_OFF = '🔇 음소거';
+let VOICE_REPLAY_LABEL = '🔊 다시 듣기';
+let VOICE_REPLAY_FIRST = '🔊 듣기';
+/* 언어별 음성·상단 문구 변수 (ko 는 기존 문구 그대로) */
+function applyLangVars(){
+  const x = Lx();
+  POMI_LABEL = x ? x.pomiLabel : '포미 · AI 매물 상담';
+  VOICE_LABEL_IDLE = x ? x.voiceIdle : '🔊 포미 목소리 듣기';
+  VOICE_LABEL_PLAYING = x ? x.voicePlaying : '⏸️ 재생 중...';
+  VOICE_TOGGLE_ON = x ? x.voiceOn : '🔊 음성 켜짐';
+  VOICE_TOGGLE_OFF = x ? x.voiceOff : '🔇 음소거';
+  VOICE_REPLAY_LABEL = x ? x.voiceReplay : '🔊 다시 듣기';
+  VOICE_REPLAY_FIRST = x ? x.voiceFirst : '🔊 듣기';
+}
 /* 클립 번호 매핑(01~14는 pomi-voice-manifest.json 기준, 15~20은 5단계 사양·옵션 리액션):
    intro 인사말 · 01 step1_use(용도 질문) · 02 step2_tonnage · 03 step3_budget · 04 step4_brand · 05 step5_option
    06 reaction_farm · 07 reaction_city(도심) · 08 reaction_civil · 09 reaction_large(채석장) · 10 reaction_wheel
@@ -1174,9 +1677,15 @@ function introFollowClips(){
 }
 function pomiClipSrc(n){
   const s = String(n);
+  /* ru·ar·vi 는 pomi-{lang}-00.mp3 ~ pomi-{lang}-20.mp3 슬롯을 참조한다(파일이 없으면 조용히 건너뜀). */
+  if (LANG !== 'ko') return PHOTO_BASE + ['pomi', LANG, (s.length < 2 ? '0' + s : s)].join('-') + '.mp3';
   return PHOTO_BASE + 'pomi-' + (s.length < 2 ? '0' + s : s) + '.mp3';
 }
-function clipSrcOf(id){ return id === 'intro' ? POMI_VOICE_SRC : pomiClipSrc(id); }
+function pomiIntroSrc(){
+  if (LANG !== 'ko') return PHOTO_BASE + ['pomi', LANG, '00'].join('-') + '.mp3';
+  return POMI_VOICE_SRC;
+}
+function clipSrcOf(id){ return id === 'intro' ? pomiIntroSrc() : pomiClipSrc(id); }
 
 function getVoiceAudio(){
   if (voiceAudio) return voiceAudio;
@@ -1188,7 +1697,7 @@ function getVoiceAudio(){
     a.hidden = true;
     a.setAttribute('playsinline', '');
     a.setAttribute('aria-hidden', 'true');
-    a.src = POMI_VOICE_SRC;
+    a.src = pomiIntroSrc();
     a.addEventListener('play', function(){ voiceOn = true; voiceAutoPending = false; if (voiceCurrent === 'intro') introHeard = true; syncVoiceUI(); });
     a.addEventListener('pause', function(){
       if (voiceDesired) return;   /* 다른 클립으로 넘기는 중의 일시정지는 무시 */
@@ -1206,6 +1715,8 @@ function getVoiceAudio(){
       syncVoiceUI();
     });
     a.addEventListener('error', function(){
+      /* 음성 파일이 아직 없을 때(예: ru·ar·vi 슬롯)는 오류 UI 없이 조용히 다음 클립으로 넘어간다. */
+      if (voiceDesired && voiceQueue.length){ playNextClip(); return; }
       voiceDesired = false; voiceOn = false; voiceCurrent = null; voiceQueue = [];
       syncVoiceUI();
     });
@@ -1366,7 +1877,8 @@ function makeReplayButton(label, idsFn, msgEl){
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'voice-replay';
-  btn.setAttribute('aria-label', '포미 목소리 다시 듣기');
+  const x = Lx();
+  btn.setAttribute('aria-label', x ? x.voiceReplayAria : '포미 목소리 다시 듣기');
   btn.textContent = label;
   btn.addEventListener('click', function(ev){ replayVoice(ev, idsFn(), msgEl); });
   return btn;
@@ -1471,12 +1983,12 @@ function addGreeting(animate, onDone){
     /* 인사말 타이핑 완료를 기다리지 않고 페이지가 열리자마자 자동재생을 1회 시도한다.
        (타이핑을 기다리는 동안 브라우저의 user-activation 이 만료돼 무음으로 막히는 것을 줄임) */
     tryAutoVoice();
-    typeInto(g.bub, POMI_GREETING, function(){
+    typeInto(g.bub, greetingText(), function(){
       removeClassToken(g.m, 'typing');
       if (onDone) onDone();
     });
   } else {
-    g.bub.textContent = POMI_GREETING;
+    g.bub.textContent = greetingText();
     if (onDone) onDone();
   }
   return g.m;
@@ -1488,11 +2000,30 @@ function addUser(text){
   return m;
 }
 
+function updateCountBadge(match){
+  const x = Lx();
+  if (!x){
+    if (totalN) totalN.textContent = fmtInt(ITEMS.length);
+    if (matchN) matchN.textContent = fmtInt(match);
+    return;
+  }
+  const badge = document.getElementById('countBadge');
+  if (!badge){ if (matchN) matchN.textContent = fmtInt(match); return; }
+  try{
+    badge.innerHTML = x.countHtml(fmtInt(match), fmtInt(ITEMS.length));
+    const mn = document.getElementById('matchN'), tn = document.getElementById('totalN');
+    if (mn) matchN = mn;
+    if (tn) totalN = tn;
+    if (matchN) matchN.textContent = fmtInt(match);
+    if (totalN) totalN.textContent = fmtInt(ITEMS.length);
+  }catch(e){}
+}
+
 function render(opts){
   opts = opts || {};
   if (activeTyping) activeTyping();
   const match = countWith(state);
-  matchN.textContent = match.toLocaleString('ko-KR');
+  updateCountBadge(match);
   updateTopNav();
   chat.innerHTML = '';
   let open = STEP_KEYS.length;
@@ -1532,18 +2063,18 @@ function renderActiveStep(i, animate){
 
   const optsBox = el('div', 'opts list');
   let options;
-  if (key === 'purpose') options = PURPOSES.map(function(p){ return { id:p.id, label:p.label }; });
-  else if (key === 'tonnage') options = tonOptions(state.purpose).map(function(t){ return { id:t.id, label:t.label }; });
-  else if (key === 'budget') options = BUDGETS.map(function(x){ return { id:x.id, label:x.label }; });
-  else if (key === 'brand') options = BRANDS.map(function(x){ return { id:x.id, label:x.label }; });
-  else options = SPECS.map(function(x){ return { id:x.id, label:x.label, icon:x.icon }; });
+  if (key === 'purpose') options = PURPOSES.map(function(p){ return { id:p.id, label:purposeLabel(p) }; });
+  else if (key === 'tonnage') options = tonOptions(state.purpose).map(function(t){ return { id:t.id, label:tonLabel(t, state.purpose) }; });
+  else if (key === 'budget') options = BUDGETS.map(function(b){ return { id:b.id, label:budgetLabel(b) }; });
+  else if (key === 'brand') options = BRANDS.map(function(b){ return { id:b.id, label:brandLabel(b) }; });
+  else options = SPECS.map(function(s){ return { id:s.id, label:specLabel(s), icon:s.icon }; });
 
   options.forEach(function(o){
     const probe = Object.assign({}, state);
     probe[key] = o.id;
     if (key === 'spec') probe.attach = [];
     const n = countWith(probe);
-    let countText = n.toLocaleString('ko-KR') + '대';
+    let countText = countLabel(n);
     /* 예산 이하 단계는 0대 구간을 비활성화. 사양(5단계)은 0대여도 희망 조건으로 고를 수 있게 두되, 회전링크+집게 둘 다는 0대면 비활성화 */
     const blockZero = (n === 0) && (key !== 'spec' || o.id === 'both');
     optsBox.appendChild(chipButton(o.label, countText, {
@@ -1554,15 +2085,19 @@ function renderActiveStep(i, animate){
   });
   follow.appendChild(optsBox);
 
+  const lx = Lx();
   if (key === 'brand'){
-    follow.appendChild(el('div', 'hint', "'쿠보타·얀마 등'에는 히타치(ZX)·CASE·지게차 같은 기타 브랜드도 들어가요."));
+    follow.appendChild(el('div', 'hint', lx ? lx.brandHint : "'쿠보타·얀마 등'에는 히타치(ZX)·CASE·지게차 같은 기타 브랜드도 들어가요."));
   }
   if (key === 'spec'){
-    follow.appendChild(el('div', 'hint', 'MT 모델은 모델명에 MT가 들어간 험지·석산용 사양이에요(HX60MT, HX65AMT, DX65MT-7 등). CR 모델은 모델명에 CR이 붙은 소선회(Compact Radius) 장비로 뒤 돌출이 적어 터널·도심·협소 현장에 적합해요(HX145CR, HX150ACR, HX235CR 등). 어태치먼트는 네이버 블로그 auctioneer2020 글 제목에 적힌 매물 기준이에요 — 회전링크 ' + optCount('회전링크') + '대 · 집게 ' + optCount('집게') + '대 · 삽날 ' + optCount('삽날') + '대(중복 포함) · 둘 다 ' + bothCount() + '대, 통합 확인 ' + attachCount() + '대. 결과 화면에서는 회전링크 · 집게 · 삽날 아이콘 토글을 여러 개 켜서 교집합으로 좁힐 수 있어요.'));
+    const hintText = lx
+      ? tpl(lx.specHint, { rot: fmtInt(optCount('회전링크')), claw: fmtInt(optCount('집게')), blade: fmtInt(optCount('삽날')), both: fmtInt(bothCount()), attach: fmtInt(attachCount()) })
+      : ('MT 모델은 모델명에 MT가 들어간 험지·석산용 사양이에요(HX60MT, HX65AMT, DX65MT-7 등). CR 모델은 모델명에 CR이 붙은 소선회(Compact Radius) 장비로 뒤 돌출이 적어 터널·도심·협소 현장에 적합해요(HX145CR, HX150ACR, HX235CR 등). 어태치먼트는 네이버 블로그 auctioneer2020 글 제목에 적힌 매물 기준이에요 — 회전링크 ' + optCount('회전링크') + '대 · 집게 ' + optCount('집게') + '대 · 삽날 ' + optCount('삽날') + '대(중복 포함) · 둘 다 ' + bothCount() + '대, 통합 확인 ' + attachCount() + '대. 결과 화면에서는 회전링크 · 집게 · 삽날 아이콘 토글을 여러 개 켜서 교집합으로 좁힐 수 있어요.');
+    follow.appendChild(el('div', 'hint', hintText));
     const askLink = document.createElement('a');
     askLink.className = 'tool-btn ask';
     askLink.href = promptHref(optionPrompt());
-    askLink.textContent = '옵션 희망 조건으로 직접 문의하기';
+    askLink.textContent = lx ? lx.specAsk : '옵션 희망 조건으로 직접 문의하기';
     follow.appendChild(askLink);
   }
 
@@ -1583,31 +2118,32 @@ function renderActiveStep(i, animate){
 
 function buildRelaxations(){
   const out = [];
+  const x = Lx();
   function cnt(patch){ return countWith(Object.assign({}, state, patch)); }
-  function push(label, n, patch){ if (n > 0) out.push({ label: label, countText: n.toLocaleString('ko-KR') + '대', patch: patch }); }
+  function push(label, n, patch){ if (n > 0) out.push({ label: label, countText: countLabel(n), patch: patch }); }
 
-  if (state.brand && state.brand !== 'any') push("브랜드 '상관없음'으로 보기", cnt({ brand:'any' }), { brand:'any' });
+  if (state.brand && state.brand !== 'any') push(x ? x.relax.brandAny : "브랜드 '상관없음'으로 보기", cnt({ brand:'any' }), { brand:'any' });
 
   if (state.budget && state.budget !== 'any'){
     const idx = BUDGETS.findIndex(function(b){ return b.id === state.budget; });
-    const cands = BUDGETS.map(function(b, i){ return { id:b.id, label:b.label, i:i }; })
+    const cands = BUDGETS.map(function(b, i){ return { id:b.id, label:budgetLabel(b), i:i }; })
       .filter(function(b){ return b.id !== 'any' && b.i !== idx; })
       .sort(function(a, b){ return Math.abs(a.i - idx) - Math.abs(b.i - idx); });
     let done = false;
     for (let i = 0; i < cands.length && !done; i++){
       const n = cnt({ budget: cands[i].id });
       if (n > 0){
-        out.push({ label: '예산 ' + cands[i].label + '으로 보기', countText: n.toLocaleString('ko-KR') + '대', patch: { budget: cands[i].id } });
+        out.push({ label: x ? tpl(x.relax.budgetAlt, { label: cands[i].label }) : ('예산 ' + cands[i].label + '으로 보기'), countText: countLabel(n), patch: { budget: cands[i].id } });
         done = true;
       }
     }
-    if (!done) push('예산 상관없음으로 보기', cnt({ budget:'any' }), { budget:'any' });
+    if (!done) push(x ? x.relax.budgetAny : '예산 상관없음으로 보기', cnt({ budget:'any' }), { budget:'any' });
   }
 
-  if (state.tonnage && state.tonnage !== 'any') push('톤급 상관없음으로 보기', cnt({ tonnage:'any' }), { tonnage:'any' });
-  if (state.spec && state.spec !== 'any') push('사양 상관없음으로 보기', cnt({ spec:'any', attach:[] }), { spec:'any', attach:[] });
-  if (state.attach && state.attach.length) push('어태치먼트 조건 비우기', cnt({ attach:[] }), { attach:[] });
-  if (state.purpose && state.purpose !== 'all') push('전체 재고에서 보기', cnt({ purpose:'all' }), { purpose:'all' });
+  if (state.tonnage && state.tonnage !== 'any') push(x ? x.relax.tonAny : '톤급 상관없음으로 보기', cnt({ tonnage:'any' }), { tonnage:'any' });
+  if (state.spec && state.spec !== 'any') push(x ? x.relax.specAny : '사양 상관없음으로 보기', cnt({ spec:'any', attach:[] }), { spec:'any', attach:[] });
+  if (state.attach && state.attach.length) push(x ? x.relax.attachClear : '어태치먼트 조건 비우기', cnt({ attach:[] }), { attach:[] });
+  if (state.purpose && state.purpose !== 'all') push(x ? x.relax.purposeAll : '전체 재고에서 보기', cnt({ purpose:'all' }), { purpose:'all' });
   return out;
 }
 
@@ -1634,6 +2170,7 @@ function sortedItems(list){
 }
 
 function renderResults(animate, reaction){
+  const lx = Lx();
   const list = ITEMS.filter(function(it){ return matchItem(it, state); });
   const intro = makeBot({ kind: list.length ? 'happy' : '' });
   resultsIntroEl = intro.m;
@@ -1643,10 +2180,10 @@ function renderResults(animate, reaction){
   if (voiceOn && (voiceCurrent === 11 || voiceCurrent === 12 || voiceCurrent === SPEC_VOICE_CLIP[state.spec])){ voiceActiveMsg = intro.m; syncVoiceUI(); }
   voiceExtraBtns = [];
   const extras = el('div', 'results-voice');
-  extras.appendChild(el('div', 'results-voice-title', '🎧 포미 목소리로 더 듣기'));
+  extras.appendChild(el('div', 'results-voice-title', lx ? lx.resultsVoiceTitle : '🎧 포미 목소리로 더 듣기'));
   const extrasRow = el('div', 'results-voice-row');
-  extrasRow.appendChild(makeExtraClipButton('🔊 전화·문자 문의 안내', 13));
-  extrasRow.appendChild(makeExtraClipButton('🔊 매일 새 매물 입고 안내', 14));
+  extrasRow.appendChild(makeExtraClipButton(lx ? lx.voiceExtra13 : '🔊 전화·문자 문의 안내', 13));
+  extrasRow.appendChild(makeExtraClipButton(lx ? lx.voiceExtra14 : '🔊 매일 새 매물 입고 안내', 14));
   extras.appendChild(extrasRow);
 
   const sec = el('section', 'results' + (animate ? ' reveal' : ''));
@@ -1655,10 +2192,10 @@ function renderResults(animate, reaction){
   head.id = 'resultHead';
 
   const rc = el('div', 'result-count');
-  rc.appendChild(el('span', 'rc-label', '조건에 맞는 매물'));
+  rc.appendChild(el('span', 'rc-label', lx ? lx.rcLabel : '조건에 맞는 매물'));
   const rn = el('span', 'rc-num');
-  rn.appendChild(el('b', null, list.length.toLocaleString('ko-KR')));
-  rn.appendChild(el('span', null, '대'));
+  rn.appendChild(el('b', null, fmtInt(list.length)));
+  rn.appendChild(el('span', null, lx ? lx.countUnit : '대'));
   rc.appendChild(rn);
   head.appendChild(rc);
 
@@ -1667,8 +2204,9 @@ function renderResults(animate, reaction){
     const cb = document.createElement('button');
     cb.type = 'button';
     cb.className = 'cond-btn';
-    cb.setAttribute('aria-label', STEP_LABELS[c.idx] + ' 조건 다시 고르기: ' + c.text + ' (누르면 ' + (c.idx + 1) + '단계로 이동)');
-    cb.title = STEP_LABELS[c.idx] + ' 다시 고르기';
+    const stName = stepLabel(c.idx);
+    cb.setAttribute('aria-label', lx ? tpl(lx.condEditAria, { step: stName, text: c.text, n: c.idx + 1 }) : (stName + ' 조건 다시 고르기: ' + c.text + ' (누르면 ' + (c.idx + 1) + '단계로 이동)'));
+    cb.title = lx ? tpl(lx.condEditTitle, { step: stName }) : (stName + ' 다시 고르기');
     cb.appendChild(el('span', 'cond', c.text));
     const ic = el('span', 'cond-edit', '✎');
     ic.setAttribute('aria-hidden', 'true');
@@ -1690,12 +2228,12 @@ function renderResults(animate, reaction){
     const notify = document.createElement('a');
     notify.className = 'chip notify-chip';
     notify.href = restockNotifyHref();
-    notify.textContent = IS_WEB ? '🔔 이 조건 입고 알림 신청 (문자)' : '🔔 이 조건 입고 알림 신청';
+    notify.textContent = lx ? (IS_WEB ? lx.notifyChipSms : lx.notifyChip) : (IS_WEB ? '🔔 이 조건 입고 알림 신청 (문자)' : '🔔 이 조건 입고 알림 신청');
     ro.appendChild(notify);
     const ask = document.createElement('a');
     ask.className = 'chip ask-chip';
     ask.href = promptHref(inquiryPrompt());
-    ask.textContent = '조건을 그대로 문의하기';
+    ask.textContent = lx ? lx.askChip : '조건을 그대로 문의하기';
     ro.appendChild(ask);
     z.appendChild(ro);
     sec.appendChild(z);
@@ -1704,7 +2242,7 @@ function renderResults(animate, reaction){
   } else {
     const sortRow = el('div', 'sortrow');
     SORTS.forEach(function(s){
-      const b = chipButton(s.label, null, {
+      const b = chipButton(sortLabel(s), null, {
         cls: 'sm' + (state.sort === s.id ? ' on' : ''),
         onClick: function(){ state.sort = s.id; persist('sort'); render({ type:false }); afterRender(false); }
       });
@@ -1716,14 +2254,14 @@ function renderResults(animate, reaction){
     /* 결과 화면 어태치먼트 교집합 토글 바 — 여러 개 켜면 모두 가진 매물만 남긴다 */
     const attachBar = el('div', 'attach-bar');
     const attachHead = el('div', 'attach-head');
-    attachHead.appendChild(textWithIcon('attach-title', 'excavator', '어태치먼트 교집합 필터'));
-    attachHead.appendChild(el('span', 'attach-sub', '여러 개 켜면 모두 가진 매물만'));
+    attachHead.appendChild(textWithIcon('attach-title', 'excavator', lx ? lx.attachTitle : '어태치먼트 교집합 필터'));
+    attachHead.appendChild(el('span', 'attach-sub', lx ? lx.attachSub : '여러 개 켜면 모두 가진 매물만'));
     attachBar.appendChild(attachHead);
     const attachRow = el('div', 'attach-row');
     ATTACH_TOGGLE_KEYS.forEach(function(k){
       const on = attachKeysOf(state).indexOf(k) >= 0;
       const n = countWithAttach(k);
-      const b = chipButton(k, n.toLocaleString('ko-KR') + '대', {
+      const b = chipButton(attachLabel(k), countLabel(n), {
         cls: 'sm attach-chip' + (on ? ' on' : ''),
         icon: ATTACH_ICON[k],
         onClick: function(){ toggleAttachKey(k); }
@@ -1737,12 +2275,12 @@ function renderResults(animate, reaction){
 
     const akeysNow = attachKeysOf(state);
     if (akeysNow.length){
-      sec.appendChild(el('div', 'note', '블로그에서 확인된 어태치먼트(' + attachNames(akeysNow) + ')를 모두 갖춘 매물만 보여드려요. 확인되지 않은 매물은 문의로 확인해 주세요.'));
+      sec.appendChild(el('div', 'note', lx ? tpl(lx.noteAttach, { names: attachNames(akeysNow) }) : ('블로그에서 확인된 어태치먼트(' + attachNames(akeysNow) + ')를 모두 갖춘 매물만 보여드려요. 확인되지 않은 매물은 문의로 확인해 주세요.')));
     } else if (state.spec === 'attach'){
-      sec.appendChild(el('div', 'note', '블로그에서 회전링크·집게·삽날 같은 어태치먼트가 확인된 매물만 보여드려요. 확인되지 않은 매물은 문의로 확인해 주세요.'));
+      sec.appendChild(el('div', 'note', lx ? lx.noteAttachLegacy : '블로그에서 회전링크·집게·삽날 같은 어태치먼트가 확인된 매물만 보여드려요. 확인되지 않은 매물은 문의로 확인해 주세요.'));
     }
     if (state.spec === 'cr'){
-      sec.appendChild(el('div', 'note', '모델명에 CR이 붙은 소선회(Compact Radius) 모델만 보여드려요. 후방 돌출이 적어 터널·도심·협소 현장 작업에 적합해요.'));
+      sec.appendChild(el('div', 'note', lx ? lx.noteCr : '모델명에 CR이 붙은 소선회(Compact Radius) 모델만 보여드려요. 후방 돌출이 적어 터널·도심·협소 현장 작업에 적합해요.'));
     }
 
     const sorted = sortedItems(list);
@@ -1757,7 +2295,7 @@ function renderResults(animate, reaction){
       if (shown < sorted.length){
         moreBtn = document.createElement('button');
         moreBtn.type = 'button'; moreBtn.className = 'more';
-        moreBtn.textContent = '더 보기 · ' + (sorted.length - shown).toLocaleString('ko-KR') + '대 더';
+        moreBtn.textContent = lx ? tpl(lx.moreBtn, { n: fmtInt(sorted.length - shown) }) : ('더 보기 · ' + (sorted.length - shown).toLocaleString('ko-KR') + '대 더');
         moreBtn.addEventListener('click', function(){ shown += MORE_SIZE; paint(); });
         sec.appendChild(moreBtn);
       }
@@ -1846,13 +2384,14 @@ function fallbackPhoto(box, it, note){
 }
 function photoEl(it){
   const box = el('div', 'photo');
+  const lx = Lx();
   const src = photoSrc(it);
   if (!src){
-    fallbackPhoto(box, it, '사진 준비 중 · 문의 시 사진드려요');
+    fallbackPhoto(box, it, lx ? lx.fallbackPreparing : '사진 준비 중 · 문의 시 사진드려요');
     return box;
   }
   const img = document.createElement('img');
-  img.alt = it.model + ' ' + it.serial + (it.photo ? ' 사진' : ' 쇼츠 미리보기');
+  img.alt = lx ? tpl(it.photo ? lx.photoAlt : lx.ytAlt, { model: it.model, serial: it.serial }) : (it.model + ' ' + it.serial + (it.photo ? ' 사진' : ' 쇼츠 미리보기'));
   img.loading = 'lazy';
   img.decoding = 'async';
   if (isSprite(it)){
@@ -1861,7 +2400,7 @@ function photoEl(it){
     img.style.left = (-cell.col * 100) + '%';
     img.style.top = (-cell.row * 100) + '%';
   }
-  img.addEventListener('error', function(){ fallbackPhoto(box, it, '사진을 불러오지 못했어요'); });
+  img.addEventListener('error', function(){ fallbackPhoto(box, it, lx ? lx.fallbackFailed : '사진을 불러오지 못했어요'); });
   img.src = src;
   box.appendChild(img);
   return box;
@@ -1870,7 +2409,10 @@ function photoEl(it){
 /* ---------- 공개 웹(page) 전용 문의 버튼 ---------- */
 function itemSiteUrl(it){ return SITE_URL + '?item=' + encodeURIComponent(it.no); }
 function smsHref(it){
-  const msg = '현대 음성중고유통센터 ' + it.model + ' ' + it.year + '년식 (차대 ' + it.serial + ') 매물 문의드립니다.';
+  const lx = Lx();
+  const msg = lx
+    ? tpl(lx.smsBody, { model: it.model, year: it.year, serial: it.serial })
+    : ('현대 음성중고유통센터 ' + it.model + ' ' + it.year + '년식 (차대 ' + it.serial + ') 매물 문의드립니다.');
   const ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : '';
   const ios = /iPad|iPhone|iPod/.test(ua);
   return 'sms:010-2503-5642' + (ios ? '&' : '?') + 'body=' + encodeURIComponent(msg);
@@ -1884,18 +2426,19 @@ function linkBtn(href, cls, html, blank){
   return a;
 }
 function webActions(it){
+  const lx = Lx();
   const box = el('div', 'web-actions');
-  box.appendChild(linkBtn(TEL_URL, 'call wide', '<span>📞 전화 문의</span><span class="btn-num">010-2503-5642</span>', false));
+  box.appendChild(linkBtn(TEL_URL, 'call wide', '<span>' + (lx ? lx.call : '📞 전화 문의') + '</span><span class="btn-num">010-2503-5642</span>', false));
 
   const row = el('div', 'btn-row');
-  row.appendChild(linkBtn(smsHref(it), 'soft', '<span>💬 문자 문의</span>', false));
-  if (it.photo) row.appendChild(linkBtn(itemSiteUrl(it), 'soft', '<span>📸 사진 더 보기</span>', true));
+  row.appendChild(linkBtn(smsHref(it), 'soft', '<span>' + (lx ? lx.smsBtn : '💬 문자 문의') + '</span>', false));
+  if (it.photo) row.appendChild(linkBtn(itemSiteUrl(it), 'soft', '<span>' + (lx ? lx.morePhotos : '📸 사진 더 보기') + '</span>', true));
   box.appendChild(row);
 
   if (it.blogUrl){
     box.appendChild(linkBtn(it.blogUrl, 'outline blog-link',
       '<span class="blog-n" aria-hidden="true">N</span>'
-      + '<span class="btn-label">매물 상세 글 보기</span>'
+      + '<span class="btn-label">' + (lx ? lx.detailPost : '매물 상세 글 보기') + '</span>'
       + '<span class="btn-arrow" aria-hidden="true">↗</span>', true));
   }
 
@@ -1903,7 +2446,7 @@ function webActions(it){
   if (shorts.length === 1){
     box.appendChild(linkBtn('https://www.youtube.com/shorts/' + shorts[0], 'outline yt-link',
       '<span class="yt-ic" aria-hidden="true">🎬</span>'
-      + '<span class="btn-label">유튜브 쇼츠</span>'
+      + '<span class="btn-label">' + (lx ? lx.ytShorts : '유튜브 쇼츠') + '</span>'
       + '<span class="btn-arrow" aria-hidden="true">↗</span>', true));
   } else if (shorts.length > 1){
     const d = document.createElement('details');
@@ -1911,7 +2454,7 @@ function webActions(it){
     const s = document.createElement('summary');
     s.className = 'btn outline yt-link';
     s.innerHTML = '<span class="yt-ic" aria-hidden="true">🎬</span>'
-      + '<span class="btn-label">유튜브 쇼츠 ' + shorts.length + '편</span>'
+      + '<span class="btn-label">' + (lx ? tpl(lx.ytShortsN, { n: shorts.length }) : ('유튜브 쇼츠 ' + shorts.length + '편')) + '</span>'
       + '<span class="details-caret" aria-hidden="true">▾</span>';
     d.appendChild(s);
     const list = el('div', 'shorts-list');
@@ -1919,7 +2462,7 @@ function webActions(it){
       const a = document.createElement('a');
       a.className = 'mini-link';
       a.href = 'https://www.youtube.com/shorts/' + id; a.target = '_blank'; a.rel = 'noopener';
-      a.textContent = '▶ 영상 ' + (i + 1);
+      a.textContent = lx ? tpl(lx.shortItem, { n: i + 1 }) : ('▶ 영상 ' + (i + 1));
       list.appendChild(a);
     });
     d.appendChild(list);
@@ -1930,15 +2473,16 @@ function webActions(it){
 
 function cardEl(it){
   const card = el('article', 'card');
+  const lx = Lx();
 
   const media = el('div', 'card-media');
   media.appendChild(photoEl(it));
   const nShorts = (it.shorts && it.shorts.length) || 0;
   if ((it.photo && it.photoCount) || nShorts){
     const badges = el('div', 'media-badges');
-    if (nShorts) badges.appendChild(el('span', 'media-badge yt', '▶ 영상 ' + nShorts));
-    if (it.photo && it.photoCount) badges.appendChild(el('span', 'media-badge count', '📷 ' + it.photoCount + '장'));
-    else if (it.ytThumb) badges.appendChild(el('span', 'media-badge count', '▶ 영상 미리보기'));
+    if (nShorts) badges.appendChild(el('span', 'media-badge yt', lx ? tpl(lx.badgeVideo, { n: nShorts }) : ('▶ 영상 ' + nShorts)));
+    if (it.photo && it.photoCount) badges.appendChild(el('span', 'media-badge count', lx ? tpl(lx.badgePhotos, { n: it.photoCount }) : ('📷 ' + it.photoCount + '장')));
+    else if (it.ytThumb) badges.appendChild(el('span', 'media-badge count', lx ? lx.badgeYtThumb : '▶ 영상 미리보기'));
     media.appendChild(badges);
   }
   card.appendChild(media);
@@ -1948,25 +2492,34 @@ function cardEl(it){
   const ml = el('div', 'model-line');
   ml.appendChild(el('span', 'model', it.model));
   ml.appendChild(el('span', 'cat-tag', catLabel(it)));
-  if (it.cr) ml.appendChild(el('span', 'cat-tag cr', '📐 소선회(CR)'));
-  if (it.mt) ml.appendChild(el('span', 'cat-tag mt', '🪨 험지·석산용(MT)'));
+  if (it.cr) ml.appendChild(el('span', 'cat-tag cr', lx ? lx.tagCR : '📐 소선회(CR)'));
+  if (it.mt) ml.appendChild(el('span', 'cat-tag mt', lx ? lx.tagMT : '🪨 험지·석산용(MT)'));
   txt.appendChild(ml);
   const pl = el('div', 'price-line');
-  pl.appendChild(el('span', 'price', fmtNum(it.price / 10000)));
-  pl.appendChild(el('span', 'price-unit', '만 원'));
+  if (lx){
+    /* 외국어 모드: "38 млн вон" 같은 현지 단위 + 정확한 원화(₩38,000,000) 병기. 모든 매물 가격은 100만원 단위다. */
+    pl.appendChild(el('span', 'price', fmtInt(it.price / 1000000)));
+    pl.appendChild(el('span', 'price-unit', lx.priceUnit));
+    const sub = el('span', 'price-sub ltr-iso', tpl(lx.priceSub, { full: fmtInt(it.price) }));
+    sub.setAttribute('dir', 'ltr');
+    pl.appendChild(sub);
+  } else {
+    pl.appendChild(el('span', 'price', fmtNum(it.price / 10000)));
+    pl.appendChild(el('span', 'price-unit', '만 원'));
+  }
   txt.appendChild(pl);
   head.appendChild(txt);
   card.appendChild(head);
 
   const specs = el('div', 'specs');
-  specs.appendChild(el('span', 'spec', it.year + '년식'));
-  specs.appendChild(el('span', 'spec', it.hours == null ? '가동시간 문의' : '가동 ' + fmtNum(it.hours) + 'h'));
-  specs.appendChild(el('span', 'spec', '차대 ' + it.serial));
-  if (it.branch) specs.appendChild(el('span', 'spec', '출고 ' + it.branch));
+  specs.appendChild(el('span', 'spec', lx ? tpl(lx.specYear, { year: it.year }) : (it.year + '년식')));
+  specs.appendChild(el('span', 'spec', it.hours == null ? (lx ? lx.specHoursAsk : '가동시간 문의') : (lx ? tpl(lx.specHours, { h: fmtNum(it.hours) }) : ('가동 ' + fmtNum(it.hours) + 'h'))));
+  specs.appendChild(el('span', 'spec', lx ? tpl(lx.specSerial, { serial: it.serial }) : ('차대 ' + it.serial)));
+  if (it.branch) specs.appendChild(el('span', 'spec', lx ? tpl(lx.specBranch, { branch: it.branch }) : ('출고 ' + it.branch)));
   it.opts.forEach(function(o){
     const sp = el('span', 'spec opt');
     if (ATTACH_ICON[o]) sp.appendChild(iconNode(ATTACH_ICON[o]));
-    sp.appendChild(el('span', 'lbl', (OPT_EMOJI[o] ? OPT_EMOJI[o] + ' ' : '') + o));
+    sp.appendChild(el('span', 'lbl', (OPT_EMOJI[o] ? OPT_EMOJI[o] + ' ' : '') + attachLabel(o)));
     specs.appendChild(sp);
   });
   card.appendChild(specs);
@@ -1981,14 +2534,14 @@ function cardEl(it){
     const a = document.createElement('a');
     a.className = 'link';
     a.href = it.blogUrl; a.target = '_blank'; a.rel = 'noopener';
-    a.innerHTML = glyph('image') + '<span>매물 상세</span>';
+    a.innerHTML = glyph('image') + '<span>' + (lx ? lx.blogLink : '매물 상세') + '</span>';
     links.appendChild(a);
   }
   const site = document.createElement('a');
   site.className = 'link quiet';
   site.href = (it.photo || it.ytThumb) ? itemSiteUrl(it) : SITE_URL;
   site.target = '_blank'; site.rel = 'noopener';
-  site.innerHTML = glyph('image') + '<span>' + (it.photo ? '사진 더 보기' : (it.ytThumb ? '쇼츠 미리보기' : '전체 매물 보기')) + '</span>';
+  site.innerHTML = glyph('image') + '<span>' + (it.photo ? (lx ? lx.sitePhoto : '사진 더 보기') : (it.ytThumb ? (lx ? lx.siteYtThumb : '쇼츠 미리보기') : (lx ? lx.siteAll : '전체 매물 보기'))) + '</span>';
   links.appendChild(site);
 
   if (it.shorts && it.shorts.length){
@@ -1996,21 +2549,21 @@ function cardEl(it){
       const a = document.createElement('a');
       a.className = 'link';
       a.href = 'https://www.youtube.com/shorts/' + it.shorts[0]; a.target = '_blank'; a.rel = 'noopener';
-      a.innerHTML = glyph('play') + '<span>작동 영상</span>';
+      a.innerHTML = glyph('play') + '<span>' + (lx ? lx.video : '작동 영상') + '</span>';
       links.appendChild(a);
     } else {
       const d = document.createElement('details');
       d.className = 'shorts';
       const s = document.createElement('summary');
       s.className = 'link';
-      s.innerHTML = glyph('play') + '<span>작동 영상 ' + it.shorts.length + '편</span>';
+      s.innerHTML = glyph('play') + '<span>' + (lx ? tpl(lx.videoN, { n: it.shorts.length }) : ('작동 영상 ' + it.shorts.length + '편')) + '</span>';
       d.appendChild(s);
       const box = el('div', 'shorts-list');
       it.shorts.forEach(function(id, i){
         const a = document.createElement('a');
         a.className = 'mini-link';
         a.href = 'https://www.youtube.com/shorts/' + id; a.target = '_blank'; a.rel = 'noopener';
-        a.textContent = '영상 ' + (i + 1);
+        a.textContent = lx ? tpl(lx.videoItem, { n: i + 1 }) : ('영상 ' + (i + 1));
         box.appendChild(a);
       });
       d.appendChild(box);
@@ -2023,11 +2576,11 @@ function cardEl(it){
   const call = document.createElement('a');
   call.className = 'btn call';
   call.href = TEL_URL;
-  call.innerHTML = glyph('phone') + '<span>전화 문의</span>';
+  call.innerHTML = glyph('phone') + '<span>' + (lx ? lx.callShort : '전화 문의') + '</span>';
   const ask = document.createElement('a');
   ask.className = 'btn ask';
   ask.href = promptHref(cardPrompt(it));
-  ask.textContent = '매물 문의';
+  ask.textContent = lx ? lx.askCard : '매물 문의';
   actions.appendChild(call);
   actions.appendChild(ask);
   card.appendChild(actions);
@@ -2050,9 +2603,100 @@ function afterRender(smooth){
   else setTimeout(go, 0);
 }
 
+/* ---------- 언어 전환 · 상단 헤더 문구 ---------- */
+let webFootEl = null;
+function paintWebFooter(){
+  if (!webFootEl) return;
+  const x = Lx();
+  webFootEl.innerHTML = '<a href="../">' + (x ? x.footAll : '← 전체 매물 사진 목록') + '</a><span>' + (x ? x.brandFull + ' · KEEC' : '현대 음성중고유통센터 · KEEC') + '</span>';
+}
+function buildWebFooter(){
+  if (!IS_WEB || !document.body) return;
+  webFootEl = document.createElement('footer');
+  webFootEl.className = 'web-foot';
+  document.body.appendChild(webFootEl);
+  paintWebFooter();
+}
+function applyLanguageChrome(){
+  const x = Lx();
+  try{
+    const de = document.documentElement;
+    if (de){
+      de.lang = LANG;
+      if (LANG === 'ar') de.setAttribute('dir', 'rtl');
+      else de.removeAttribute('dir');
+    }
+  }catch(e){}
+  const brandEl = document.getElementById('brandText');
+  if (brandEl) brandEl.textContent = x ? x.brand : '현대 음성중고유통센터 · KEEC';
+  const bar = document.getElementById('langBarIn');
+  if (bar && bar.children){
+    for (let i = 0; i < bar.children.length; i++){
+      const b = bar.children[i];
+      const on = b.getAttribute && b.getAttribute('data-lang') === LANG;
+      if (b.classList) b.classList.toggle('on', !!on);
+      if (b.setAttribute) b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  const backBtn = topNavEl ? document.getElementById('topNavBack') : null;
+  if (backBtn){
+    backBtn.innerHTML = '<span class="nav-ic" aria-hidden="true">←</span><span>' + (x ? x.navBack : '이전 단계') + '</span>';
+    backBtn.setAttribute('aria-label', x ? x.navBackAria : '이전 단계로 돌아가기');
+  }
+  const resetBtn = topNavEl ? document.getElementById('topNavReset') : null;
+  if (resetBtn){
+    resetBtn.innerHTML = '<span class="nav-ic" aria-hidden="true">↺</span><span>' + (x ? x.navReset : '처음부터') + '</span>';
+    resetBtn.setAttribute('aria-label', x ? x.navResetAria : '처음부터 다시 고르기');
+  }
+  if (voiceToggleEl) voiceToggleEl.title = x ? x.voiceToggleTitle : '포미 음성 안내 켜기·끄기';
+  updateVoiceToggleUI();
+  syncVoiceUI();
+  let title = IS_WEB ? '🤖 AI 매물 찾기 — 현대 음성중고유통센터' : '🤖 AI 매물 찾기';
+  if (x) title = x.docTitle + (IS_WEB ? ' — ' + x.brandFull : '');
+  document.title = title;
+  paintWebFooter();
+}
+function updateLangUrl(lang){
+  try{
+    if (typeof history === 'undefined' || !history || !history.replaceState) return;
+    if (typeof location === 'undefined' || !/^https?:$/i.test(location.protocol || '')) return;
+    const u = new URL(location.href);
+    if (lang === 'ko') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang);
+    history.replaceState(null, '', u.toString());
+  }catch(e){}
+}
+function setLanguage(lang){
+  if (!lang || LANGS.indexOf(lang) < 0) return;
+  if (lang === LANG){ applyLanguageChrome(); return; }
+  LANG = lang;
+  try{ localStorage.setItem(LANG_KEY, lang); }catch(e){}
+  updateLangUrl(lang);
+  for (let i = 0; i < STEP_KEYS.length; i++) delete shownQuestion[i];
+  pendingReaction = '';
+  stopVoicePlayback();
+  if (voiceAudio){ try{ voiceAudio.src = pomiIntroSrc(); }catch(e){} }
+  applyLangVars();
+  applyLanguageChrome();
+  render({ type:false });
+}
+
 /* ---------- 시작 ---------- */
 try{ voiceToggleEl = document.getElementById('voiceToggle'); }catch(e){ voiceToggleEl = null; }
 if (voiceToggleEl) voiceToggleEl.addEventListener('click', toggleVoiceMuted);
+applyLangVars();
+/* 언어 선택기 버튼 연결 (ko · ru · ar · vi) */
+try{
+  const bar = document.getElementById('langBarIn');
+  if (bar && bar.children){
+    for (let i = 0; i < bar.children.length; i++){
+      const lb = bar.children[i];
+      const code = lb.getAttribute ? lb.getAttribute('data-lang') : null;
+      if (code && LANGS.indexOf(code) >= 0){
+        lb.addEventListener('click', (function(c){ return function(ev){ if (ev && ev.preventDefault) ev.preventDefault(); setLanguage(c); }; })(code));
+      }
+    }
+  }
+}catch(e){}
 updateVoiceToggleUI();
 /* 상단 고정 단계 이동 바 버튼 연결 */
 try{
@@ -2066,20 +2710,14 @@ restore();
 const restoredOnLoad = STEP_KEYS.some(function(k){ return state[k] != null; });
 render({ type: !restoredOnLoad });
 if (activeIndex() > 0) afterRender(false);
+buildWebFooter();
+applyLanguageChrome();
 /* 자동재생이 차단됐을 때 첫 터치/클릭에서 바로 인사말을 재생하기 위한 리스너(캡처 단계). */
 try{
   ['pointerdown', 'touchstart', 'click'].forEach(function(t){
     document.addEventListener(t, onFirstUserGesture, { capture: true, passive: true });
   });
 }catch(e){}
-
-if (IS_WEB){
-  document.title = '🤖 AI 매물 찾기 — 현대 음성중고유통센터';
-  const foot = document.createElement('footer');
-  foot.className = 'web-foot';
-  foot.innerHTML = '<a href="../">← 전체 매물 사진 목록</a><span>현대 음성중고유통센터 · KEEC</span>';
-  document.body.appendChild(foot);
-}
 
 })();
 </script>
