@@ -1018,6 +1018,19 @@ ITEMS.forEach(function(it){
   it.mt = isMTModel(it.model);
   if (!it.opts) it.opts = [];
 });
+/* 삽날(블레이드)은 06급(06H·06V·06D·6wH 등 14~18톤급)과 08급(08H·08V·8wH 등 20~24톤급) 매물에만 표시한다.
+   02급·3W·미니·대형(30톤+) 등에는 기본 장착이라 카드·필터·안내 문구에서 제외한다. */
+function isBladeEligible(it){
+  const cat = String((it && it.cat) || '').toUpperCase().trim();
+  return /^(06|6W|08|8W)/.test(cat);
+}
+function hasAttach(it, k){
+  if (k === '삽날' && !isBladeEligible(it)) return false;
+  return (it.opts || []).indexOf(k) >= 0;
+}
+function visibleOpts(it){
+  return (it.opts || []).filter(function(o){ return o !== '삽날' || isBladeEligible(it); });
+}
 
 const BUCKET_NAME = { mini:'미니 굴삭기', t5:'5톤급', t6:'6톤급', t15:'13~18톤급', t20:'20~25톤급', t30:'30톤급', t40:'35톤 이상' };
 function catLabel(it){
@@ -1084,13 +1097,13 @@ const BRANDS = [
 const SPECS = [
   { id:'mt',     label:'🪨 험지·석산용 (MT 모델)',            short:'험지·석산용 MT',  test:function(it){ return it.mt; } },
   { id:'cr',     label:'📐 소선회·터널/좁은 현장용 (CR 모델)', short:'소선회(CR)',      test:function(it){ return it.cr; } },
-  { id:'rot',    icon:'rot',     label:'회전링크 달린 매물',   short:'회전링크',        test:function(it){ return it.opts.indexOf('회전링크') >= 0; } },
-  { id:'claw',   icon:'claw',    label:'집게 달린 매물',       short:'집게',            test:function(it){ return it.opts.indexOf('집게') >= 0; } },
-  { id:'both',   icon:'both',    label:'회전링크 + 집게 둘 다', short:'회전링크+집게',   test:function(it){ return it.opts.indexOf('회전링크') >= 0 && it.opts.indexOf('집게') >= 0; } },
+  { id:'rot',    icon:'rot',     label:'회전링크 달린 매물',   short:'회전링크',        test:function(it){ return hasAttach(it, '회전링크'); } },
+  { id:'claw',   icon:'claw',    label:'집게 달린 매물',       short:'집게',            test:function(it){ return hasAttach(it, '집게'); } },
+  { id:'both',   icon:'both',    label:'회전링크 + 집게 둘 다', short:'회전링크+집게',   test:function(it){ return hasAttach(it, '회전링크') && hasAttach(it, '집게'); } },
   { id:'any',    label:'✅ 일반형 / 상관없음',                short:'일반형/상관없음',  test:function(){ return true; } }
 ];
 /* 예전 버전에서 저장된 단일 어태치먼트 조건(spec='attach')은 그대로 호환한다. */
-const LEGACY_SPEC_ATTACH = { id:'attach', label:'회전링크 / 집게 등 어태치먼트', short:'회전링크·집게 어태치먼트', test:function(it){ return it.opts.some(function(o){ return ATTACH_KEYS.indexOf(o) >= 0; }); } };
+const LEGACY_SPEC_ATTACH = { id:'attach', label:'회전링크 / 집게 등 어태치먼트', short:'회전링크·집게 어태치먼트', test:function(it){ return visibleOpts(it).some(function(o){ return ATTACH_KEYS.indexOf(o) >= 0; }); } };
 function getSpec(id){ return byId(SPECS, id) || (id === 'attach' ? LEGACY_SPEC_ATTACH : null); }
 /* 5단계에서 고른 어태치먼트 계열 사양이 요구하는 옵션 키 */
 function specAttachKeys(specId){
@@ -1160,7 +1173,7 @@ function matchItem(it, s){
   /* 결과 화면 어태치먼트 토글 — 켜진 옵션을 모두 가진 매물만(교집합) */
   const akeys = attachKeysOf(s);
   for (let i = 0; i < akeys.length; i++){
-    if ((it.opts || []).indexOf(akeys[i]) < 0) return false;
+    if (!hasAttach(it, akeys[i])) return false;
   }
   return true;
 }
@@ -1531,13 +1544,13 @@ function condChips(s){
   return arr;
 }
 function attachCount(){
-  return ITEMS.filter(function(it){ return it.opts.some(function(o){ return ATTACH_KEYS.indexOf(o) >= 0; }); }).length;
+  return ITEMS.filter(function(it){ return visibleOpts(it).some(function(o){ return ATTACH_KEYS.indexOf(o) >= 0; }); }).length;
 }
 function bothCount(){
-  return ITEMS.filter(function(it){ return it.opts.indexOf('회전링크') >= 0 && it.opts.indexOf('집게') >= 0; }).length;
+  return ITEMS.filter(function(it){ return hasAttach(it, '회전링크') && hasAttach(it, '집게'); }).length;
 }
 function optCount(key){
-  return ITEMS.filter(function(it){ return it.opts.indexOf(key) >= 0; }).length;
+  return ITEMS.filter(function(it){ return hasAttach(it, key); }).length;
 }
 /* 0대 결과 화면의 입고 알림 신청 문구 — 용도·톤급·예산·브랜드·사양·옵션 희망 조건을 자동으로 채운다. */
 function restockNotifyText(){
@@ -2837,7 +2850,7 @@ function cardEl(it){
   specs.appendChild(el('span', 'spec', it.hours == null ? (lx ? lx.specHoursAsk : '가동시간 문의') : (lx ? tpl(lx.specHours, { h: fmtNum(it.hours) }) : ('가동 ' + fmtNum(it.hours) + 'h'))));
   specs.appendChild(el('span', 'spec', lx ? tpl(lx.specSerial, { serial: it.serial }) : ('차대 ' + it.serial)));
   if (it.branch) specs.appendChild(el('span', 'spec', lx ? tpl(lx.specBranch, { branch: it.branch }) : ('출고 ' + it.branch)));
-  it.opts.forEach(function(o){
+  visibleOpts(it).forEach(function(o){
     const sp = el('span', 'spec opt');
     if (ATTACH_ICON[o]) sp.appendChild(iconNode(ATTACH_ICON[o]));
     sp.appendChild(el('span', 'lbl', (OPT_EMOJI[o] ? OPT_EMOJI[o] + ' ' : '') + attachLabel(o)));
