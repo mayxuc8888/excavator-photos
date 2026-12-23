@@ -1,13 +1,13 @@
 {
  "h1": "Ishlatilgan Doosan DX150W-7, 2022, 7 040 soat — 118 000 000 KRW",
- "seoTitle": "DX150W-7 2022, 7 040 soat — 118 000 000 KRW | 15 tonna",
- "description": "Develon DX150W-7 15,4 tonnali ekskavator, 2022, 7 040 soat. DL06 140 ot kuchi, 37 km/soat. 118 000 000 KRW. KEEC Koreya. +82-10-2503-5642",
- "summary": "2022 yil, 7 040 soat: eng yangi 7 seriyali 15,4 tonnali Doosan (Develon) DX150W-7 g'ildirakli ekskavatori — 37 km/soat tezlikda o'zi yurib maydon almashtiradi.",
- "badge": "G'ildirakli ekskavator · 15,4 t · 2022",
+ "seoTitle": "DX150W-7 2022, 7 040 soat — 118 000 000 KRW | 15.4 tonna",
+ "description": "Doosan DX150W-7 15.4 tonna g'ildirakli ekskavator, 2022, 7 040 soat. 118 000 000 KRW. KEEC Koreya. +82-10-2503-5642",
+ "summary": "2022 yil, 15,4 tonnali Doosan (Develon) DX150W-7 g'ildirakli ekskavator, 7 040 soat (hisoblagich 7 042,4), 118 000 000 KRW — aylanish rishtasi, qisqich va 1 kovsh bilan, 37 km/soat tezlikda o'zi yuradigan 7 seriyali mashina. Narxi — 118 000 000 KRW.",
+ "badge": "g'ildirakli ekskavator · 15.4 tonna · 2022",
  "specRows": [
   [
    "Model",
-   "Doosan · Develon DX150W-7 (15,4 tonnali g'ildirakli ekskavator)"
+   "Doosan DX150W-7 (15.4 tonna g'ildirakli ekskavator)"
   ],
   [
    "Ishlab chiqarilgan yil",
@@ -15,7 +15,7 @@
   ],
   [
    "Ish soati",
-   "7 040 (hisoblagich suratda: 7 040 soat)"
+   "7 040 (7,042.4)"
   ],
   [
    "Shassi raqami",
@@ -23,27 +23,27 @@
   ],
   [
    "Og'irligi",
-   "15,4 t (Develon qo'llanmasi)"
+   "15,400 kg (ishlab chiqaruvchi ma'lumoti)"
   ],
   [
    "Dvigatel",
-   "Develon DL06, 140 ot kuchi / 103 kW"
+   "DEVELON DL06, 140 ps (103 kW) / 2,200 rpm"
   ],
   [
    "Kovsh",
-   "0,59 m³ (SAE, standart)"
+   "0.59 m³ (standart)"
   ],
   [
    "Yurish",
-   "8×8 g'ildirak (9.00-20-18PR), 37 km/soat"
+   "8×8 g'ildirak (9.00-20 18PR), 37 km/soat, dozer pichoq"
   ],
   [
    "Uskunalar",
-   "standart kovsh, buldozer pichog'i"
+   "aylanish rishtasi, qisqich, 1 kovsh"
   ],
   [
    "Ish diapazoni",
-   "eng chuqur qazish 4 720 mm · eng uzoq 7 805 mm"
+   "eng chuqur qazish 4,720 mm · eng uzoq 7,805 mm"
   ],
   [
    "Narxi",
@@ -57,11 +57,11 @@
  "blocks": [
   {
    "t": "p",
-   "text": "<b>Ishlatilgan Doosan DX150W-7, 2022, 7 040 soat — 118 000 000 KRW</b>. 2022 yil, 7 040 soat: eng yangi 7 seriyali 15,4 tonnali Doosan (Develon) DX150W-7 g'ildirakli ekskavatori — 37 km/soat tezlikda o'zi yurib maydon almashtiradi."
+   "text": "<b>Ishlatilgan Doosan DX150W-7, 2022, 7 040 soat — 118 000 000 KRW</b>. 2022 yil, 15,4 tonnali Doosan (Develon) DX150W-7 g'ildirakli ekskavator, 7 040 soat (hisoblagich 7 042,4), 118 000 000 KRW — aylanish rishtasi, qisqich va 1 kovsh bilan, 37 km/soat tezlikda o'zi yuradigan 7 seriyali mashina. Narxi — 118 000 000 KRW."
   },
   {
    "t": "p",
-   "text": "Doosan · Develon DX150W-7 (15,4 tonnali g'ildirakli ekskavator). Dvigatel: Develon DL06, 140 ot kuchi / 103 kW; kovsh: 0,59 m³ (SAE, standart); eng chuqur qazish 4 720 mm · eng uzoq 7 805 mm."
+   "text": "Doosan DX150W-7 (15.4 tonna g'ildirakli ekskavator). DEVELON DL06, 140 ps (103 kW) / 2,200 rpm; 0.59 m³ (standart); eng chuqur qazish 4,720 mm · eng uzoq 7,805 mm."
   },
   {
    "t": "h2",
@@ -77,12 +77,12 @@
   {
    "t": "ul",
    "items": [
-    "<b>2022 yil, eng yangi 7 seriya.</b> DX150W-7 — Develonning 7 seriyali g'ildirakli ekskavatori, 15,4 tonnaliklar orasida yangi yil.",
-    "<b>37 km/soatgacha o'zi yurib boradi.</b> Treylersiz maydon almashtirish — yo'l va shahar ishlarida qulay.",
-    "<b>Develon DL06 140 ot kuchi, kovsh 0,59 m³.</b> 15 tonnali g'ildirakli ekskavator standartiga mos.",
-    "<b>Hisoblagich suratga olingan.</b> 7 040 soat (2026 yil noyabr) — e'londa 7 040 soat.",
-    "<b>Shassi ramkasi yozuvi suratda.</b> DX150W-7 ramka yozuvi, gidravlik quvurlar va shinalar holatini ko'ring.",
-    "<b>Shassi raqami 1710.</b> Shu raqamni aytib murojaat qilsangiz, mashinani darhol topamiz."
+    "<b>2022, 7 040 soat.</b> 15.4 tonna g'ildirakli ekskavator, 118 000 000 KRW.",
+    "<b>Hisoblagich suratga olingan.</b> 7,042.4 — 2026-yil dekabr olingan",
+    "<b>Ishlab chiqaruvchi ma'lumoti.</b> 15,400 kg, DEVELON DL06, 140 ps (103 kW) / 2,200 rpm, kovsh 0.59 m³, eng chuqur qazish 4,720 mm · eng uzoq 7,805 mm (ishlab chiqaruvchi ma'lumoti).",
+    "<b>8×8 g'ildirak (9.00-20 18PR), 37 km/soat, dozer pichoq.</b> aylanish rishtasi, qisqich, 1 kovsh",
+    "<b>Suratlarda ko'rinadi</b> — kuzov, yurish qismi, hisoblagich va plita, kabina, dvigatel bo'limi.",
+    "<b>Shassi raqami 1710.</b> Shu raqamni aytsangiz, mashinani darhol topamiz."
    ]
   },
   {
@@ -92,11 +92,16 @@
   {
    "t": "ul",
    "items": [
-    "<b>Tashqi ko'rinish</b> — old, yon va orqa 3/4, qarshi og'irlik",
-    "<b>Shinalar</b> — old g'ildirak va orqa qo'sh g'ildirak, protektor va disk",
-    "<b>Hisoblagich</b> — 7 040 soat",
-    "<b>Shassi</b> — DX150W-7 ramka yozuvi",
-    "<b>Gidravlika va dvigatel</b> — shlanglar va dvigatel bo'limi"
+    "Old tomondan ko'rinishi — DX150W-7",
+    "Old o'ng — kabina va model belgisi",
+    "Yon ko'rinish — strela va ustki ramka",
+    "Orqa 3/4 — qarshi og'irlik va model belgisi",
+    "Model belgisi — DX150W-7",
+    "Old g'ildirak va pichoq",
+    "Orqa qo'sh g'ildirak va mudguard",
+    "Shina va g'ildirak",
+    "Shina va g'ildirak",
+    "Hisoblagich — 7,042.4 soat"
    ]
   },
   {
@@ -106,9 +111,9 @@
   {
    "t": "ul",
    "items": [
-    "Yo'l va shahar ishlari — maydon ko'p almashtiriladigan joylar",
-    "Suv, kanalizatsiya va yo'l qoplamasi ostida qazish",
-    "Shahar yo'li bo'yidagi ishlar, piyodalar yo'li va daraxtlar atrofi",
+    "Yo'l va shahar ishlari — texnika obyektdan obyektga o'zi boradi",
+    "Suv, kanalizatsiya, asfalt va tekislash ishlari",
+    "Material tashish, ombor va tozalash ishlari",
     "Markaziy Osiyo, Yaqin Sharq va Janubi-Sharqiy Osiyo xaridorlari"
    ]
   },
@@ -126,13 +131,12 @@
    ]
   }
  ],
- "ctaNote": "1710 shassi raqamini aytsangiz, darhol javob beramiz. Telefon, SMS va WhatsApp ishlaydi.",
+ "ctaNote": "1710 shassi raqamini aytsangiz, darhol javob beramiz. Telefon, SMS va WhatsApp.",
  "tags": [
   "#ekskavator",
   "#DX150W7",
   "#Doosan",
-  "#Develon",
-  "#gildirakli",
+  "#15.4tonna",
   "#KEEC"
  ],
  "price": {
