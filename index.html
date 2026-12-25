@@ -69,7 +69,7 @@ img,svg{ display:block; }
   padding: calc(18px + env(safe-area-inset-top)) 16px calc(158px + env(safe-area-inset-bottom));
 }
 .panel{ display:flex; flex-direction:column; gap:14px; min-width:0; }
-#tab-filter{ padding-bottom:78px; }
+#tab-filter{ padding-bottom:96px; }
 #screen-results{ gap:10px; }
 
 /* ---------- 홈 히어로 + 검색 ---------- */
@@ -275,7 +275,7 @@ img,svg{ display:block; }
 .frow:active{ background:var(--fill); }
 .frow-name{ font-size:15.5px; font-weight:750; letter-spacing:-.01em; }
 .frow-val{ margin-left:auto; font-size:13px; font-weight:650; color:var(--quiet); }
-.frow-val.on{ color:var(--key-ink); font-weight:750; }
+.frow-val.on{ color:var(--accent-ink); background:var(--accent); font-weight:800; padding:3px 10px; border-radius:999px; max-width:58%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .frow .chev{ color:var(--faint); width:20px; height:20px; transition:transform .15s ease-out; }
 .fgroup.open .chev{ transform:rotate(180deg); }
 .fopts{ display:flex; flex-wrap:wrap; gap:8px; padding:0 16px 16px; }
@@ -286,9 +286,25 @@ img,svg{ display:block; }
 }
 .chip:active{ transform:scale(.96); }
 .chip[aria-pressed="true"]{ background:var(--key); color:var(--on-key); font-weight:800; box-shadow:inset 0 0 0 2px var(--accent); }
+.chip-n{ margin-left:4px; font-size:11.5px; font-weight:750; opacity:.6; }
+.chip[aria-pressed="true"] .chip-n{ opacity:.92; }
+.chip-n.zero{ opacity:.35; }
+
+/* 상세 조건: 적용 중인 조건 요약(왜 대수가 줄었는지 한눈에) */
+.fsummary{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:0 2px; }
+.fsum-title{ font-size:12.5px; font-weight:750; color:var(--quiet); margin-right:2px; }
+.fsum-chip{
+  display:inline-flex; align-items:center; gap:3px; min-height:36px; padding:0 7px 0 12px;
+  border-radius:999px; background:var(--accent); color:var(--accent-ink);
+  font-size:12.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap;
+  transition:transform .12s ease-out;
+}
+.fsum-chip:active{ transform:scale(.96); }
+.fsum-chip .glyph{ width:14px; height:14px; stroke-width:2.6; }
+.fsum-go{ margin-left:auto; font-size:12.5px; font-weight:800; color:var(--key-ink); white-space:nowrap; }
 
 .filterbar{
-  position:fixed; left:0; right:0; bottom:calc(env(safe-area-inset-bottom) + 84px); z-index:35;
+  position:fixed; left:0; right:0; bottom:calc(env(safe-area-inset-bottom) + 84px); z-index:45;
   margin:0 auto; width:calc(100% - 28px); max-width:660px;
   display:flex; align-items:center; gap:8px;
   background:var(--card); border-radius:20px; box-shadow:var(--shadow); padding:8px;
@@ -507,7 +523,10 @@ img,svg{ display:block; }
 }
 .pomi-fab:active{ transform:scale(.96); }
 .pomi-fab .pomi-face{ width:40px; height:40px; border-radius:999px; box-shadow:0 0 0 2px var(--accent); }
-body[data-screen="tab"][data-tab="filter"] .pomi-fab{ bottom:calc(env(safe-area-inset-bottom) + 162px); }
+/* 상세 조건 탭에서는 연식·아코디언 조작을 가리지 않도록 포미 채팅 문의 버튼을 숨긴다(홈·결과·상세에서 보임) */
+body[data-screen="tab"][data-tab="filter"] .pomi-fab{ display:none; }
+/* 상세 조건 탭: 하단 탭 바 뒤로 다음 그룹 글자가 비치지 않도록 탭 바 영역을 불투명 배경으로 막는다 */
+body[data-screen="tab"][data-tab="filter"] .tabbar-wrap{ background:var(--ground); padding-top:8px; }
 /* 매물 상세 시트가 열려 있는 동안에는 플로팅 채팅 문의 버튼이 스펙 표를 가리지 않게 숨긴다 */
 body.sheet-open .pomi-fab{ display:none; }
 /* 내 장비 팔기 탭에서는 플로팅 채팅 문의 버튼을 숨겨 전화·문자 상담 버튼을 가리지 않게 한다 */
@@ -826,6 +845,8 @@ window.GA_MEASUREMENT_ID = '';
       </button>
     </div>
 
+    <div class="fsummary" id="filterSummary" hidden aria-live="polite"></div>
+
     <div class="filter-groups" id="filterGroups"></div>
 
     <div class="filterbar" id="filterBar" aria-label="필터 적용">
@@ -1076,6 +1097,8 @@ function visibleOpts(it){
 ITEMS.forEach(function(it){
   it.bucket = bucketOf(it.model);
   it.wheel = /w/i.test(it.cat);
+  /* 주행 방식: 타이어식(휠) / 궤도식(크롤러) / 로더·지게차(etc 는 굴삭기가 아님) */
+  it.drive = it.wheel ? 'wheel' : (it.bucket === 'etc' ? 'etc' : 'crawl');
   it.brand = brandOf(it.model);
   it.cr = isCRModel(it.model);
   it.mt = isMTModel(it.model);
@@ -1224,7 +1247,7 @@ const PRESETS = {
   lowhours: { title:'저가동(5천h↓)',   sub:'가동시간 5,000시간 이하', sort:'hoursAsc', test:function(it){ return it.hours != null && it.hours <= 5000; } },
   rotclaw:  { title:'회전링크 + 집게', sub:'회전링크와 집게를 모두 갖춘 매물', sort:'popular', test:function(it){ return hasOpt(it,'회전링크') && hasOpt(it,'집게'); } },
   farm:     { title:'농장용',        sub:'미니·02급(3,500만 원 이하)·3W 휠 등 농장·과수원용 소형', sort:'priceAsc', test:function(it){ if (it.bucket === 'mini') return true; if (it.bucket === 't5' || it.bucket === 't6') return it.wheel || it.price <= 35000000; return false; } },
-  wheel:    { title:'휠 굴삭기',       sub:'바퀴식 굴삭기',           sort:'popular',  test:function(it){ return it.wheel; } },
+  wheel:    { title:'타이어식(휠) 굴삭기', sub:'바퀴로 주행하는 굴삭기', sort:'popular',  test:function(it){ return it.wheel; } },
   under30:  { title:'3천만원 이하',    sub:'3,000만원 이하 매물',     sort:'priceAsc', test:function(it){ return it.price <= 30000000; } },
   big:      { title:'대형(30톤+)',     sub:'30톤급 이상 대형 장비',   sort:'popular',  test:function(it){ return it.bucket === 't30' || it.bucket === 't40'; } }
 };
@@ -1243,6 +1266,9 @@ const FILTER_DEFS = [
     { id:'all', label:'전체' }, { id:'mini', label:'미니(1~3톤)' }, { id:'t56', label:'5~6톤' },
     { id:'t15', label:'13~18톤' }, { id:'t20', label:'20~25톤' }, { id:'t30', label:'30톤' },
     { id:'t40', label:'35톤 이상' }, { id:'etc', label:'로더·지게차' }
+  ]},
+  { key:'drive', name:'주행 방식', opts:[
+    { id:'all', label:'전체' }, { id:'wheel', label:'타이어식(휠)' }, { id:'crawl', label:'궤도식(크롤러)' }
   ]},
   { key:'year', name:'연식', opts:[
     { id:'all', label:'전체' }, { id:'y21', label:'2021년 이후' }, { id:'y18', label:'2018~2020년' },
@@ -1264,7 +1290,7 @@ const FILTER_DEFS = [
     { id:'volvo', label:'볼보' }, { id:'other', label:'쿠보타·기타' }
   ]},
   { key:'feat', name:'특징', opts:[
-    { id:'all', label:'전체' }, { id:'cr', label:'소선회(CR)' }, { id:'wheel', label:'휠 굴삭기' },
+    { id:'all', label:'전체' }, { id:'cr', label:'소선회(CR)' },
     { id:'mt', label:'험지·석산용(MT)' }, { id:'video', label:'작동영상 있음' }
   ]}
 ];
@@ -1287,6 +1313,10 @@ function matchFilter(it, f){
     case 't30':  if (it.bucket !== 't30') return false; break;
     case 't40':  if (it.bucket !== 't40') return false; break;
     case 'etc':  if (it.bucket !== 'etc') return false; break;
+  }
+  switch (f.drive){
+    case 'wheel': if (!it.wheel) return false; break;
+    case 'crawl': if (it.drive !== 'crawl') return false; break;
   }
   switch (f.year){
     case 'y21': if (it.year < 2021) return false; break;
@@ -1318,7 +1348,6 @@ function matchFilter(it, f){
   }
   switch (f.feat){
     case 'cr':    if (!it.cr) return false; break;
-    case 'wheel': if (!it.wheel) return false; break;
     case 'mt':    if (!it.mt) return false; break;
     case 'video': if (!(it.shorts && it.shorts.length)) return false; break;
   }
@@ -1326,6 +1355,13 @@ function matchFilter(it, f){
 }
 function filterItems(f){ return ITEMS.filter(function(it){ return matchFilter(it, f); }); }
 function filterCount(f){ return filterItems(f).length; }
+/* 한 조건만 다른 값을 넣어 본 대수 — 칩 옆 대수(다른 조건과의 교집합)에 쓴다 */
+function filterCountWith(f, key, val){
+  const g = {};
+  for (const k in f) g[k] = f[k];
+  g[key] = val;
+  return filterCount(g);
+}
 function filterActiveLabels(f){
   const out = [];
   FILTER_DEFS.forEach(function(def){
@@ -1893,7 +1929,7 @@ function boot(){
   let activeTab = 'home';
   let resultsCtx = null;
   let filterState = defaultFilter();
-  let openGroup = null;
+  let openGroup = 'drive';   /* 첫 진입: 새 주행 방식(타이어식(휠)/궤도식) 그룹을 펼쳐 보여 준다 */
   let homeQuery = '';
   let sheetNo = null;
   let lastEstItems = [];
@@ -2019,7 +2055,12 @@ function boot(){
         + '</button>'
         + '<div class="fopts" id="fopts-' + def.key + '"' + (open ? '' : ' hidden') + '>'
         + def.opts.map(function(o){
-            return '<button type="button" class="chip" data-fkey="' + def.key + '" data-fval="' + o.id + '" aria-pressed="false">' + esc(o.label) + '</button>';
+            let cnt = '';
+            if (def.key !== 'status'){
+              const c = filterCountWith(filterState, def.key, o.id);
+              cnt = '<span class="chip-n' + (c === 0 ? ' zero' : '') + '" data-fcount="' + def.key + ':' + o.id + '">' + c + '</span>';
+            }
+            return '<button type="button" class="chip" data-fkey="' + def.key + '" data-fval="' + o.id + '" aria-pressed="false">' + esc(o.label) + cnt + '</button>';
           }).join('')
         + '</div></div>';
     }).join('');
@@ -2036,6 +2077,12 @@ function boot(){
     document.querySelectorAll('[data-fkey]').forEach(function(ch){
       ch.setAttribute('aria-pressed', filterState[ch.getAttribute('data-fkey')] === ch.getAttribute('data-fval') ? 'true' : 'false');
     });
+    document.querySelectorAll('[data-fcount]').forEach(function(sp){
+      const parts = String(sp.getAttribute('data-fcount')).split(':');
+      const c = filterCountWith(filterState, parts[0], parts[1]);
+      sp.textContent = String(c);
+      sp.classList.toggle('zero', c === 0);
+    });
     const q = $('filterQ').value;
     filterState.q = q;
     $('filterQClear').hidden = !q.trim();
@@ -2043,6 +2090,25 @@ function boot(){
     const go = $('filterGo');
     go.textContent = n + '대 보기';
     if (n === 0) go.setAttribute('aria-disabled', 'true'); else go.removeAttribute('aria-disabled');
+    renderFilterSummary(n);
+  }
+  /* 적용 중인 조건(기본 판매중 제외)을 검색창 아래 '적용 중' 칩으로 보여 준다 — 누르면 그 조건만 해제 */
+  function renderFilterSummary(n){
+    const sum = $('filterSummary');
+    if (!sum) return;
+    const chips = [];
+    FILTER_DEFS.forEach(function(def){
+      const sel = filterState[def.key];
+      if (sel !== 'all' && !(def.key === 'status' && sel === 'active')){
+        const o = def.opts.filter(function(x){ return x.id === sel; })[0];
+        if (o) chips.push('<button type="button" class="fsum-chip" data-fclear="' + def.key + '" aria-label="' + esc(def.name + ' ' + o.label + ' 해제') + '">' + esc(def.name) + ' ' + esc(o.label) + '<svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>');
+      }
+    });
+    const qt = String(filterState.q || '').trim();
+    if (qt) chips.push('<button type="button" class="fsum-chip" data-fclear="q" aria-label="검색어 해제">‘' + esc(qt) + '’<svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>');
+    if (!chips.length){ sum.innerHTML = ''; sum.hidden = true; return; }
+    sum.innerHTML = '<span class="fsum-title">적용 중</span>' + chips.join('') + '<span class="fsum-go">' + n + '대</span>';
+    sum.hidden = false;
   }
   function toggleFilterGroup(key){
     openGroup = (openGroup === key) ? null : key;
@@ -2425,6 +2491,14 @@ function boot(){
     }
     const frow = t.closest('[data-frow]');
     if (frow){ toggleFilterGroup(frow.getAttribute('data-frow')); return; }
+    const fclear = t.closest('[data-fclear]');
+    if (fclear){
+      const k = fclear.getAttribute('data-fclear');
+      if (k === 'q'){ filterState.q = ''; $('filterQ').value = ''; }
+      else { filterState[k] = (k === 'status') ? 'active' : 'all'; }
+      updateFilterUI();
+      return;
+    }
     const chip = t.closest('[data-fkey]');
     if (chip){
       filterState[chip.getAttribute('data-fkey')] = chip.getAttribute('data-fval');
