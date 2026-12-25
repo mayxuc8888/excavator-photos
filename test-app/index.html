@@ -338,7 +338,7 @@ img,svg{ display:block; }
   color:var(--key-ink); font-size:13.5px; font-weight:800;
 }
 .form-msg{ margin:0; font-size:13.5px; font-weight:750; color:var(--bad); }
-/* 사진 4장 안내 + 카카오톡 직통 버튼 */
+/* 사진 10장 안내 + 카카오톡 직통 버튼 */
 .photo-guide{ display:flex; flex-direction:column; gap:12px; padding:14px; }
 .photo-guide-title{ margin:0; font-size:16.5px; line-height:1.3; font-weight:800; letter-spacing:-.02em; text-wrap:balance; }
 .photo-guide-grid{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
@@ -347,7 +347,9 @@ img,svg{ display:block; }
   padding:8px 6px; border-radius:12px; background:var(--fill);
   font-size:14px; font-weight:750; letter-spacing:-.01em; line-height:1.25; color:var(--text);
 }
-@media (min-width:520px){ .photo-guide-grid{ grid-template-columns:repeat(4, minmax(0,1fr)); } }
+.pg-sample{ margin:0; display:flex; flex-direction:column; gap:6px; }
+.pg-sample img{ display:block; width:100%; height:auto; border-radius:14px; background:var(--fill); }
+.pg-sample figcaption{ font-size:13px; font-weight:650; line-height:1.45; color:var(--quiet); text-align:center; }
 .photo-guide-note{ margin:0; font-size:13.5px; font-weight:650; line-height:1.5; color:var(--text); text-align:center; }
 .kakao-btn{
   width:100%; min-height:52px; padding:0 14px; border-radius:14px; background:#FEE500; color:#191600;
@@ -608,6 +610,27 @@ body.player-open{ overflow:hidden; }
 }
 .player-yt .glyph{ width:16px; height:16px; color:var(--bad); }
 .player-yt:active{ transform:scale(.98); }
+
+/* ---------- 공개 웹: 감정용 사진 10장 샘플 카드(2열×5행) + 크게 보기 ---------- */
+.pg-photos{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+.pg-photo{
+  display:flex; flex-direction:column; width:100%; padding:0; border:0; border-radius:12px; overflow:hidden;
+  background:var(--fill); color:var(--text); text-align:left; font:inherit; cursor:pointer;
+  transition:transform .12s ease-out;
+}
+.pg-photo:active{ transform:scale(.98); }
+.pg-photo img{ display:block; width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; }
+.pg-photo span{ display:block; padding:7px 8px 8px; font-size:14px; font-weight:800; letter-spacing:-.01em; line-height:1.25; }
+.guide-lb{ position:fixed; inset:0; z-index:95; display:flex; align-items:center; justify-content:center; padding:14px; background:rgb(0 0 0 / .74); }
+.guide-lb[hidden]{ display:none; }
+.guide-lb-card{ width:100%; max-width:640px; background:var(--card); border-radius:18px; overflow:hidden; box-shadow:0 10px 32px rgb(0 0 0 / .45); }
+.guide-lb-head{ display:flex; align-items:center; gap:10px; padding:8px 10px 8px 14px; }
+.guide-lb-cap{ flex:1; min-width:0; font-size:16px; font-weight:800; letter-spacing:-.01em; }
+.guide-lb-close{ flex:none; min-height:44px; padding:0 14px; border-radius:999px; background:var(--fill); color:var(--text); font-size:14px; font-weight:800; }
+.guide-lb-img{ display:block; width:100%; height:auto; background:#000; }
+body.guide-open{ overflow:hidden; }
+.pg-sample-cap{ margin:0; font-size:13px; font-weight:650; line-height:1.45; color:var(--quiet); text-align:center; }
+.pg-sample-cap span{ display:block; }
 </style>
 </head>
 <body data-tab="home" data-screen="tab">
@@ -782,15 +805,22 @@ body.player-open{ overflow:hidden; }
       <p class="form-msg" id="sellMsg" role="alert" hidden></p>
     </form>
 
-    <!-- 어르신·중장년층 친화: 사진 4장 안내 + 카카오톡 직통 -->
+    <!-- 어르신·중장년층 친화: 감정용 사진 10장 안내 + 카카오톡 직통 -->
     <section class="card photo-guide" id="sellPhotoGuide" aria-labelledby="sellPhotoTitle">
-      <h2 class="photo-guide-title" id="sellPhotoTitle">📷 사진은 이 4장만 보내 주시면 돼요</h2>
-      <ol class="photo-guide-grid">
-        <li class="pg-cell">① 전체 모습</li>
-        <li class="pg-cell">② 뒷모습</li>
-        <li class="pg-cell">③ 계기판(시간)</li>
-        <li class="pg-cell">④ 명판(차대)</li>
-      </ol>
+      <h2 class="photo-guide-title" id="sellPhotoTitle">📷 감정용 사진 10장 이렇게 찍어 주세요</h2>
+      <ul class="pg-photos" aria-label="감정용 사진 10장 촬영 예시">
+        <li><button type="button" class="pg-photo" data-guide-photo="0"><img src="icons/guide/guide-01.jpg" alt="① 앞 촬영 예시" width="480" height="360" loading="lazy"><span>① 앞</span></button></li>
+        <li><button type="button" class="pg-photo" data-guide-photo="1"><img src="icons/guide/guide-02.jpg" alt="② 뒤 촬영 예시" width="480" height="360" loading="lazy"><span>② 뒤</span></button></li>
+        <li><button type="button" class="pg-photo" data-guide-photo="2"><img src="icons/guide/guide-03.jpg" alt="③ 좌 촬영 예시" width="480" height="360" loading="lazy"><span>③ 좌</span></button></li>
+        <li><button type="button" class="pg-photo" data-guide-photo="3"><img src="icons/guide/guide-04.jpg" alt="④ 우 촬영 예시" width="480" height="360" loading="lazy"><span>④ 우</span></button></li>
+        <li><button type="button" class="pg-photo" data-guide-photo="4"><img src="icons/guide/guide-05.jpg" alt="⑤ 좌측 하부/타이어 촬영 예시" width="480" height="360" loading="lazy"><span>⑤ 좌측 하부/타이어</span></button></li>
+        <li><button type="button" class="pg-photo" data-guide-photo="5"><img src="icons/guide/guide-06.jpg" alt="⑥ 우측 하부/타이어 촬영 예시" width="480" height="360" loading="lazy"><span>⑥ 우측 하부/타이어</span></button></li>
+        <li><button type="button" class="pg-photo" data-guide-photo="6"><img src="icons/guide/guide-07.jpg" alt="⑦ 계기판(시간) 촬영 예시" width="480" height="360" loading="lazy"><span>⑦ 계기판(시간)</span></button></li>
+        <li><button type="button" class="pg-photo" data-guide-photo="7"><img src="icons/guide/guide-08.jpg" alt="⑧ 엔진룸 촬영 예시" width="480" height="360" loading="lazy"><span>⑧ 엔진룸</span></button></li>
+        <li><button type="button" class="pg-photo" data-guide-photo="8"><img src="icons/guide/guide-09.jpg" alt="⑨ 명판(차대) 촬영 예시" width="480" height="360" loading="lazy"><span>⑨ 명판(차대)</span></button></li>
+        <li><button type="button" class="pg-photo" data-guide-photo="9"><img src="icons/guide/guide-10.jpg" alt="⑩ 버켓·집게(어태치) 촬영 예시" width="480" height="360" loading="lazy"><span>⑩ 버켓·집게(어태치)</span></button></li>
+      </ul>
+      <p class="pg-sample-cap">실제 매물 사진 예시예요. 이렇게 10장을 찍어 보내 주세요! <span>사진을 누르면 크게 볼 수 있어요.</span></p>
       <p class="photo-guide-note">전화번호 010-2503-5642 저장하시면 카카오톡·문자로 사진 보내실 수 있어요!</p>
       <a class="kakao-btn" id="sellKakao" href="https://qr.kakao.com/talk/48JWMg9mFWt4vMMPSymxZKjPAJs-" target="_blank" rel="noopener noreferrer">
         <span>💬 카톡으로 사진 보내기</span>
@@ -813,7 +843,7 @@ body.player-open{ overflow:hidden; }
           <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
           <span>전화 상담</span>
         </a>
-        <a class="btn soft" id="sellSms" href="sms:01025035642?body=%EB%82%B4%20%EC%9E%A5%EB%B9%84%20%EC%8B%9C%EC%84%B8%EB%A5%BC%20%EB%AC%B8%EC%9E%90%EB%A1%9C%20%EC%83%81%EB%8B%B4%EB%B0%9B%EA%B3%A0%20%EC%8B%B6%EC%96%B4%EC%9A%94%20%5B%EC%82%AC%EC%A7%84%204%EC%9E%A5%28%EC%A0%84%EC%B2%B4%C2%B7%EB%92%A4%C2%B7%EA%B3%84%EA%B8%B0%ED%8C%90%C2%B7%EB%AA%85%ED%8C%90%29%EC%9D%84%20%ED%95%A8%EA%BB%98%20%EC%B2%A8%EB%B6%80%ED%95%B4%20%EB%B3%B4%EB%82%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94%5D">
+        <a class="btn soft" id="sellSms" href="sms:01025035642?body=%EB%82%B4%20%EC%9E%A5%EB%B9%84%20%EC%8B%9C%EC%84%B8%EB%A5%BC%20%EB%AC%B8%EC%9E%90%EB%A1%9C%20%EC%83%81%EB%8B%B4%EB%B0%9B%EA%B3%A0%20%EC%8B%B6%EC%96%B4%EC%9A%94%20%5B%EC%82%AC%EC%A7%84%2010%EC%9E%A5%28%EC%95%9E%C2%B7%EB%92%A4%C2%B7%EC%A2%8C%C2%B7%EC%9A%B0%C2%B7%ED%95%98%EB%B6%80%C2%B7%EA%B3%84%EA%B8%B0%ED%8C%90%C2%B7%EC%97%94%EC%A7%84%EB%A3%B8%C2%B7%EB%AA%85%ED%8C%90%C2%B7%EB%B2%84%EC%BC%93%29%EC%9D%84%20%ED%95%A8%EA%BB%98%20%EC%B2%A8%EB%B6%80%ED%95%B4%20%EB%B3%B4%EB%82%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94%5D">
           <svg class="glyph" aria-hidden="true"><use href="#glyph-mail"></use></svg>
           <span>문자 상담</span>
         </a>
@@ -1332,9 +1362,22 @@ function buildSellMsg(v){
   const body = parts.length ? parts.join(', ') : '모델명 미입력';
   return '내 장비 시세 문의드립니다: ' + body;
 }
+/* ---------- 감정용 사진 10장 크게 보기 (공개 웹) ---------- */
+const GUIDE_PHOTOS = [
+  { src:'icons/guide/guide-01.jpg', cap:'① 앞' },
+  { src:'icons/guide/guide-02.jpg', cap:'② 뒤' },
+  { src:'icons/guide/guide-03.jpg', cap:'③ 좌' },
+  { src:'icons/guide/guide-04.jpg', cap:'④ 우' },
+  { src:'icons/guide/guide-05.jpg', cap:'⑤ 좌측 하부/타이어' },
+  { src:'icons/guide/guide-06.jpg', cap:'⑥ 우측 하부/타이어' },
+  { src:'icons/guide/guide-07.jpg', cap:'⑦ 계기판(시간)' },
+  { src:'icons/guide/guide-08.jpg', cap:'⑧ 엔진룸' },
+  { src:'icons/guide/guide-09.jpg', cap:'⑨ 명판(차대)' },
+  { src:'icons/guide/guide-10.jpg', cap:'⑩ 버켓·집게(어태치)' },
+];
 function buildSellSmsPrompt(v){
   return '내 장비 시세를 문자로 상담받고 싶어요. ' + buildSellMsg(v)
-    + ' [사진 4장(전체·뒤·계기판·명판)을 함께 첨부해 보내 주세요]';
+    + ' [사진 10장(앞·뒤·좌·우·하부·계기판·엔진룸·명판·버켓)을 함께 첨부해 보내 주세요]';
 }
 
 /* ---------- 사진 ---------- */
@@ -2035,6 +2078,11 @@ function boot(){
     renderPlayer();
     showPlayerUI();
   }
+  function closeGuideLb(){
+    if ($('guideLb').hidden) return;
+    $('guideLb').hidden = true;
+    document.body.classList.remove('guide-open');
+  }
   function closePlayer(fromPop){
     if ($('playerWrap').hidden) return;
     $('playerWrap').hidden = true;
@@ -2186,6 +2234,20 @@ function boot(){
     const vchip = t.closest('[data-video-chip]');
     if (vchip){ selectPlayerVideo(Number(vchip.getAttribute('data-video-chip'))); return; }
     if (t.id === 'playerWrap' || (t.closest && t.closest('#playerBack'))){ closePlayer(false); return; }
+    /* 감정용 사진 10장 크게 보기 */
+    const gpBtn = t.closest('[data-guide-photo]');
+    if (gpBtn){
+      const gp = GUIDE_PHOTOS[Number(gpBtn.getAttribute('data-guide-photo'))];
+      if (gp){
+        $('guideLbImg').src = gp.src;
+        $('guideLbImg').alt = gp.cap + ' 촬영 예시';
+        $('guideLbCap').textContent = gp.cap;
+        $('guideLb').hidden = false;
+        document.body.classList.add('guide-open');
+      }
+      return;
+    }
+    if (t.id === 'guideLb' || (t.closest && t.closest('#guideLbClose'))){ closeGuideLb(); return; }
     /* 전화번호 등 짧은 값 복사 (미니앱은 동기 bool, 공개 웹은 cb 로 결과를 돌려준다) */
     const copyTextBtn = t.closest('[data-copy-text]');
     if (copyTextBtn){
@@ -2337,6 +2399,7 @@ function boot(){
   $('pomiFab').addEventListener('click', function(){ openPomi(sheetNo); });
   document.addEventListener('keydown', function(e){
     if (e.key !== 'Escape') return;
+    if (!$('guideLb').hidden){ closeGuideLb(); return; }
     if (!$('playerWrap').hidden){ closePlayer(false); return; }
     if (!$('pomiWrap').hidden){ closePomi(); return; }
     if (!$('sheetWrap').hidden) closeSheet();
@@ -2376,5 +2439,15 @@ function boot(){
 
 if (typeof document !== 'undefined' && document.getElementById && document.getElementById('app')) boot();
 </script>
+<!-- ============ 감정용 사진 10장 크게 보기 (공개 웹) ============ -->
+<div class="guide-lb" id="guideLb" hidden>
+  <div class="guide-lb-card" role="dialog" aria-modal="true" aria-labelledby="guideLbCap">
+    <div class="guide-lb-head">
+      <span class="guide-lb-cap" id="guideLbCap"></span>
+      <button type="button" class="guide-lb-close" id="guideLbClose" aria-label="크게 보기 닫기">닫기</button>
+    </div>
+    <img class="guide-lb-img" id="guideLbImg" src="icons/guide/guide-01.jpg" alt="">
+  </div>
+</div>
 </body>
 </html>
