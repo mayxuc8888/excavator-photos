@@ -312,47 +312,83 @@ img,svg{ display:block; }
 .empty p{ margin:0; font-size:13.5px; color:var(--quiet); line-height:1.5; }
 .empty .btn{ margin-top:10px; min-width:170px; }
 
-/* ---------- 내 장비 팔기 ---------- */
-.sell-hero h1{ margin:0; font-size:28px; line-height:1.2; letter-spacing:-.03em; font-weight:800; text-wrap:balance; }
-.plate{
-  background:var(--card); border:2px solid var(--text); border-radius:14px; min-height:64px;
-  display:flex; align-items:center; justify-content:center; padding:10px 14px; text-align:center;
-  font-size:22px; font-weight:800; letter-spacing:.02em;
-}
-.plate.empty{ color:var(--faint); font-size:16px; font-weight:650; letter-spacing:0; }
-.sell-form{ display:flex; flex-direction:column; gap:12px; }
-.field{ display:flex; flex-direction:column; gap:6px; min-width:0; }
-.field > span{ font-size:12.5px; font-weight:650; color:var(--quiet); padding-left:2px; }
+/* ---------- 내 장비 팔기 (어르신·중장년층 친화 큰 글씨·큰 버튼) ---------- */
+.sell-hero h1{ margin:0; font-size:29px; line-height:1.22; letter-spacing:-.03em; font-weight:800; text-wrap:balance; }
+.sell-form{ display:flex; flex-direction:column; gap:14px; padding:18px 16px; }
+.field{ display:flex; flex-direction:column; gap:7px; min-width:0; }
+.field > span{ font-size:15px; font-weight:750; color:var(--text); opacity:.8; padding-left:2px; }
 .field input, .field select{
-  width:100%; height:50px; border:0; border-radius:12px; background:var(--fill);
-  padding:0 14px; font-size:15.5px; font-weight:650; outline:none; color:var(--text);
+  width:100%; height:58px; border:0; border-radius:14px; background:var(--fill);
+  padding:0 16px; font-size:18px; font-weight:700; outline:none; color:var(--text);
   -webkit-appearance:none; appearance:none;
 }
-.field input::placeholder{ color:var(--faint); font-weight:500; }
-.field input:focus-visible, .field select:focus-visible{ box-shadow:inset 0 0 0 2px var(--key); }
+.field input::placeholder{ color:var(--quiet); opacity:.72; font-weight:600; }
+.field input:focus-visible, .field select:focus-visible{ box-shadow:inset 0 0 0 2.5px var(--key); }
 .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
 .select-wrap{ position:relative; display:block; }
-.select-wrap select{ padding-right:38px; }
-.select-wrap .glyph{ position:absolute; right:12px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:var(--quiet); pointer-events:none; }
-.estimate{ background:var(--key-soft); border-radius:14px; padding:12px 14px; display:flex; flex-direction:column; gap:3px; }
-.est-title{ font-size:12.5px; font-weight:750; color:var(--key-ink); }
-.est-main{ font-size:14.5px; font-weight:750; line-height:1.4; }
+.select-wrap select{ padding-right:40px; }
+.select-wrap .glyph{ position:absolute; right:14px; top:50%; transform:translateY(-50%); width:22px; height:22px; color:var(--quiet); pointer-events:none; }
+.estimate{ background:var(--key-soft); border-radius:14px; padding:14px 16px; display:flex; flex-direction:column; gap:4px; }
+.est-title{ font-size:14px; font-weight:800; color:var(--key-ink); }
+.est-main{ font-size:17px; font-weight:750; line-height:1.4; }
 .est-main b{ font-weight:800; color:var(--key-ink); }
-.est-sub{ font-size:12.5px; color:var(--quiet); }
+.est-sub{ font-size:14px; color:var(--quiet); line-height:1.45; }
 .est-link{
-  align-self:flex-start; min-height:44px; display:inline-flex; align-items:center; gap:1px;
-  color:var(--key-ink); font-size:13.5px; font-weight:750;
+  align-self:flex-start; min-height:48px; display:inline-flex; align-items:center; gap:1px;
+  color:var(--key-ink); font-size:15.5px; font-weight:800;
 }
-.form-msg{ margin:0; font-size:13px; font-weight:650; color:var(--bad); }
-.sell-actions{ display:flex; flex-direction:column; gap:8px; }
-.seller-card{ display:flex; align-items:center; gap:12px; }
+.form-msg{ margin:0; font-size:15px; font-weight:750; color:var(--bad); }
+/* 사진 4장 안내 + 카카오톡 직통 버튼 */
+.photo-guide{ display:flex; flex-direction:column; gap:12px; padding:18px 16px; }
+.photo-guide-title{ margin:0; font-size:20.5px; line-height:1.3; font-weight:800; letter-spacing:-.02em; text-wrap:balance; }
+.photo-guide-grid{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+.pg-cell{
+  min-height:60px; display:flex; align-items:center; justify-content:center; text-align:center;
+  padding:8px 6px; border-radius:14px; background:var(--fill);
+  font-size:17.5px; font-weight:800; letter-spacing:-.01em; line-height:1.25; color:var(--text);
+}
+@media (min-width:520px){ .photo-guide-grid{ grid-template-columns:repeat(4, minmax(0,1fr)); } }
+.photo-guide-note{ margin:0; font-size:16px; font-weight:700; line-height:1.45; color:var(--text); text-align:center; }
+.kakao-btn{
+  width:100%; min-height:64px; padding:10px 14px; border-radius:16px; background:#FEE500; color:#191600;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  font-size:18.5px; font-weight:900; letter-spacing:-.02em; line-height:1.25; text-align:center;
+  text-decoration:none; box-shadow:0 3px 10px rgb(0 0 0 / .10); transition:transform .12s ease-out;
+}
+.kakao-btn:active{ transform:scale(.98); }
+.kakao-btn .glyph{ width:24px; height:24px; flex:none; stroke-width:2.4; }
+.kakao-hint{ margin:0; font-size:15px; font-weight:650; line-height:1.5; color:var(--quiet); text-align:center; }
+.kakao-qr{ display:flex; flex-direction:column; align-items:center; gap:6px; padding-top:2px; }
+.kakao-qr img{ width:148px; height:auto; border-radius:14px; }
+.kakao-qr span{ font-size:13px; font-weight:650; color:var(--quiet); }
+.tel-row{ display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; }
+.tel-big{
+  display:inline-flex; align-items:center; min-height:48px; padding:0 4px;
+  font-size:19px; font-weight:800; letter-spacing:-.01em; color:var(--key-ink); text-decoration:underline; text-underline-offset:3px;
+  -webkit-user-select:text; user-select:text; -webkit-touch-callout:default;
+}
+.copy-chip{
+  min-height:48px; padding:0 14px; border-radius:12px; background:var(--fill); color:var(--key-ink);
+  font-size:15px; font-weight:800; transition:transform .12s ease-out;
+}
+.copy-chip:active{ transform:scale(.96); }
+.copy-chip.done{ background:var(--key); color:var(--on-key); }
+.sell-actions{ display:flex; flex-direction:column; gap:10px; }
+.sell-actions .btn.wide{ min-height:62px; font-size:19px; border-radius:16px; }
+.sell-actions .btn.wide .glyph{ width:23px; height:23px; }
+.sell-actions .btn-row{ gap:10px; }
+.sell-actions .btn-row .btn{ min-height:60px; font-size:17.5px; border-radius:16px; }
+.sell-actions .btn-row .btn .glyph{ width:21px; height:21px; }
+.seller-card{ display:flex; align-items:center; gap:12px; padding:16px 14px; }
 .seller-avatar{
-  width:44px; height:44px; border-radius:999px; background:var(--key-soft); color:var(--key-ink);
-  display:grid; place-items:center; font-weight:800; font-size:16px; flex:none;
+  width:48px; height:48px; border-radius:999px; background:var(--key-soft); color:var(--key-ink);
+  display:grid; place-items:center; font-weight:800; font-size:18px; flex:none;
 }
-.seller-info{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
-.seller-name{ font-size:14.5px; font-weight:800; }
-.seller-sub{ font-size:12.5px; color:var(--quiet); }
+.seller-info{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+.seller-name{ font-size:17px; font-weight:800; letter-spacing:-.01em; }
+.seller-sub{ font-size:14px; color:var(--quiet); line-height:1.35; }
+.seller-hours{ font-size:14px; font-weight:700; color:var(--quiet); white-space:nowrap; line-height:1.35; }
+.seller-card .round-btn{ width:52px; height:52px; }
 .home-foot{ margin:2px 0 0; text-align:center; font-size:12.5px; color:var(--quiet); }
 .home-foot a{ display:inline-flex; align-items:center; min-height:44px; font-weight:700; text-decoration:underline; text-underline-offset:2px; }
 
@@ -453,6 +489,8 @@ img,svg{ display:block; }
 .pomi-fab .pomi-face{ width:40px; height:40px; border-radius:999px; box-shadow:0 0 0 2px var(--key-soft); }
 body[data-screen="tab"][data-tab="filter"] .pomi-fab{ bottom:calc(env(safe-area-inset-bottom) + 162px); }
 body.sheet-open .pomi-fab{ bottom:calc(env(safe-area-inset-bottom) + 16px); }
+/* 내 장비 팔기 탭에서는 플로팅 채팅 문의 버튼을 숨겨 전화·문자 상담 버튼을 가리지 않게 한다 */
+body[data-screen="tab"][data-tab="sell"] .pomi-fab{ display:none; }
 
 /* ---------- 포미 매니저 상담 시트 ---------- */
 body.pomi-open{ overflow:hidden; }
@@ -710,8 +748,6 @@ body.player-open{ overflow:hidden; }
       <h1>먼저, 내 장비 시세를<br>알아볼까요?</h1>
     </header>
 
-    <div class="plate empty" id="sellPlate" aria-hidden="true">모델명 · 연식</div>
-
     <form class="card sell-form" id="sellForm" novalidate>
       <label class="field">
         <span>모델명</span>
@@ -743,30 +779,53 @@ body.player-open{ overflow:hidden; }
 
       <div class="estimate" id="sellEstimate" hidden></div>
       <p class="form-msg" id="sellMsg" role="alert" hidden></p>
-
-      <div class="sell-actions">
-        <a id="sellPrompt" class="btn primary wide" href="sms:01025035642?body=%EB%82%B4%20%EC%9E%A5%EB%B9%84%20%EC%8B%9C%EC%84%B8%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4%20%E2%80%94%20%ED%97%A4%EC%9D%B4%EB%94%9C%EB%9F%AC%20%EC%8A%A4%ED%83%80%EC%9D%BC%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EC%95%B1">
-          <svg class="glyph" aria-hidden="true"><use href="#glyph-megaphone"></use></svg>
-          <span>시세 문의 보내기</span>
-        </a>
-        <div class="btn-row">
-          <a class="btn soft" href="tel:01025035642">
-            <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
-            <span>전화 상담</span>
-          </a>
-          <a class="btn soft" id="sellSms" href="sms:01025035642?body=%EB%82%B4%20%EC%9E%A5%EB%B9%84%20%EC%8B%9C%EC%84%B8%EB%A5%BC%20%EB%AC%B8%EC%9E%90%EB%A1%9C%20%EC%83%81%EB%8B%B4%EB%B0%9B%EA%B3%A0%20%EC%8B%B6%EC%96%B4%EC%9A%94%20%E2%80%94%20%ED%97%A4%EC%9D%B4%EB%94%9C%EB%9F%AC%20%EC%8A%A4%ED%83%80%EC%9D%BC%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EC%95%B1">
-            <svg class="glyph" aria-hidden="true"><use href="#glyph-mail"></use></svg>
-            <span>문자 상담</span>
-          </a>
-        </div>
-      </div>
     </form>
+
+    <!-- 어르신·중장년층 친화: 사진 4장 안내 + 카카오톡 직통 -->
+    <section class="card photo-guide" id="sellPhotoGuide" aria-labelledby="sellPhotoTitle">
+      <h2 class="photo-guide-title" id="sellPhotoTitle">📷 사진은 이 4장만 보내 주시면 돼요</h2>
+      <ol class="photo-guide-grid">
+        <li class="pg-cell">① 전체 모습</li>
+        <li class="pg-cell">② 뒷모습</li>
+        <li class="pg-cell">③ 계기판(시간)</li>
+        <li class="pg-cell">④ 명판(차대)</li>
+      </ol>
+      <p class="photo-guide-note">전화번호 010-2503-5642 저장하시면 카카오톡·문자로 사진 보내실 수 있어요!</p>
+      <a class="kakao-btn" id="sellKakao" href="https://qr.kakao.com/talk/48JWMg9mFWt4vMMPSymxZKjPAJs-" target="_blank" rel="noopener noreferrer">
+        <svg class="glyph" aria-hidden="true"><use href="#pomi-chat"></use></svg>
+        <span>💬 카카오톡으로 바로 친구 추가 · 사진 보내기</span>
+      </a>
+      <p class="kakao-hint">QR 찍으실 필요 없이 위 노란 버튼 한 번만 누르시면 카카오톡 친구 추가가 바로 열려요! (전화: 010-2503-5642)</p>
+      <div class="kakao-qr"><img src="icons/kakao-qr.png" alt="카카오톡 친구 추가 QR 코드" width="148" height="152"><span>PC에서는 QR을 찍어도 돼요</span></div>
+      <div class="tel-row">
+        <a class="tel-big" href="tel:01025035642">📞 010-2503-5642</a>
+        <button type="button" class="copy-chip" id="sellTelCopy" data-copy-text="010-2503-5642" data-copy-label="번호 복사">번호 복사</button>
+      </div>
+    </section>
+
+    <div class="sell-actions">
+      <a id="sellPrompt" class="btn primary wide" href="sms:01025035642?body=%EB%82%B4%20%EC%9E%A5%EB%B9%84%20%EC%8B%9C%EC%84%B8%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4%20%E2%80%94%20%ED%97%A4%EC%9D%B4%EB%94%9C%EB%9F%AC%20%EC%8A%A4%ED%83%80%EC%9D%BC%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EC%95%B1">
+        <svg class="glyph" aria-hidden="true"><use href="#pomi-send"></use></svg>
+        <span>시세 문의 보내기</span>
+      </a>
+      <div class="btn-row">
+        <a class="btn soft" href="tel:01025035642">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
+          <span>전화 상담</span>
+        </a>
+        <a class="btn soft" id="sellSms" href="sms:01025035642?body=%EB%82%B4%20%EC%9E%A5%EB%B9%84%20%EC%8B%9C%EC%84%B8%EB%A5%BC%20%EB%AC%B8%EC%9E%90%EB%A1%9C%20%EC%83%81%EB%8B%B4%EB%B0%9B%EA%B3%A0%20%EC%8B%B6%EC%96%B4%EC%9A%94%20%E2%80%94%20%ED%97%A4%EC%9D%B4%EB%94%9C%EB%9F%AC%20%EC%8A%A4%ED%83%80%EC%9D%BC%20%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EC%95%B1%20%5B%EC%82%AC%EC%A7%84%204%EC%9E%A5%28%EC%A0%84%EC%B2%B4%C2%B7%EB%92%A4%C2%B7%EA%B3%84%EA%B8%B0%ED%8C%90%C2%B7%EB%AA%85%ED%8C%90%29%EC%9D%84%20%ED%95%A8%EA%BB%98%20%EC%B2%A8%EB%B6%80%ED%95%B4%20%EB%B3%B4%EB%82%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94%5D">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-mail"></use></svg>
+          <span>문자 상담</span>
+        </a>
+      </div>
+    </div>
 
     <div class="card seller-card">
       <span class="seller-avatar" aria-hidden="true">박</span>
       <div class="seller-info">
         <span class="seller-name">박현민 세일즈 디렉터</span>
-        <span class="seller-sub">현대 음성중고유통센터 · 평일 09:00~18:00</span>
+        <span class="seller-sub">현대 음성중고유통센터</span>
+        <span class="seller-hours">평일 09:00~18:00</span>
       </div>
       <a class="round-btn" href="tel:01025035642" aria-label="박현민 세일즈 디렉터에게 전화">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
@@ -1267,7 +1326,8 @@ function buildSellMsg(v){
   return '내 장비 시세 문의드립니다: ' + body + ' — 헤이딜러 스타일 테스트 앱';
 }
 function buildSellSmsPrompt(v){
-  return '내 장비 시세를 문자로 상담받고 싶어요. ' + buildSellMsg(v);
+  return '내 장비 시세를 문자로 상담받고 싶어요. ' + buildSellMsg(v)
+    + ' [사진 4장(전체·뒤·계기판·명판)을 함께 첨부해 보내 주세요]';
 }
 
 /* ---------- 사진 ---------- */
@@ -2081,11 +2141,6 @@ function boot(){
   }
   function updateSellUI(){
     const v = sellValues();
-    const plate = $('sellPlate');
-    const label = (v.model || '') + (v.model && v.year ? ' · ' : '') + (v.year ? v.year + '년' : '');
-    plate.textContent = label || '모델명 · 연식';
-    plate.classList.toggle('empty', !label);
-
     const box = $('sellEstimate');
     const est = v.model ? estimateFor(v.model, v.year) : null;
     if (!est){
@@ -2155,6 +2210,24 @@ function boot(){
     const vchip = t.closest('[data-video-chip]');
     if (vchip){ selectPlayerVideo(Number(vchip.getAttribute('data-video-chip'))); return; }
     if (t.id === 'playerWrap' || (t.closest && t.closest('#playerBack'))){ closePlayer(false); return; }
+    /* 전화번호 등 짧은 값 복사 (미니앱은 동기 bool, 공개 웹은 cb 로 결과를 돌려준다) */
+    const copyTextBtn = t.closest('[data-copy-text]');
+    if (copyTextBtn){
+      const value = copyTextBtn.getAttribute('data-copy-text');
+      const resetLabel = copyTextBtn.getAttribute('data-copy-label') || '복사';
+      const showCopied = function(ok){
+        copyTextBtn.textContent = ok ? '복사됨' : '길게 눌러 복사';
+        copyTextBtn.classList.toggle('done', ok);
+        clearTimeout(copyTextBtn._copyTimer);
+        copyTextBtn._copyTimer = setTimeout(function(){
+          copyTextBtn.textContent = resetLabel;
+          copyTextBtn.classList.remove('done');
+        }, 2200);
+      };
+      const r = copyText(value, showCopied);
+      if (r !== null) showCopied(r);
+      return;
+    }
     if (t.id === 'pomiWrap'){ closePomi(); return; }
     const closePomiBtn = t.closest('[data-close-pomi]');
     if (closePomiBtn){ closePomi(); return; }
