@@ -121,6 +121,7 @@ def main() -> int:
 
     site = load_json(DATA / "site.json")
     base = site["baseUrl"]
+    MAIN_UTM = f"{base}/?utm_source=blog10&utm_medium=blog"
     langs = site["languages"]
     lang_meta = {l["code"]: l for l in langs}
     codes = [l["code"] for l in langs]
@@ -199,7 +200,7 @@ def main() -> int:
             "contact": contact,
             "cssUrl": "../assets/style.css",
             "iconUrl": ICON,
-            "nav": {"all": "../../index.html", "home": "../index.html", "list": "index.html"},
+            "nav": {"all": MAIN_UTM, "home": "../index.html", "list": "index.html"},
             "items": items,
             "page": {
                 "title": ui["listTitle"],
@@ -254,7 +255,7 @@ def main() -> int:
                 "assetBase": "../assets/",
                 "iconUrl": ICON,
                 "nav": {
-                    "all": "../../index.html",
+                    "all": MAIN_UTM,
                     "home": "../index.html",
                     "list": "index.html",
                     "other": f"{other['meta']['slug']}.html",
@@ -336,7 +337,7 @@ def main() -> int:
         "contact": contact,
         "cssUrl": "assets/style.css",
         "iconUrl": ICON,
-        "nav": {"all": "../index.html", "home": "index.html", "list": "ko/index.html"},
+        "nav": {"all": MAIN_UTM, "home": "index.html", "list": "ko/index.html"},
         "items": chooser_items,
         "page": {
             "title": "중고 굴삭기 매물 소개 — 10개 국어 | 현대 음성중고유통센터",
