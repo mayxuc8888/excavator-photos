@@ -387,7 +387,7 @@ img,svg{ display:block; }
 .seller-info{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
 .seller-name{ font-size:17px; font-weight:800; letter-spacing:-.01em; }
 .seller-sub{ font-size:14px; color:var(--quiet); line-height:1.35; }
-.seller-hours{ font-size:14px; font-weight:700; color:var(--quiet); white-space:nowrap; line-height:1.35; }
+.seller-hours{ font-size:13px; font-weight:700; color:var(--quiet); white-space:nowrap; letter-spacing:-.01em; line-height:1.35; }
 .seller-card .round-btn{ width:52px; height:52px; }
 .home-foot{ margin:2px 0 0; text-align:center; font-size:12.5px; color:var(--quiet); }
 .home-foot a{ display:inline-flex; align-items:center; min-height:44px; font-weight:700; text-decoration:underline; text-underline-offset:2px; }
@@ -463,6 +463,7 @@ img,svg{ display:block; }
 .vidcount{ margin-left:auto; font-size:12px; font-weight:750; color:var(--quiet); }
 .vidgrid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(132px, 1fr)); gap:8px; }
 .vidgrid.one{ grid-template-columns:1fr; }
+.vidgrid.many{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
 .vidbtn{
   min-height:48px; border-radius:12px; background:var(--fill); color:var(--text);
   display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:0 10px;
@@ -644,7 +645,7 @@ body.player-open{ overflow:hidden; }
     <header class="hero">
       <p class="hero-brand">현대 음성중고유통센터 · KEEC</p>
       <h1>중고 굴삭기, 한눈에 고르세요</h1>
-      <p class="hero-sub">판매중 <b id="homeTotal">173</b>대 · 판매완료 <b id="soldTotal">20</b>대 · 박현민 세일즈 디렉터</p>
+      <p class="hero-sub">판매중 <b id="homeTotal">173</b>대 · 판매완료 <b id="soldTotal">20</b>대</p>
     </header>
 
     <div class="searchbox">
@@ -698,7 +699,7 @@ body.player-open{ overflow:hidden; }
         <div class="grid" id="recommendGrid"></div>
       </section>
 
-      <p class="home-foot"><a href="tel:01025035642">문의 · 박현민 세일즈 디렉터 010-2503-5642</a></p>
+      <p class="home-foot"><a href="tel:01025035642">문의 · 현대 음성중고유통센터 010-2503-5642</a></p>
     </div>
 
     <section id="homeSearchWrap" class="sec" hidden aria-label="검색 결과">
@@ -820,13 +821,12 @@ body.player-open{ overflow:hidden; }
     </div>
 
     <div class="card seller-card">
-      <span class="seller-avatar" aria-hidden="true">박</span>
+      <span class="seller-avatar" aria-hidden="true">현</span>
       <div class="seller-info">
-        <span class="seller-name">박현민 세일즈 디렉터</span>
-        <span class="seller-sub">현대 음성중고유통센터</span>
-        <span class="seller-hours">평일 09:00~18:00</span>
+        <span class="seller-name">현대 음성중고유통센터 · KEEC</span>
+        <span class="seller-hours">평일 09:00~18:00 · 010-2503-5642</span>
       </div>
-      <a class="round-btn" href="tel:01025035642" aria-label="박현민 세일즈 디렉터에게 전화">
+      <a class="round-btn" href="tel:01025035642" aria-label="현대 음성중고유통센터에 전화">
         <svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>
       </a>
     </div>
@@ -1046,6 +1046,13 @@ function catLabel(it){
   return BUCKET_NAME[it.bucket] + (it.wheel ? ' 휠 굴삭기' : ' 궤도 굴삭기');
 }
 function brandLabel(b){ return ({ hyundai:'현대', doosan:'두산', volvo:'볼보', other:'쿠보타·기타' })[b] || '기타'; }
+/* 작동 영상은 최신순(배열 앞이 최신 — 유튜브 uploadDate 로 확인) 앞 MAX_VIDEOS편만 노출한다. */
+const MAX_VIDEOS = 6;
+function allShorts(it){ return Array.isArray(it && it.shorts) ? it.shorts : []; }
+function visibleShorts(it){
+  const a = allShorts(it);
+  return a.length > MAX_VIDEOS ? a.slice(0, MAX_VIDEOS) : a;
+}
 
 function badgeList(it){
   const out = [];
@@ -1517,8 +1524,10 @@ function hcardHtml(it){
 function detailHtml(it){
   const opts = visibleOpts(it);
   const attach = opts.length ? opts.join(', ') : '기본 (어태치먼트 없음)';
-  const shorts = Array.isArray(it.shorts) ? it.shorts : [];
+  const allCount = allShorts(it).length;
+  const shorts = visibleShorts(it);
   const nShorts = shorts.length;
+  const shortsCountText = allCount > MAX_VIDEOS ? '최신 ' + nShorts + '편' : nShorts + '편';
   const smsText = '[문자 문의] 현대 음성중고유통센터 ' + it.model + ' ' + it.year + '년식(차대 ' + it.serial + ') 매물 문의 문자를 010-2503-5642로 보내 주세요. — 헤이딜러 스타일 테스트 앱';
   let h = '';
   h += '<div class="sheet-pic">' + photoHtml(it)
@@ -1544,7 +1553,7 @@ function detailHtml(it){
     + '<div><dt>브랜드</dt><dd>' + esc(brandLabel(it.brand)) + '</dd></div>'
     + '<div><dt>어태치먼트</dt><dd>' + esc(attach) + '</dd></div>'
     + '<div><dt>사진</dt><dd>' + esc(photoCountText(it)) + '</dd></div>'
-    + '<div><dt>작동영상</dt><dd>' + (nShorts ? nShorts + '편' : '없음') + '</dd></div>'
+    + '<div><dt>작동영상</dt><dd>' + (nShorts ? shortsCountText : '없음') + '</dd></div>'
     + '</dl>';
   h += '<section class="visit" aria-label="방문 및 출입 안내"><h3>방문 및 출입 안내</h3><ul>'
     + '<li>평일 사전 예약 후 방문 가능합니다.</li>'
@@ -1573,8 +1582,8 @@ function detailHtml(it){
     if (!nShorts) return '';
     return '<section class="vids" aria-label="작동 영상">'
       + '<div class="vidhead"><svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>'
-      + '<span class="vidtitle">작동 영상</span><span class="vidcount">' + nShorts + '편</span></div>'
-      + '<div class="vidgrid' + (nShorts === 1 ? ' one' : '') + '">'
+      + '<span class="vidtitle">작동 영상</span><span class="vidcount">' + shortsCountText + '</span></div>'
+      + '<div class="vidgrid' + (nShorts === 1 ? ' one' : (nShorts >= 5 ? ' many' : '')) + '">'
       + vidLinks.map(function(l){
           return '<a class="vidbtn" data-ext="video" data-video-index="' + l.idx + '" href="' + esc(l.url) + '" rel="noopener noreferrer" aria-haspopup="dialog">'
             + '<svg class="glyph" aria-hidden="true"><use href="#glyph-play"></use></svg>'
@@ -1618,7 +1627,7 @@ function detailHtml(it){
       + '</div>';
   }
   h += '</div>';
-  h += '<p class="sheet-seller">현대 음성중고유통센터 · 박현민 세일즈 디렉터</p>';
+  h += '<p class="sheet-seller">현대 음성중고유통센터 · KEEC</p>';
   h += '</div>';
   return h;
 }
@@ -1737,7 +1746,7 @@ function pomiPanelHtml(ctxNo, pick, quickOpen){
     + '<span>' + (quickOpen ? '조건 접기' : '포미와 조건 찾아보기') + '</span></button>'
     + '<a class="btn primary wide pomi-main" href="' + TEL_HREF + '">'
     + '<svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>'
-    + '<span>박현민 디렉터에게 문의하기</span></a>'
+    + '<span>현대 음성중고유통센터에 문의하기</span></a>'
     + '<a class="btn soft wide" id="pomiPrompt" href="' + esc(smsHref(pomiPromptText(it))) + '">'
     + '<svg class="glyph" aria-hidden="true"><use href="#glyph-megaphone"></use></svg>'
     + '<span>상담 내용 보내기</span></a>'
@@ -1989,13 +1998,13 @@ function boot(){
   function currentPlayerId(){
     const it = playerNo != null ? ITEMS_BY_NO[playerNo] : null;
     if (!it) return null;
-    const ids = Array.isArray(it.shorts) ? it.shorts : [];
+    const ids = visibleShorts(it);   /* 최신 MAX_VIDEOS(6)편만 — detailHtml 과 동일 */
     return ids[playerIdx] || null;
   }
   function renderPlayer(){
     const it = playerNo != null ? ITEMS_BY_NO[playerNo] : null;
     if (!it) return;
-    const ids = Array.isArray(it.shorts) ? it.shorts : [];
+    const ids = visibleShorts(it);   /* 최신 MAX_VIDEOS(6)편만 — detailHtml 과 동일 */
     if (!ids.length) return;
     playerIdx = Math.max(0, Math.min(ids.length - 1, playerIdx));
     const id = ids[playerIdx];
@@ -2017,7 +2026,7 @@ function boot(){
     const no = sheetNo != null ? sheetNo : hashItemNo();
     const it = no != null ? ITEMS_BY_NO[no] : null;
     if (!it) return;
-    const ids = Array.isArray(it.shorts) ? it.shorts : [];
+    const ids = visibleShorts(it);   /* 최신 MAX_VIDEOS(6)편만 — detailHtml 과 동일 */
     if (!ids.length) return;
     playerNo = it.no;
     playerIdx = Math.max(0, Math.min(ids.length - 1, Number(idx) || 0));
@@ -2033,7 +2042,7 @@ function boot(){
   function openPlayerFromHistory(no, vid){
     const it = ITEMS_BY_NO[no];
     if (!it) return;
-    const ids = Array.isArray(it.shorts) ? it.shorts : [];
+    const ids = visibleShorts(it);   /* 최신 MAX_VIDEOS(6)편만 — detailHtml 과 동일 */
     const i = ids.indexOf(vid);
     if (i < 0) return;
     if (sheetNo !== no){ showDetail(no); saveOpenItem(no); }
@@ -2059,7 +2068,7 @@ function boot(){
   function selectPlayerVideo(idx){
     const it = playerNo != null ? ITEMS_BY_NO[playerNo] : null;
     if (!it) return;
-    const ids = Array.isArray(it.shorts) ? it.shorts : [];
+    const ids = visibleShorts(it);   /* 최신 MAX_VIDEOS(6)편만 — detailHtml 과 동일 */
     if (!ids.length) return;
     playerIdx = Math.max(0, Math.min(ids.length - 1, Number(idx) || 0));
     renderPlayer();
