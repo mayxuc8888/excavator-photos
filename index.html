@@ -1362,6 +1362,8 @@ function filterCountWith(f, key, val){
   g[key] = val;
   return filterCount(g);
 }
+/* '판매중 173' 같은 상태 라벨에서 숫자를 떼고 조건별 대수를 다시 붙인다 */
+function statusBaseLabel(label){ return String(label || '').replace(/\s*\d[\d,]*$/, ''); }
 function filterActiveLabels(f){
   const out = [];
   FILTER_DEFS.forEach(function(def){
@@ -1369,7 +1371,7 @@ function filterActiveLabels(f){
     if (sel !== 'all'){
       if (def.key === 'status' && sel === 'active') return;
       const o = def.opts.filter(function(x){ return x.id === sel; })[0];
-      if (o) out.push(o.label);
+      if (o) out.push(def.key === 'status' ? (statusBaseLabel(o.label) + ' ' + filterCountWith(f, 'status', sel)) : o.label);
     }
   });
   if (f.q && String(f.q).trim()) out.push('‘' + String(f.q).trim() + '’');
@@ -2055,12 +2057,10 @@ function boot(){
         + '</button>'
         + '<div class="fopts" id="fopts-' + def.key + '"' + (open ? '' : ' hidden') + '>'
         + def.opts.map(function(o){
-            let cnt = '';
-            if (def.key !== 'status'){
-              const c = filterCountWith(filterState, def.key, o.id);
-              cnt = '<span class="chip-n' + (c === 0 ? ' zero' : '') + '" data-fcount="' + def.key + ':' + o.id + '">' + c + '</span>';
-            }
-            return '<button type="button" class="chip" data-fkey="' + def.key + '" data-fval="' + o.id + '" aria-pressed="false">' + esc(o.label) + cnt + '</button>';
+            const c = filterCountWith(filterState, def.key, o.id);
+            const cnt = '<span class="chip-n' + (c === 0 ? ' zero' : '') + '" data-fcount="' + def.key + ':' + o.id + '">' + c + '</span>';
+            return '<button type="button" class="chip" data-fkey="' + def.key + '" data-fval="' + o.id + '" aria-pressed="false">'
+              + (def.key === 'status' ? esc(statusBaseLabel(o.label)) + ' ' : esc(o.label)) + cnt + '</button>';
           }).join('')
         + '</div></div>';
     }).join('');
@@ -2068,11 +2068,17 @@ function boot(){
     updateFilterUI();
   }
   function updateFilterUI(){
+    const q = $('filterQ').value;
+    filterState.q = q;
+    $('filterQClear').hidden = !q.trim();
     FILTER_DEFS.forEach(function(def){
       const sel = filterState[def.key];
       const opt = def.opts.filter(function(o){ return o.id === sel; })[0] || def.opts[0];
       const el = $('fval-' + def.key);
-      if (el){ el.textContent = opt.label; el.classList.toggle('on', sel !== 'all'); }
+      if (el){
+        el.textContent = (def.key === 'status') ? (statusBaseLabel(opt.label) + ' ' + filterCountWith(filterState, 'status', sel)) : opt.label;
+        el.classList.toggle('on', sel !== 'all');
+      }
     });
     document.querySelectorAll('[data-fkey]').forEach(function(ch){
       ch.setAttribute('aria-pressed', filterState[ch.getAttribute('data-fkey')] === ch.getAttribute('data-fval') ? 'true' : 'false');
@@ -2083,9 +2089,6 @@ function boot(){
       sp.textContent = String(c);
       sp.classList.toggle('zero', c === 0);
     });
-    const q = $('filterQ').value;
-    filterState.q = q;
-    $('filterQClear').hidden = !q.trim();
     const n = filterCount(filterState);
     const go = $('filterGo');
     go.textContent = n + '대 보기';
@@ -2101,7 +2104,10 @@ function boot(){
       const sel = filterState[def.key];
       if (sel !== 'all' && !(def.key === 'status' && sel === 'active')){
         const o = def.opts.filter(function(x){ return x.id === sel; })[0];
-        if (o) chips.push('<button type="button" class="fsum-chip" data-fclear="' + def.key + '" aria-label="' + esc(def.name + ' ' + o.label + ' 해제') + '">' + esc(def.name) + ' ' + esc(o.label) + '<svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>');
+        if (o){
+          const lbl = (def.key === 'status') ? (statusBaseLabel(o.label) + ' ' + filterCountWith(filterState, 'status', sel)) : o.label;
+          chips.push('<button type="button" class="fsum-chip" data-fclear="' + def.key + '" aria-label="' + esc(def.name + ' ' + lbl + ' 해제') + '">' + esc(def.name) + ' ' + esc(lbl) + '<svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>');
+        }
       }
     });
     const qt = String(filterState.q || '').trim();
