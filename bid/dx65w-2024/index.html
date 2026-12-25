@@ -280,8 +280,9 @@ textarea{ resize:vertical; min-height:64px; line-height:1.45; }
 @media (min-width:520px){
   h1.model{ font-size:34px; }
   .specs{ grid-template-columns:repeat(3, 1fr); }
-  .spec.wide{ grid-column:span 2; }
-  .spec.opts{ grid-column:1 / -1; }
+  .spec.model{ grid-column:span 2; }
+  .spec.wide{ grid-column:1 / -1; }
+  .spec.opts .opt-chip{ font-size:11.5px; padding:3px 8px; }
   .thumbs{ grid-template-columns:repeat(9, 1fr); gap:6px; }
 }
 @media (prefers-reduced-motion: reduce){
@@ -337,7 +338,7 @@ textarea{ resize:vertical; min-height:64px; line-height:1.45; }
   <!-- ═══════════ 장비 핵심 스펙 ═══════════ -->
   <h2 class="section-title">장비 핵심 스펙</h2>
   <section class="specs" aria-label="장비 스펙">
-    <div class="spec">
+    <div class="spec model">
       <div class="k">모델</div>
       <div class="v">DEVELON DX65W-7</div>
     </div>
@@ -422,7 +423,7 @@ textarea{ resize:vertical; min-height:64px; line-height:1.45; }
     <div class="field">
       <span class="lab" id="purposeLab">용도</span>
       <div class="purpose-chips" role="radiogroup" aria-labelledby="purposeLab">
-        <label class="purp"><input type="radio" name="bid_purpose" value="국내 사용" checked><span class="pico">🇰🇷</span>국내 사용</label>
+        <label class="purp"><input type="radio" name="bid_purpose" value="국내 사용" checked><span class="pico">🏠</span>국내 사용</label>
         <label class="purp"><input type="radio" name="bid_purpose" value="수출"><span class="pico">🚢</span>수출</label>
         <label class="purp"><input type="radio" name="bid_purpose" value="매매상"><span class="pico">🏪</span>매매상</label>
       </div>
