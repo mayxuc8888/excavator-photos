@@ -529,6 +529,10 @@ body.pomi-open{ overflow:hidden; }
 .pomi-actions{ display:flex; flex-direction:column; gap:8px; }
 .pomi-actions .pomi-main{ min-height:54px; font-size:16px; border-radius:16px; }
 .pomi-actions .btn .glyph{ width:19px; height:19px; }
+/* 조건 펼치기/접기 = 연한 회색 보조 버튼 + 화살표(열리면 위로 회전) */
+.pomi-actions .pomi-toggle{ background:var(--fill); color:var(--text); font-weight:750; }
+.pomi-actions .pomi-toggle .pomi-chev{ width:18px; height:18px; color:var(--quiet); transition:transform .15s ease-out; }
+.pomi-actions .pomi-toggle[aria-expanded="true"] .pomi-chev{ transform:rotate(180deg); }
 .pomi-quick{ display:flex; flex-direction:column; gap:12px; background:var(--fill); border-radius:16px; padding:14px; min-width:0; }
 .pq-title{ font-size:12.5px; font-weight:750; color:var(--quiet); }
 .pq-row{ display:flex; flex-direction:column; gap:6px; min-width:0; }
@@ -1720,18 +1724,18 @@ function pomiPanelHtml(ctxNo, pick, quickOpen){
   }
   if (quickOpen) h += pomiQuickHtml(pick);
   h += '<div class="pomi-actions">'
-    + '<button type="button" class="btn primary wide pomi-main" data-pomi-quick-toggle="1" aria-expanded="' + (quickOpen ? 'true' : 'false') + '" aria-controls="pomiQuick">'
-    + '<svg class="glyph" aria-hidden="true"><use href="#pomi-send"></use></svg>'
-    + '<span>' + (quickOpen ? '조건 접기' : '포미와 조건 찾아보기') + '</span></button>'
+    + '<button type="button" class="btn soft wide pomi-main pomi-toggle" data-pomi-quick-toggle="1" aria-expanded="' + (quickOpen ? 'true' : 'false') + '" aria-controls="pomiQuick">'
+    + '<span>' + (quickOpen ? '조건 접기' : '포미와 조건 찾아보기') + '</span>'
+    + '<svg class="glyph pomi-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></button>'
     + '<a class="btn primary wide pomi-main" href="' + TEL_HREF + '">'
     + '<svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>'
     + '<span>현대음성중고유통센터에 문의하기</span></a>'
     + '<a class="btn soft wide" id="pomiPrompt" href="' + esc(smsHref(pomiPromptText(it))) + '">'
-    + '<svg class="glyph" aria-hidden="true"><use href="#glyph-megaphone"></use></svg>'
+    + '<svg class="glyph" aria-hidden="true"><use href="#pomi-send"></use></svg>'
     + '<span>상담 내용 보내기</span></a>'
     + '</div>';
   h += '</section>';
-  h += '<p class="pomi-foot"><svg class="glyph" aria-hidden="true"><use href="#pomi-chat"></use></svg>피클 앱 상담 · 평일 09:00~18:00</p>';
+  h += '<p class="pomi-foot"><svg class="glyph" aria-hidden="true"><use href="#pomi-chat"></use></svg>현대음성중고유통센터 · 평일 09:00~18:00</p>';
   return h;
 }
 
@@ -1809,7 +1813,7 @@ function boot(){
   /* --- 홈 --- */
   function renderQuick(){
     $('quickMenu').innerHTML = QUICK.map(function(q){
-      /* 공개 웹에는 피클 미니앱 전용 플랫폼 이미지가 없다 → 맞춤 4종은 icons/*.png, 나머지 4칸은 이모지 */
+      /* 공개 웹에는 미니앱 전용 플랫폼 이미지가 없다 → 맞춤 4종은 icons/*.png, 나머지 4칸은 이모지 */
       const ic = q.img
         ? '<img src="' + q.img + '" alt="" class="ic-photo" onerror="this.remove()">'
         : '<span class="qemoji" aria-hidden="true">' + q.emoji + '</span>';
