@@ -312,83 +312,83 @@ img,svg{ display:block; }
 .empty p{ margin:0; font-size:13.5px; color:var(--quiet); line-height:1.5; }
 .empty .btn{ margin-top:10px; min-width:170px; }
 
-/* ---------- 내 장비 팔기 (어르신·중장년층 친화 큰 글씨·큰 버튼) ---------- */
-.sell-hero h1{ margin:0; font-size:29px; line-height:1.22; letter-spacing:-.03em; font-weight:800; text-wrap:balance; }
-.sell-form{ display:flex; flex-direction:column; gap:14px; padding:18px 16px; }
-.field{ display:flex; flex-direction:column; gap:7px; min-width:0; }
-.field > span{ font-size:15px; font-weight:750; color:var(--text); opacity:.8; padding-left:2px; }
+/* ---------- 내 장비 팔기 (다른 탭·상세 시트와 같은 표준 크기) ---------- */
+.sell-hero h1{ margin:0; font-size:24px; line-height:1.2; letter-spacing:-.03em; font-weight:800; text-wrap:balance; }
+.sell-form{ display:flex; flex-direction:column; gap:12px; padding:14px; }
+.field{ display:flex; flex-direction:column; gap:6px; min-width:0; }
+.field > span{ font-size:13px; font-weight:750; color:var(--quiet); padding-left:2px; }
 .field input, .field select{
-  width:100%; height:58px; border:0; border-radius:14px; background:var(--fill);
-  padding:0 16px; font-size:18px; font-weight:700; outline:none; color:var(--text);
+  width:100%; height:48px; border:0; border-radius:12px; background:var(--fill);
+  padding:0 14px; font-size:15px; font-weight:650; outline:none; color:var(--text);
   -webkit-appearance:none; appearance:none;
 }
 .field input::placeholder{ color:var(--quiet); opacity:.72; font-weight:600; }
 .field input:focus-visible, .field select:focus-visible{ box-shadow:inset 0 0 0 2.5px var(--key); }
-.field-row{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.field-row{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 .select-wrap{ position:relative; display:block; }
-.select-wrap select{ padding-right:40px; }
-.select-wrap .glyph{ position:absolute; right:14px; top:50%; transform:translateY(-50%); width:22px; height:22px; color:var(--quiet); pointer-events:none; }
-.estimate{ background:var(--key-soft); border-radius:14px; padding:14px 16px; display:flex; flex-direction:column; gap:4px; }
-.est-title{ font-size:14px; font-weight:800; color:var(--key-ink); }
-.est-main{ font-size:17px; font-weight:750; line-height:1.4; }
+.select-wrap select{ padding-right:36px; }
+.select-wrap .glyph{ position:absolute; right:12px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:var(--quiet); pointer-events:none; }
+.estimate{ background:var(--key-soft); border-radius:14px; padding:12px 14px; display:flex; flex-direction:column; gap:3px; }
+.est-title{ font-size:12.5px; font-weight:800; color:var(--key-ink); }
+.est-main{ font-size:15px; font-weight:750; line-height:1.4; }
 .est-main b{ font-weight:800; color:var(--key-ink); }
-.est-sub{ font-size:14px; color:var(--quiet); line-height:1.45; }
+.est-sub{ font-size:13px; color:var(--quiet); line-height:1.45; }
 .est-link{
-  align-self:flex-start; min-height:48px; display:inline-flex; align-items:center; gap:1px;
-  color:var(--key-ink); font-size:15.5px; font-weight:800;
+  align-self:flex-start; min-height:44px; display:inline-flex; align-items:center; gap:1px;
+  color:var(--key-ink); font-size:13.5px; font-weight:800;
 }
-.form-msg{ margin:0; font-size:15px; font-weight:750; color:var(--bad); }
+.form-msg{ margin:0; font-size:13.5px; font-weight:750; color:var(--bad); }
 /* 사진 4장 안내 + 카카오톡 직통 버튼 */
-.photo-guide{ display:flex; flex-direction:column; gap:12px; padding:18px 16px; }
-.photo-guide-title{ margin:0; font-size:20.5px; line-height:1.3; font-weight:800; letter-spacing:-.02em; text-wrap:balance; }
+.photo-guide{ display:flex; flex-direction:column; gap:12px; padding:14px; }
+.photo-guide-title{ margin:0; font-size:16.5px; line-height:1.3; font-weight:800; letter-spacing:-.02em; text-wrap:balance; }
 .photo-guide-grid{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
 .pg-cell{
-  min-height:60px; display:flex; align-items:center; justify-content:center; text-align:center;
-  padding:8px 6px; border-radius:14px; background:var(--fill);
-  font-size:17.5px; font-weight:800; letter-spacing:-.01em; line-height:1.25; color:var(--text);
+  min-height:46px; display:flex; align-items:center; justify-content:center; text-align:center;
+  padding:8px 6px; border-radius:12px; background:var(--fill);
+  font-size:14px; font-weight:750; letter-spacing:-.01em; line-height:1.25; color:var(--text);
 }
 @media (min-width:520px){ .photo-guide-grid{ grid-template-columns:repeat(4, minmax(0,1fr)); } }
-.photo-guide-note{ margin:0; font-size:16px; font-weight:700; line-height:1.45; color:var(--text); text-align:center; }
+.photo-guide-note{ margin:0; font-size:13.5px; font-weight:650; line-height:1.5; color:var(--text); text-align:center; }
 .kakao-btn{
-  width:100%; min-height:64px; padding:10px 14px; border-radius:16px; background:#FEE500; color:#191600;
-  display:flex; align-items:center; justify-content:center; gap:8px;
-  font-size:18.5px; font-weight:900; letter-spacing:-.02em; line-height:1.25; text-align:center;
+  width:100%; min-height:52px; padding:0 14px; border-radius:14px; background:#FEE500; color:#191600;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  font-size:15px; font-weight:800; letter-spacing:-.02em; line-height:1.25; text-align:center; white-space:nowrap;
   text-decoration:none; box-shadow:0 3px 10px rgb(0 0 0 / .10); transition:transform .12s ease-out;
 }
 .kakao-btn:active{ transform:scale(.98); }
-.kakao-btn .glyph{ width:24px; height:24px; flex:none; stroke-width:2.4; }
-.kakao-hint{ margin:0; font-size:15px; font-weight:650; line-height:1.5; color:var(--quiet); text-align:center; }
+.kakao-btn .glyph{ width:18px; height:18px; flex:none; stroke-width:2.4; }
+.kakao-hint{ margin:0; font-size:13px; font-weight:650; line-height:1.5; color:var(--quiet); text-align:center; }
 .kakao-qr{ display:flex; flex-direction:column; align-items:center; gap:6px; padding-top:2px; }
-.kakao-qr img{ width:148px; height:auto; border-radius:14px; }
+.kakao-qr img{ width:132px; height:auto; border-radius:12px; }
 .kakao-qr span{ font-size:13px; font-weight:650; color:var(--quiet); }
 .tel-row{ display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; }
 .tel-big{
-  display:inline-flex; align-items:center; min-height:48px; padding:0 4px;
-  font-size:19px; font-weight:800; letter-spacing:-.01em; color:var(--key-ink); text-decoration:underline; text-underline-offset:3px;
+  display:inline-flex; align-items:center; min-height:44px; padding:0 4px;
+  font-size:15px; font-weight:800; letter-spacing:-.01em; color:var(--key-ink); text-decoration:underline; text-underline-offset:3px;
   -webkit-user-select:text; user-select:text; -webkit-touch-callout:default;
 }
 .copy-chip{
-  min-height:48px; padding:0 14px; border-radius:12px; background:var(--fill); color:var(--key-ink);
-  font-size:15px; font-weight:800; transition:transform .12s ease-out;
+  min-height:44px; padding:0 12px; border-radius:12px; background:var(--fill); color:var(--key-ink);
+  font-size:13.5px; font-weight:800; transition:transform .12s ease-out;
 }
 .copy-chip:active{ transform:scale(.96); }
 .copy-chip.done{ background:var(--key); color:var(--on-key); }
-.sell-actions{ display:flex; flex-direction:column; gap:10px; }
-.sell-actions .btn.wide{ min-height:62px; font-size:19px; border-radius:16px; }
-.sell-actions .btn.wide .glyph{ width:23px; height:23px; }
-.sell-actions .btn-row{ gap:10px; }
-.sell-actions .btn-row .btn{ min-height:60px; font-size:17.5px; border-radius:16px; }
-.sell-actions .btn-row .btn .glyph{ width:21px; height:21px; }
-.seller-card{ display:flex; align-items:center; gap:12px; padding:16px 14px; }
+.sell-actions{ display:flex; flex-direction:column; gap:8px; }
+.sell-actions .btn.wide{ min-height:52px; font-size:15px; border-radius:14px; }
+.sell-actions .btn.wide .glyph{ width:18px; height:18px; }
+.sell-actions .btn-row{ gap:8px; }
+.sell-actions .btn-row .btn{ min-height:48px; font-size:14.5px; border-radius:14px; }
+.sell-actions .btn-row .btn .glyph{ width:18px; height:18px; }
+.seller-card{ display:flex; align-items:center; gap:12px; padding:14px; }
 .seller-avatar{
-  width:48px; height:48px; border-radius:999px; background:var(--key-soft); color:var(--key-ink);
-  display:grid; place-items:center; font-weight:800; font-size:18px; flex:none;
+  width:44px; height:44px; border-radius:999px; background:var(--key-soft); color:var(--key-ink);
+  display:grid; place-items:center; font-weight:800; font-size:16px; flex:none;
 }
 .seller-info{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
-.seller-name{ font-size:17px; font-weight:800; letter-spacing:-.01em; }
-.seller-sub{ font-size:14px; color:var(--quiet); line-height:1.35; }
+.seller-name{ font-size:15.5px; font-weight:800; letter-spacing:-.01em; }
+.seller-sub{ font-size:13px; color:var(--quiet); line-height:1.35; }
 .seller-hours{ font-size:13px; font-weight:700; color:var(--quiet); white-space:nowrap; letter-spacing:-.01em; line-height:1.35; }
-.seller-card .round-btn{ width:52px; height:52px; }
+.seller-card .round-btn{ width:44px; height:44px; }
 .home-foot{ margin:2px 0 0; text-align:center; font-size:12.5px; color:var(--quiet); }
 .home-foot a{ display:inline-flex; align-items:center; min-height:44px; font-weight:700; text-decoration:underline; text-underline-offset:2px; }
 
@@ -630,6 +630,7 @@ body.player-open{ overflow:hidden; }
   <symbol id="glyph-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
   <symbol id="glyph-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.5M9.5 3h5M12 3v2.5"/></symbol>
   <symbol id="glyph-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></symbol>
+  <symbol id="glyph-camera" viewBox="0 0 24 24"><path d="M4 8.5A2 2 0 0 1 6 6.5h2.2l1.4-2h4.8l1.4 2H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.4"/></symbol>
   <symbol id="glyph-rotate-ccw" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></symbol>
   <symbol id="glyph-car" viewBox="0 0 24 24"><path d="M4 15l1.5-5.5A2 2 0 0 1 7.4 8h9.2a2 2 0 0 1 1.9 1.5L20 15v4h-2.5v-2h-11v2H4z"/><circle cx="7.5" cy="15" r="1"/><circle cx="16.5" cy="15" r="1"/></symbol>
   <symbol id="glyph-trending-up" viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></symbol>
@@ -792,10 +793,10 @@ body.player-open{ overflow:hidden; }
       </ol>
       <p class="photo-guide-note">전화번호 010-2503-5642 저장하시면 카카오톡·문자로 사진 보내실 수 있어요!</p>
       <a class="kakao-btn" id="sellKakao" href="https://qr.kakao.com/talk/48JWMg9mFWt4vMMPSymxZKjPAJs-" target="_blank" rel="noopener noreferrer">
-        <span>💬 카카오톡으로 바로 친구 추가 · 사진 보내기</span>
+        <span>💬 카톡으로 사진 보내기</span>
       </a>
       <p class="kakao-hint">QR 찍으실 필요 없이 위 노란 버튼 한 번만 누르시면 카카오톡 친구 추가가 바로 열려요!<br>(전화: 010-2503-5642)</p>
-      <div class="kakao-qr"><img src="icons/kakao-qr.png" alt="카카오톡 친구 추가 QR 코드" width="148" height="152"><span>PC에서는 QR을 찍어도 돼요</span></div>
+      <div class="kakao-qr"><img src="icons/kakao-qr.png" alt="카카오톡 친구 추가 QR 코드" width="132" height="136"><span>PC에서는 QR을 찍어도 돼요</span></div>
       <div class="tel-row">
         <a class="tel-big" href="tel:01025035642">📞 010-2503-5642</a>
         <button type="button" class="copy-chip" id="sellTelCopy" data-copy-text="010-2503-5642" data-copy-label="번호 복사">번호 복사</button>
@@ -1562,9 +1563,9 @@ function detailHtml(it){
     + '<li>주말에는 출입 및 방문이 불가합니다.</li>'
     + '</ul><p>원활한 장비 확인을 위해 방문 전 반드시 전화로 예약해 주세요. (' + TEL + ')</p></section>';
   /* 공개 웹 — 작동 영상 버튼(작동 영상 1·2·3…)은 페이지 안 유튜브 플레이어(youtube-nocookie embed)를 열고,
-     상세 글 보기 버튼은 새 탭(target="_blank")으로 연다. 판매 완료 매물은 상세 글·작동 영상 버튼을 두지 않는다. */
+     사진 {N}장 보기 버튼(블로그 글)은 새 탭(target="_blank")으로 연다. 판매 완료 매물은 사진 보기·작동 영상 버튼을 두지 않는다. */
   const extLinks = [];
-  if (!it.sold && it.blogUrl) extLinks.push({ key:'blog', label:'상세 글 보기', url: it.blogUrl });
+  if (!it.sold && it.blogUrl) extLinks.push({ key:'blog', label:(it.photoCount > 0 ? '사진 ' + it.photoCount + '장 보기' : '사진 더 보기'), url: it.blogUrl });
   const vidLinks = shorts.map(function(id, i){
     return {
       key:'video', idx:i,
@@ -1574,7 +1575,7 @@ function detailHtml(it){
   });
   function extBtn(l, cls){
     return '<a class="btn soft' + (cls ? ' ' + cls : '') + '" data-ext="' + l.key + '" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">'
-      + '<svg class="glyph" aria-hidden="true"><use href="#glyph-' + (l.key === 'video' ? 'play' : 'link') + '"></use></svg>'
+      + '<svg class="glyph" aria-hidden="true"><use href="#glyph-' + (l.key === 'video' ? 'play' : 'camera') + '"></use></svg>'
       + '<span>' + l.label + '</span></a>';
   }
   function vidSection(){
