@@ -541,6 +541,19 @@ html[lang="ur"] .contact h2,
 html[lang="ur"] .card h2 {
   line-height: 1.9;
 }
+/* 우르두어 나스탈리크 위쪽 획(ا 등)이 바로 위 배지·요소에 닿지 않도록
+   h1 제목은 위 여백과 줄간격을 더 넉넉하게 준다. */
+html[lang="ur"] h1,
+html[lang="ur"] .post-title,
+html[lang="ur"] .list-head h1 {
+  margin-top: 0.55em;
+  padding-top: 0.15em;
+  line-height: 2.05;
+}
+html[lang="ur"] .post-head .eyebrow,
+html[lang="ur"] .list-head .eyebrow {
+  margin-bottom: 0.15em;
+}
 html[lang="ur"] .prose p,
 html[lang="ur"] .prose ul li,
 html[lang="ur"] .card .sum,
