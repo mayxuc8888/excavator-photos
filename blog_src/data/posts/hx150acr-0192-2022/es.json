@@ -1,0 +1,85 @@
+{
+  "h1": "Excavadora de orugas Hyundai HX150ACR usada, 2022, 7,465 h — 65,000,000 KRW",
+  "seoTitle": "HX150ACR 2022 usada, 7,465 h — 65,000,000 KRW | 15 t",
+  "description": "Excavadora de orugas Hyundai HX150ACR, 15 t, 2022, 7,465 h. Horómetro 7,466 h, cucharón 0.58 m³. 65,000,000 KRW. KEEC Corea. +82-10-2503-5642",
+  "summary": "Año 2022, 7,465 horas: excavadora de orugas Hyundai HX150ACR de 15 toneladas — modelo 2022 con 7,400 horas a KRW 65,000,000, bien equilibrada en año, horas y precio.",
+  "badge": "Excavadora de orugas · 15 t · 2022",
+  "quick": [
+    ["Año", "2022"],
+    ["Horas de trabajo", "7,465"],
+    ["N.º de serie", "0192"]
+  ],
+  "specRows": [
+    ["Modelo", "Hyundai HX150ACR (excavadora de orugas de 15 t)"],
+    ["Año", "2022"],
+    ["Horas de trabajo", "7,465 (horómetro en las fotos: 7,466 h)"],
+    ["N.º de serie", "0192"],
+    ["Peso operativo", "15,947 kg (zapatas de 600 mm, según placa)"],
+    ["Motor", "Cummins 136 hp / 2,200 rpm (según placa)"],
+    ["Cucharón", "0.58 m³ (colmado, según placa)"],
+    ["Tracción", "orugas, zapatas de 600 mm, máx. 5.6 km/h"],
+    ["Accesorios", "cucharón estándar"],
+    ["Alcance de trabajo", "profundidad máx. de excavación 4,610 mm · alcance máx. 7,420 mm (según placa)"],
+    ["Precio", "65,000,000 KRW"],
+    ["Ubicación", "KEEC (Korea Excavator Export Center), Corea del Sur"]
+  ],
+  "blocks": [
+    {
+      "t": "p",
+      "text": "<b>Excavadora Hyundai HX150ACR usada, 2022, 7,465 h — 65,000,000 KRW</b>. Año 2022, 7,465 horas: excavadora de orugas Hyundai HX150ACR de 15 toneladas — modelo 2022 con 7,400 horas a KRW 65,000,000, bien equilibrada en año, horas y precio."
+    },
+    {
+      "t": "p",
+      "text": "Hyundai HX150ACR (excavadora de orugas de 15 t). Motor: Cummins 136 hp / 2,200 rpm (según placa); cucharón: 0.58 m³ (colmado, según placa); profundidad máx. de excavación 4,610 mm · alcance máx. 7,420 mm (según placa)."
+    },
+    {"t": "h2", "text": "Datos de la máquina"},
+    {"t": "spec"},
+    {"t": "h2", "text": "Qué revisar"},
+    {
+      "t": "ul",
+      "items": [
+        "<b>2022 con 7,465 horas.</b> Alrededor de 1,500 horas al año: poco uso para una máquina de 15 toneladas de este año.",
+        "<b>El horómetro está fotografiado tal cual.</b> Marca 7,466.3 h (foto de septiembre de 2026), 2 horas más que las 7,465 h publicadas.",
+        "<b>La placa de especificaciones está fotografiada.</b> Muestra 15,947 kg, Cummins 136 hp, cucharón 0.58 m³, profundidad máx. de excavación 4,610 mm y alcance 7,420 mm.",
+        "<b>Zapatas de 600 mm y tren de rodaje en detalle.</b> Se ve el desgaste del piñón, bastidor de oruga y eslabones.",
+        "<b>La cabina está fotografiada.</b> Se ven el asiento, palancas de mando e indicadores.",
+        "<b>Tuberías de pluma y compartimento del motor se muestran.</b> Válvula hidráulica y mangueras del pie de pluma, tuberías de pluma y brazo y el compartimento del motor están en las fotos.",
+        "<b>N.º de serie 0192.</b> Mencione este número y encontraremos la máquina de inmediato."
+      ]
+    },
+    {"t": "h2", "text": "Estado en las fotos"},
+    {
+      "t": "ul",
+      "items": [
+        "<b>Carrocería</b> — vistas frontal, lateral y trasera 3/4, contrapeso y calcomanía del modelo",
+        "<b>Tren de rodaje</b> — piñón, bastidor de oruga y eslabones",
+        "<b>Contador y placa</b> — horómetro 7,466 h, placa de especificaciones HX150ACR",
+        "<b>Cabina</b> — asiento y palancas de mando",
+        "<b>Pluma y motor</b> — tuberías hidráulicas de pluma, compartimento del motor"
+      ]
+    },
+    {"t": "h2", "text": "Dónde encaja esta máquina"},
+    {
+      "t": "ul",
+      "items": [
+        "Excavación y relleno para obras civiles y de construcción, excavación de sótanos",
+        "Obras viales, de agua y alcantarillado, desarrollo de terrenos, tendido de tuberías",
+        "Sitios medianos mixtos que necesitan una máquina de 15 toneladas",
+        "Compradores de exportación en Perú y América Latina, Asia Central, Medio Oriente y Sudeste Asiático"
+      ]
+    },
+    {"t": "h2", "text": "Notas de compra"},
+    {
+      "t": "ul",
+      "items": [
+        "Puede venir a inspeccionar la máquina antes de firmar.",
+        "Explicamos las condiciones de anticipo y saldo, los certificados de exportación y el IVA 0 en exportaciones.",
+        "Para exportación organizamos el transporte al puerto (Callao, Perú, para América Latina) y la carga en el buque.",
+        "Los precios pueden cambiar según el mercado: confirme el importe final por teléfono."
+      ]
+    }
+  ],
+  "ctaNote": "Mencione el N.º de serie 0192 y le responderemos de inmediato. Teléfono, SMS y WhatsApp disponibles.",
+  "tags": ["#excavadora", "#HX150ACR", "#Hyundai", "#15toneladas", "#excavadoradeorugas", "#2022", "#equiposdepesados", "#KEEC"],
+  "price": {"was": "", "now": "65,000,000 KRW", "save": "", "num": 65000000}
+}

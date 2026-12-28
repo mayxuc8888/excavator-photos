@@ -3,17 +3,19 @@
 {% block body %}
 <div class="wrap">
   <div class="chooser">
-    <span class="eyebrow">★ {{ ui.listEyebrow }} · 10개 국어</span>
-    <h1>중고 굴삭기 매물 소개<br>Used excavators for sale<br><span class="h1-sub" lang="ru">Экскаваторы в продаже</span> <span class="h1-sub" lang="ar" dir="rtl">حفارات مستعملة للبيع</span></h1>
+    <span class="eyebrow">★ {{ ui.listEyebrow }} · 12개 국어</span>
+    <h1>중고 굴삭기 매물 소개<br>Used excavators for sale<br><span class="h1-sub" lang="ru">Экскаваторы в продаже</span> <span class="h1-sub" lang="ar" dir="rtl">حفارات مستعملة للبيع</span> <span class="h1-sub" lang="es">Excavadoras usadas en venta</span> <span class="h1-sub" lang="ur" dir="rtl">استعمال شدہ کھدائی مشینیں برائے فروخت</span></h1>
     <p class="lead">
       {{ ui.chooserLead }}
       <span class="ru" lang="ru">{{ ui.chooserLeadRu }}</span>
       <span class="ru" lang="ar" dir="rtl">{{ ui.chooserLeadAr }}</span>
+      <span class="ru" lang="es">{{ ui.chooserLeadEs }}</span>
+      <span class="ru" lang="ur" dir="rtl">{{ ui.chooserLeadUr }}</span>
     </p>
   </div>
 
   <div class="langgrid">
-{% for l in langLinks %}    <a href="{{ l.href }}" hreflang="{{ l.code }}" lang="{{ l.htmlLang }}"{% if l.code == 'ar' %} dir="rtl"{% endif %}>
+{% for l in langLinks %}    <a href="{{ l.href }}" hreflang="{{ l.code }}" lang="{{ l.htmlLang }}"{% if l.dir == 'rtl' %} dir="rtl"{% endif %}>
       <span class="native">{{ l.label }}</span>
       <span class="en">{{ l.english }}</span>
     </a>

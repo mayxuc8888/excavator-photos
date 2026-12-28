@@ -1,0 +1,82 @@
+{
+  "h1": "Excavadora Hyundai HW210 usada, 2019, 9,336 h — 90,000,000 KRW",
+  "seoTitle": "HW210 2019 usada, 9,336 h — 90,000,000 KRW | 21 t",
+  "description": "Excavadora de ruedas Hyundai HW210, 21 t, 2019, 9,336 h, seis llantas, estabilizador delantero, hoja trasera. 90,000,000 KRW. KEEC Corea. +82-10-2503-5642",
+  "summary": "Año 2019, 9,336 h: excavadora de ruedas de 21 toneladas que se traslada entre obras con sus propias seis llantas.",
+  "badge": "Excavadora de ruedas · 21 t",
+  "quick": [
+    ["Año", "2019"],
+    ["Horas de trabajo", "9,336"],
+    ["N.º de serie", "0002"]
+  ],
+  "specRows": [
+    ["Modelo", "Hyundai HW210 (excavadora de ruedas de 21 t)"],
+    ["Año", "2019"],
+    ["Horas de trabajo", "9,336 (horómetro en las fotos)"],
+    ["N.º de serie", "0002"],
+    ["Peso operativo", "aprox. 21,200 kg (estabilizador delantero, hoja trasera)"],
+    ["Motor", "Cummins QSB6.7 diésel, clase 174 hp"],
+    ["Cucharón", "0.8–1.0 m³ estándar"],
+    ["Tracción", "6 llantas (delanteras simples, traseras dobles), tracción 4x4, 35 km/h"],
+    ["Precio", "90,000,000 KRW"],
+    ["Ubicación", "KEEC (Korea Excavator Export Center), Corea del Sur"]
+  ],
+  "blocks": [
+    {
+      "t": "p",
+      "text": "<b>Excavadora Hyundai HW210 usada, 2019, 9,336 h.</b> Es una excavadora de ruedas de 21 toneladas: se mueve con sus propias seis llantas de una obra a otra en lugar de ir en cama baja. Precio 90,000,000 KRW."
+    },
+    {
+      "t": "p",
+      "text": "La HW210 es la excavadora de ruedas de 21 toneladas de Hyundai Construction Equipment. Con un eje delantero y llantas traseras dobles alcanza alrededor de 35 km/h en carretera, lo que encaja con obras viales urbanas, trabajos de agua y alcantarillado y contratos de pavimentación donde el frente de trabajo cambia cada pocos días."
+    },
+    {"t": "h2", "text": "Datos de la máquina"},
+    {"t": "spec"},
+    {"t": "h2", "text": "Qué revisar en una máquina 2019 con 9,336 horas"},
+    {
+      "t": "ul",
+      "items": [
+        "<b>El sistema de rodaje está limpio.</b> Queda dibujo en las llantas delanteras y traseras, y las ruedas y los cubos no muestran daños ni fugas de aceite.",
+        "<b>Estabilizador delantero y hoja trasera.</b> El estabilizador afirma la máquina mientras excava, y la hoja sirve para trabajo de nivelación ligera.",
+        "<b>El horómetro está fotografiado tal cual.</b> Marca 9,337 h (foto del 21 de noviembre de 2026), prácticamente las 9,336 horas publicadas.",
+        "<b>La cabina está ordenada.</b> Sin roturas ni desgaste fuerte en el asiento, volante o palancas.",
+        "<b>Compartimento del motor e hidráulica en orden.</b> Sin señales de fugas en la bomba, mangueras o tuberías.",
+        "<b>N.º de serie 0002.</b> Menciónelo y le encontraremos esta máquina de inmediato."
+      ]
+    },
+    {"t": "h2", "text": "Estado en las fotos"},
+    {
+      "t": "ul",
+      "items": [
+        "<b>Exterior</b> — vistas lateral, frontal y trasera, pluma y cucharón",
+        "<b>Sistema de rodaje</b> — ruedas delanteras, llantas traseras dobles, estabilizador, hoja",
+        "<b>Cabina</b> — asiento, volante, palancas, tapicería",
+        "<b>Contador</b> — horómetro en 9,337 h",
+        "<b>Compartimento del motor</b> — bomba hidráulica, filtro de aceite, mangueras y líneas"
+      ]
+    },
+    {"t": "h2", "text": "Dónde encaja esta máquina"},
+    {
+      "t": "ul",
+      "items": [
+        "Obras viales y urbanas donde el frente de trabajo cambia a menudo (se traslada sola, 35 km/h)",
+        "Trabajos de agua, alcantarillado, pavimentación y nivelación: el estabilizador y la hoja afirman la máquina",
+        "Limpieza de patios, puertos y zonas logísticas, y movimiento de tierras de tamaño medio que necesita 21 toneladas",
+        "Compradores de exportación en Perú y América Latina, Asia Central, Medio Oriente y Sudeste Asiático"
+      ]
+    },
+    {"t": "h2", "text": "Compra y envío"},
+    {
+      "t": "ul",
+      "items": [
+        "Puede venir a inspeccionar la máquina antes de firmar.",
+        "Explicamos las condiciones de anticipo y saldo, emitimos la confirmación de compra y aplicamos IVA 0 en exportaciones.",
+        "Para exportación organizamos el transporte al puerto (Callao, Perú, para América Latina) y la carga en el buque.",
+        "Los precios se mueven con el mercado: confirme el importe final por teléfono."
+      ]
+    }
+  ],
+  "ctaNote": "Mencione el N.º de serie 0002 y le responderemos de inmediato. Teléfono, SMS y WhatsApp disponibles.",
+  "tags": ["#excavadora", "#HW210", "#Hyundai", "#excavadoraderuedas", "#21toneladas", "#equiposdepesados", "#KEEC"],
+  "price": {"was": "", "now": "90,000,000 KRW", "save": "", "num": 90000000}
+}

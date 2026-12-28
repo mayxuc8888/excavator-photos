@@ -1,0 +1,91 @@
+{
+  "h1": "Excavadora de orugas Hyundai HX300 usada, 2019, 16,222 h — 75,000,000 KRW",
+  "seoTitle": "HX300 2019 usada, 16,222 h — 75,000,000 KRW | 30 t",
+  "description": "Excavadora de orugas Hyundai HX300, 30 t, 2019, 16,222 h. Cucharón estándar. 75,000,000 KRW. KEEC Corea. +82-10-2503-5642",
+  "summary": "Máquina de 30 toneladas, año 2019, a KRW 75,000,000: la unidad de 30 t más nueva en stock, lista para exportación o movimiento de tierras pesado. Precio: 75,000,000 KRW.",
+  "badge": "Excavadora de orugas · 30 t · 2019",
+  "quick": [
+    ["Año", "2019"],
+    ["Horas de trabajo", "16,222"],
+    ["N.º de serie", "1770"]
+  ],
+  "specRows": [
+    ["Modelo", "Hyundai HX300 (excavadora de orugas de 30 t)"],
+    ["Año", "2019"],
+    ["Horas de trabajo", "16,222 (horómetro en las fotos: 16,225)"],
+    ["N.º de serie", "1770"],
+    ["Peso operativo", "31,180 kg (según placa)"],
+    ["Motor", "156 kW (212 hp) (según placa)"],
+    ["Cucharón", "1.27 m³ (estándar)"],
+    ["Tracción", "zapatas de 600 mm, máx. 5.6 km/h"],
+    ["Accesorios", "cucharón estándar"],
+    ["Alcance de trabajo", "profundidad máx. de excavación 7,390 mm · alcance máx. 10,820 mm"],
+    ["Precio", "75,000,000 KRW"],
+    ["Ubicación", "KEEC (Korea Excavator Export Center), Corea del Sur"]
+  ],
+  "blocks": [
+    {
+      "t": "p",
+      "text": "<b>Excavadora Hyundai HX300 usada, 2019, 16,222 h — 75,000,000 KRW</b>. Máquina de 30 toneladas, año 2019, a KRW 75,000,000: la unidad de 30 t más nueva en stock, lista para exportación o movimiento de tierras pesado. Precio 75,000,000 KRW."
+    },
+    {
+      "t": "p",
+      "text": "Hyundai HX300 (excavadora de orugas de 30 t). Motor: 156 kW (212 hp) (según placa); cucharón: 1.27 m³ (estándar); profundidad máx. de excavación 7,390 mm · alcance máx. de excavación 10,820 mm."
+    },
+    {"t": "h2", "text": "Datos de la máquina"},
+    {"t": "spec"},
+    {"t": "h2", "text": "Qué revisar"},
+    {
+      "t": "ul",
+      "items": [
+        "<b>2019, clase 30 t, KRW 75,000,000.</b> La máquina de 30 toneladas más nueva en stock (unidades 2017-2021).",
+        "<b>La placa indica 31,180 kg y 156 kW.</b> Máquina de 30 toneladas real, con reserva para movimiento de tierras pesado y roca.",
+        "<b>Cucharón estándar 1.27 m³.</b> Profundidad máx. de excavación 7,390 mm y alcance 10,820 mm: hecha para excavación profunda.",
+        "<b>El horómetro está fotografiado tal cual.</b> Marca 16,225 h (foto de junio de 2026), 3 horas más que las 16,222 h publicadas.",
+        "<b>Tren de rodaje y bastidor inferior fotografiados.</b> Se ven eslabones, rodillos, zapatas de 600 mm y el bastidor inferior.",
+        "<b>La hidráulica está fotografiada.</b> La bomba principal, las mangueras del pie de pluma y las tuberías de pluma/brazo muestran el estado y posibles fugas.",
+        "<b>N.º de serie 1770.</b> Coincide con la placa (HHKHK901CK0001770). Mencione este número al llamar."
+      ]
+    },
+    {"t": "h2", "text": "Estado en las fotos"},
+    {
+      "t": "ul",
+      "items": [
+        "Vista frontal 3/4 de la HX300",
+        "Frente derecho: cabina y calcomanía del modelo",
+        "Vista lateral: pluma, brazo y bastidor superior",
+        "Vista trasera 3/4: contrapeso y calcomanía del modelo",
+        "Bomba hidráulica principal y mangueras",
+        "Orugas: eslabones y rodillos",
+        "Horómetro en 16,225 h",
+        "Placa de especificaciones: HX300",
+        "Mangueras y tuberías hidráulicas",
+        "Vista frontal 3/4 de la HX300",
+        "Tren de rodaje: oruga y rodillo guía"
+      ]
+    },
+    {"t": "h2", "text": "Dónde encaja esta máquina"},
+    {
+      "t": "ul",
+      "items": [
+        "Excavación grande civil y de construcción, roca, minas y canteras",
+        "Movimiento de tierras en represas, puertos y carreteras a gran escala",
+        "Obras de construcción generales que necesitan una máquina de 30 toneladas",
+        "Compradores de exportación en Perú y América Latina, Asia Central, Medio Oriente y Sudeste Asiático"
+      ]
+    },
+    {"t": "h2", "text": "Notas de compra"},
+    {
+      "t": "ul",
+      "items": [
+        "Puede venir a inspeccionar la máquina antes de firmar.",
+        "Explicamos las condiciones de anticipo y saldo, los certificados de exportación y el IVA 0 en exportaciones.",
+        "Para exportación organizamos el transporte al puerto (Callao, Perú, para América Latina) y la carga en el buque.",
+        "Los precios pueden cambiar según el mercado: confirme el importe final por teléfono."
+      ]
+    }
+  ],
+  "ctaNote": "Mencione el N.º de serie 1770 y le responderemos de inmediato. Teléfono, SMS y WhatsApp disponibles.",
+  "tags": ["#excavadora", "#HX300", "#Hyundai", "#30toneladas", "#excavadoradeorugas", "#2019", "#equiposdepesados", "#KEEC"],
+  "price": {"was": "", "now": "75,000,000 KRW", "save": "", "num": 75000000}
+}

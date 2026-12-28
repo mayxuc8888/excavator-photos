@@ -1,0 +1,84 @@
+{
+  "h1": "Excavadora de orugas Hyundai HX220A usada, 2023, 3,115 h — 115,000,000 KRW",
+  "seoTitle": "HX220A 2023 usada, 3,115 h — 115,000,000 KRW | 22 t",
+  "description": "Excavadora de orugas Hyundai HX220A, 22 t, 2023, 3,115 h. Pocas horas, motor e hidráulica limpios. 115,000,000 KRW. KEEC Corea. +82-10-2503-5642",
+  "summary": "Año 2023, 3,115 h: excavadora de orugas de 22 toneladas con pocas horas para su año, lista para obras civiles y de construcción.",
+  "badge": "Excavadora de orugas · 22 t · pocas horas",
+  "quick": [
+    ["Año", "2023"],
+    ["Horas de trabajo", "3,115"],
+    ["N.º de serie", "1066"]
+  ],
+  "specRows": [
+    ["Modelo", "Hyundai HX220A (excavadora de orugas de 22 t)"],
+    ["Año", "2023"],
+    ["Horas de trabajo", "3,115 (horómetro en las fotos)"],
+    ["N.º de serie", "1066"],
+    ["Peso operativo", "aprox. 22.1 t"],
+    ["Motor", "Cummins B6.7 (Stage V), 172 hp / 128 kW"],
+    ["Cucharón", "0.92 m³ (estándar)"],
+    ["Desplazamiento", "orugas, máx. 5.4 km/h"],
+    ["Alcance de trabajo", "profundidad máx. de excavación 6,730 mm · alcance máx. 9,980 mm"],
+    ["Giro", "11.4 rpm"],
+    ["Precio", "115,000,000 KRW"],
+    ["Ubicación", "KEEC (Korea Excavator Export Center), Corea del Sur"]
+  ],
+  "blocks": [
+    {
+      "t": "p",
+      "text": "<b>Excavadora Hyundai HX220A usada, 2023, 3,115 h.</b> Excavadora de orugas de 22 toneladas con solo 3,115 horas en una máquina 2023, así que el desgaste es bajo y puede entrar directo a una obra civil o de construcción. Precio 115,000,000 KRW."
+    },
+    {
+      "t": "p",
+      "text": "La HX220A es la excavadora de orugas de 22 toneladas de Hyundai. El motor Cummins B6.7 Stage V rinde 172 hp y el cucharón carga 0.92 m³. La profundidad de excavación llega a 6,730 mm y el alcance a 9,980 mm: el tamaño alrededor del cual se diseñan la mayoría de las obras civiles y de construcción."
+    },
+    {"t": "h2", "text": "Datos de la máquina"},
+    {"t": "spec"},
+    {"t": "h2", "text": "Qué revisar en una máquina 2023 con 3,115 horas"},
+    {
+      "t": "ul",
+      "items": [
+        "<b>2023 con 3,115 horas.</b> Pocas horas para el año, así que el desgaste real es limitado.",
+        "<b>El compartimento del motor está limpio.</b> Sin fugas ni sudoración de aceite en el motor, el escape o las mangueras.",
+        "<b>El tren de rodaje está fotografiado de cerca.</b> Se ve el desgaste de eslabones, zapatas, rodillos y piñón.",
+        "<b>El troquel del chasis está fotografiado.</b> Se puede ver el N.º de serie 1066 estampado en el bastidor.",
+        "<b>El horómetro se muestra tal cual.</b> Marcaba 3,128.5 h en noviembre de 2026; la cifra publicada es 3,115 h.",
+        "<b>N.º de serie 1066.</b> Mencione este número y encontraremos la máquina de inmediato."
+      ]
+    },
+    {"t": "h2", "text": "Estado en las fotos"},
+    {
+      "t": "ul",
+      "items": [
+        "<b>Carrocería</b> — vistas frontal, lateral y trasera 3/4, bastidor superior y contrapeso",
+        "<b>Tren de rodaje</b> — eslabones y zapatas, rodillos y piñón",
+        "<b>Chasis</b> — troquel del número de serie",
+        "<b>Contador</b> — horómetro en 3,128 h",
+        "<b>Compartimento del motor</b> — motor, escape y tendido de mangueras"
+      ]
+    },
+    {"t": "h2", "text": "Dónde encaja esta máquina"},
+    {
+      "t": "ul",
+      "items": [
+        "Excavación y relleno para obras civiles y de construcción, excavación de sótanos",
+        "La máquina principal en contratos viales y de servicios",
+        "Canteras y patios de áridos donde trabaja todo el día",
+        "Compradores de exportación en Perú y América Latina, Asia Central, Medio Oriente y Sudeste Asiático"
+      ]
+    },
+    {"t": "h2", "text": "Notas de compra"},
+    {
+      "t": "ul",
+      "items": [
+        "Puede venir a inspeccionar la máquina antes de firmar.",
+        "Explicamos las condiciones de anticipo y saldo, los certificados de exportación y el IVA 0 en exportaciones.",
+        "Para exportación organizamos el transporte al puerto (Callao, Perú, para América Latina) y la carga en el buque.",
+        "Los precios pueden cambiar según el mercado: confirme el importe final por teléfono."
+      ]
+    }
+  ],
+  "ctaNote": "Mencione el N.º de serie 1066 y le responderemos de inmediato. Teléfono, SMS y WhatsApp disponibles.",
+  "tags": ["#excavadora", "#HX220A", "#Hyundai", "#22toneladas", "#excavadoradeorugas", "#2023", "#equiposdepesados", "#KEEC"],
+  "price": {"was": "KRW 125,000,000", "now": "115,000,000 KRW", "save": "10,000,000 KRW", "num": 115000000}
+}

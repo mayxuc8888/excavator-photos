@@ -39,7 +39,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans KR", "Noto Sans Cyrillic", "Noto Sans Arabic", "Noto Naskh Arabic", Tahoma, Arial, sans-serif;
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans KR", "Noto Sans Cyrillic", "Noto Sans Arabic", "Noto Naskh Arabic", "Noto Nastaliq Urdu", Tahoma, Arial, sans-serif;
   font-size: 16px;
   line-height: 1.62;
   padding-bottom: 40px;
@@ -526,6 +526,41 @@ html[dir="rtl"] .spec td bdi,
 html[dir="rtl"] .num a { unicode-bidi: plaintext; }
 /* numbers and phone links keep LTR order and are isolated from Arabic text */
 html[dir="rtl"] .contact .num a[dir="ltr"] { display: inline-block; }
+
+/* ---------- Urdu (Nastaliq) ---------- */
+/* 우르두어는 나스탈리크 계열 글꼴에서 행간이 더 필요해 줄간격을 넓힌다. */
+html[lang="ur"] body {
+  font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Noto Naskh Arabic", "Noto Sans Arabic", Tahoma, "Segoe UI", Arial, sans-serif;
+  line-height: 2.1;
+}
+html[lang="ur"] h1,
+html[lang="ur"] h2,
+html[lang="ur"] .post-title,
+html[lang="ur"] .list-head h1,
+html[lang="ur"] .contact h2,
+html[lang="ur"] .card h2 {
+  line-height: 1.9;
+}
+html[lang="ur"] .prose p,
+html[lang="ur"] .prose ul li,
+html[lang="ur"] .card .sum,
+html[lang="ur"] .gallery figcaption,
+html[lang="ur"] .contact .note,
+html[lang="ur"] footer.site,
+html[lang="ur"] .mchip,
+html[lang="ur"] .spec th,
+html[lang="ur"] .spec td,
+html[lang="ur"] .eyebrow {
+  line-height: 2.1;
+}
+/* 라틴 문자 브랜드·숫자·전화번호는 깔끔한 산세리프로 */
+html[lang="ur"] .brand .name,
+html[lang="ur"] .brand .sub,
+html[lang="ur"] .toplink,
+html[lang="ur"] .num,
+html[lang="ur"] .pricebox .now {
+  font-family: "Noto Sans Arabic", Tahoma, "Segoe UI", Arial, sans-serif;
+}
 
 
 /* ---------- 모바일 하단 고정 문의 바 (블로그 홈) ---------- */

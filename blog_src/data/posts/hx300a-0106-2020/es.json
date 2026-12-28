@@ -1,0 +1,85 @@
+{
+  "h1": "Excavadora de orugas Hyundai HX300A usada, 2020, 13,247 h — 80,000,000 KRW",
+  "seoTitle": "HX300A 2020 usada, 13,247 h — 80,000,000 KRW | 30 t",
+  "description": "Excavadora de orugas Hyundai HX300A, 30 t, 2020, 13,247 h. Cucharón 1.17 m³, ficha y horómetro fotografiados. 80,000,000 KRW. KEEC Corea. +82-10-2503-5642",
+  "summary": "2020, 13,247 horas: excavadora de orugas de 30 toneladas, cuatro años más nueva que las máquinas 2017-2018 a precio similar.",
+  "badge": "Excavadora de orugas · 30 t · 2020",
+  "quick": [
+    ["Año", "2020"],
+    ["Horas de trabajo", "13,247"],
+    ["N.º de serie", "0106"]
+  ],
+  "specRows": [
+    ["Modelo", "Hyundai HX300A (excavadora de orugas de 30 t)"],
+    ["Año", "2020"],
+    ["Horas de trabajo", "13,247 (horómetro en las fotos)"],
+    ["N.º de serie", "0106"],
+    ["Peso operativo", "31,800 kg"],
+    ["Motor", "Cummins B6.7, 264 hp / 2,200 rpm"],
+    ["Cucharón", "1.17 m³ (colmado) · 1.5 m³ (raso)"],
+    ["Pluma y brazo", "pluma 6,250 mm · brazo 3,050 mm"],
+    ["Alcance de trabajo", "profundidad máx. de excavación 7,620 mm · alcance máx. 11,120 mm"],
+    ["Giro y ancho", "11.2 rpm · ancho de orugas 3,200 mm"],
+    ["Precio", "80,000,000 KRW"],
+    ["Ubicación", "KEEC (Korea Excavator Export Center), Corea del Sur"]
+  ],
+  "blocks": [
+    {
+      "t": "p",
+      "text": "<b>Excavadora Hyundai HX300A usada, 2020, 13,247 h.</b> Excavadora de orugas de 30 toneladas con cucharón de 1.17 m³ colmado. Las máquinas 2017-2018 de esta clase se venden en 55-65 millones de KRW, así que esta es cuatro años más nueva por una diferencia moderada. Precio 80,000,000 KRW."
+    },
+    {
+      "t": "p",
+      "text": "La HX300A es la excavadora de orugas de 31.8 toneladas de Hyundai. El motor Cummins B6.7 rinde 264 hp y la combinación de pluma y brazo de 6,250 mm y 3,050 mm excava hasta 7,620 mm. Es la máquina principal para excavación masiva y obras grandes."
+    },
+    {"t": "h2", "text": "Datos de la máquina"},
+    {"t": "spec"},
+    {"t": "h2", "text": "Qué revisar en una máquina 2020 con 13,247 horas"},
+    {
+      "t": "ul",
+      "items": [
+        "<b>Modelo 2020.</b> Las unidades 2017-2018 están en 55-65 millones de KRW, así que a 80 millones esta es cuatro años más nueva.",
+        "<b>La calcomanía de especificaciones está fotografiada.</b> Se ven la capacidad del cucharón, el largo de pluma y brazo y el alcance de excavación tal como están en la máquina.",
+        "<b>El horómetro se muestra tal cual.</b> Marca 13,247.8 h (foto de noviembre de 2026), la misma cifra publicada.",
+        "<b>El tren de rodaje está fotografiado desde varios ángulos.</b> Se puede comparar el desgaste de eslabones, zapatas, rodillos y piñón.",
+        "<b>El compartimento del motor está limpio.</b> Sin señales de fugas en el motor, tuberías de admisión y escape, ni filtros de aceite.",
+        "<b>N.º de serie 0106.</b> Mencione este número y encontraremos la máquina de inmediato."
+      ]
+    },
+    {"t": "h2", "text": "Estado en las fotos"},
+    {
+      "t": "ul",
+      "items": [
+        "<b>Carrocería</b> — vistas frontal y trasera 3/4, lado derecho, contrapeso",
+        "<b>Tren de rodaje</b> — eslabones y zapatas, rodillos, piñón",
+        "<b>Bastidor inferior</b> — escalón trasero y bastidor inferior",
+        "<b>Contador</b> — horómetro en 13,247 h",
+        "<b>Especificaciones</b> — calcomanía de cucharón, pluma y brazo",
+        "<b>Compartimento del motor</b> — motor y tuberías de admisión y escape"
+      ]
+    },
+    {"t": "h2", "text": "Dónde encaja esta máquina"},
+    {
+      "t": "ul",
+      "items": [
+        "Excavación masiva, obras viales y desarrollo de terrenos",
+        "Canteras y producción de áridos",
+        "Canales de drenaje y estructuras subterráneas",
+        "Compradores de exportación en Perú y América Latina, Medio Oriente, Asia Central y Sudeste Asiático"
+      ]
+    },
+    {"t": "h2", "text": "Notas de compra"},
+    {
+      "t": "ul",
+      "items": [
+        "Puede venir a inspeccionar la máquina antes de firmar.",
+        "Explicamos las condiciones de anticipo y saldo, los certificados de exportación y el IVA 0 en exportaciones.",
+        "Para exportación organizamos el transporte al puerto (Callao, Perú, para América Latina) y la carga en el buque.",
+        "Los precios pueden cambiar según el mercado: confirme el importe final por teléfono."
+      ]
+    }
+  ],
+  "ctaNote": "Mencione el N.º de serie 0106 y le responderemos de inmediato. Teléfono, SMS y WhatsApp disponibles.",
+  "tags": ["#excavadora", "#HX300A", "#Hyundai", "#30toneladas", "#excavadoragrande", "#2020", "#equiposdepesados", "#KEEC"],
+  "price": {"was": "", "now": "80,000,000 KRW", "save": "", "num": 80000000}
+}

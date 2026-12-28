@@ -1,0 +1,85 @@
+{
+  "h1": "Excavadora Hyundai HW155 usada, 2023, 8,252 h — 117,000,000 KRW",
+  "seoTitle": "HW155 2023 usada, 8,252 h — 117,000,000 KRW | 15 t",
+  "description": "Excavadora de ruedas Hyundai HW155 de 15 t, 2023, 8,252 h, rotador, acoplamiento rápido, pulpo. 117,000,000 KRW. KEEC Corea. +82-10-2503-5642",
+  "summary": "Año 2023, 8,252 h: excavadora de ruedas de 15 toneladas que se entrega con rotador, pulpo y un cucharón, lista para entrar a obra.",
+  "badge": "Excavadora de ruedas · 15 t · rotador",
+  "quick": [
+    ["Año", "2023"],
+    ["Horas de trabajo", "8,252"],
+    ["N.º de serie", "0516"]
+  ],
+  "specRows": [
+    ["Modelo", "Hyundai HW155 (excavadora de ruedas de 15 t; la calcomanía trasera dice HW155A)"],
+    ["Año", "2023"],
+    ["Horas de trabajo", "8,252 (horómetro en las fotos)"],
+    ["N.º de serie", "0516"],
+    ["Peso operativo", "aprox. 15.6 t (15.76 t con acoplamiento rápido)"],
+    ["Motor", "Cummins B6.7 (Stage V), 158 hp / 116 kW"],
+    ["Cucharón", "0.58 m³"],
+    ["Tracción", "6 llantas (delanteras simples, traseras dobles), 9.00-20 18PR, 38 km/h"],
+    ["Accesorios", "rotador, acoplamiento rápido, pulpo, un cucharón"],
+    ["Precio", "117,000,000 KRW"],
+    ["Ubicación", "KEEC (Korea Excavator Export Center), Corea del Sur"]
+  ],
+  "blocks": [
+    {
+      "t": "p",
+      "text": "<b>Excavadora Hyundai HW155 usada, 2023, 8,252 h.</b> Excavadora de ruedas de 15 toneladas que se entrega con rotador, acoplamiento rápido, pulpo y un cucharón: puede empezar a trabajar de inmediato. Precio 117,000,000 KRW."
+    },
+    {
+      "t": "p",
+      "text": "La HW155 es la excavadora de ruedas de 15 toneladas de Hyundai Construction Equipment, presentada en 2022. Con ruedas delanteras simples y llantas traseras dobles alcanza 38 km/h en carretera, así que se traslada entre frentes de trabajo sin cama baja. El motor Cummins B6.7 Stage V rinde 158 hp y la capacidad del cucharón es de 0.58 m³."
+    },
+    {"t": "h2", "text": "Datos de la máquina"},
+    {"t": "spec"},
+    {"t": "h2", "text": "Qué revisar en una máquina 2023 con 8,252 horas"},
+    {
+      "t": "ul",
+      "items": [
+        "<b>Rotador y acoplamiento rápido instalados.</b> El cucharón y el pulpo se cambian según el trabajo, y el rotador facilita ajustar el ángulo del accesorio en espacios estrechos.",
+        "<b>Pulpo y un cucharón incluidos con la máquina.</b> Una sola máquina cubre el trabajo de agarrar y de excavar, sin necesidad de un segundo portaherramientas.",
+        "<b>El horómetro está fotografiado tal cual.</b> Marca 8,252 h (foto del 12 de diciembre de 2026), la misma cifra publicada.",
+        "<b>La hidráulica está limpia.</b> Sin señales de fugas en la bomba, filtros de aceite, mangueras ni tuberías, y el tendido está ordenado.",
+        "<b>Hoja trasera instalada.</b> Para nivelación ligera y para afirmar la máquina mientras excava.",
+        "<b>Las llantas están bastante gastadas.</b> Queda dibujo, así que puede trabajar ya; pero si va a conservar la máquina mucho tiempo, considere también cuándo cambiarlas.",
+        "<b>N.º de serie 0516.</b> Menciónelo y le encontraremos esta máquina de inmediato."
+      ]
+    },
+    {"t": "h2", "text": "Estado en las fotos"},
+    {
+      "t": "ul",
+      "items": [
+        "<b>Exterior</b> — vistas de frente, lateral y trasera 3/4, emblema HW 155A y hoja trasera",
+        "<b>Sistema de rodaje</b> — ruedas delanteras, llantas traseras dobles, eje y anclaje de la hoja",
+        "<b>Accesorios</b> — rotador, acoplamiento rápido y cucharón, pluma y brazo",
+        "<b>Cabina</b> — exterior de la cabina y espejos, cilindros de pluma y brazo",
+        "<b>Contador</b> — horómetro en 8,252 h",
+        "<b>Compartimento del motor</b> — bomba hidráulica, filtros de aceite, mangueras y líneas"
+      ]
+    },
+    {"t": "h2", "text": "Dónde encaja esta máquina"},
+    {
+      "t": "ul",
+      "items": [
+        "Obras viales y urbanas donde el frente de trabajo cambia a menudo (se traslada sola, 38 km/h)",
+        "Trabajos de agua, alcantarillado, pavimentación y nivelación: hoja y rotador para acabados",
+        "Demolición, patios de materiales y manejo de residuos donde se necesita pulpo",
+        "Compradores de exportación en Perú y América Latina, Asia Central, Medio Oriente y Sudeste Asiático"
+      ]
+    },
+    {"t": "h2", "text": "Compra y envío"},
+    {
+      "t": "ul",
+      "items": [
+        "Puede venir a inspeccionar la máquina antes de firmar.",
+        "Explicamos las condiciones de anticipo y saldo, emitimos la confirmación de compra y aplicamos IVA 0 en exportaciones.",
+        "Para exportación organizamos el transporte al puerto (Callao, Perú, para América Latina) y la carga en el buque.",
+        "Los precios se mueven con el mercado: confirme el importe final por teléfono."
+      ]
+    }
+  ],
+  "ctaNote": "Mencione el N.º de serie 0516 y le responderemos de inmediato. Teléfono, SMS y WhatsApp disponibles.",
+  "tags": ["#excavadora", "#HW155", "#Hyundai", "#excavadoraderuedas", "#15toneladas", "#rotador", "#equiposdepesados", "#KEEC"],
+  "price": {"was": "", "now": "117,000,000 KRW", "save": "", "num": 117000000}
+}

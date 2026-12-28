@@ -1,0 +1,90 @@
+{
+  "h1": "Excavadora Hyundai HW60A usada, 2021, 8,823 h — 62,000,000 KRW",
+  "seoTitle": "HW60A 2021 usada, 8,823 h — 62,000,000 KRW | 6 t",
+  "description": "Excavadora de ruedas Hyundai HW60A, 6 t, 2021, 8,823 h. Pulpo, un cucharón, hoja delantera. 62,000,000 KRW. KEEC Corea. +82-10-2503-5642",
+  "summary": "Excavadora de ruedas de 6 toneladas, año 2021, con pulpo y hoja delantera, que se traslada hasta 30 km/h entre obras. Precio: 62,000,000 KRW.",
+  "badge": "Excavadora de ruedas · 6 t · 2021",
+  "quick": [
+    ["Año", "2021"],
+    ["Horas de trabajo", "8,823"],
+    ["N.º de serie", "5289"]
+  ],
+  "specRows": [
+    ["Modelo", "Hyundai HW60A (excavadora de ruedas de 6 t)"],
+    ["Año", "2021"],
+    ["Horas de trabajo", "8,823 (horómetro en las fotos: 8,823.9)"],
+    ["N.º de serie", "5289"],
+    ["Peso operativo", "5.93 t (especificación del fabricante)"],
+    ["Motor", "Yanmar 4TNV98C 67.8 hp / 2,400 rpm (especificación del fabricante)"],
+    ["Cucharón", "0.18 m³ (estándar)"],
+    ["Tracción", "2 ejes, 4 ruedas, máx. 30 km/h, hoja topadora delantera"],
+    ["Accesorios", "pulpo, un cucharón, hoja topadora delantera"],
+    ["Alcance de trabajo", "profundidad máx. de excavación 3,450 mm · alcance máx. 6,150 mm"],
+    ["Precio", "62,000,000 KRW"],
+    ["Ubicación", "KEEC (Korea Excavator Export Center), Corea del Sur"]
+  ],
+  "blocks": [
+    {
+      "t": "p",
+      "text": "<b>Excavadora Hyundai HW60A usada, 2021, 8,823 h — 62,000,000 KRW</b>. Excavadora de ruedas de 6 toneladas, año 2021, con pulpo y hoja delantera, que se traslada hasta 30 km/h entre obras. Precio: 62,000,000 KRW."
+    },
+    {
+      "t": "p",
+      "text": "Hyundai HW60A (excavadora de ruedas de 6 t). Motor: Yanmar 4TNV98C 67.8 hp / 2,400 rpm (especificación del fabricante); cucharón: 0.18 m³ (estándar); profundidad máx. de excavación 3,450 mm · alcance máx. de excavación 6,150 mm."
+    },
+    {"t": "h2", "text": "Datos de la máquina"},
+    {"t": "spec"},
+    {"t": "h2", "text": "Qué revisar"},
+    {
+      "t": "ul",
+      "items": [
+        "<b>2021, 8,823 horas, excavadora de ruedas de 6 t.</b> A un precio menor que las unidades 2020 en stock.",
+        "<b>Pulpo y un cucharón incluidos.</b> Excavar, agarrar y limpiar con una sola máquina.",
+        "<b>Se traslada sola a la siguiente obra.</b> 2 ejes, 4 ruedas, máx. 30 km/h; la hoja delantera completa el trabajo de nivelación.",
+        "<b>El horómetro está fotografiado tal cual.</b> Marca 8,823.9 h (foto de octubre de 2026), igual que las 8,823 h publicadas.",
+        "<b>Llantas y ejes fotografiados.</b> Se ve el dibujo de las cuatro ruedas, los ejes y el diferencial.",
+        "<b>El compartimento del motor está fotografiado.</b> Motor Yanmar 4TNV98C, tuberías de admisión y escape, y estado del aceite.",
+        "<b>N.º de serie 5289.</b> Mencione este número y encontraremos la máquina de inmediato."
+      ]
+    },
+    {"t": "h2", "text": "Estado en las fotos"},
+    {
+      "t": "ul",
+      "items": [
+        "Vista frontal 3/4 de la HW60A",
+        "Frente derecho: cabina y calcomanía del modelo",
+        "Vista trasera 3/4: contrapeso y calcomanía del modelo",
+        "Vista lateral: pluma, brazo y bastidor superior",
+        "Rueda delantera y hoja",
+        "Llanta y neumático",
+        "Ejes y diferencial: sistema de transmisión",
+        "Compartimento del motor: motor y tubería de admisión",
+        "Horómetro en 8,823 h",
+        "Vista frontal: cabina y rejilla"
+      ]
+    },
+    {"t": "h2", "text": "Dónde encaja esta máquina"},
+    {
+      "t": "ul",
+      "items": [
+        "Obras viales y de agua/alcantarillado urbanas, sitios estrechos",
+        "Jardinería, granjas y huertos, nivelación con la hoja delantera",
+        "Manejo de materiales, trabajo en patio y limpieza",
+        "Compradores de exportación en Perú y América Latina, Asia Central y Sudeste Asiático"
+      ]
+    },
+    {"t": "h2", "text": "Notas de compra"},
+    {
+      "t": "ul",
+      "items": [
+        "Puede venir a inspeccionar la máquina antes de firmar.",
+        "Explicamos las condiciones de anticipo y saldo, los certificados de exportación y el IVA 0 en exportaciones.",
+        "Para exportación organizamos el transporte al puerto (Callao, Perú, para América Latina) y la carga en el buque.",
+        "Los precios pueden cambiar según el mercado: confirme el importe final por teléfono."
+      ]
+    }
+  ],
+  "ctaNote": "Mencione el N.º de serie 5289 y le responderemos de inmediato. Teléfono, SMS y WhatsApp disponibles.",
+  "tags": ["#excavadora", "#HW60A", "#Hyundai", "#6toneladas", "#excavadoraderuedas", "#pulpo", "#2021", "#KEEC"],
+  "price": {"was": "", "now": "62,000,000 KRW", "save": "", "num": 62000000}
+}

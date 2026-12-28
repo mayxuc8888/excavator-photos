@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="1050">
 <meta property="og:image:alt" content="{{ page.ogImageAlt }}">
 <meta property="og:locale" content="{{ ogLocale }}">
-{% for l in langs if l.code != lang %}<meta property="og:locale:alternate" content="{{ l.ogLocale }}">
+{% for l in langLinks if l.code != lang and l.available %}<meta property="og:locale:alternate" content="{{ l.ogLocale }}">
 {% endfor %}<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ page.ogTitle }}">
 <meta name="twitter:description" content="{{ page.description }}">
@@ -28,7 +28,10 @@
 <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{{ iconUrl }}">
 <link rel="stylesheet" href="{{ cssUrl }}">
-{% if jsonld %}<script type="application/ld+json">
+{% if lang == 'ur' %}<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&amp;display=swap" rel="stylesheet">
+{% endif %}{% if jsonld %}<script type="application/ld+json">
 {{ jsonld | safe }}
 </script>
 {% endif %}
@@ -47,7 +50,7 @@
 </header>
 <nav class="langbar" aria-label="{{ ui.langAria }}">
   <div class="langbar-inner">
-{% for l in langLinks %}    <a href="{{ l.href }}" hreflang="{{ l.code }}" lang="{{ l.htmlLang }}"{% if l.code == 'ar' %} dir="rtl"{% endif %}{% if l.current %} aria-current="true"{% endif %}>{{ l.label }}</a>
+{% for l in langLinks %}    <a href="{{ l.href }}" hreflang="{{ l.code }}" lang="{{ l.htmlLang }}"{% if l.dir == 'rtl' %} dir="rtl"{% endif %}{% if l.current %} aria-current="true"{% endif %}>{{ l.label }}</a>
 {% endfor %}  </div>
 </nav>
 <main>
