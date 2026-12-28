@@ -1,0 +1,93 @@
+{
+ "slug": "zx35u-5b-0561-2017",
+ "model": "ZX35U-5B",
+ "assetKey": "zx35u0561",
+ "brand": "Hitachi",
+ "date": "2026-12-29",
+ "sort": -80,
+ "hero": "01.jpg",
+ "photoNote": {
+  "ko": "2025년 3월 촬영 · 실물 사진",
+  "en": "Photographed March 2025 — actual machine",
+  "uz": "2025-yil mart olingan — haqiqiy texnika",
+  "tg": "Суратгирӣ март 2025 — техникаи воқеӣ",
+  "ky": "2025-жылдын март айында тартылган — чыныгы техника",
+  "mn": "2025 оны 3-р сард авсан — бодит техник",
+  "kk": "2025 жылдың наурыз айында түсірілген — нақты техника",
+  "ru": "Снято в марте 2025 г. — реальная машина",
+  "vi": "Chụp tháng 3/2025 — máy thực tế",
+  "ar": "صُوّرت في مارس 2025 — المعدة نفسها",
+  "es": "Fotografiada en marzo de 2025 — máquina real",
+  "ur": "مارچ 2025 میں لی گئی تصاویر — اصل مشین"
+ },
+ "photos": [
+  {
+   "file": "01.jpg",
+   "cap": {
+    "ko": "후방 3/4 — 카운터웨이트와 모델명",
+    "en": "Rear three-quarter view — counterweight and model decal",
+    "uz": "Orqa 3/4 — qarshi og'irlik va model belgisi",
+    "tg": "Қафо 3/4 — вазни муқобил ва нави модел",
+    "ky": "Арты 3/4 — каршы салмак жана модель белгиси",
+    "mn": "Ар тал 3/4 — эсрэг жин ба загварын шошго",
+    "kk": "Артқы 3/4 — қарсы салмақ және модель белгісі",
+    "ru": "Вид сзади-сбоку — противовес и шильдик",
+    "vi": "Góc sau 3/4 — đối trọng và tem model",
+    "ar": "منظر خلفي جانبي — الثقل الموازن وملصق الطراز",
+    "es": "Vista trasera 3/4: contrapeso y calcomanía del modelo",
+    "ur": "پیچھے سے 3/4 منظر: کاؤنٹر ویٹ اور ماڈل کا لیبل"
+   }
+  },
+  {
+   "file": "02.jpg",
+   "cap": {
+    "ko": "측면 — 붐·암과 상부 프레임",
+    "en": "Side view — boom, arm and upper frame",
+    "uz": "Yon ko'rinish — strela va ustki ramka",
+    "tg": "Намуди паҳлӯ — тир ва рӯбари боло",
+    "ky": "Капталы — стрела жана үстүңкү рама",
+    "mn": "Хажуу тал — сум ба дээд хүрээ",
+    "kk": "Бүйірі — стрела және жоғарғы рама",
+    "ru": "Вид сбоку — стрела и верхняя рама",
+    "vi": "Mặt bên — cần, tay và khung trên",
+    "ar": "منظر جانبي — الذراع والإطار العلوي",
+    "es": "Vista lateral: pluma, brazo y bastidor superior",
+    "ur": "سائیڈ منظر: بوم، آرم اور اوپری فریم"
+   }
+  },
+  {
+   "file": "03.jpg",
+   "cap": {
+    "ko": "전방 우측 — 캐빈과 모델명",
+    "en": "Front right — cab and model decal",
+    "uz": "Old o'ng — kabina va model belgisi",
+    "tg": "Пеши рост — кабина ва нави модел",
+    "ky": "Алды-оң — кабина жана модель",
+    "mn": "Урд-баруун — кабин ба загвар",
+    "kk": "Алды-оң — кабина және модель",
+    "ru": "Спереди справа — кабина и шильдик",
+    "vi": "Trước bên phải — cabin và tem model",
+    "ar": "الأمام من اليمين — الكابينة وملصق الطراز",
+    "es": "Frente derecha: cabina y calcomanía del modelo",
+    "ur": "سامنے دائیں: کیبن اور ماڈل کا لیبل"
+   }
+  },
+  {
+   "file": "04.jpg",
+   "cap": {
+    "ko": "전방 3/4 — ZX35U-5B 전체 모습",
+    "en": "Front three-quarter view of the ZX35U-5B",
+    "uz": "Old tomondan ko'rinishi — ZX35U-5B",
+    "tg": "Намуди се-чорум аз пеш — ZX35U-5B",
+    "ky": "Алды жагынан көрүнүшү — ZX35U-5B",
+    "mn": "Урд талаас харагдах байдал — ZX35U-5B",
+    "kk": "Алдыңғы жақтан көрінісі — ZX35U-5B",
+    "ru": "Вид спереди-сбоку — ZX35U-5B",
+    "vi": "Góc trước 3/4 — toàn máy ZX35U-5B",
+    "ar": "منظر أمامي جانبي — ZX35U-5B",
+    "es": "Vista frontal 3/4 del ZX35U-5B",
+    "ur": "ZX35U-5B کا سامنے سے 3/4 منظر"
+   }
+  }
+ ]
+}

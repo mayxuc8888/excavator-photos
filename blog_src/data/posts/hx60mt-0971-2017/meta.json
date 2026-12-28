@@ -1,0 +1,93 @@
+{
+ "slug": "hx60mt-0971-2017",
+ "model": "HX60MT",
+ "assetKey": "hx60mt0971",
+ "brand": "Hyundai",
+ "date": "2026-12-29",
+ "sort": -79,
+ "hero": "01.jpg",
+ "photoNote": {
+  "ko": "2026년 8월 촬영 · 실물 사진",
+  "en": "Photographed August 2026 — actual machine",
+  "uz": "2026-yil avgust olingan — haqiqiy texnika",
+  "tg": "Суратгирӣ август 2026 — техникаи воқеӣ",
+  "ky": "2026-жылдын август айында тартылган — чыныгы техника",
+  "mn": "2026 оны 8-р сард авсан — бодит техник",
+  "kk": "2026 жылдың тамыз айында түсірілген — нақты техника",
+  "ru": "Снято в августе 2026 г. — реальная машина",
+  "vi": "Chụp tháng 8/2026 — máy thực tế",
+  "ar": "صُوّرت في أغسطس 2026 — المعدة نفسها",
+  "es": "Fotografiada en agosto de 2026 — máquina real",
+  "ur": "اگست 2026 میں لی گئی تصاویر — اصل مشین"
+ },
+ "photos": [
+  {
+   "file": "01.jpg",
+   "cap": {
+    "ko": "전방 3/4 — HX60MT 전체 모습",
+    "en": "Front three-quarter view of the HX60MT",
+    "uz": "Old tomondan ko'rinishi — HX60MT",
+    "tg": "Намуди се-чорум аз пеш — HX60MT",
+    "ky": "Алды жагынан көрүнүшү — HX60MT",
+    "mn": "Урд талаас харагдах байдал — HX60MT",
+    "kk": "Алдыңғы жақтан көрінісі — HX60MT",
+    "ru": "Вид спереди-сбоку — HX60MT",
+    "vi": "Góc trước 3/4 — toàn máy HX60MT",
+    "ar": "منظر أمامي جانبي — HX60MT",
+    "es": "Vista frontal 3/4 del HX60MT",
+    "ur": "HX60MT کا سامنے سے 3/4 منظر"
+   }
+  },
+  {
+   "file": "02.jpg",
+   "cap": {
+    "ko": "측면 — 붐·암과 상부 프레임",
+    "en": "Side view — boom, arm and upper frame",
+    "uz": "Yon ko'rinish — strela va ustki ramka",
+    "tg": "Намуди паҳлӯ — тир ва рӯбари боло",
+    "ky": "Капталы — стрела жана үстүңкү рама",
+    "mn": "Хажуу тал — сум ба дээд хүрээ",
+    "kk": "Бүйірі — стрела және жоғарғы рама",
+    "ru": "Вид сбоку — стрела и верхняя рама",
+    "vi": "Mặt bên — cần, tay và khung trên",
+    "ar": "منظر جانبي — الذراع والإطار العلوي",
+    "es": "Vista lateral: pluma, brazo y bastidor superior",
+    "ur": "سائیڈ منظر: بوم، آرم اور اوپری فریم"
+   }
+  },
+  {
+   "file": "03.jpg",
+   "cap": {
+    "ko": "후방 3/4 — 카운터웨이트와 모델명",
+    "en": "Rear three-quarter view — counterweight and model decal",
+    "uz": "Orqa 3/4 — qarshi og'irlik va model belgisi",
+    "tg": "Қафо 3/4 — вазни муқобил ва нави модел",
+    "ky": "Арты 3/4 — каршы салмак жана модель белгиси",
+    "mn": "Ар тал 3/4 — эсрэг жин ба загварын шошго",
+    "kk": "Артқы 3/4 — қарсы салмақ және модель белгісі",
+    "ru": "Вид сзади-сбоку — противовес и шильдик",
+    "vi": "Góc sau 3/4 — đối trọng và tem model",
+    "ar": "منظر خلفي جانبي — الثقل الموازن وملصق الطراز",
+    "es": "Vista trasera 3/4: contrapeso y calcomanía del modelo",
+    "ur": "پیچھے سے 3/4 منظر: کاؤنٹر ویٹ اور ماڈل کا لیبل"
+   }
+  },
+  {
+   "file": "04.jpg",
+   "cap": {
+    "ko": "후방 3/4 — 카운터웨이트와 모델명",
+    "en": "Rear three-quarter view — counterweight and model decal",
+    "uz": "Orqa 3/4 — qarshi og'irlik va model belgisi",
+    "tg": "Қафо 3/4 — вазни муқобил ва нави модел",
+    "ky": "Арты 3/4 — каршы салмак жана модель белгиси",
+    "mn": "Ар тал 3/4 — эсрэг жин ба загварын шошго",
+    "kk": "Артқы 3/4 — қарсы салмақ және модель белгісі",
+    "ru": "Вид сзади-сбоку — противовес и шильдик",
+    "vi": "Góc sau 3/4 — đối trọng và tem model",
+    "ar": "منظر خلفي جانبي — الثقل الموازن وملصق الطراز",
+    "es": "Vista trasera 3/4: contrapeso y calcomanía del modelo",
+    "ur": "پیچھے سے 3/4 منظر: کاؤنٹر ویٹ اور ماڈل کا لیبل"
+   }
+  }
+ ]
+}
