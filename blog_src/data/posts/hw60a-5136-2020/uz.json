@@ -1,8 +1,8 @@
 {
- "h1": "Ishlatilgan Hyundai HW60A, 2020, 9 577 soat — 64 000 000 KRW",
- "seoTitle": "HW60A 2020, 9 577 soat — 64 000 000 KRW | 6 tonna",
- "description": "Hyundai HW60A 6 tonna g'ildirakli ekskavator, 2020, 9 577 soat. 64 000 000 KRW. KEEC Koreya. +82-10-2503-5642",
- "summary": "2020 yil, 6 tonnali HW60A g'ildirakli ekskavator, 9 577 soat, 64 000 000 KRW — 2 o'q, 4 g'ildirak, 30 km/soat, tilt rotator, qisqich, 1 kovsh, quvvatli strela va oldingi pichoq bilan. Narxi — 64 000 000 KRW.",
+ "h1": "Ishlatilgan Hyundai HW60A, 2020, 9 577 soat — 62 000 000 KRW",
+ "seoTitle": "HW60A 2020, 9 577 soat — 62 000 000 KRW | 6 tonna",
+ "description": "Hyundai HW60A 6 tonna g'ildirakli ekskavator, 2020, 9 577 soat. 62 000 000 KRW. KEEC Koreya. +82-10-2503-5642",
+ "summary": "2020 yil, 6 tonnali HW60A g'ildirakli ekskavator, 9 577 soat, 62 000 000 KRW — 2 o'q, 4 g'ildirak, 30 km/soat, tilt rotator, qisqich, 1 kovsh, quvvatli strela va oldingi pichoq bilan. Narxi — 62 000 000 KRW.",
  "badge": "g'ildirakli ekskavator · 6 tonna · 2020",
  "specRows": [
   [
@@ -47,7 +47,7 @@
   ],
   [
    "Narxi",
-   "64 000 000 KRW"
+   "62 000 000 KRW"
   ],
   [
    "Joylashuv",
@@ -57,7 +57,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "<b>Ishlatilgan Hyundai HW60A, 2020, 9 577 soat — 64 000 000 KRW</b>. 2020 yil, 6 tonnali HW60A g'ildirakli ekskavator, 9 577 soat, 64 000 000 KRW — 2 o'q, 4 g'ildirak, 30 km/soat, tilt rotator, qisqich, 1 kovsh, quvvatli strela va oldingi pichoq bilan. Narxi — 64 000 000 KRW."
+   "text": "<b>Ishlatilgan Hyundai HW60A, 2020, 9 577 soat — 62 000 000 KRW</b>. 2020 yil, 6 tonnali HW60A g'ildirakli ekskavator, 9 577 soat, 62 000 000 KRW — 2 o'q, 4 g'ildirak, 30 km/soat, tilt rotator, qisqich, 1 kovsh, quvvatli strela va oldingi pichoq bilan. Narxi — 62 000 000 KRW."
   },
   {
    "t": "p",
@@ -77,11 +77,11 @@
   {
    "t": "ul",
    "items": [
-    "<b>2020, 9 577 soat.</b> 6 tonna g'ildirakli ekskavator, 64 000 000 KRW.",
-    "<b>Hisoblagich suratga olingan.</b> 9,577 — 2026-yil sentabr olingan",
+    "<b>2020, 9 577 soat.</b> 6 tonna g'ildirakli ekskavator, 62 000 000 KRW.",
+    "<b>Hisoblagich sentabr posti suratlarida.</b> 9,577 — 2026-yil sentabr olingan; 24-oktabr posti ham 9,577 soat. Eng so'nggi 2 surat (24-oktabr posti) faqat tashqi ko'rinishni ko'rsatadi.",
     "<b>Ishlab chiqaruvchi ma'lumoti.</b> 5,980 kg, Yanmar 4TNV98C 67.8 ps (49.8 kW) / 2,400 rpm, 0.18 m³, eng chuqur qazish 3,450 mm · eng uzoq 6,150 mm (ishlab chiqaruvchi ma'lumoti).",
     "<b>2 o'q, 4 g'ildirak, 30 km/soat, oldingi pichoq.</b> tilt rotator (tilt ulagich), qisqich, 1 kovsh, quvvatli strela, oldingi pichoq",
-    "<b>Suratlarda ko'rinadi</b> — kuzov, yurish qismi, hisoblagich va plita, kabina, dvigatel bo'limi.",
+    "<b>Eng so'nggi 2 suratda (24-oktabr posti) ko'rinadi</b> — old va yon tashqi ko'rinish: shinalar, g'ildiraklar, strela, kovsh va tilt ulagich.",
     "<b>Shassi raqami 5136.</b> Shu raqamni aytsangiz, mashinani darhol topamiz."
    ]
   },
@@ -93,17 +93,7 @@
    "t": "ul",
    "items": [
     "Old tomondan ko'rinishi — HW60A",
-    "Yon ko'rinish — strela va ustki ramka",
-    "Orqa 3/4 — qarshi og'irlik va model belgisi",
-    "Orqa 3/4 — qarshi og'irlik va model belgisi",
-    "Shina va g'ildirak",
-    "Shina va g'ildirak",
-    "Dvigatel bo'limi",
-    "Monitor — 9,581 soat",
-    "Hisoblagich — 9,577 soat",
-    "Monitor — joriy nosozlik: nosozlik yo'q",
-    "Texnik plitasi — HW60A",
-    "Tilt ulagich (rotator) — gidravlik ulanish"
+    "Yon ko'rinish — strela va ustki ramka"
    ]
   },
   {
@@ -143,9 +133,9 @@
  ],
  "price": {
   "was": "",
-  "now": "64 000 000 KRW",
+  "now": "62 000 000 KRW",
   "save": "",
-  "num": 64000000
+  "num": 62000000
  },
  "quick": [
   [
