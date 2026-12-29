@@ -584,7 +584,8 @@ const PHOTO_BASE = IS_WEB ? '../photos/' : 'photos/';
 /* ---------- 다국어 UI (기본 ko + en · ru · ar · vi) ----------
    ?lang=en|ru|ar|vi 쿼리 → localStorage(finder.lang) → 기본 ko 순으로 언어를 정한다.
    ITEMS.opts·cat·branch 와 state 값 같은 내부 데이터는 한국어 키를 그대로 두고,
-   화면에 보이는 글자만 L10N 으로 번역한다. ko 는 기존 문구·동작을 100% 그대로 유지한다. */
+   화면에 보이는 글자만 L10N 으로 번역한다. ko 는 기존 문구·동작을 100% 그대로 유지한다.
+   ITEMS.branch(지점명)는 내부 데이터로만 두고 결과 카드 등 화면에는 어느 언어에서도 표시하지 않는다(2026-12-29). */
 const LANGS = ['ko', 'en', 'ru', 'ar', 'vi'];
 /* 포미 녹음 음성이 있는 언어 — 5개 국어(ko·en·ru·ar·vi) 모두 녹음 음성 21종씩 있음(2026-12-29 영어 추가). */
 const VOICE_LANGS = ['ko', 'en', 'ru', 'ar', 'vi'];
@@ -706,7 +707,7 @@ const L10N = {
     photoAlt: '{model} {serial} — фото', ytAlt: '{model} {serial} — превью Shorts',
     tagCR: '📐 Малый радиус (CR)', tagMT: '🪨 Карьер/тяжёлый грунт (MT)',
     specYear: '{year} г.', specHours: 'Наработка {h} ч', specHoursAsk: 'Наработка по запросу',
-    specSerial: 'Серийный № {serial}', specBranch: 'Отгрузка: {branch}',
+    specSerial: 'Серийный № {serial}',
     priceUnit: 'млн вон', priceSub: '₩{full}',
     call: '📞 Позвонить', smsBtn: '💬 SMS', morePhotos: '📸 Больше фото',
     detailPost: 'Открыть объявление', ytShorts: 'YouTube Shorts', ytShortsN: 'YouTube Shorts · видео: {n}',
@@ -833,7 +834,7 @@ const L10N = {
     photoAlt: '{model} {serial} — صورة', ytAlt: '{model} {serial} — معاينة Shorts',
     tagCR: '📐 نصف قطر صغير (CR)', tagMT: '🪨 محاجر/تربة صلبة (MT)',
     specYear: 'موديل {year}', specHours: 'التشغيل {h} ساعة', specHoursAsk: 'ساعات التشغيل عند الاستفسار',
-    specSerial: 'الرقم التسلسلي {serial}', specBranch: 'الموقع: {branch}',
+    specSerial: 'الرقم التسلسلي {serial}',
     priceUnit: 'مليون وون', priceSub: '₩{full}',
     call: '📞 اتصال', smsBtn: '💬 رسالة نصية', morePhotos: '📸 المزيد من الصور',
     detailPost: 'عرض مقال التفاصيل', ytShorts: 'YouTube Shorts', ytShortsN: 'YouTube Shorts · {n} مقاطع',
@@ -960,7 +961,7 @@ const L10N = {
     photoAlt: '{model} {serial} — ảnh', ytAlt: '{model} {serial} — ảnh xem trước Shorts',
     tagCR: '📐 Bán kính nhỏ (CR)', tagMT: '🪨 Mỏ đá/đất cứng (MT)',
     specYear: 'Đời {year}', specHours: 'Đã chạy {h} h', specHoursAsk: 'Giờ hoạt động: liên hệ',
-    specSerial: 'Số khung {serial}', specBranch: 'Xuất kho: {branch}',
+    specSerial: 'Số khung {serial}',
     priceUnit: 'triệu won', priceSub: '₩{full}',
     call: '📞 Gọi điện', smsBtn: '💬 Nhắn tin', morePhotos: '📸 Xem thêm ảnh',
     detailPost: 'Xem bài đăng chi tiết', ytShorts: 'YouTube Shorts', ytShortsN: 'YouTube Shorts · {n} video',
@@ -1088,7 +1089,7 @@ const L10N = {
     photoAlt: '{model} {serial} — photo', ytAlt: '{model} {serial} — Shorts preview',
     tagCR: '📐 Compact radius (CR)', tagMT: '🪨 Quarry/rough ground (MT)',
     specYear: '{year} model', specHours: '{h} hrs', specHoursAsk: 'Hours on request',
-    specSerial: 'Serial {serial}', specBranch: 'Ships from: {branch}',
+    specSerial: 'Serial {serial}',
     priceUnit: 'M KRW', priceSub: '₩{full}',
     call: '📞 Call', smsBtn: '💬 SMS', morePhotos: '📸 More photos',
     detailPost: 'View listing post', ytShorts: 'YouTube Shorts', ytShortsN: 'YouTube Shorts · {n} videos',
@@ -3173,7 +3174,7 @@ function cardEl(it){
   specs.appendChild(el('span', 'spec', lx ? tpl(lx.specYear, { year: it.year }) : (it.year + '년식')));
   specs.appendChild(el('span', 'spec', it.hours == null ? (lx ? lx.specHoursAsk : '가동시간 문의') : (lx ? tpl(lx.specHours, { h: fmtNum(it.hours) }) : ('가동 ' + fmtNum(it.hours) + 'h'))));
   specs.appendChild(el('span', 'spec', lx ? tpl(lx.specSerial, { serial: it.serial }) : ('차대 ' + it.serial)));
-  if (it.branch) specs.appendChild(el('span', 'spec', lx ? tpl(lx.specBranch, { branch: it.branch }) : ('출고 ' + it.branch)));
+  /* 지점명(it.branch)은 표시하지 않는다 — 한·영·베·러·아 모두 카드에 지점명 없음(2026-12-29). */
   visibleOpts(it).forEach(function(o){
     const sp = el('span', 'spec opt');
     if (ATTACH_ICON[o]) sp.appendChild(iconNode(ATTACH_ICON[o]));
