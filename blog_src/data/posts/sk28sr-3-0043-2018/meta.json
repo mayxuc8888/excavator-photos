@@ -1,0 +1,331 @@
+{
+ "slug": "sk28sr-3-0043-2018",
+ "model": "SK28SR-3",
+ "assetKey": "sk28sr30043",
+ "brand": "Kobelco",
+ "date": "2026-12-29",
+ "sort": -83,
+ "hero": "01.jpg",
+ "photoNote": {
+  "ko": "2026년 12월 촬영 · 실물 사진",
+  "en": "Photographed December 2026 — actual machine",
+  "uz": "2026-yil dekabr olingan — haqiqiy texnika",
+  "tg": "Суратгирӣ декабр 2026 — техникаи воқеӣ",
+  "ky": "2026-жылдын декабрь айында тартылган — чыныгы техника",
+  "mn": "2026 оны 12-р сард авсан — бодит техник",
+  "kk": "2026 жылдың желтоқсан айында түсірілген — нақты техника",
+  "ru": "Снято в декабре 2026 г. — реальная машина",
+  "vi": "Chụp tháng 12/2026 — máy thực tế",
+  "ar": "صُوّرت في ديسمبر 2026 — المعدة نفسها",
+  "es": "Fotografiada en diciembre de 2026 — máquina real",
+  "ur": "دسمبر 2026 میں لی گئی تصاویر — اصل مشین"
+ },
+ "photos": [
+  {
+   "file": "01.jpg",
+   "cap": {
+    "ko": "전방 3/4 — SK28SR-3 전체 모습",
+    "en": "Front three-quarter view of the SK28SR-3",
+    "uz": "Old tomondan ko'rinishi — SK28SR-3",
+    "tg": "Намуди се-чорум аз пеш — SK28SR-3",
+    "ky": "Алды жагынан көрүнүшү — SK28SR-3",
+    "mn": "Урд талаас харагдах байдал — SK28SR-3",
+    "kk": "Алдыңғы жақтан көрінісі — SK28SR-3",
+    "ru": "Вид спереди-сбоку — SK28SR-3",
+    "vi": "Góc trước 3/4 — toàn máy SK28SR-3",
+    "ar": "منظر أمامي جانبي — SK28SR-3",
+    "es": "Vista frontal 3/4 de la SK28SR-3",
+    "ur": "SK28SR-3 کا سامنے سے 3/4 منظر"
+   }
+  },
+  {
+   "file": "02.jpg",
+   "cap": {
+    "ko": "붐·암 — 실린더와 배관",
+    "en": "Boom and arm — cylinder and piping",
+    "uz": "Strela va cho'p — silindr va quvurlar",
+    "tg": "Тир ва тирча — силиндр ва қубурҳо",
+    "ky": "Стрела жана рычаг — цилиндр",
+    "mn": "Сум ба савар — цилиндр",
+    "kk": "Стрела және рычаг — цилиндр",
+    "ru": "Стрела и рукоять — цилиндр и трубки",
+    "vi": "Cần và tay — xi lanh và đường ống",
+    "ar": "الذراع والوصلة — الأسطوانة والأنابيب",
+    "es": "Pluma y brazo con cucharón — logotipo KOBELCO",
+    "ur": "بوم، آرم اور بکٹ — KOBELCO لوگو"
+   }
+  },
+  {
+   "file": "03.jpg",
+   "cap": {
+    "ko": "후방 3/4 — 카운터웨이트와 모델명",
+    "en": "Rear three-quarter view — counterweight and model decal",
+    "uz": "Orqa 3/4 — qarshi og'irlik va model belgisi",
+    "tg": "Қафо 3/4 — вазни муқобил ва нави модел",
+    "ky": "Арты 3/4 — каршы салмак жана модель белгиси",
+    "mn": "Ар тал 3/4 — эсрэг жин ба загварын шошго",
+    "kk": "Артқы 3/4 — қарсы салмақ және модель белгісі",
+    "ru": "Вид сзади-сбоку — противовес и шильдик",
+    "vi": "Góc sau 3/4 — đối trọng và tem model",
+    "ar": "منظر خلفي جانبي — الثقل الموازن وملصق الطراز",
+    "es": "Vista trasera 3/4: contrapeso y logotipo KOBELCO",
+    "ur": "پیچھے سے 3/4 منظر: کاؤنٹر ویٹ اور KOBELCO لوگو"
+   }
+  },
+  {
+   "file": "04.jpg",
+   "cap": {
+    "ko": "후방 3/4 — 카운터웨이트와 모델명",
+    "en": "Rear three-quarter view — counterweight and model decal",
+    "uz": "Orqa 3/4 — qarshi og'irlik va model belgisi",
+    "tg": "Қафо 3/4 — вазни муқобил ва нави модел",
+    "ky": "Арты 3/4 — каршы салмак жана модель белгиси",
+    "mn": "Ар тал 3/4 — эсрэг жин ба загварын шошго",
+    "kk": "Артқы 3/4 — қарсы салмақ және модель белгісі",
+    "ru": "Вид сзади-сбоку — противовес и шильдик",
+    "vi": "Góc sau 3/4 — đối trọng và tem model",
+    "ar": "منظر خلفي جانبي — الثقل الموازن وملصق الطراز",
+    "es": "Vista trasera: logotipo KOBELCO y placa del modelo",
+    "ur": "پیچھے کا منظر: KOBELCO لوگو اور ماڈل پلیٹ"
+   }
+  },
+  {
+   "file": "05.jpg",
+   "cap": {
+    "ko": "스프로킷과 트랙 슈",
+    "en": "Sprocket and track shoes",
+    "uz": "Tishli g'ildirak va bavol",
+    "tg": "Чархи дандонадор ва пойафзор",
+    "ky": "Тиштүү дөңгөлөк жана бут кийим",
+    "mn": "Шүдтэй дугуй ба гинжит шаахай",
+    "kk": "Тісті дөңгелек және табан",
+    "ru": "Ведущее колесо и башмаки",
+    "vi": "Bánh răng và guốc xích",
+    "ar": "الترس وأحذية الجنازير",
+    "es": "Piñón y zapatas de goma",
+    "ur": "اسپراکٹ اور ربڑ ٹریک شوز"
+   }
+  },
+  {
+   "file": "06.jpg",
+   "cap": {
+    "ko": "도저 블레이드(삽날)",
+    "en": "Dozer blade",
+    "uz": "Buldozer pichog'i",
+    "tg": "Теғаи бульдозер",
+    "ky": "Бульдозер бычагы",
+    "mn": "Бульдозерийн ир",
+    "kk": "Бульдозер қалағы",
+    "ru": "Отвал",
+    "vi": "Lưỡi gạt",
+    "ar": "الجفرة الأمامية",
+    "es": "Hoja topadora delantera",
+    "ur": "اگلا ڈوزر بلیڈ"
+   }
+  },
+  {
+   "file": "07.jpg",
+   "cap": {
+    "ko": "스프로킷과 트랙 슈",
+    "en": "Sprocket and track shoes",
+    "uz": "Tishli g'ildirak va bavol",
+    "tg": "Чархи дандонадор ва пойафзор",
+    "ky": "Тиштүү дөңгөлөк жана бут кийим",
+    "mn": "Шүдтэй дугуй ба гинжит шаахай",
+    "kk": "Тісті дөңгелек және табан",
+    "ru": "Ведущее колесо и башмаки",
+    "vi": "Bánh răng và guốc xích",
+    "ar": "الترس وأحذية الجنازير",
+    "es": "Piñón y oruga de goma — vista lateral",
+    "ur": "اسپراکٹ اور ربڑ ٹریک — سائیڈ منظر"
+   }
+  },
+  {
+   "file": "08.jpg",
+   "cap": {
+    "ko": "하부 프레임과 트랙",
+    "en": "Track frame and undercarriage",
+    "uz": "Pastki ramka va zanjir",
+    "tg": "Рамаи поён ва занҷир",
+    "ky": "Төмөнкү рама жана чынжыр",
+    "mn": "Доод хүрээ ба гинжит",
+    "kk": "Төменгі рама және шынжыр",
+    "ru": "Рама ходовой и гусеница",
+    "vi": "Khung gầm và xích",
+    "ar": "إطار الجنازير والحافظة",
+    "es": "Bastidor de oruga",
+    "ur": "ٹریک فریم"
+   }
+  },
+  {
+   "file": "09.jpg",
+   "cap": {
+    "ko": "차대 프레임 각인 — PD04-10043",
+    "en": "Chassis stamped with PD04-10043",
+    "uz": "Shassi ramkasidagi PD04-10043 yozuvi",
+    "tg": "Нави PD04-10043 дар рама",
+    "ky": "Рамадагы PD04-10043 жазуусу",
+    "mn": "Хүрээн дээрх PD04-10043 сийлбэр",
+    "kk": "Рамадағы PD04-10043 жазуы",
+    "ru": "Маркировка PD04-10043 на раме",
+    "vi": "Số khung đóng trên dầm PD04-10043",
+    "ar": "النقش على الشاسيه — PD04-10043",
+    "es": "Troquel del bastidor — PD04-10043",
+    "ur": "چیسیس اسٹیمپنگ — PD04-10043"
+   }
+  },
+  {
+   "file": "10.jpg",
+   "cap": {
+    "ko": "버켓 — 치수와 마모 상태",
+    "en": "Bucket — teeth and wear",
+    "uz": "Kovsh — tishlari va yeyilishi",
+    "tg": "Белча — дандонҳо ва фарсудаш",
+    "ky": "Ковш — тиштери жана эскирүүсү",
+    "mn": "Шанага — шүд ба элэгдэл",
+    "kk": "Шөміш — тістері және тозуы",
+    "ru": "Ковш — зубья и износ",
+    "vi": "Gầu — răng và độ mòn",
+    "ar": "الدلو — الأسنان والتآكل",
+    "es": "Cucharón — dientes y enganche",
+    "ur": "بکٹ — دانت اور جوڑ"
+   }
+  },
+  {
+   "file": "11.jpg",
+   "cap": {
+    "ko": "붐·암 — 실린더와 배관",
+    "en": "Boom and arm — cylinder and piping",
+    "uz": "Strela va cho'p — silindr va quvurlar",
+    "tg": "Тир ва тирча — силиндр ва қубурҳо",
+    "ky": "Стрела жана рычаг — цилиндр",
+    "mn": "Сум ба савар — цилиндр",
+    "kk": "Стрела және рычаг — цилиндр",
+    "ru": "Стрела и рукоять — цилиндр и трубки",
+    "vi": "Cần và tay — xi lanh và đường ống",
+    "ar": "الذراع والوصلة — الأسطوانة والأنابيب",
+    "es": "Pluma y brazo — cilindro y tuberías",
+    "ur": "بوم اور آرم — سلنڈر اور پائپ"
+   }
+  },
+  {
+   "file": "12.jpg",
+   "cap": {
+    "ko": "수출용 신차 인증 스티커 — CEMA, KOBELCO",
+    "en": "Export certificate sticker — CEMA, KOBELCO",
+    "uz": "Eksport sertifikati stikeri — CEMA, KOBELCO",
+    "tg": "Часбандҳои сертификати содирот — CEMA, KOBELCO",
+    "ky": "Экспорттук сертификат стикери — CEMA, KOBELCO",
+    "mn": "Экспортын гэрчилгээний наалт — CEMA, KOBELCO",
+    "kk": "Экспорт сертификаты жапсырмасы — CEMA, KOBELCO",
+    "ru": "Наклейка экспортного сертификата — CEMA, KOBELCO",
+    "vi": "Nhãn chứng nhận xuất khẩu — CEMA, KOBELCO",
+    "ar": "ملصق شهادة التصدير — CEMA, KOBELCO",
+    "es": "Pegatina de certificado de exportación — CEMA, KOBELCO",
+    "ur": "ایکسپورٹ سرٹیفکیٹ اسٹیکر — CEMA, KOBELCO"
+   }
+  },
+  {
+   "file": "13.jpg",
+   "cap": {
+    "ko": "붐 아래 LED 작업등과 붐 실린더",
+    "en": "LED work light under the boom and boom cylinder",
+    "uz": "Strela ostidagi LED chiroq va strela silindri",
+    "tg": "Чароғи LED дар зери тир ва силиндири тир",
+    "ky": "Стрела астындагы LED чырак жана стрела цилиндри",
+    "mn": "Сумны доорх LED гэрэл ба сум цилиндр",
+    "kk": "Стрела астындағы LED шам және стрела цилиндрі",
+    "ru": "Светодиодная фара под стрелой и цилиндр стрелы",
+    "vi": "Đèn LED dưới cần và xi lanh cần",
+    "ar": "مصباح LED أسفل الذراع وأسطوانة الذراع",
+    "es": "Faro LED bajo la pluma y cilindro de la pluma",
+    "ur": "بوم کے نیچے LED ورک لائٹ اور بوم سلنڈر"
+   }
+  },
+  {
+   "file": "14.jpg",
+   "cap": {
+    "ko": "버켓 — 치수와 마모 상태",
+    "en": "Bucket — teeth and wear",
+    "uz": "Kovsh — tishlari va yeyilishi",
+    "tg": "Белча — дандонҳо ва фарсудаш",
+    "ky": "Ковш — тиштери жана эскирүүсү",
+    "mn": "Шанага — шүд ба элэгдэл",
+    "kk": "Шөміш — тістері және тозуы",
+    "ru": "Ковш — зубья и износ",
+    "vi": "Gầu — răng và độ mòn",
+    "ar": "الدلو — الأسنان والتآكل",
+    "es": "Cucharón — vista frontal",
+    "ur": "بکٹ — سامنے کا منظر"
+   }
+  },
+  {
+   "file": "15.jpg",
+   "cap": {
+    "ko": "장착 버켓과 예비 버켓",
+    "en": "Bucket on the arm and spare buckets",
+    "uz": "O'rnatilgan kovsh va zaxira kovshlar",
+    "tg": "Белчаи насбшуда ва белчаҳои эҳтиётӣ",
+    "ky": "Орнотулган ковш жана кошумча ковштор",
+    "mn": "Суурилуулсан шанага ба нөөц шанаганууд",
+    "kk": "Орнатылған шөміш және қосалқы шөміштер",
+    "ru": "Установленный ковш и запасные ковши",
+    "vi": "Gầu đang lắp và gầu dự phòng",
+    "ar": "الدلو المركب والدلاء الاحتياطية",
+    "es": "Cucharón montado y cucharones de repuesto",
+    "ur": "لگا بکٹ اور اضافی بکٹ"
+   }
+  },
+  {
+   "file": "16.jpg",
+   "cap": {
+    "ko": "계기판 — 아워미터 4,448시간",
+    "en": "Hour meter at 4,448 h",
+    "uz": "Hisoblagich — 4,448 soat",
+    "tg": "Ҳисобгар — 4,448 соат",
+    "ky": "Эсептегич — 4,448 саат",
+    "mn": "Тоолуур — 4,448 цаг",
+    "kk": "Санағыш — 4,448 сағат",
+    "ru": "Счётчик — 4,448 м/ч",
+    "vi": "Đồng hồ — 4,448 giờ",
+    "ar": "العدّاد — 4,448 ساعة",
+    "es": "Horómetro — 4,448 h",
+    "ur": "آور میٹر — 4,448 گھنٹے"
+   }
+  },
+  {
+   "file": "17.jpg",
+   "cap": {
+    "ko": "운전석 조작 패널 — 시동 스위치와 게이지",
+    "en": "Operator panel — ignition switch and gauges",
+    "uz": "Boshqaruv paneli — o't oldirish kaliti va asboblar",
+    "tg": "Панели идоракунӣ — калиди оғоз ва асбобҳо",
+    "ky": "Башкаруу панели — ойготкуч ачкыч жана приборлор",
+    "mn": "Удирдлагын самбар — асаах түлхүүр ба хэмжүүр",
+    "kk": "Басқару панелі — тұтатқыш кілт және аспаптар",
+    "ru": "Панель управления — замок зажигания и приборы",
+    "vi": "Bảng điều khiển — chìa khóa và đồng hồ",
+    "ar": "لوحة التحكم — مفتاح التشغيل والعدادات",
+    "es": "Panel de control — llave de arranque e indicadores",
+    "ur": "کنٹرول پینل — اگنیشن سوئچ اور گیج"
+   }
+  },
+  {
+   "file": "18.jpg",
+   "cap": {
+    "ko": "제원 명판 — SK28SR-6E",
+    "en": "Specification plate — SK28SR-6E",
+    "uz": "Texnik plitasi — SK28SR-6E",
+    "tg": "Лавҳаи маълумот — SK28SR-6E",
+    "ky": "Техникалык табличка — SK28SR-6E",
+    "mn": "Үзүүлэлтийн хавтан — SK28SR-6E",
+    "kk": "Сипаттама тақтасы — SK28SR-6E",
+    "ru": "Табличка — SK28SR-6E",
+    "vi": "Nhãn thông số — SK28SR-6E",
+    "ar": "لوحة البيانات — SK28SR-6E",
+    "es": "Ficha de especificaciones — SK28SR-6E",
+    "ur": "تفصیلاتی پرچہ — SK28SR-6E"
+   }
+  }
+ ]
+}
