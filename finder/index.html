@@ -1774,7 +1774,7 @@ function resultsIntro(count, reaction){
   const s = reaction ? reaction + ' ' : '';
   if (x){
     if (count === 0) return s + x.resultsNone;
-    return s + tpl(x.resultsFound, { n: fmtInt(count) });
+    return s + tpl(x.resultsFound, { n: fmtInt(count), reaction: '' });
   }
   const n = count.toLocaleString('ko-KR');
   if (count === 0) return s + "조건에 딱 맞는 매물이 없어요. 예산을 조금 넓히거나 브랜드를 '상관없음'으로 볼까요?";
