@@ -714,7 +714,7 @@ window.GA_MEASUREMENT_ID = '';
     window.gtag('config', id);
   }
   function itemIdFromHash(){
-    var m = /[#&?]item=(\d+)/.exec(window.location.hash || '');
+    var m = /[#&?]item=(\d+)/.exec((window.location.hash || '') + '&' + (window.location.search || ''));
     return m ? m[1] : '';
   }
   /* 전환 클릭 추적(위임) — tel: / sms: / 카톡 직통 / 사진 N장 보기 / AI 매물 찾기 */
@@ -1575,6 +1575,29 @@ function hashItemNo(h){
   const m = /(?:^|[#&])item=(\d+)/i.exec(s);
   const n = m ? Number(m[1]) : null;
   return (n && typeof ITEMS_BY_NO !== 'undefined' && ITEMS_BY_NO[n]) ? n : null;
+}
+/* 옛 공유 링크(?item=<no> 쿼리) 호환 — 2026-12-29 이전 finder·SNS에 퍼진 주소가 상세를 열도록.
+   부팅 때 #item=<no> 해시로 주소를 갈아 끼워, 닫기·뒤로가기·해시 변경이 정상 동작하게 한다. */
+function queryItemNo(){
+  try {
+    if (typeof location === 'undefined') return null;
+    const v = new URLSearchParams(location.search || '').get('item');
+    if (!v) return null;
+    const n = Number(v);
+    return (n && typeof ITEMS_BY_NO !== 'undefined' && ITEMS_BY_NO[n]) ? n : null;
+  } catch (e) { return null; }
+}
+function migrateQueryItem(no){
+  try {
+    const q = new URLSearchParams(location.search || '');
+    q.delete('item');
+    const qs = q.toString();
+    const url = location.pathname + (qs ? '?' + qs : '') + '#item=' + no;
+    if (typeof history !== 'undefined' && history.replaceState) history.replaceState({ item: no }, '', url);
+    else location.hash = '#item=' + no;
+  } catch (e) {
+    try { location.hash = '#item=' + no; } catch (e2) {}
+  }
 }
 function saveOpenItem(no){
   const v = JSON.stringify({ no:no, ts:Date.now() });
@@ -2622,14 +2645,20 @@ function boot(){
   syncTabs();
   /* 유튜브에서 뒤로가기로 돌아오거나 새로고침돼도 열어 둔 매물을 다시 연다 */
   const startNo = hashItemNo();
+  let legacyQueryNo = null;
+  if (startNo == null){
+    legacyQueryNo = queryItemNo();
+    if (legacyQueryNo != null) migrateQueryItem(legacyQueryNo);
+  }
+  const effStartNo = startNo != null ? startNo : legacyQueryNo;
   const sessNo = readOpenItem();
-  const restoreNo = startNo != null ? startNo : sessNo;
+  const restoreNo = effStartNo != null ? effStartNo : sessNo;
   if (restoreNo != null){
     showDetail(restoreNo);
     saveOpenItem(restoreNo);
     if (startNo == null) setItemHash(restoreNo, false);
     const startVid = hashVideoId();
-    if (startNo != null && startVid) openPlayerFromHistory(startNo, startVid);
+    if (effStartNo != null && startVid) openPlayerFromHistory(effStartNo, startVid);
   }
 }
 

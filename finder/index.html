@@ -3066,7 +3066,8 @@ function photoEl(it){
 }
 
 /* ---------- 공개 웹(page) 전용 문의 버튼 ---------- */
-function itemSiteUrl(it){ return SITE_URL + '?item=' + encodeURIComponent(it.no); }
+/* 대표 사이트는 #item=<no> 해시로 상세 모달을 연다(?item= 쿼리는 주소만 바뀌고 홈만 뜸). 2026-12-29 수정 */
+function itemSiteUrl(it){ return SITE_URL + '#item=' + encodeURIComponent(it.no); }
 function smsHref(it){
   const lx = Lx();
   const msg = lx
