@@ -2713,7 +2713,8 @@ function renderActiveStep(i, animate){
       : ('MT 모델은 모델명에 MT가 들어간 험지·석산용 사양이에요(HX60MT, HX65AMT, DX65MT-7 등). CR 모델은 모델명에 CR이 붙은 소선회(Compact Radius) 장비로 뒤 돌출이 적어 터널·도심·협소 현장에 적합해요(HX145CR, HX150ACR, HX235CR 등). 어태치먼트는 네이버 블로그 auctioneer2020 글 제목에 적힌 매물 기준이에요 — 회전링크 ' + optCount('회전링크') + '대 · 집게 ' + optCount('집게') + '대 · 삽날 ' + optCount('삽날') + '대(중복 포함) · 둘 다 ' + bothCount() + '대, 통합 확인 ' + attachCount() + '대. 결과 화면에서는 회전링크 · 집게 · 삽날 아이콘 토글을 여러 개 켜서 교집합으로 좁힐 수 있어요.');
     follow.appendChild(el('div', 'hint', hintText));
     follow.appendChild(linkNode('prompt:option', 'tool-btn ask',
-      lx ? lx.specAsk : '옵션 희망 조건으로 직접 문의하기', promptHref(optionPrompt())));
+      lx ? lx.specAsk : '옵션 희망 조건으로 직접 문의하기',
+      IS_WEB ? askSmsHref(optionPrompt()) : promptHref(optionPrompt())));
   }
 
   if (i > 0 || hasAnyAnswer()) follow.appendChild(toolsRow(i > 0, hasAnyAnswer()));
@@ -2888,7 +2889,8 @@ function renderResults(animate, reaction){
     }
     ro.appendChild(notify);
     ro.appendChild(linkNode('prompt:inquiry', 'chip ask-chip',
-      lx ? lx.askChip : '조건을 그대로 문의하기', promptHref(inquiryPrompt())));
+      lx ? lx.askChip : '조건을 그대로 문의하기',
+      IS_WEB ? askSmsHref(inquiryPrompt()) : promptHref(inquiryPrompt())));
     z.appendChild(ro);
     z.appendChild(zeroCopyBox());
     sec.appendChild(z);
@@ -3068,6 +3070,7 @@ function photoEl(it){
 /* ---------- 공개 웹(page) 전용 문의 버튼 ---------- */
 /* 대표 사이트는 #item=<no> 해시로 상세 모달을 연다(?item= 쿼리는 주소만 바뀌고 홈만 뜸). 2026-12-29 수정 */
 function itemSiteUrl(it){ return SITE_URL + '#item=' + encodeURIComponent(it.no); }
+/* 공개 웹에서는 prompt: 링크가 동작하지 않아(미니앱 WebView 전용) 같은 문의 내용을 문자(SMS)로 보낸다. 2026-12-29 */
 function smsHref(it){
   const lx = Lx();
   const msg = lx
@@ -3076,6 +3079,11 @@ function smsHref(it){
   const ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : '';
   const ios = /iPad|iPhone|iPod/.test(ua);
   return 'sms:010-2503-5642' + (ios ? '&' : '?') + 'body=' + encodeURIComponent(msg);
+}
+function askSmsHref(text){
+  const ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : '';
+  const ios = /iPad|iPhone|iPod/.test(ua);
+  return 'sms:010-2503-5642' + (ios ? '&' : '?') + 'body=' + encodeURIComponent(String(text == null ? '' : text));
 }
 function linkBtn(href, cls, html){
   const a = document.createElement('a');
