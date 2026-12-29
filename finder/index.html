@@ -135,7 +135,7 @@ img,svg{display:block}
 .voice-wave i:nth-child(3){ animation-delay:.3s; }
 .voice-btn.playing .voice-wave{ display:inline-flex; }
 /* 상단 헤더: 음성 ON/OFF 토글 */
-.top-actions{ display:flex; align-items:center; flex-wrap:wrap; gap:6px 8px; }
+.top-actions{ display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
 .voice-toggle{
   appearance:none; -webkit-appearance:none; border:0; cursor:pointer;
   display:inline-flex; align-items:center; justify-content:center; gap:4px;
@@ -431,25 +431,81 @@ details.shorts.btn-details .mini-link:active{ transform:scale(.97); }
 }
 .more:active{ transform:scale(.985); }
 
-/* ---------- 언어 선택기 (15개 국어 — 390px 모바일에서 3줄로 모두 보이고 가로 넘침 없음) ---------- */
-.lang-bar{ padding:0 16px 8px; }
-.lang-bar-in{ max-width:640px; margin:0 auto; display:flex; flex-wrap:wrap; gap:3px; }
-.lang-btn{
-  appearance:none; -webkit-appearance:none; border:0; cursor:pointer;
-  display:inline-flex; align-items:center; justify-content:center;
-  min-height:34px; padding:6px 9px; border-radius:999px;
+/* ---------- 언어 토글 버튼 + 바텀시트 선택기 (15개 국어, 2026-12-29 개편) ---------- */
+.lang-toggle{
+  appearance:none; -webkit-appearance:none; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center; gap:4px;
+  min-height:40px; padding:0 10px; border-radius:999px;
   background:var(--card); color:var(--text); border:1.5px solid var(--line);
-  font-size:11.5px; font-weight:700; letter-spacing:0; white-space:nowrap; line-height:1.1;
+  font-size:12.5px; font-weight:750; letter-spacing:-.01em; white-space:nowrap; line-height:1.1;
+  transition:transform .12s ease-out, border-color .12s ease-out, background-color .12s ease-out;
+}
+.lang-toggle:active{ transform:scale(.96); }
+.lang-toggle .lang-toggle-globe{ font-size:14px; line-height:1; }
+.lang-toggle .lang-toggle-caret{ font-size:10px; font-weight:800; color:var(--quiet); line-height:1; margin-left:-1px; }
+.lang-toggle[aria-expanded="true"]{ border-color:var(--line-strong); }
+html[dir="rtl"] .lang-toggle{ letter-spacing:0; }
+html[dir="rtl"] .lang-toggle .lang-toggle-caret{ margin-left:0; margin-right:-1px; }
+@media (hover:hover){
+  .lang-toggle:hover{ border-color:var(--line-strong); }
+}
+body.lang-sheet-open{ overflow:hidden; }
+.lang-sheet-root{ position:fixed; inset:0; z-index:80; display:flex; flex-direction:column; justify-content:flex-end; }
+.lang-sheet-root[hidden]{ display:none !important; }
+.lang-sheet-backdrop{ position:absolute; inset:0; background:rgb(0 0 0 / .46); opacity:0; transition:opacity .2s ease-out; -webkit-tap-highlight-color:transparent; }
+.lang-sheet-root.open .lang-sheet-backdrop{ opacity:1; }
+.lang-sheet{
+  position:relative; width:100%; max-width:640px; margin:0 auto; max-height:88dvh; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  background:var(--card); color:var(--text); border-radius:24px 24px 0 0;
+  box-shadow:0 -10px 34px rgb(0 0 0 / .22);
+  padding:8px 16px calc(18px + env(safe-area-inset-bottom));
+  transform:translateY(102%); transition:transform .26s cubic-bezier(.2,.8,.2,1);
+  will-change:transform;
+}
+.lang-sheet-root.open .lang-sheet{ transform:translateY(0); }
+.lang-sheet-grip{ width:38px; height:4px; border-radius:999px; background:var(--line); margin:2px auto 6px; }
+.lang-sheet-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:0 2px 4px; }
+.lang-sheet-title{ margin:0; font-size:17px; font-weight:800; letter-spacing:-.02em; color:var(--text); }
+.lang-sheet-close{
+  appearance:none; -webkit-appearance:none; border:0; cursor:pointer; flex:none;
+  width:44px; height:44px; border-radius:50%; background:var(--fill); color:var(--text);
+  display:inline-flex; align-items:center; justify-content:center; font-size:17px; font-weight:800; line-height:1;
+  transition:transform .12s ease-out, background-color .12s ease-out;
+}
+.lang-sheet-close:active{ transform:scale(.94); }
+.lang-sec-label{
+  display:flex; align-items:center; gap:6px; margin:10px 2px 7px;
+  font-size:13px; font-weight:750; color:var(--quiet); letter-spacing:-.01em; line-height:1.3;
+}
+.lang-sec-ic{ font-size:14px; line-height:1; }
+.lang-sec-count{
+  margin-left:auto; font-size:11.5px; font-weight:750; color:var(--quiet);
+  background:var(--fill); border-radius:999px; padding:2px 8px; line-height:1.3;
+}
+html[dir="rtl"] .lang-sec-count{ margin-left:0; margin-right:auto; }
+.lang-grid{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
+.lang-grid[hidden]{ display:none !important; }
+.lang-btn{
+  appearance:none; -webkit-appearance:none; border:1.5px solid var(--line); cursor:pointer;
+  display:flex; align-items:center; justify-content:space-between; gap:6px;
+  min-height:46px; padding:8px 12px; border-radius:14px; min-width:0;
+  background:var(--card); color:var(--text);
+  font-size:14.5px; font-weight:750; letter-spacing:-.01em; line-height:1.2; text-align:start;
   transition:transform .12s ease-out, background-color .12s ease-out, border-color .12s ease-out;
 }
-.lang-btn:active{ transform:scale(.96); }
+.lang-btn:active{ transform:scale(.97); }
+.lang-btn .lang-name{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.lang-btn .lang-badge{ flex:none; font-size:12px; line-height:1; opacity:.85; }
+.lang-btn[lang="ar"] .lang-name{ font-size:16px; }
 .lang-btn.on{ background:var(--key); color:var(--on-key); border-color:var(--key); }
-.lang-btn[lang="ar"]{ font-size:13px; }
-.lang-btn[lang="vi"]{ font-size:11px; }
-.lang-btn[lang="en"]{ font-size:11.5px; }
-.lang-btn[lang="zh"]{ font-size:12px; }
+.lang-btn.on::after{ content:"✓"; flex:none; font-size:14px; font-weight:800; line-height:1; }
+.lang-btn.on .lang-badge{ display:none; }
 @media (hover:hover){
   .lang-btn:not(.on):hover{ border-color:var(--line-strong); }
+  .lang-sheet-close:hover{ background:var(--line); }
+}
+@media (prefers-reduced-motion: reduce){
+  .lang-sheet, .lang-sheet-backdrop{ transition:none; }
 }
 
 /* ---------- 모델명·차대번호 빠른 검색 ---------- */
@@ -519,27 +575,9 @@ html[dir="rtl"] .bot-name{ letter-spacing:0; }
     <div class="top-actions">
       <div class="count-badge" id="countBadge" aria-live="polite"><span>전체 <span id="totalN">166</span>대 중</span> <b id="matchN">166</b><span>대 일치</span></div>
       <button type="button" class="voice-toggle" id="voiceToggle" aria-pressed="true" title="포미 음성 안내 켜기·끄기">🔊 음성 켜짐</button>
+      <button type="button" class="lang-toggle" id="langToggle" aria-haspopup="dialog" aria-expanded="false" aria-controls="langSheet" aria-label="언어 선택" title="언어 선택"><span class="lang-toggle-globe" aria-hidden="true">🌐</span><span class="lang-toggle-name" id="langToggleName">한국어</span><span class="lang-toggle-caret" aria-hidden="true">▾</span></button>
     </div>
   </div>
-  <nav class="lang-bar" id="langBar" aria-label="언어 선택">
-    <div class="lang-bar-in" id="langBarIn" role="group" aria-label="Language">
-      <button type="button" class="lang-btn" data-lang="ko" lang="ko">한국어</button>
-      <button type="button" class="lang-btn" data-lang="en" lang="en">English</button>
-      <button type="button" class="lang-btn" data-lang="vi" lang="vi">Tiếng Việt</button>
-      <button type="button" class="lang-btn" data-lang="ru" lang="ru">Русский</button>
-      <button type="button" class="lang-btn" data-lang="ar" lang="ar">العربية</button>
-      <button type="button" class="lang-btn" data-lang="uz" lang="uz">Oʻzbek</button>
-      <button type="button" class="lang-btn" data-lang="ky" lang="ky">Кыргызча</button>
-      <button type="button" class="lang-btn" data-lang="kk" lang="kk">Қазақша</button>
-      <button type="button" class="lang-btn" data-lang="tg" lang="tg">Тоҷикӣ</button>
-      <button type="button" class="lang-btn" data-lang="es" lang="es">Español</button>
-      <button type="button" class="lang-btn" data-lang="ja" lang="ja">日本語</button>
-      <button type="button" class="lang-btn" data-lang="zh" lang="zh">中文</button>
-      <button type="button" class="lang-btn" data-lang="th" lang="th">ไทย</button>
-      <button type="button" class="lang-btn" data-lang="ms" lang="ms">Bahasa Melayu</button>
-      <button type="button" class="lang-btn" data-lang="sw" lang="sw">Kiswahili</button>
-    </div>
-  </nav>
   <form class="search-bar" id="searchForm" role="search" aria-label="모델명·차대번호 검색">
     <div class="search-form">
       <div class="search-field">
@@ -559,6 +597,38 @@ html[dir="rtl"] .bot-name{ letter-spacing:0; }
 <main class="wrap">
   <div class="chat" id="chat"></div>
 </main>
+<!-- 언어 선택 바텀시트 (헤더의 🌐 토글 버튼으로 열고 닫음, 2026-12-29 개편) -->
+<div class="lang-sheet-root" id="langSheet" hidden>
+  <div class="lang-sheet-backdrop" id="langSheetBackdrop" aria-hidden="true"></div>
+  <div class="lang-sheet" id="langSheetPanel" role="dialog" aria-modal="true" aria-labelledby="langSheetTitle">
+    <div class="lang-sheet-grip" aria-hidden="true"></div>
+    <div class="lang-sheet-head">
+      <h2 class="lang-sheet-title" id="langSheetTitle">언어 선택</h2>
+      <button type="button" class="lang-sheet-close" id="langSheetClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="lang-sec-label"><span class="lang-sec-ic" aria-hidden="true">🔊</span><span id="langSecVoiceLabel">음성 안내 있음</span><span class="lang-sec-count" id="langSecVoiceCount">5</span></div>
+    <div class="lang-grid" id="langGridVoice" role="radiogroup" aria-labelledby="langSecVoiceLabel">
+      <button type="button" class="lang-btn" data-lang="ko" lang="ko">한국어</button>
+      <button type="button" class="lang-btn" data-lang="en" lang="en">English</button>
+      <button type="button" class="lang-btn" data-lang="vi" lang="vi">Tiếng Việt</button>
+      <button type="button" class="lang-btn" data-lang="ru" lang="ru">Русский</button>
+      <button type="button" class="lang-btn" data-lang="ar" lang="ar">العربية</button>
+    </div>
+    <div class="lang-sec-label"><span id="langSecTextLabel">텍스트 전용</span><span class="lang-sec-count" id="langSecTextCount">10</span></div>
+    <div class="lang-grid" id="langGridText" role="radiogroup" aria-labelledby="langSecTextLabel">
+      <button type="button" class="lang-btn" data-lang="uz" lang="uz">Oʻzbek</button>
+      <button type="button" class="lang-btn" data-lang="ky" lang="ky">Кыргызча</button>
+      <button type="button" class="lang-btn" data-lang="kk" lang="kk">Қазақша</button>
+      <button type="button" class="lang-btn" data-lang="tg" lang="tg">Тоҷикӣ</button>
+      <button type="button" class="lang-btn" data-lang="es" lang="es">Español</button>
+      <button type="button" class="lang-btn" data-lang="ja" lang="ja">日本語</button>
+      <button type="button" class="lang-btn" data-lang="zh" lang="zh">中文</button>
+      <button type="button" class="lang-btn" data-lang="th" lang="th">ไทย</button>
+      <button type="button" class="lang-btn" data-lang="ms" lang="ms">Bahasa Melayu</button>
+      <button type="button" class="lang-btn" data-lang="sw" lang="sw">Kiswahili</button>
+    </div>
+  </div>
+</div>
 <noscript><p style="padding:24px;text-align:center">이 미니앱은 자바스크립트가 필요해요.</p></noscript>
 <script>
 (function(){
@@ -602,6 +672,25 @@ const LANGS = ['ko', 'en', 'ru', 'ar', 'vi', 'uz', 'ky', 'kk', 'tg', 'es', 'ja',
    나머지 10개 국어(uz·ky·kk·tg·es·ja·zh·th·ms·sw)는 텍스트 전용 — 🔇 Text only 배지, 음성 요청 0회. */
 const VOICE_LANGS = ['ko', 'en', 'ru', 'ar', 'vi'];
 const LANG_KEY = 'finder.lang';
+/* 언어 토글 + 바텀시트 선택기 문구 (ko 기본값, 나머지 14개 국어) — 2026-12-29 */
+const LANG_UI = {
+  ko: { title: '언어 선택', voice: '음성 안내 있음', text: '텍스트 전용', toggleAria: '언어 선택', closeAria: '닫기' },
+  en: { title: 'Choose language', voice: 'Voice guide available', text: 'Text only', toggleAria: 'Choose language', closeAria: 'Close' },
+  ru: { title: 'Выбор языка', voice: 'Есть голосовое сопровождение', text: 'Только текст', toggleAria: 'Выбор языка', closeAria: 'Закрыть' },
+  ar: { title: 'اختيار اللغة', voice: 'الدليل الصوتي متاح', text: 'نص فقط', toggleAria: 'اختيار اللغة', closeAria: 'إغلاق' },
+  vi: { title: 'Chọn ngôn ngữ', voice: 'Có hướng dẫn bằng giọng nói', text: 'Chỉ văn bản', toggleAria: 'Chọn ngôn ngữ', closeAria: 'Đóng' },
+  uz: { title: 'Tilni tanlash', voice: 'Ovozli yoʻriqnoma mavjud', text: 'Faqat matn', toggleAria: 'Tilni tanlash', closeAria: 'Yopish' },
+  ky: { title: 'Тилди тандоо', voice: 'Үн менен көрсөтмө бар', text: 'Текст гана', toggleAria: 'Тилди тандоо', closeAria: 'Жабуу' },
+  kk: { title: 'Тілді таңдау', voice: 'Дауыспен нұсқаулық бар', text: 'Тек мәтін', toggleAria: 'Тілді таңдау', closeAria: 'Жабу' },
+  tg: { title: 'Интихоби забон', voice: 'Дастури овозӣ мавҷуд аст', text: 'Танҳо матн', toggleAria: 'Интихоби забон', closeAria: 'Пӯшидан' },
+  es: { title: 'Elegir idioma', voice: 'Guía de voz disponible', text: 'Solo texto', toggleAria: 'Elegir idioma', closeAria: 'Cerrar' },
+  ja: { title: '言語を選択', voice: '音声ガイドあり', text: 'テキストのみ', toggleAria: '言語を選択', closeAria: '閉じる' },
+  zh: { title: '选择语言', voice: '提供语音讲解', text: '仅文字', toggleAria: '选择语言', closeAria: '关闭' },
+  th: { title: 'เลือกภาษา', voice: 'มีคำบรรยายเสียง', text: 'ข้อความเท่านั้น', toggleAria: 'เลือกภาษา', closeAria: 'ปิด' },
+  ms: { title: 'Pilih bahasa', voice: 'Panduan suara tersedia', text: 'Teks sahaja', toggleAria: 'Pilih bahasa', closeAria: 'Tutup' },
+  sw: { title: 'Chagua lugha', voice: 'Mwongozo wa sauti unapatikana', text: 'Maandishi tu', toggleAria: 'Chagua lugha', closeAria: 'Funga' }
+};
+function langUi(){ return LANG_UI[LANG] || LANG_UI.ko; }
 function detectLang(){
   try{
     const q = (typeof location !== 'undefined' && location && location.search != null) ? String(location.search) : '';
@@ -5918,6 +6007,98 @@ function buildWebFooter(){
   document.body.appendChild(webFootEl);
   paintWebFooter();
 }
+/* ---------- 언어 선택기: 헤더 토글 버튼 + 바텀시트 ---------- */
+let langSheetOpen = false;
+let langSheetTimer = null;
+function nativeLangName(code){
+  const bs = document.querySelectorAll('#langSheet .lang-btn');
+  for (let i = 0; i < bs.length; i++){
+    const b = bs[i];
+    if (b.getAttribute && b.getAttribute('data-lang') === code){
+      return b.getAttribute('data-name') || b.textContent || code;
+    }
+  }
+  return code;
+}
+function paintLangSheet(){
+  const ui = langUi();
+  const sheet = document.getElementById('langSheet');
+  if (!sheet) return;
+  const setText = function(id, val){ const e = document.getElementById(id); if (e) e.textContent = val; };
+  setText('langSheetTitle', ui.title);
+  setText('langSecVoiceLabel', ui.voice);
+  setText('langSecTextLabel', ui.text);
+  const tg = document.getElementById('langToggle');
+  if (tg){ tg.setAttribute('aria-label', ui.toggleAria); tg.title = ui.toggleAria; }
+  setText('langToggleName', nativeLangName(LANG));
+  const cl = document.getElementById('langSheetClose');
+  if (cl) cl.setAttribute('aria-label', ui.closeAria);
+  const vGrid = document.getElementById('langGridVoice');
+  const tGrid = document.getElementById('langGridText');
+  const bs = sheet.querySelectorAll('.lang-btn');
+  let vc = 0, tc = 0;
+  for (let i = 0; i < bs.length; i++){
+    const b = bs[i];
+    const code = b.getAttribute('data-lang');
+    const isVoice = VOICE_LANGS.indexOf(code) >= 0;
+    const name = b.getAttribute('data-name') || b.textContent.trim() || code;
+    if (!b.getAttribute('data-name')) b.setAttribute('data-name', name);
+    if (b.getAttribute('data-built') !== '1'){
+      b.textContent = '';
+      const sp = document.createElement('span'); sp.className = 'lang-name'; sp.textContent = name; b.appendChild(sp);
+      b.setAttribute('data-built', '1');
+    }
+    const hasBadge = !!(b.querySelector && b.querySelector('.lang-badge'));
+    if (isVoice && !hasBadge){
+      const bd = document.createElement('span'); bd.className = 'lang-badge'; bd.setAttribute('aria-hidden', 'true'); bd.textContent = '🔊'; b.appendChild(bd);
+    } else if (!isVoice && hasBadge){
+      const bd = b.querySelector('.lang-badge'); if (bd && bd.parentNode) bd.parentNode.removeChild(bd);
+    }
+    if (vGrid && tGrid){
+      const target = isVoice ? vGrid : tGrid;
+      if (b.parentNode !== target) target.appendChild(b);
+    }
+    if (b.setAttribute){ b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', code === LANG ? 'true' : 'false'); }
+    if (b.classList) b.classList.toggle('on', code === LANG);
+    if (isVoice) vc++; else tc++;
+  }
+  setText('langSecVoiceCount', String(vc));
+  setText('langSecTextCount', String(tc));
+  if (vGrid) vGrid.hidden = vc === 0;
+  if (tGrid) tGrid.hidden = tc === 0;
+}
+function openLangSheet(){
+  const sheet = document.getElementById('langSheet');
+  if (!sheet) return;
+  if (langSheetTimer){ clearTimeout(langSheetTimer); langSheetTimer = null; }
+  sheet.hidden = false;
+  langSheetOpen = true;
+  try{ document.body.classList.add('lang-sheet-open'); }catch(e){}
+  const tg = document.getElementById('langToggle');
+  if (tg) tg.setAttribute('aria-expanded', 'true');
+  try{ void sheet.offsetWidth; }catch(e){}
+  sheet.classList.add('open');
+  try{
+    const cur = sheet.querySelector('.lang-btn.on') || document.getElementById('langSheetClose');
+    if (cur && cur.focus) cur.focus({ preventScroll:true });
+  }catch(e){}
+}
+function closeLangSheet(immediate){
+  const sheet = document.getElementById('langSheet');
+  if (!sheet || !langSheetOpen) return;
+  langSheetOpen = false;
+  sheet.classList.remove('open');
+  try{ document.body.classList.remove('lang-sheet-open'); }catch(e){}
+  const tg = document.getElementById('langToggle');
+  if (tg) tg.setAttribute('aria-expanded', 'false');
+  if (langSheetTimer){ clearTimeout(langSheetTimer); langSheetTimer = null; }
+  if (immediate){
+    sheet.hidden = true;
+  } else {
+    langSheetTimer = setTimeout(function(){ if (!langSheetOpen) sheet.hidden = true; langSheetTimer = null; }, 280);
+  }
+  try{ if (tg && tg.focus) tg.focus({ preventScroll:true }); }catch(e){}
+}
 function applyLanguageChrome(){
   const x = Lx();
   try{
@@ -5930,15 +6111,7 @@ function applyLanguageChrome(){
   }catch(e){}
   const brandEl = document.getElementById('brandText');
   if (brandEl) brandEl.textContent = x ? x.brand : '현대 음성중고유통센터 · KEEC';
-  const bar = document.getElementById('langBarIn');
-  if (bar && bar.children){
-    for (let i = 0; i < bar.children.length; i++){
-      const b = bar.children[i];
-      const on = b.getAttribute && b.getAttribute('data-lang') === LANG;
-      if (b.classList) b.classList.toggle('on', !!on);
-      if (b.setAttribute) b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    }
-  }
+  paintLangSheet();
   const backBtn = topNavEl ? document.getElementById('topNavBack') : null;
   if (backBtn){
     backBtn.innerHTML = '<span class="nav-ic" aria-hidden="true">←</span><span>' + (x ? x.navBack : '이전 단계') + '</span>';
@@ -5999,18 +6172,26 @@ function setLanguage(lang){
 try{ voiceToggleEl = document.getElementById('voiceToggle'); }catch(e){ voiceToggleEl = null; }
 if (voiceToggleEl) voiceToggleEl.addEventListener('click', toggleVoiceMuted);
 applyLangVars();
-/* 언어 선택기 버튼 연결 (15개 국어) */
+/* 언어 토글 버튼 → 바텀시트 선택기 연결 (15개 국어) */
 try{
-  const bar = document.getElementById('langBarIn');
-  if (bar && bar.children){
-    for (let i = 0; i < bar.children.length; i++){
-      const lb = bar.children[i];
+  const sheet = document.getElementById('langSheet');
+  if (sheet && sheet.querySelectorAll){
+    const lbs = sheet.querySelectorAll('.lang-btn');
+    for (let i = 0; i < lbs.length; i++){
+      const lb = lbs[i];
       const code = lb.getAttribute ? lb.getAttribute('data-lang') : null;
       if (code && LANGS.indexOf(code) >= 0){
-        lb.addEventListener('click', (function(c){ return function(ev){ if (ev && ev.preventDefault) ev.preventDefault(); setLanguage(c); }; })(code));
+        lb.addEventListener('click', (function(c){ return function(ev){ if (ev && ev.preventDefault) ev.preventDefault(); setLanguage(c); closeLangSheet(true); }; })(code));
       }
     }
   }
+  const tg = document.getElementById('langToggle');
+  if (tg) tg.addEventListener('click', function(ev){ if (ev && ev.preventDefault) ev.preventDefault(); if (langSheetOpen) closeLangSheet(false); else openLangSheet(); });
+  const bd = document.getElementById('langSheetBackdrop');
+  if (bd) bd.addEventListener('click', function(ev){ if (ev && ev.preventDefault) ev.preventDefault(); closeLangSheet(false); });
+  const cl = document.getElementById('langSheetClose');
+  if (cl) cl.addEventListener('click', function(ev){ if (ev && ev.preventDefault) ev.preventDefault(); closeLangSheet(true); });
+  document.addEventListener('keydown', function(ev){ if (ev && (ev.key === 'Escape' || ev.key === 'Esc') && langSheetOpen) closeLangSheet(true); });
 }catch(e){}
 updateVoiceToggleUI();
 /* 상단 고정 단계 이동 바 버튼 연결 */
