@@ -431,22 +431,23 @@ details.shorts.btn-details .mini-link:active{ transform:scale(.97); }
 }
 .more:active{ transform:scale(.985); }
 
-/* ---------- 언어 선택기 (한국어 · English · Tiếng Việt · Русский · العربية) ---------- */
-.lang-bar{ padding:0 16px 9px; }
-.lang-bar-in{ max-width:640px; margin:0 auto; display:flex; flex-wrap:wrap; gap:4px; }
+/* ---------- 언어 선택기 (15개 국어 — 390px 모바일에서 3줄로 모두 보이고 가로 넘침 없음) ---------- */
+.lang-bar{ padding:0 16px 8px; }
+.lang-bar-in{ max-width:640px; margin:0 auto; display:flex; flex-wrap:wrap; gap:3px; }
 .lang-btn{
   appearance:none; -webkit-appearance:none; border:0; cursor:pointer;
   display:inline-flex; align-items:center; justify-content:center;
-  min-height:36px; padding:7px 10px; border-radius:999px;
+  min-height:34px; padding:6px 9px; border-radius:999px;
   background:var(--card); color:var(--text); border:1.5px solid var(--line);
-  font-size:12.5px; font-weight:700; letter-spacing:0; white-space:nowrap; line-height:1.15;
+  font-size:11.5px; font-weight:700; letter-spacing:0; white-space:nowrap; line-height:1.1;
   transition:transform .12s ease-out, background-color .12s ease-out, border-color .12s ease-out;
 }
 .lang-btn:active{ transform:scale(.96); }
 .lang-btn.on{ background:var(--key); color:var(--on-key); border-color:var(--key); }
-.lang-btn[lang="ar"]{ font-size:13.5px; }
-.lang-btn[lang="vi"]{ font-size:12px; }
-.lang-btn[lang="en"]{ font-size:12.5px; }
+.lang-btn[lang="ar"]{ font-size:13px; }
+.lang-btn[lang="vi"]{ font-size:11px; }
+.lang-btn[lang="en"]{ font-size:11.5px; }
+.lang-btn[lang="zh"]{ font-size:12px; }
 @media (hover:hover){
   .lang-btn:not(.on):hover{ border-color:var(--line-strong); }
 }
@@ -527,6 +528,16 @@ html[dir="rtl"] .bot-name{ letter-spacing:0; }
       <button type="button" class="lang-btn" data-lang="vi" lang="vi">Tiếng Việt</button>
       <button type="button" class="lang-btn" data-lang="ru" lang="ru">Русский</button>
       <button type="button" class="lang-btn" data-lang="ar" lang="ar">العربية</button>
+      <button type="button" class="lang-btn" data-lang="uz" lang="uz">Oʻzbek</button>
+      <button type="button" class="lang-btn" data-lang="ky" lang="ky">Кыргызча</button>
+      <button type="button" class="lang-btn" data-lang="kk" lang="kk">Қазақша</button>
+      <button type="button" class="lang-btn" data-lang="tg" lang="tg">Тоҷикӣ</button>
+      <button type="button" class="lang-btn" data-lang="es" lang="es">Español</button>
+      <button type="button" class="lang-btn" data-lang="ja" lang="ja">日本語</button>
+      <button type="button" class="lang-btn" data-lang="zh" lang="zh">中文</button>
+      <button type="button" class="lang-btn" data-lang="th" lang="th">ไทย</button>
+      <button type="button" class="lang-btn" data-lang="ms" lang="ms">Bahasa Melayu</button>
+      <button type="button" class="lang-btn" data-lang="sw" lang="sw">Kiswahili</button>
     </div>
   </nav>
   <form class="search-bar" id="searchForm" role="search" aria-label="모델명·차대번호 검색">
@@ -581,13 +592,14 @@ const MORE_SIZE = 24;
 const IS_WEB = /(^|\.)github\.io$/i.test((typeof location !== 'undefined' && location.hostname) || '');
 const PHOTO_BASE = IS_WEB ? '../photos/' : 'photos/';
 
-/* ---------- 다국어 UI (기본 ko + en · ru · ar · vi) ----------
-   ?lang=en|ru|ar|vi 쿼리 → localStorage(finder.lang) → 기본 ko 순으로 언어를 정한다.
+/* ---------- 다국어 UI (ko·en·ru·ar·vi + 2026-12-29 추가 10개 국어 uz·ky·kk·tg·es·ja·zh·th·ms·sw = 15개 국어) ----------
+   ?lang=en|ru|ar|vi|uz|ky|kk|tg|es|ja|zh|th|ms|sw 쿼리 → localStorage(finder.lang) → 기본 ko 순으로 언어를 정한다.
    ITEMS.opts·cat·branch 와 state 값 같은 내부 데이터는 한국어 키를 그대로 두고,
    화면에 보이는 글자만 L10N 으로 번역한다. ko 는 기존 문구·동작을 100% 그대로 유지한다.
    ITEMS.branch(지점명)는 내부 데이터로만 두고 결과 카드 등 화면에는 어느 언어에서도 표시하지 않는다(2026-12-29). */
-const LANGS = ['ko', 'en', 'ru', 'ar', 'vi'];
-/* 포미 녹음 음성이 있는 언어 — 5개 국어(ko·en·ru·ar·vi) 모두 녹음 음성 21종씩 있음(2026-12-29 영어 추가). */
+const LANGS = ['ko', 'en', 'ru', 'ar', 'vi', 'uz', 'ky', 'kk', 'tg', 'es', 'ja', 'zh', 'th', 'ms', 'sw'];
+/* 포미 녹음 음성이 있는 언어 — ko·en·ru·ar·vi 5개 국어만 녹음 음성 21종씩 있음.
+   나머지 10개 국어(uz·ky·kk·tg·es·ja·zh·th·ms·sw)는 텍스트 전용 — 🔇 Text only 배지, 음성 요청 0회. */
 const VOICE_LANGS = ['ko', 'en', 'ru', 'ar', 'vi'];
 const LANG_KEY = 'finder.lang';
 function detectLang(){
@@ -1117,6 +1129,2626 @@ const L10N = {
     searchCount: '{n} machines found for “{q}”',
     searchNone: 'No machines found for “{q}”. Check the model (e.g. HX140) or the last 4 digits of the serial number (e.g. 0892).',
     searchBack: '← Back to finder'
+  },
+  uz: {
+    docTitle: "🤖 AI texnika qidiruvchisi",
+    brand: "Hyundai Eumseong · KEEC",
+    brandFull: "Hyundai Eumseong ikkinchi qoʻl texnika markazi",
+    footAll: "← Barcha texnika rasmlari",
+    pomiLabel: "Pomi · AI texnika maslahatchisi",
+    greeting: "Assalomu alaykum! Men Pomi — Hyundai Eumseong ikkinchi qoʻl texnika markazining AI maslahatchisiman 😊",
+    voiceIdle: "🔊 Pomi ovozi",
+    voicePlaying: "⏸️ Ijro etilmoqda...",
+    voiceOn: "🔊 Ovoz yoqilgan",
+    voiceOff: "🔇 Ovozsiz",
+    voiceUnavailable: "🔇 Text only",
+    voiceReplay: "🔊 Qayta tinglash",
+    voiceFirst: "🔊 Tinglash",
+    voiceReplayAria: "Pomi ovozini qayta eshitish",
+    voiceToggleTitle: "Pomi ovozini yoqish yoki oʻchirish",
+    navAria: "Qadamlar boʻyicha harakat",
+    navBack: "Oldingi qadam",
+    navReset: "Boshidan",
+    navBackAria: "Oldingi qadamga qaytish",
+    navResetAria: "Boshidan qayta tanlash",
+    stepLabels: ["Maqsad", "Tonaj sinfi", "Byudjet", "Brend", "Xususiyat va jihozlar"],
+    countUnit: "ta",
+    countHtml: function(m, t){ return "<span><b id=\"matchN\">" + m + "</b> / <span id=\"totalN\">" + t + "</span> ta mos keldi</span>"; },
+    q0: "Ekskavatorni qanday ishlar uchun qidiryapsiz? Maqsadni tanlang — mos tonaj sinfini toraytiraman.",
+    q1All: "Butun zaxirani koʻrsataman. Sizga qanday tonaj sinfi kerak?",
+    q1: "{name} — ajoyib tanlov. Qanday tonaj sinfi kerak?",
+    q1Follow: "Qanday tonaj sinfi kerak?",
+    q2: "Byudjetingiz qancha? Har bir narx oraligʻida qancha mashina qolganini koʻrsataman.",
+    q3: "Brend boʻyicha afzalligingiz bormi?",
+    q4: "Maxsus xususiyat yoki jihozlar kerakmi? Ogʻir tuproq va karerlar uchun MT modellarni, shuningdek aylanma bogʻlama yoki qisqichli mashinalarni topaman.",
+    purposes: {
+      farm: {
+        label: "🌱 Ferma va bogʻ uchun",
+        name: "Ferma va bogʻ"
+      },
+      urban: {
+        label: "🏙️ Shahar va kichik obyektlar",
+        name: "Shahar va kichik obyektlar"
+      },
+      civil: {
+        label: "🏗️ Umumiy tuproq ishlari va yuklash",
+        name: "Umumiy tuproq ishlari va yuklash"
+      },
+      quarry: {
+        label: "⛰️ Yirik ishlar va karer",
+        name: "Yirik ishlar va karer"
+      },
+      wheel: {
+        label: "🛞 Gʻildirakli (tez-tez koʻchish)",
+        name: "Gʻildirakli (tez-tez koʻchish)"
+      },
+      all: {
+        label: "🔍 Hammasini koʻrsatish",
+        name: "Hammasini koʻrsatish"
+      }
+    },
+    tons: {
+      mini: "Mini (1–3 t)",
+      t56: "5–6 t sinf",
+      t15: "13–18 t sinf",
+      t20: "20–25 t sinf",
+      t30: "30 t sinf",
+      t40: "35 t va yuqori",
+      etc: "Yuklagich va forkliftlar",
+      any: "Farqi yoʻq"
+    },
+    wheelTons: {
+      t56: "5–6 t sinf · gʻildirakli",
+      t15: "13–15 t sinf · gʻildirakli",
+      t20: "20–25 t sinf · gʻildirakli"
+    },
+    budgets: {
+      b1: "20 mln vongacha",
+      b2: "20–40 mln won",
+      b3: "40–70 mln won",
+      b4: "70–100 mln won",
+      b5: "100 mln won va yuqori",
+      any: "Byudjet muhim emas"
+    },
+    brands: {
+      hyundai: "Hyundai (HX/HW/R)",
+      doosan: "Develon / Doosan (DX)",
+      volvo: "Volvo (EC/EW)",
+      other: "Kubota, Yanmar va b.",
+      any: "Brend muhim emas"
+    },
+    brandHint: "“Kubota, Yanmar va b.” ga Hitachi (ZX), Kobelco (SK), CASE va forklift kabi boshqa brendlar ham kiradi.",
+    specs: {
+      mt: {
+        label: "🪨 Ogʻir tuproq va karer (MT model)",
+        short: "MT — karer/ogʻir tuproq"
+      },
+      cr: {
+        label: "📐 Kichik radius — tunnel va tor maydonlar (CR model)",
+        short: "Kichik radius (CR)"
+      },
+      rot: {
+        label: "Aylanma bogʻlama bilan",
+        short: "Aylanma bogʻlama"
+      },
+      claw: {
+        label: "Qisqich bilan",
+        short: "Qisqich"
+      },
+      both: {
+        label: "Aylanma bogʻlama + qisqich",
+        short: "Aylanma bogʻlama+qisqich"
+      },
+      any: {
+        label: "✅ Standart / farqi yoʻq",
+        short: "Standart/farqi yoʻq"
+      },
+      attach: {
+        label: "Jihozlar (aylanma bogʻlama, qisqich va b.)",
+        short: "Jihozlar"
+      }
+    },
+    specHint: "MT modellari — nomida “MT” boʻlgan, ogʻir tuproq va karerlar uchun versiya (HX60MT, HX65AMT, DX65MT-7 va b.). CR modellari — nomida “CR” boʻlgan Compact Radius mashinalar: orqa chiqishi kamroq, tunnel, shahar va tor maydonlarda qulay (HX145CR, HX150ACR, HX235CR va b.). Jihozlar Naver auctioneer2020 blog eʼlonlari sarlavhalari asosida — aylanma bogʻlama {rot} · qisqich {claw} · pichoq {blade} (takrorlar bilan) · ikkalasi {both}, jami tekshirilgan {attach}. Natijalar ekranida bir nechta tugmani yoqish mumkin (aylanma bogʻlama · qisqich · pichoq) — faqat tanlangan barchasi bor mashinalar qoladi.",
+    specAsk: "Jihozlar boʻyicha toʻgʻridan-toʻgʻri soʻrash",
+    sorts: {
+      new: "Eng yangilari birinchi",
+      priceAsc: "Narx: arzondan qimmatga",
+      priceDesc: "Narx: qimmatdan arzonga",
+      hoursAsc: "Eng kam ish soati"
+    },
+    attach: {
+      "회전링크": "Aylanma bogʻlama",
+      "집게": "Gidravlik qisqich",
+      "삽날": "Pichoq (buldozer tili)",
+      "뿌레카": "Gidravlik bolgʻa",
+      "퀵커플러": "Tez ulagich",
+      "스윙링크": "Swing bogʻlama",
+      "일반링크": "Oddiy bogʻlama"
+    },
+    attachTitle: "Jihoz filtri (tanlanganlarning barchasi boʻlishi shart)",
+    attachSub: "Bir nechta tugmani yoqing — barchasi bor mashinalar qoladi",
+    noteAttach: "Faqat blogda tasdiqlangan tanlangan jihozlar ({names}) toʻliq boʻlgan mashinalar koʻrsatiladi. Qolganlari boʻyicha soʻrab bering.",
+    noteAttachLegacy: "Faqat blogda jihozlari tasdiqlangan mashinalar koʻrsatiladi (aylanma bogʻlama, qisqich, pichoq va b.). Qolganlari boʻyicha soʻrab bering.",
+    noteCr: "Faqat nomida “CR” boʻlgan Compact Radius modellari koʻrsatiladi. Kichik orqa chiqishi tunnel, shahar va tor maydonlar uchun qulay.",
+    buckets: {
+      mini: "Mini ekskavator",
+      t5: "5 t sinf ekskavator",
+      t6: "6 t sinf ekskavator",
+      t15: "13–18 t sinf ekskavator",
+      t20: "20–25 t sinf ekskavator",
+      t30: "30 t sinf ekskavator",
+      t40: "35 t+ ekskavator",
+      etc: "Boshqa texnika"
+    },
+    catWheel: " · gʻildirakli",
+    catCrawler: " · paletali",
+    catForklift: "Forklift",
+    catLoader: "Gʻildirakli yuklagich",
+    catOther: "Boshqa texnika",
+    reactPurpose: {
+      farm: "Ajoyib, ferma va bogʻ uchun! 🌱 Bu ishga mos mashinalarni tanlayman.",
+      urban: "Shahar va kichik obyektlar! 🏙️ Tor maydonlarda yaxshi manevr qiladigan mashinalarni toʻpladim.",
+      civil: "Umumiy tuproq ishlari va yuklash! 🏗️ Obyektda zoʻr ishlaydigan mashinalarni topaman.",
+      quarry: "Yirik ishlar va karer! ⛰️ Kuchli mashinalarni toʻpladim.",
+      wheel: "Tez-tez koʻchish uchun gʻildirakli ishlar! 🛞 Yoʻlda oson yura oladigan gʻildirakli ekskavatorlarni qoldiraman.",
+      all: "Butun zaxirani koʻrsataman! 🔍"
+    },
+    reactTonnage: "{label}! Hozir sizning shartlaringizga mos {n} ta mashina bor.",
+    reactBudget: {
+      prefix: "{label} — ",
+      any: "Byudjetni erkin qoldiramiz! 👍",
+      big: "Tanlash juda koʻp! 👍",
+      mid: "Yaxshi variantlar ancha koʻp! 👍",
+      few: "{n} ta ajoyib variant bor! 👍",
+      one: "Aynan {n} ta mos keldi! 👍"
+    },
+    reactBrandAny: "Barcha brendlarni koʻraman! 👍",
+    reactBrand: "{label} boʻyicha qidiraman! 👍",
+    reactSpec: {
+      attach: "Aylanma bogʻlama kerak! 🔄",
+      rot: "Aylanma bogʻlama kerak! 🔄",
+      claw: "Qisqich kerak!",
+      both: "Aylanma bogʻlama ham, qisqich ham! ✨",
+      mt: "Ogʻir tuproq va karer uchun MT model! 🪨",
+      cr: "Orqa chiqishi kam Compact Radius (CR) model! 📐 Tunnel va tor maydonlarga mos mashinalarni topaman.",
+      any: "Standart modellarni koʻramiz! ✅"
+    },
+    resultsFound: "{reaction}Sizning shartlaringizga mos {n} ta mashina topdim! 🎉 Quyidan yoqqanini tanlang.",
+    resultsNone: "Aniq moslik yoʻq. Byudjetni biroz kengaytiramizmi yoki har qanday brendni koʻramizmi?",
+    relax: {
+      brandAny: "“Brend muhim emas”ni koʻrish",
+      budgetAlt: "“{label}” byudjetini koʻrish",
+      budgetAny: "“Byudjet muhim emas”ni koʻrish",
+      tonAny: "Har qanday tonaj sinfi",
+      specAny: "Har qanday xususiyat",
+      attachClear: "Jihoz shartlarini tozalash",
+      purposeAll: "Butun zaxirani koʻrish"
+    },
+    notifyChipSms: "🔔 Kelganda xabar bering (SMS)",
+    notifyChip: "🔔 Kelganda xabar bering",
+    askChip: "Shu shartlar bilan soʻrash",
+    restockText: "[Kelganda xabar soʻrovi] Hyundai Eumseong ikkinchi qoʻl texnika markazi / Istalgan shartlar: {conds} — shu shartlarga mos mashina kelganda SMS yoki telefon orqali bogʻlaning.",
+    inquiryPrompt: "AI texnika qidiruvchisidan: quyidagi shartlarni qidiraman — {conds}. Mos ishlatilgan ekskavator boʻlsa, xabar bering va jihoz talablarini tekshiring.",
+    optionPrompt: "AI texnika qidiruvchisidan: tanlangan shartlar — {conds}. Jihoz talablarini (aylanma bogʻlama, qisqich va b.) qoʻshing va mos mashinalarni koʻrsating.",
+    cardPrompt: "Bu mashinaning tafsilotlari va rasmlarini koʻrsating ({model}, {year} yil, seriya raqami {serial}).",
+    cardPromptAttach: " Jihozlarni tekshiring: {attach}.",
+    cardPromptAttachLegacy: " Jihozlarni tekshiring: aylanma bogʻlama, qisqich va b.",
+    condEditAria: "{step} — qayta tanlash: {text} ({n}-qadamga oʻtish)",
+    condEditTitle: "{step} — qayta tanlash",
+    resultsVoiceTitle: "🎧 Pomi ovozli qoʻshimcha maslahatlari",
+    voiceExtra13: "🔊 Bogʻlanish: qoʻngʻiroq va SMS",
+    voiceExtra14: "🔊 Har tong yangi mashinalar",
+    rcLabel: "Mos keladigan mashinalar",
+    moreBtn: "Yana koʻrsatish · yana {n} ta",
+    badgeVideo: "▶ {n} ta video",
+    badgePhotos: "📷 {n} ta rasm",
+    badgeYtThumb: "▶ Video koʻrinishi",
+    fallbackPreparing: "Rasm tayyorlanmoqda · soʻrasangiz yuboramiz",
+    fallbackFailed: "Rasmni yuklab boʻlmadi",
+    photoAlt: "{model} {serial} — rasm",
+    ytAlt: "{model} {serial} — Shorts koʻrinishi",
+    tagCR: "📐 Kichik radius (CR)",
+    tagMT: "🪨 Karer/ogʻir tuproq (MT)",
+    specYear: "{year} yil",
+    specHours: "{h} soat",
+    specHoursAsk: "Ish soati soʻrov boʻyicha",
+    specSerial: "Seriya {serial}",
+    priceUnit: "mln won",
+    priceSub: "₩{full}",
+    call: "📞 Qoʻngʻiroq",
+    smsBtn: "💬 SMS",
+    morePhotos: "📸 Koʻproq rasm",
+    detailPost: "Eʼlonni koʻrish",
+    ytShorts: "YouTube Shorts",
+    ytShortsN: "YouTube Shorts · {n} ta video",
+    shortItem: "▶ Video {n}",
+    smsBody: "Assalomu alaykum! Men {model} {year} (seriya raqami {serial}) — Hyundai Eumseong ikkinchi qoʻl texnika markazi haqida soʻramoqchiman.",
+    blogLink: "Tafsilotlar",
+    sitePhoto: "Koʻproq rasm",
+    siteYtThumb: "Shorts koʻrinishi",
+    siteAll: "Barcha mashinalar",
+    detailAll: "Tafsilot va rasmlar",
+    video: "Ish videosi",
+    videoN: "Ish videolari · {n}",
+    videoItem: "Video {n}",
+    askCard: "Mashina haqida soʻrash",
+    copySummary: "📋 Telefon, havolalar va xabar matni (nusxalash uchun bosib turing)",
+    copyPhone: "Telefon",
+    copyAskMsg: "Xabar matni",
+    copyBlog: "Eʼlon",
+    copySite: "Rasm havolasi",
+    copyVideo: "Video havolasi",
+    visitTitle: "📌 Tashrif va kirish maʼlumoti",
+    visitRules: ["Tashrif faqat oldindan kelishilgan holda ish kunlari mumkin.", "Kirishda shaxsni tasdiqlovchi hujjatni qoldirib, ruxsatnoma oling.", "Ruxsatnoma olgach, faqat xodim hamrohligida harakatlaning.", "Dam olish kunlari kirish va tashrif mumkin emas."],
+    visitCta: "Texnikani qulay koʻrish uchun tashrifdan oldin telefon orqali yoziling.",
+    visitPhone: "Hyundai Eumseong ikkinchi qoʻl texnika markazi",
+    searchPlaceholder: "Model yoki raqam (HX140, 0892)",
+    searchAria: "Model yoki seriya raqamining oxirgi 4 raqami boʻyicha qidirish",
+    searchFormAria: "Model · seriya raqami boʻyicha qidirish",
+    searchBtn: "Qidirish",
+    searchClearAria: "Qidiruvni tozalash",
+    searchResultsTitle: "Qidiruv natijalari",
+    searchCount: "“{q}” boʻyicha {n} ta mashina topildi",
+    searchNone: "“{q}” boʻyicha mashina topilmadi. Model (masalan, HX140) yoki seriya raqamining oxirgi 4 raqamini (masalan, 0892) tekshiring.",
+    searchBack: "← Tanlashga qaytish"
+  },
+  ky: {
+    docTitle: "🤖 AI техника издөө",
+    brand: "Hyundai Ымсон · KEEC",
+    brandFull: "Hyundai Ымсон эски техника борбору",
+    footAll: "← Бардык техника сүрөттөрү",
+    pomiLabel: "Поми · AI техника кеңешчиси",
+    greeting: "Саламатсызбы! Мен Поми — Hyundai Ымсон эски техника борборунун AI кеңешчисимин 😊",
+    voiceIdle: "🔊 Поми үнү",
+    voicePlaying: "⏸️ Ойнатылып жатат...",
+    voiceOn: "🔊 Үн күйгүзүлдү",
+    voiceOff: "🔇 Үн өчүк",
+    voiceUnavailable: "🔇 Text only",
+    voiceReplay: "🔊 Кайра угуу",
+    voiceFirst: "🔊 Угуу",
+    voiceReplayAria: "Поминин үнүн кайра угуу",
+    voiceToggleTitle: "Поминин үнүн күйгүзүү же өчүрүү",
+    navAria: "Кадамдар боюнча навигация",
+    navBack: "Мурунку кадам",
+    navReset: "Башынан",
+    navBackAria: "Мурунку кадамга кайтуу",
+    navResetAria: "Башынан кайра тандоо",
+    stepLabels: ["Максат", "Тоннаж классы", "Бюджет", "Бренд", "Мүнөздөмө жана жабдык"],
+    countUnit: "даана",
+    countHtml: function(m, t){ return "<span><b id=\"matchN\">" + m + "</b> / <span id=\"totalN\">" + t + "</span> даана ылайык</span>"; },
+    q0: "Экскаваторду кандай иштерге издеп жатасыз? Максатты тандаңыз — ылайыктуу тоннаж классын тактайм.",
+    q1All: "Бүт кампаны көрсөтөм. Сизге кайсы тоннаж классы керек?",
+    q1: "{name} — сонун тандоо. Кайсы тоннаж классы керек?",
+    q1Follow: "Кайсы тоннаж классы керек?",
+    q2: "Бюджетиңиз кандай? Ар бир баа диапазонунда канча машина калганын көрсөтөм.",
+    q3: "Бренд боюнча каалооңуз барбы?",
+    q4: "Атайын мүнөздөмө же жабдык керекпи? Оор топурак жана карьерлер үчүн MT моделдерди, ошондой эле айланма жалгама же кыскачтуу машиналарды табам.",
+    purposes: {
+      farm: {
+        label: "🌱 Ферма жана бакча үчүн",
+        name: "Ферма жана бакча"
+      },
+      urban: {
+        label: "🏙️ Шаар жана кичи объекттер",
+        name: "Шаар жана кичи объекттер"
+      },
+      civil: {
+        label: "🏗️ Жалпы топурак иштери жана жүктөө",
+        name: "Жалпы топурак иштери жана жүктөө"
+      },
+      quarry: {
+        label: "⛰️ Ири иштер жана карьер",
+        name: "Ири иштер жана карьер"
+      },
+      wheel: {
+        label: "🛞 Дөңгөлөктүү (тез-тез көчүү)",
+        name: "Дөңгөлөктүү (тез-тез көчүү)"
+      },
+      all: {
+        label: "🔍 Баарын көрсөтүү",
+        name: "Баарын көрсөтүү"
+      }
+    },
+    tons: {
+      mini: "Мини (1–3 т)",
+      t56: "5–6 т класс",
+      t15: "13–18 т класс",
+      t20: "20–25 т класс",
+      t30: "30 т класс",
+      t40: "35 т жана жогору",
+      etc: "Погрузчиктер жана вилкалуу",
+      any: "Маанилүү эмес"
+    },
+    wheelTons: {
+      t56: "5–6 т класс · дөңгөлөктүү",
+      t15: "13–15 т класс · дөңгөлөктүү",
+      t20: "20–25 т класс · дөңгөлөктүү"
+    },
+    budgets: {
+      b1: "20 млн вонго чейин",
+      b2: "20–40 млн вон",
+      b3: "40–70 млн вон",
+      b4: "70–100 млн вон",
+      b5: "100 млн вондон жогору",
+      any: "Бюджет маанилүү эмес"
+    },
+    brands: {
+      hyundai: "Hyundai (HX/HW/R)",
+      doosan: "Develon / Doosan (DX)",
+      volvo: "Volvo (EC/EW)",
+      other: "Kubota, Yanmar ж.б.",
+      any: "Бренд маанилүү эмес"
+    },
+    brandHint: "“Kubota, Yanmar ж.б.” Hitachi (ZX), Kobelco (SK), CASE жана вилкалуу погрузчиктерди да камтыйт.",
+    specs: {
+      mt: {
+        label: "🪨 Оор топурак жана карьер (MT модель)",
+        short: "MT — карьер/оор топурак"
+      },
+      cr: {
+        label: "📐 Кичи радиус — тоннель жана кууш жер (CR модель)",
+        short: "Кичи радиус (CR)"
+      },
+      rot: {
+        label: "Айланма жалгама менен",
+        short: "Айланма жалгама"
+      },
+      claw: {
+        label: "Кыскач менен",
+        short: "Кыскач"
+      },
+      both: {
+        label: "Айланма жалгама + кыскач",
+        short: "Айланма жалгама+кыскач"
+      },
+      any: {
+        label: "✅ Стандарт / маанилүү эмес",
+        short: "Стандарт/маанилүү эмес"
+      },
+      attach: {
+        label: "Жабдыктар (айланма жалгама, кыскач ж.б.)",
+        short: "Жабдыктар"
+      }
+    },
+    specHint: "MT моделдер — аталышында “MT” бар, оор топурак жана карьер үчүн версия (HX60MT, HX65AMT, DX65MT-7 ж.б.). CR моделдер — аталышында “CR” бар Compact Radius машиналар: арткы чыгышы аз, тоннель, шаар жана кууш жерлерге ыңгайлуу (HX145CR, HX150ACR, HX235CR ж.б.). Жабдыктар Naver auctioneer2020 блогундагы жарыя аталыштары боюнча — айланма жалгама {rot} · кыскач {claw} · бычак {blade} (кайталанмалар менен) · экөө тең {both}, жалпы текшерилген {attach}. Жыйынтык экранында бир нече баскычты күйгүзүүгө болот (айланма жалгама · кыскач · бычак) — тандалгандардын баары бар машиналар гана калат.",
+    specAsk: "Жабдыктар боюнча түз сурап коюу",
+    sorts: {
+      new: "Эң жаңылары алдында",
+      priceAsc: "Баасы: арзандан кымбатка",
+      priceDesc: "Баасы: кымбаттан арзанга",
+      hoursAsc: "Эң аз иштөө сааты"
+    },
+    attach: {
+      "회전링크": "Айланма жалгама",
+      "집게": "Гидравликалык кыскач",
+      "삽날": "Бычак (отвал)",
+      "뿌레카": "Гидравликалык балка",
+      "퀵커플러": "Тез кошулма",
+      "스윙링크": "Swing жалгама",
+      "일반링크": "Жөнөкөй жалгама"
+    },
+    attachTitle: "Жабдык фильтри (тандалгандардын баары болушу керек)",
+    attachSub: "Бир нечесин күйгүзүңүз — баары бар машиналар калат",
+    noteAttach: "Блогдо ырасталган тандалган жабдыктардын ({names}) баары бар машиналар гана көрсөтүлөт. Калгандары боюнча сурап алыңыз.",
+    noteAttachLegacy: "Блогдо жабдыктары ырасталган машиналар гана көрсөтүлөт (айланма жалгама, кыскач, бычак ж.б.). Калгандары боюнча сурап алыңыз.",
+    noteCr: "Аталышында “CR” бар Compact Radius моделдери гана көрсөтүлөт. Арткы чыгышы аз болгондуктан тоннель, шаар жана кууш жерлерге ыңгайлуу.",
+    buckets: {
+      mini: "Мини экскаватор",
+      t5: "5 т класс экскаватор",
+      t6: "6 т класс экскаватор",
+      t15: "13–18 т класс экскаватор",
+      t20: "20–25 т класс экскаватор",
+      t30: "30 т класс экскаватор",
+      t40: "35 т+ экскаватор",
+      etc: "Башка техника"
+    },
+    catWheel: " · дөңгөлөктүү",
+    catCrawler: " · чынжырлуу",
+    catForklift: "Вилкалуу погрузчик",
+    catLoader: "Дөңгөлөктүү погрузчик",
+    catOther: "Башка техника",
+    reactPurpose: {
+      farm: "Сонун, ферма жана бакча үчүн! 🌱 Бул ишке ылайыктуу машиналарды тандайм.",
+      urban: "Шаар жана кичи объекттер! 🏙️ Кууш жерде жакшы маневр кылган машиналарды топтодум.",
+      civil: "Жалпы топурак иштери жана жүктөө! 🏗️ Объектте мыкты иштеген машиналарды табам.",
+      quarry: "Ири иштер жана карьер! ⛰️ Күчтүү машиналарды топтодум.",
+      wheel: "Тез-тез көчүү үчүн дөңгөлөктүү иш! 🛞 Жолдо оңой жүргөн дөңгөлөктүү экскаваторлорду гана калтырам.",
+      all: "Бүт кампаны көрсөтөм! 🔍"
+    },
+    reactTonnage: "{label}! Азыр сиздин шарттарыңызга ылайык {n} даана машина бар.",
+    reactBudget: {
+      prefix: "{label} — ",
+      any: "Бюджетти эркин калтырабыз! 👍",
+      big: "Тандоо абдан көп! 👍",
+      mid: "Жакшы варианттар бир кыйла көп! 👍",
+      few: "{n} даана сонун вариант бар! 👍",
+      one: "Так {n} даана ылайык келди! 👍"
+    },
+    reactBrandAny: "Бардык бренддерди карайм! 👍",
+    reactBrand: "{label} боюнча издейм! 👍",
+    reactSpec: {
+      attach: "Айланма жалгама керек! 🔄",
+      rot: "Айланма жалгама керек! 🔄",
+      claw: "Кыскач керек!",
+      both: "Айланма жалгама да, кыскач да! ✨",
+      mt: "Оор топурак жана карьер үчүн MT модель! 🪨",
+      cr: "Арткы чыгышы аз Compact Radius (CR) модель! 📐 Тоннель жана кууш жерлерге ылайыктуу машиналарды табам.",
+      any: "Стандарт моделдерди карайбыз! ✅"
+    },
+    resultsFound: "{reaction}Шарттарыңызга ылайык {n} даана машина таптым! 🎉 Төмөнөн жакканын тандаңыз.",
+    resultsNone: "Так дал келүү жок. Бюджетти бир аз кеңейтебизби же каалаган брендди карайбызбы?",
+    relax: {
+      brandAny: "“Бренд маанилүү эмес”ти көрүү",
+      budgetAlt: "“{label}” бюджети",
+      budgetAny: "“Бюджет маанилүү эмес”ти көрүү",
+      tonAny: "Каалаган тоннаж классы",
+      specAny: "Каалаган мүнөздөмө",
+      attachClear: "Жабдык шарттарын тазалоо",
+      purposeAll: "Бүт кампаны көрүү"
+    },
+    notifyChipSms: "🔔 Келгенде кабарлаңыз (SMS)",
+    notifyChip: "🔔 Келгенде кабарлаңыз",
+    askChip: "Ушул шарттар менен суроо",
+    restockText: "[Келгенде кабарлоо сурамы] Hyundai Ымсон эски техника борбору / Кааланган шарттар: {conds} — ушул шарттарга туура келген машина келгенде SMS же телефон аркылуу байланышыңыз.",
+    inquiryPrompt: "AI техника издөөдөн: ушул шарттарды издейм — {conds}. Ылайыктуу эски экскаватор болсо, кабарлап, жабдык талаптарын текшерип бериңиз.",
+    optionPrompt: "AI техника издөөдөн: тандалган шарттар — {conds}. Жабдык талаптарын (айланма жалгама, кыскач ж.б.) кошуп, ылайыктуу машиналарды көрсөтүңүз.",
+    cardPrompt: "Бул машинанын чоо-жайын жана сүрөттөрүн көрсөтүңүз ({model}, {year} жыл, серия № {serial}).",
+    cardPromptAttach: " Жабдыктарды текшериңиз: {attach}.",
+    cardPromptAttachLegacy: " Жабдыктарды текшериңиз: айланма жалгама, кыскач ж.б.",
+    condEditAria: "{step} — кайра тандоо: {text} ({n}-кадамга өтүү)",
+    condEditTitle: "{step} — кайра тандоо",
+    resultsVoiceTitle: "🎧 Поминин кошумча үн кеңештери",
+    voiceExtra13: "🔊 Байланыш: чалуу жана SMS",
+    voiceExtra14: "🔊 Ар бир эртең менен жаңы машиналар",
+    rcLabel: "Ылайыктуу машиналар",
+    moreBtn: "Дагы көрсөтүү · дагы {n} даана",
+    badgeVideo: "▶ {n} видео",
+    badgePhotos: "📷 {n} сүрөт",
+    badgeYtThumb: "▶ Видео көрүнүшү",
+    fallbackPreparing: "Сүрөт даярдалып жатат · сурасаңыз жөнөтөбүз",
+    fallbackFailed: "Сүрөттү жүктөө мүмкүн болбоду",
+    photoAlt: "{model} {serial} — сүрөт",
+    ytAlt: "{model} {serial} — Shorts көрүнүшү",
+    tagCR: "📐 Кичи радиус (CR)",
+    tagMT: "🪨 Карьер/оор топурак (MT)",
+    specYear: "{year} жыл",
+    specHours: "{h} саат",
+    specHoursAsk: "Иш сааты суроо боюнча",
+    specSerial: "Серия {serial}",
+    priceUnit: "млн вон",
+    priceSub: "₩{full}",
+    call: "📞 Чалуу",
+    smsBtn: "💬 SMS",
+    morePhotos: "📸 Көбүрөөк сүрөт",
+    detailPost: "Жарыяны көрүү",
+    ytShorts: "YouTube Shorts",
+    ytShortsN: "YouTube Shorts · {n} видео",
+    shortItem: "▶ Видео {n}",
+    smsBody: "Саламатсызбы! {model} {year} (серия № {serial}) — Hyundai Ымсон эски техника борбору боюнча сурап жатам.",
+    blogLink: "Чоо-жайы",
+    sitePhoto: "Көбүрөөк сүрөт",
+    siteYtThumb: "Shorts көрүнүшү",
+    siteAll: "Бардык машиналар",
+    detailAll: "Чоо-жайы жана сүрөттөр",
+    video: "Иштөө видеосу",
+    videoN: "Иштөө видеолору · {n}",
+    videoItem: "Видео {n}",
+    askCard: "Машина боюнча суроо",
+    copySummary: "📋 Телефон, шилтемелер жана билдирүү тексти (көчүрүү үчүн басып туруңуз)",
+    copyPhone: "Телефон",
+    copyAskMsg: "Билдирүү тексти",
+    copyBlog: "Жарыя",
+    copySite: "Сүрөт шилтемеси",
+    copyVideo: "Видео шилтемеси",
+    visitTitle: "📌 Зыярат жана кирүү эрежелери",
+    visitRules: ["Зыярат жумуш күндөрү гана алдын ала жазылуу менен болот.", "Кирүүдө жеке күбөлүктү тапшырып, уруксат кагазын алыңыз.", "Уруксат алгандан кийин кызматкердин коштоосунда гана жүрүңүз.", "Дем алыш күндөрү кирүү жана зыярат мүмкүн эмес."],
+    visitCta: "Техниканы ыңгайлуу текшерүү үчүн келүүдөн мурун телефон аркылуу жазылыңыз.",
+    visitPhone: "Hyundai Ымсон эски техника борбору",
+    searchPlaceholder: "Модель же № (HX140, 0892)",
+    searchAria: "Модель же серия номеринин акыркы 4 саны боюнча издөө",
+    searchFormAria: "Модель · серия номери боюнча издөө",
+    searchBtn: "Издөө",
+    searchClearAria: "Издөөнү тазалоо",
+    searchResultsTitle: "Издөө жыйынтыктары",
+    searchCount: "“{q}” боюнча {n} даана машина табылды",
+    searchNone: "“{q}” боюнча машина табылган жок. Моделди (мис. HX140) же серия номеринин акыркы 4 санын (мис. 0892) текшериңиз.",
+    searchBack: "← Тандоого кайтуу"
+  },
+  kk: {
+    docTitle: "🤖 AI техника іздеу",
+    brand: "Hyundai Ымсон · KEEC",
+    brandFull: "Hyundai Ымсон ескі техника орталығы",
+    footAll: "← Барлық техника суреттері",
+    pomiLabel: "Поми · AI техника кеңесшісі",
+    greeting: "Сәлеметсіз бе! Мен Поми — Hyundai Ымсон ескі техника орталығының AI кеңесшісімін 😊",
+    voiceIdle: "🔊 Поми дауысы",
+    voicePlaying: "⏸️ Ойнатылуда...",
+    voiceOn: "🔊 Дыбыс қосулы",
+    voiceOff: "🔇 Дыбысы өшірулі",
+    voiceUnavailable: "🔇 Text only",
+    voiceReplay: "🔊 Қайта тыңдау",
+    voiceFirst: "🔊 Тыңдау",
+    voiceReplayAria: "Поми дауысын қайта тыңдау",
+    voiceToggleTitle: "Поми дауысын қосу немесе өшіру",
+    navAria: "Қадамдар бойынша навигация",
+    navBack: "Алдыңғы қадам",
+    navReset: "Басынан",
+    navBackAria: "Алдыңғы қадамға оралу",
+    navResetAria: "Басынан қайта таңдау",
+    stepLabels: ["Мақсат", "Тоннаж класы", "Бюджет", "Бренд", "Сипаттама мен жабдық"],
+    countUnit: "дана",
+    countHtml: function(m, t){ return "<span><b id=\"matchN\">" + m + "</b> / <span id=\"totalN\">" + t + "</span> дана сәйкес</span>"; },
+    q0: "Экскаваторды қандай жұмыстарға іздеп жүрсіз? Мақсатты таңдаңыз — сәйкес тоннаж класын нақтылаймын.",
+    q1All: "Бүкіл қорды көрсетемін. Сізге қандай тоннаж класы қажет?",
+    q1: "{name} — тамаша таңдау. Қандай тоннаж класы қажет?",
+    q1Follow: "Қандай тоннаж класы қажет?",
+    q2: "Бюджетіңіз қандай? Әр баға аралығында қанша машина қалғанын көрсетемін.",
+    q3: "Бренд бойынша қалауыңыз бар ма?",
+    q4: "Арнайы сипаттама немесе жабдық керек пе? Ауыр топырақ пен карьерлерге арналған MT модельдерді, сондай-ақ айналмалы қосынды немесе қысқышты машиналарды табамын.",
+    purposes: {
+      farm: {
+        label: "🌱 Ферма және бақ үшін",
+        name: "Ферма және бақ"
+      },
+      urban: {
+        label: "🏙️ Қала және шағын нысандар",
+        name: "Қала және шағын нысандар"
+      },
+      civil: {
+        label: "🏗️ Жалпы жер жұмыстары және тиеу",
+        name: "Жалпы жер жұмыстары және тиеу"
+      },
+      quarry: {
+        label: "⛰️ Ірі жұмыстар және карьер",
+        name: "Ірі жұмыстар және карьер"
+      },
+      wheel: {
+        label: "🛞 Доңғалақты (жиі көшу)",
+        name: "Доңғалақты (жиі көшу)"
+      },
+      all: {
+        label: "🔍 Барлығын көрсету",
+        name: "Барлығын көрсету"
+      }
+    },
+    tons: {
+      mini: "Мини (1–3 т)",
+      t56: "5–6 т класы",
+      t15: "13–18 т класы",
+      t20: "20–25 т класы",
+      t30: "30 т класы",
+      t40: "35 т және жоғары",
+      etc: "Тиегіштер және шанышқылы",
+      any: "Маңызды емес"
+    },
+    wheelTons: {
+      t56: "5–6 т класы · доңғалақты",
+      t15: "13–15 т класы · доңғалақты",
+      t20: "20–25 т класы · доңғалақты"
+    },
+    budgets: {
+      b1: "20 млн вонға дейін",
+      b2: "20–40 млн вон",
+      b3: "40–70 млн вон",
+      b4: "70–100 млн вон",
+      b5: "100 млн воннан жоғары",
+      any: "Бюджет маңызды емес"
+    },
+    brands: {
+      hyundai: "Hyundai (HX/HW/R)",
+      doosan: "Develon / Doosan (DX)",
+      volvo: "Volvo (EC/EW)",
+      other: "Kubota, Yanmar және т.б.",
+      any: "Бренд маңызды емес"
+    },
+    brandHint: "“Kubota, Yanmar және т.б.” Hitachi (ZX), Kobelco (SK), CASE және шанышқылы тиегіштерді де қамтиды.",
+    specs: {
+      mt: {
+        label: "🪨 Ауыр топырақ және карьер (MT моделі)",
+        short: "MT — карьер/ауыр топырақ"
+      },
+      cr: {
+        label: "📐 Кіші радиус — тоннель және тар алаң (CR моделі)",
+        short: "Кіші радиус (CR)"
+      },
+      rot: {
+        label: "Айналмалы қосындымен",
+        short: "Айналмалы қосынды"
+      },
+      claw: {
+        label: "Қысқышпен",
+        short: "Қысқыш"
+      },
+      both: {
+        label: "Айналмалы қосынды + қысқыш",
+        short: "Айналмалы қосынды+қысқыш"
+      },
+      any: {
+        label: "✅ Стандарт / маңызды емес",
+        short: "Стандарт/маңызды емес"
+      },
+      attach: {
+        label: "Жабдықтар (айналмалы қосынды, қысқыш және т.б.)",
+        short: "Жабдықтар"
+      }
+    },
+    specHint: "MT модельдері — атауында “MT” бар, ауыр топырақ пен карьерге арналған нұсқа (HX60MT, HX65AMT, DX65MT-7 және т.б.). CR модельдері — атауында “CR” бар Compact Radius машиналары: артқы шығысы аз, тоннель, қала және тар алаңдарға ыңғайлы (HX145CR, HX150ACR, HX235CR және т.б.). Жабдықтар Naver auctioneer2020 блогындағы жарнама тақырыптары бойынша — айналмалы қосынды {rot} · қысқыш {claw} · пышақ {blade} (қайталаулармен) · екеуі де {both}, барлығы тексерілген {attach}. Нәтиже экранында бірнеше батырманы қосуға болады (айналмалы қосынды · қысқыш · пышақ) — таңдалғандардың барлығы бар машиналар ғана қалады.",
+    specAsk: "Жабдық туралы тікелей сұрау",
+    sorts: {
+      new: "Ең жаңалары алдымен",
+      priceAsc: "Бағасы: арзаннан қымбатқа",
+      priceDesc: "Бағасы: қымбаттан арзанға",
+      hoursAsc: "Ең аз жұмыс сағаты"
+    },
+    attach: {
+      "회전링크": "Айналмалы қосынды",
+      "집게": "Гидравликалық қысқыш",
+      "삽날": "Пышақ (отвал)",
+      "뿌레카": "Гидравликалық балға",
+      "퀵커플러": "Жылдам қосқыш",
+      "스윙링크": "Swing қосынды",
+      "일반링크": "Қарапайым қосынды"
+    },
+    attachTitle: "Жабдық сүзгісі (таңдалғандардың барлығы болуы керек)",
+    attachSub: "Бірнешеуін қосыңыз — барлығы бар машиналар қалады",
+    noteAttach: "Блогта расталған таңдалған жабдықтардың ({names}) барлығы бар машиналар ғана көрсетіледі. Қалғандары бойынша сұрап алыңыз.",
+    noteAttachLegacy: "Блогта жабдықтары расталған машиналар ғана көрсетіледі (айналмалы қосынды, қысқыш, пышақ және т.б.). Қалғандары бойынша сұрап алыңыз.",
+    noteCr: "Атауында “CR” бар Compact Radius модельдері ғана көрсетіледі. Артқы шығысы аз болғандықтан тоннель, қала және тар алаңдарға ыңғайлы.",
+    buckets: {
+      mini: "Мини экскаватор",
+      t5: "5 т класы экскаватор",
+      t6: "6 т класы экскаватор",
+      t15: "13–18 т класы экскаватор",
+      t20: "20–25 т класы экскаватор",
+      t30: "30 т класы экскаватор",
+      t40: "35 т+ экскаватор",
+      etc: "Басқа техника"
+    },
+    catWheel: " · доңғалақты",
+    catCrawler: " · шынжырлы",
+    catForklift: "Шанышқылы тиегіш",
+    catLoader: "Доңғалақты тиегіш",
+    catOther: "Басқа техника",
+    reactPurpose: {
+      farm: "Тамаша, ферма және бақ үшін! 🌱 Осы жұмысқа сәйкес машиналарды таңдаймын.",
+      urban: "Қала және шағын нысандар! 🏙️ Тар алаңда жақсы маневр жасайтын машиналарды жинадым.",
+      civil: "Жалпы жер жұмыстары және тиеу! 🏗️ Нысанда мықты жұмыс істейтін машиналарды табамын.",
+      quarry: "Ірі жұмыстар және карьер! ⛰️ Қуатты машиналарды жинадым.",
+      wheel: "Жиі көшуге арналған доңғалақты жұмыс! 🛞 Жолда оңай жүретін доңғалақты экскаваторларды ғана қалдырамын.",
+      all: "Бүкіл қорды көрсетемін! 🔍"
+    },
+    reactTonnage: "{label}! Қазір сіздің шарттарыңызға сәйкес {n} дана машина бар.",
+    reactBudget: {
+      prefix: "{label} — ",
+      any: "Бюджетті еркін қалдырамыз! 👍",
+      big: "Таңдау өте көп! 👍",
+      mid: "Жақсы нұсқалар біршама көп! 👍",
+      few: "{n} дана тамаша нұсқа бар! 👍",
+      one: "Дәл {n} дана сәйкес келді! 👍"
+    },
+    reactBrandAny: "Барлық брендтерді қараймын! 👍",
+    reactBrand: "{label} бойынша іздеймін! 👍",
+    reactSpec: {
+      attach: "Айналмалы қосынды керек! 🔄",
+      rot: "Айналмалы қосынды керек! 🔄",
+      claw: "Қысқыш керек!",
+      both: "Айналмалы қосынды да, қысқыш та! ✨",
+      mt: "Ауыр топырақ пен карьерге арналған MT моделі! 🪨",
+      cr: "Артқы шығысы аз Compact Radius (CR) моделі! 📐 Тоннель мен тар алаңдарға сәйкес машиналарды табамын.",
+      any: "Стандарт модельдерді қараймыз! ✅"
+    },
+    resultsFound: "{reaction}Шарттарыңызға сәйкес {n} дана машина таптым! 🎉 Төменнен ұнағанын таңдаңыз.",
+    resultsNone: "Нақты сәйкестік жоқ. Бюджетті сәл кеңейтеміз бе, әлде кез келген брендті қараймыз ба?",
+    relax: {
+      brandAny: "“Бренд маңызды емес”ті көру",
+      budgetAlt: "“{label}” бюджетін көру",
+      budgetAny: "“Бюджет маңызды емес”ті көру",
+      tonAny: "Кез келген тоннаж класы",
+      specAny: "Кез келген сипаттама",
+      attachClear: "Жабдық шарттарын тазалау",
+      purposeAll: "Бүкіл қорды көру"
+    },
+    notifyChipSms: "🔔 Келгенде хабарлаңыз (SMS)",
+    notifyChip: "🔔 Келгенде хабарлаңыз",
+    askChip: "Осы шарттармен сұрау",
+    restockText: "[Келгенде хабарлау сұранысы] Hyundai Ымсон ескі техника орталығы / Қалаулы шарттар: {conds} — осы шарттарға сай машина келгенде SMS немесе телефон арқылы хабарласыңыз.",
+    inquiryPrompt: "AI техника іздеуден: мына шарттарды іздеймін — {conds}. Сәйкес ескі экскаватор болса, хабарлап, жабдық талаптарын тексеріп беріңіз.",
+    optionPrompt: "AI техника іздеуден: таңдалған шарттар — {conds}. Жабдық талаптарын (айналмалы қосынды, қысқыш және т.б.) қосып, сәйкес машиналарды көрсетіңіз.",
+    cardPrompt: "Осы машинаның егжей-тегжейін және суреттерін көрсетіңіз ({model}, {year} жыл, серия № {serial}).",
+    cardPromptAttach: " Жабдықтарды тексеріңіз: {attach}.",
+    cardPromptAttachLegacy: " Жабдықтарды тексеріңіз: айналмалы қосынды, қысқыш және т.б.",
+    condEditAria: "{step} — қайта таңдау: {text} ({n}-қадамға өту)",
+    condEditTitle: "{step} — қайта таңдау",
+    resultsVoiceTitle: "🎧 Помидің қосымша дауыстық кеңестері",
+    voiceExtra13: "🔊 Байланыс: қоңырау және SMS",
+    voiceExtra14: "🔊 Әр таң сайын жаңа машиналар",
+    rcLabel: "Сәйкес машиналар",
+    moreBtn: "Тағы көрсету · тағы {n} дана",
+    badgeVideo: "▶ {n} видео",
+    badgePhotos: "📷 {n} сурет",
+    badgeYtThumb: "▶ Видео көрінісі",
+    fallbackPreparing: "Сурет дайындалуда · сұрасаңыз жібереміз",
+    fallbackFailed: "Суретті жүктеу мүмкін болмады",
+    photoAlt: "{model} {serial} — сурет",
+    ytAlt: "{model} {serial} — Shorts көрінісі",
+    tagCR: "📐 Кіші радиус (CR)",
+    tagMT: "🪨 Карьер/ауыр топырақ (MT)",
+    specYear: "{year} жыл",
+    specHours: "{h} сағат",
+    specHoursAsk: "Жұмыс сағаты сұраныс бойынша",
+    specSerial: "Серия {serial}",
+    priceUnit: "млн вон",
+    priceSub: "₩{full}",
+    call: "📞 Қоңырау",
+    smsBtn: "💬 SMS",
+    morePhotos: "📸 Көбірек сурет",
+    detailPost: "Жарнаманы көру",
+    ytShorts: "YouTube Shorts",
+    ytShortsN: "YouTube Shorts · {n} видео",
+    shortItem: "▶ Видео {n}",
+    smsBody: "Сәлеметсіз бе! {model} {year} (серия № {serial}) — Hyundai Ымсон ескі техника орталығы туралы сұрап отырмын.",
+    blogLink: "Егжей-тегжейі",
+    sitePhoto: "Көбірек сурет",
+    siteYtThumb: "Shorts көрінісі",
+    siteAll: "Барлық машиналар",
+    detailAll: "Егжей-тегжейі мен суреттер",
+    video: "Жұмыс видеосы",
+    videoN: "Жұмыс видеолары · {n}",
+    videoItem: "Видео {n}",
+    askCard: "Машина туралы сұрау",
+    copySummary: "📋 Телефон, сілтемелер және хабарлама мәтіні (көшіру үшін басып тұрыңыз)",
+    copyPhone: "Телефон",
+    copyAskMsg: "Хабарлама мәтіні",
+    copyBlog: "Жарнама",
+    copySite: "Сурет сілтемесі",
+    copyVideo: "Видео сілтемесі",
+    visitTitle: "📌 Келу және кіру ережелері",
+    visitRules: ["Келу тек жұмыс күндері алдын ала жазылумен ғана болады.", "Кіру кезінде жеке куәлікті тапсырып, рұқсат қағазын алыңыз.", "Рұқсат алғаннан кейін қызметкердің сүйемелдеуімен ғана жүріңіз.", "Демалыс күндері кіру және келу мүмкін емес."],
+    visitCta: "Техниканы ыңғайлы тексеру үшін келмес бұрын телефон арқылы жазылыңыз.",
+    visitPhone: "Hyundai Ымсон ескі техника орталығы",
+    searchPlaceholder: "Модель немесе № (HX140, 0892)",
+    searchAria: "Модель немесе серия нөмірінің соңғы 4 цифры бойынша іздеу",
+    searchFormAria: "Модель · серия нөмірі бойынша іздеу",
+    searchBtn: "Іздеу",
+    searchClearAria: "Іздеуді тазалау",
+    searchResultsTitle: "Іздеу нәтижелері",
+    searchCount: "“{q}” бойынша {n} дана машина табылды",
+    searchNone: "“{q}” бойынша машина табылмады. Модельді (мысалы, HX140) немесе серия нөмірінің соңғы 4 цифрын (мысалы, 0892) тексеріңіз.",
+    searchBack: "← Таңдауға оралу"
+  },
+  tg: {
+    docTitle: "🤖 Ҷустуҷӯи AI-и техника",
+    brand: "Hyundai Ымсон · KEEC",
+    brandFull: "Маркази техникаи кӯҳнаи Hyundai Ымсон",
+    footAll: "← Ҳамаи аксҳои техника",
+    pomiLabel: "Поми · Машваратчии AI оид ба техника",
+    greeting: "Салом! Ман Поми ҳастам — машваратчии AI-и Маркази техникаи кӯҳнаи Hyundai Ымсон 😊",
+    voiceIdle: "🔊 Овози Поми",
+    voicePlaying: "⏸️ Дар ҳоли пахш...",
+    voiceOn: "🔊 Овоз фаъол",
+    voiceOff: "🔇 Овоз хомӯш",
+    voiceUnavailable: "🔇 Text only",
+    voiceReplay: "🔊 Боз шунидан",
+    voiceFirst: "🔊 Шунидан",
+    voiceReplayAria: "Овози Помиро боз шунидан",
+    voiceToggleTitle: "Овози Помиро фаъол ё хомӯш кардан",
+    navAria: "Гузариш байни қадамҳо",
+    navBack: "Қадами қаблӣ",
+    navReset: "Аз аввал",
+    navBackAria: "Бозгашт ба қадами қаблӣ",
+    navResetAria: "Аз аввал аз нав интихоб кардан",
+    stepLabels: ["Мақсад", "Синфи тоннаж", "Буҷет", "Бренд", "Хусусият ва лавозимот"],
+    countUnit: "дона",
+    countHtml: function(m, t){ return "<span><b id=\"matchN\">" + m + "</b> аз <span id=\"totalN\">" + t + "</span> дона мувофиқ</span>"; },
+    q0: "Барои чӣ корҳо экскаватор меҷӯед? Мақсадро интихоб кунед — синфи тоннажи мувофиқро муайян мекунам.",
+    q1All: "Тамоми захираро нишон медиҳам. Ба шумо кадом синфи тоннаж лозим аст?",
+    q1: "{name} — интихоби аъло. Кадом синфи тоннаж лозим аст?",
+    q1Follow: "Кадом синфи тоннаж лозим аст?",
+    q2: "Буҷататон чӣ қадар аст? Дар ҳар як доираи нарх чанд мошин боқӣ мондааст, нишон медиҳам.",
+    q3: "Оид ба бренд хоҳише доред?",
+    q4: "Хусусият ё лавозимотҳои махсус лозиманд? Барои хоки вазнин ва карьерҳо моделҳои MT ва инчунин мошинҳои дорои пайванди гардон ё грейфер меёбам.",
+    purposes: {
+      farm: {
+        label: "🌱 Барои хоҷагӣ ва боғ",
+        name: "Хоҷагӣ ва боғ"
+      },
+      urban: {
+        label: "🏙️ Шаҳр ва майдончаҳои хурд",
+        name: "Шаҳр ва майдончаҳои хурд"
+      },
+      civil: {
+        label: "🏗️ Корҳои умумии хокӣ ва боркунӣ",
+        name: "Корҳои умумии хокӣ ва боркунӣ"
+      },
+      quarry: {
+        label: "⛰️ Корҳои калон ва карьер",
+        name: "Корҳои калон ва карьер"
+      },
+      wheel: {
+        label: "🛞 Чархдор (кӯчиданҳои зуд-зуд)",
+        name: "Чархдор (кӯчиданҳои зуд-зуд)"
+      },
+      all: {
+        label: "🔍 Ҳамаро нишон додан",
+        name: "Ҳамаро нишон додан"
+      }
+    },
+    tons: {
+      mini: "Мини (1–3 т)",
+      t56: "Синфи 5–6 т",
+      t15: "Синфи 13–18 т",
+      t20: "Синфи 20–25 т",
+      t30: "Синфи 30 т",
+      t40: "35 т ва бештар",
+      etc: "Боркун ва боркӯбҳои лифтӣ",
+      any: "Муҳим нест"
+    },
+    wheelTons: {
+      t56: "Синфи 5–6 т · чархдор",
+      t15: "Синфи 13–15 т · чархдор",
+      t20: "Синфи 20–25 т · чархдор"
+    },
+    budgets: {
+      b1: "То 20 млн вон",
+      b2: "20–40 млн вон",
+      b3: "40–70 млн вон",
+      b4: "70–100 млн вон",
+      b5: "Аз 100 млн вон боло",
+      any: "Буҷет муҳим нест"
+    },
+    brands: {
+      hyundai: "Hyundai (HX/HW/R)",
+      doosan: "Develon / Doosan (DX)",
+      volvo: "Volvo (EC/EW)",
+      other: "Kubota, Yanmar ва ғ.",
+      any: "Бренд муҳим нест"
+    },
+    brandHint: "«Kubota, Yanmar ва ғ.» брендҳои дигарро низ дар бар мегирад: Hitachi (ZX), Kobelco (SK), CASE ва боркӯбҳо.",
+    specs: {
+      mt: {
+        label: "🪨 Барои хоки вазнин ва карьер (модели MT)",
+        short: "MT — карьер/хоки вазнин"
+      },
+      cr: {
+        label: "📐 Радиуси хурд — тоннел ва майдонҳои танг (модели CR)",
+        short: "Радиуси хурд (CR)"
+      },
+      rot: {
+        label: "Бо пайванди гардон",
+        short: "Пайванди гардон"
+      },
+      claw: {
+        label: "Бо грейфер",
+        short: "Грейфер"
+      },
+      both: {
+        label: "Пайванди гардон + грейфер",
+        short: "Пайванди гардон+грейфер"
+      },
+      any: {
+        label: "✅ Стандартӣ / муҳим нест",
+        short: "Стандартӣ/муҳим нест"
+      },
+      attach: {
+        label: "Лавозимот (пайванди гардон, грейфер ва ғ.)",
+        short: "Лавозимот"
+      }
+    },
+    specHint: "Моделҳои MT — нусхаи барои хоки вазнин ва карьер, ки дар ном «MT» дорад (HX60MT, HX65AMT, DX65MT-7 ва ғ.). Моделҳои CR — мошинҳои Compact Radius, ки дар ном «CR» доранд: баромади ақиб камтар, барои тоннел, шаҳр ва майдонҳои танг мувофиқанд (HX145CR, HX150ACR, HX235CR ва ғ.). Лавозимот аз рӯи сарлавҳаи эълонҳои блоги Naver auctioneer2020 муайян шудаанд — пайванди гардон {rot} · грейфер {claw} · теғ {blade} (бо такрор) · ҳарду {both}, ҳамагӣ {attach} санҷида шуд. Дар экрани натиҷаҳо метавонед якчанд калидро фаъол кунед (пайванди гардон · грейфер · теғ) — танҳо мошинҳое мемонанд, ки ҳамаи интихобшударо доранд.",
+    specAsk: "Мустақиман дар бораи лавозимот пурсед",
+    sorts: {
+      new: "Аввал навтаринҳо",
+      priceAsc: "Нарх: аз арзон ба қимат",
+      priceDesc: "Нарх: аз қимат ба арзон",
+      hoursAsc: "Камтарин соати корӣ"
+    },
+    attach: {
+      "회전링크": "Пайванди гардон",
+      "집게": "Грейфери гидравликӣ",
+      "삽날": "Теғ (булдозер)",
+      "뿌레카": "Болғаи гидравликӣ",
+      "퀵커플러": "Пайвасти зуд",
+      "스윙링크": "Пайванди swing",
+      "일반링크": "Пайванди оддӣ"
+    },
+    attachTitle: "Филтри лавозимот (ҳамаи интихобшуда бояд бошад)",
+    attachSub: "Якчанд калидро фаъол кунед — мошинҳое мемонанд, ки ҳамаро доранд",
+    noteAttach: "Танҳо мошинҳое нишон дода мешаванд, ки тамоми лавозимотҳои интихобшудаи тасдиқшуда дар блог ({names}) доранд. Барои дигарон пурсед.",
+    noteAttachLegacy: "Танҳо мошинҳое нишон дода мешаванд, ки лавозимотҳояшон дар блог тасдиқ шудаанд (пайванди гардон, грейфер, теғ ва ғ.). Барои дигарон пурсед.",
+    noteCr: "Танҳо моделҳои Compact Radius бо «CR» дар ном нишон дода мешаванд. Баромади ақиб камтар барои тоннел, шаҳр ва майдонҳои танг мувофиқ аст.",
+    buckets: {
+      mini: "Экскаватори мини",
+      t5: "Экскаватори синфи 5 т",
+      t6: "Экскаватори синфи 6 т",
+      t15: "Экскаватори синфи 13–18 т",
+      t20: "Экскаватори синфи 20–25 т",
+      t30: "Экскаватори синфи 30 т",
+      t40: "Экскаватори 35 т+",
+      etc: "Техникаи дигар"
+    },
+    catWheel: " · чархдор",
+    catCrawler: " · занҷирдор",
+    catForklift: "Боркӯби лифтӣ",
+    catLoader: "Боркуни чархдор",
+    catOther: "Техникаи дигар",
+    reactPurpose: {
+      farm: "Аъло, барои хоҷагӣ ва боғ! 🌱 Мошинҳои мувофиқро интихоб мекунам.",
+      urban: "Шаҳр ва майдончаҳои хурд! 🏙️ Мошинҳои зуддафъро барои майдонҳои танг ҷамъ кардам.",
+      civil: "Корҳои умумии хокӣ ва боркунӣ! 🏗️ Мошинҳое меёбам, ки дар коргоҳ хуб кор мекунанд.",
+      quarry: "Корҳои калон ва карьер! ⛰️ Мошинҳои тавоноро ҷамъ кардам.",
+      wheel: "Корҳои чархдор барои кӯчиданҳои зуд-зуд! 🛞 Танҳо экскаваторҳои чархдори барои роҳ мувофиқро мемонам.",
+      all: "Тамоми захираро нишон медиҳам! 🔍"
+    },
+    reactTonnage: "{label}! Ҳоло ба шартҳои шумо {n} дона мошин мувофиқ аст.",
+    reactBudget: {
+      prefix: "{label} — ",
+      any: "Буҷетро озод мегузорем! 👍",
+      big: "Интихоб хеле зиёд аст! 👍",
+      mid: "Вариантҳои хуб бисёранд! 👍",
+      few: "{n} дона варианти аъло ҳаст! 👍",
+      one: "Дақиқан {n} дона мувофиқ омад! 👍"
+    },
+    reactBrandAny: "Ҳама брендҳоро дида мебароям! 👍",
+    reactBrand: "Аз рӯи {label} меҷӯям! 👍",
+    reactSpec: {
+      attach: "Пайванди гардон лозим! 🔄",
+      rot: "Пайванди гардон лозим! 🔄",
+      claw: "Грейфер лозим!",
+      both: "Ҳам пайванди гардон, ҳам грейфер! ✨",
+      mt: "Модели MT барои хоки вазнин ва карьер! 🪨",
+      cr: "Модели Compact Radius (CR) бо баромади ақби кам! 📐 Мошинҳои барои тоннел ва майдонҳои танг мувофиқ меёбам.",
+      any: "Моделҳои стандартиро дида мебароем! ✅"
+    },
+    resultsFound: "{reaction}Ба шартҳои шумо {n} дона мошин ёфтам! 🎉 Аз поён интихоб кунед.",
+    resultsNone: "Мутобиқати дақиқ нест. Буҷетро каме васеъ кунем ё ҳар гуна брендро дида мебароем?",
+    relax: {
+      brandAny: "Дидани «Бренд муҳим нест»",
+      budgetAlt: "Дидани буҷети «{label}»",
+      budgetAny: "Дидани «Буҷет муҳим нест»",
+      tonAny: "Ҳар гуна синфи тоннаж",
+      specAny: "Ҳар гуна хусусият",
+      attachClear: "Тоза кардани шартҳои лавозимот",
+      purposeAll: "Дидани тамоми захира"
+    },
+    notifyChipSms: "🔔 Барои вуруд хабар диҳед (SMS)",
+    notifyChip: "🔔 Барои вуруд хабар диҳед",
+    askChip: "Бо ҳамин шартҳо пурсидан",
+    restockText: "[Дархости хабар оид ба вуруд] Маркази техникаи кӯҳнаи Hyundai Ымсон / Шартҳои хоҳишӣ: {conds} — ҳангоми вуруди мошини мувофиқ тавассути SMS ё телефон тамос гиред.",
+    inquiryPrompt: "Аз ҷустуҷӯи AI-и техника: ин шартҳоро меҷӯям — {conds}. Агар экскаватори кӯҳнаи мувофиқ дошта бошед, хабар диҳед ва талаботи лавозимотро санҷед.",
+    optionPrompt: "Аз ҷустуҷӯи AI-и техника: шартҳои интихобшуда — {conds}. Талаботи лавозимотро (пайванди гардон, грейфер ва ғ.) илова кунед ва мошинҳои мувофиқро нишон диҳед.",
+    cardPrompt: "Тафсилот ва аксҳои ин мошинро нишон диҳед ({model}, соли {year}, рақами серия {serial}).",
+    cardPromptAttach: " Лавозимотро санҷед: {attach}.",
+    cardPromptAttachLegacy: " Лавозимотро санҷед: пайванди гардон, грейфер ва ғ.",
+    condEditAria: "{step} — аз нав интихоб: {text} (гузариш ба қадами {n})",
+    condEditTitle: "{step} — аз нав интихоб",
+    resultsVoiceTitle: "🎧 Маслиҳатҳои овозӣ аз Поми",
+    voiceExtra13: "🔊 Тамос: занг ва SMS",
+    voiceExtra14: "🔊 Ҳар субҳ мошинҳои нав",
+    rcLabel: "Мошинҳои мувофиқ",
+    moreBtn: "Боз нишон додан · боз {n} дона",
+    badgeVideo: "▶ {n} видео",
+    badgePhotos: "📷 {n} акс",
+    badgeYtThumb: "▶ Пешнамоиши видео",
+    fallbackPreparing: "Акс омода мешавад · барои фиристодан пурсед",
+    fallbackFailed: "Аксро бор карда нашуд",
+    photoAlt: "{model} {serial} — акс",
+    ytAlt: "{model} {serial} — пешнамоиши Shorts",
+    tagCR: "📐 Радиуси хурд (CR)",
+    tagMT: "🪨 Карьер/хоки вазнин (MT)",
+    specYear: "Соли {year}",
+    specHours: "{h} соат",
+    specHoursAsk: "Соати корӣ бо дархост",
+    specSerial: "Серия {serial}",
+    priceUnit: "млн вон",
+    priceSub: "₩{full}",
+    call: "📞 Занг",
+    smsBtn: "💬 SMS",
+    morePhotos: "📸 Аксҳои бештар",
+    detailPost: "Дидани эълон",
+    ytShorts: "YouTube Shorts",
+    ytShortsN: "YouTube Shorts · {n} видео",
+    shortItem: "▶ Видео {n}",
+    smsBody: "Салом! Ман дар бораи {model} соли {year} (рақами серия {serial}) — Маркази техникаи кӯҳнаи Hyundai Ымсон пурсон мешавам.",
+    blogLink: "Тафсилот",
+    sitePhoto: "Аксҳои бештар",
+    siteYtThumb: "Пешнамоиши Shorts",
+    siteAll: "Ҳамаи мошинҳо",
+    detailAll: "Тафсилот ва аксҳо",
+    video: "Видеои корӣ",
+    videoN: "Видеоҳои корӣ · {n}",
+    videoItem: "Видео {n}",
+    askCard: "Савол дар бораи мошин",
+    copySummary: "📋 Телефон, пайвандҳо ва матни паём (барои нусхабардорӣ зер кунед)",
+    copyPhone: "Телефон",
+    copyAskMsg: "Матни паём",
+    copyBlog: "Эълон",
+    copySite: "Пайванди акс",
+    copyVideo: "Пайванди видео",
+    visitTitle: "📌 Маълумот оид ба боздид ва вуруд",
+    visitRules: ["Боздид танҳо дар рӯзҳои корӣ бо пешакӣ сабт карданаш мумкин аст.", "Ҳангоми вуруд ҳуҷҷати шахсиро супорида, иҷозатнома гиред.", "Пас аз гирифтани иҷозатнома танҳо бо ҳамроҳии корманд ҳаракат кунед.", "Дар рӯзҳои истироҳат вуруд ва боздид мумкин нест."],
+    visitCta: "Барои санҷиши қулайи техника пеш аз омадан тавассути телефон сабт шавед.",
+    visitPhone: "Маркази техникаи кӯҳнаи Hyundai Ымсон",
+    searchPlaceholder: "Модел ё № (HX140, 0892)",
+    searchAria: "Ҷустуҷӯ аз рӯи модел ё 4 рақами охири рақами серия",
+    searchFormAria: "Ҷустуҷӯ аз рӯи модел · рақами серия",
+    searchBtn: "Ҷустуҷӯ",
+    searchClearAria: "Тоза кардани ҷустуҷӯ",
+    searchResultsTitle: "Натиҷаҳои ҷустуҷӯ",
+    searchCount: "Барои «{q}» {n} дона мошин ёфт шуд",
+    searchNone: "Барои «{q}» чизе ёфт нашуд. Моделро (масалан, HX140) ё 4 рақами охири рақами серияро (масалан, 0892) санҷед.",
+    searchBack: "← Бозгашт ба интихоб"
+  },
+  es: {
+    docTitle: "🤖 Buscador de equipos con IA",
+    brand: "Hyundai Eumseong · KEEC",
+    brandFull: "Centro de equipos usados Hyundai Eumseong",
+    footAll: "← Todas las fotos del equipo",
+    pomiLabel: "Pomi · Asesora de equipos con IA",
+    greeting: "¡Hola! Soy Pomi, tu asesora de equipos con IA del Centro de equipos usados Hyundai Eumseong 😊",
+    voiceIdle: "🔊 Voz de Pomi",
+    voicePlaying: "⏸️ Reproduciendo...",
+    voiceOn: "🔊 Sonido activado",
+    voiceOff: "🔇 Silencio",
+    voiceUnavailable: "🔇 Text only",
+    voiceReplay: "🔊 Escuchar de nuevo",
+    voiceFirst: "🔊 Escuchar",
+    voiceReplayAria: "Escuchar de nuevo la voz de Pomi",
+    voiceToggleTitle: "Activar o desactivar la voz de Pomi",
+    navAria: "Navegación por pasos",
+    navBack: "Paso anterior",
+    navReset: "Empezar de nuevo",
+    navBackAria: "Volver al paso anterior",
+    navResetAria: "Empezar de nuevo desde el principio",
+    stepLabels: ["Uso", "Clase de tonelaje", "Presupuesto", "Marca", "Especificaciones y opciones"],
+    countUnit: "equipos",
+    countHtml: function(m, t){ return "<span><b id=\"matchN\">" + m + "</b> de <span id=\"totalN\">" + t + "</span> coinciden</span>"; },
+    q0: "¿Para qué tipo de trabajo necesitas la excavadora? Elige el uso y te acoto la clase de tonelaje adecuada.",
+    q1All: "Te muestro todo el stock. ¿Qué clase de tonelaje necesitas?",
+    q1: "{name} — buena elección. ¿Qué clase de tonelaje necesitas?",
+    q1Follow: "¿Qué clase de tonelaje necesitas?",
+    q2: "¿Cuál es tu presupuesto? Te muestro cuántas máquinas quedan en cada rango de precio.",
+    q3: "¿Tienes alguna marca preferida?",
+    q4: "¿Necesitas especificaciones o accesorios especiales? Puedo buscar modelos MT para terrenos duros y canteras, o máquinas con enganche giratorio o pinza.",
+    purposes: {
+      farm: {
+        label: "🌱 Granja y huerto",
+        name: "Granja y huerto"
+      },
+      urban: {
+        label: "🏙️ Ciudad y obra pequeña",
+        name: "Ciudad y obra pequeña"
+      },
+      civil: {
+        label: "🏗️ Movimiento de tierras y carga general",
+        name: "Movimiento de tierras y carga general"
+      },
+      quarry: {
+        label: "⛰️ Trabajo pesado y cantera",
+        name: "Trabajo pesado y cantera"
+      },
+      wheel: {
+        label: "🛞 Sobre ruedas (traslados frecuentes)",
+        name: "Sobre ruedas (traslados frecuentes)"
+      },
+      all: {
+        label: "🔍 Ver todo",
+        name: "Ver todo"
+      }
+    },
+    tons: {
+      mini: "Mini (1–3 t)",
+      t56: "Clase 5–6 t",
+      t15: "Clase 13–18 t",
+      t20: "Clase 20–25 t",
+      t30: "Clase 30 t",
+      t40: "35 t o más",
+      etc: "Cargadoras y montacargas",
+      any: "Sin preferencia"
+    },
+    wheelTons: {
+      t56: "Clase 5–6 t · sobre ruedas",
+      t15: "Clase 13–15 t · sobre ruedas",
+      t20: "Clase 20–25 t · sobre ruedas"
+    },
+    budgets: {
+      b1: "Hasta 20 millones KRW",
+      b2: "20–40 millones KRW",
+      b3: "40–70 millones KRW",
+      b4: "70–100 millones KRW",
+      b5: "Desde 100 millones KRW",
+      any: "El presupuesto no importa"
+    },
+    brands: {
+      hyundai: "Hyundai (HX/HW/R)",
+      doosan: "Develon / Doosan (DX)",
+      volvo: "Volvo (EC/EW)",
+      other: "Kubota, Yanmar, etc.",
+      any: "Cualquier marca"
+    },
+    brandHint: "«Kubota, Yanmar, etc.» también incluye otras marcas como Hitachi (ZX), Kobelco (SK), CASE y montacargas.",
+    specs: {
+      mt: {
+        label: "🪨 Terreno duro y cantera (modelo MT)",
+        short: "MT — cantera/terreno duro"
+      },
+      cr: {
+        label: "📐 Radio compacto — túneles y sitios estrechos (modelo CR)",
+        short: "Radio compacto (CR)"
+      },
+      rot: {
+        label: "Con enganche giratorio",
+        short: "Enganche giratorio"
+      },
+      claw: {
+        label: "Con pinza",
+        short: "Pinza"
+      },
+      both: {
+        label: "Enganche giratorio + pinza",
+        short: "Enganche giratorio+pinza"
+      },
+      any: {
+        label: "✅ Estándar / sin preferencia",
+        short: "Estándar/cualquiera"
+      },
+      attach: {
+        label: "Accesorios (enganche giratorio, pinza, etc.)",
+        short: "Accesorios"
+      }
+    },
+    specHint: "Los modelos MT son la versión para terreno duro y cantera con «MT» en el nombre (HX60MT, HX65AMT, DX65MT-7, etc.). Los modelos CR son máquinas Compact Radius con «CR» en el nombre: menos saliente trasero, prácticas en túneles, ciudad y sitios estrechos (HX145CR, HX150ACR, HX235CR, etc.). Los accesorios se basan en los títulos de los anuncios del blog de Naver auctioneer2020 — enganche giratorio {rot} · pinza {claw} · hoja {blade} (con duplicados) · ambos {both}, {attach} verificados en total. En la pantalla de resultados puedes activar varios botones (enganche giratorio · pinza · hoja) para quedarte solo con las máquinas que tienen todo lo seleccionado.",
+    specAsk: "Preguntar directamente por los accesorios",
+    sorts: {
+      new: "Más recientes primero",
+      priceAsc: "Precio: de menor a mayor",
+      priceDesc: "Precio: de mayor a menor",
+      hoursAsc: "Menos horas de uso"
+    },
+    attach: {
+      "회전링크": "Enganche giratorio",
+      "집게": "Pinza hidráulica",
+      "삽날": "Hoja (cuchilla)",
+      "뿌레카": "Martillo hidráulico",
+      "퀵커플러": "Acople rápido",
+      "스윙링크": "Enganche swing",
+      "일반링크": "Enganche estándar"
+    },
+    attachTitle: "Filtro de accesorios (debe tener todos los seleccionados)",
+    attachSub: "Activa varios para ver solo las máquinas que los tienen todos",
+    noteAttach: "Solo se muestran las máquinas que tienen todos los accesorios seleccionados ({names}) confirmados en el blog. Para el resto, consulta por favor.",
+    noteAttachLegacy: "Solo se muestran las máquinas con accesorios confirmados en el blog (enganche giratorio, pinza, hoja, etc.). Para el resto, consulta por favor.",
+    noteCr: "Solo se muestran los modelos Compact Radius con «CR» en el nombre. El menor saliente trasero los hace prácticos en túneles, ciudad y sitios estrechos.",
+    buckets: {
+      mini: "Miniexcavadora",
+      t5: "Excavadora clase 5 t",
+      t6: "Excavadora clase 6 t",
+      t15: "Excavadora clase 13–18 t",
+      t20: "Excavadora clase 20–25 t",
+      t30: "Excavadora clase 30 t",
+      t40: "Excavadora de 35 t o más",
+      etc: "Otro equipo"
+    },
+    catWheel: " · sobre ruedas",
+    catCrawler: " · sobre orugas",
+    catForklift: "Montacargas",
+    catLoader: "Cargadora de ruedas",
+    catOther: "Otro equipo",
+    reactPurpose: {
+      farm: "¡Genial, granja y huerto! 🌱 Elijo las máquinas adecuadas para ese trabajo.",
+      urban: "¡Ciudad y obra pequeña! 🏙️ Reuní máquinas que maniobran bien en sitios estrechos.",
+      civil: "¡Movimiento de tierras y carga general! 🏗️ Busco máquinas que trabajen duro en obra.",
+      quarry: "¡Trabajo pesado y cantera! ⛰️ Reuní las máquinas potentes.",
+      wheel: "¡Trabajo sobre ruedas con traslados frecuentes! 🛞 Dejo solo excavadoras sobre ruedas que viajan fácil por carretera.",
+      all: "¡Te muestro todo el stock! 🔍"
+    },
+    reactTonnage: "¡{label}! Ahora hay {n} máquinas que cumplen tus condiciones.",
+    reactBudget: {
+      prefix: "{label} — ",
+      any: "¡Dejamos el presupuesto flexible! 👍",
+      big: "¡Hay mucho donde elegir! 👍",
+      mid: "¡Bastantes buenas opciones! 👍",
+      few: "¡Hay {n} opciones geniales! 👍",
+      one: "¡Exactamente {n} cumple tus condiciones! 👍"
+    },
+    reactBrandAny: "¡Mirando todas las marcas! 👍",
+    reactBrand: "¡Buscando {label}! 👍",
+    reactSpec: {
+      attach: "¡Necesitas enganche giratorio! 🔄",
+      rot: "¡Necesitas enganche giratorio! 🔄",
+      claw: "¡Necesitas pinza!",
+      both: "¡Enganche giratorio y pinza! ✨",
+      mt: "¡Modelo MT para terreno duro y cantera! 🪨",
+      cr: "¡Modelo Compact Radius (CR) con menos saliente trasero! 📐 Busco máquinas hechas para túneles y sitios estrechos.",
+      any: "¡Vemos los modelos estándar! ✅"
+    },
+    resultsFound: "{reaction}¡Encontré {n} máquinas que cumplen tus condiciones! 🎉 Elige la que te guste abajo.",
+    resultsNone: "No hay coincidencia exacta. ¿Ampliamos un poco el presupuesto o miramos cualquier marca?",
+    relax: {
+      brandAny: "Ver «Cualquier marca»",
+      budgetAlt: "Ver presupuesto {label}",
+      budgetAny: "Ver «El presupuesto no importa»",
+      tonAny: "Ver cualquier clase de tonelaje",
+      specAny: "Ver cualquier especificación",
+      attachClear: "Quitar filtros de accesorios",
+      purposeAll: "Ver todo el stock"
+    },
+    notifyChipSms: "🔔 Avisarme cuando llegue (SMS)",
+    notifyChip: "🔔 Avisarme cuando llegue",
+    askChip: "Consultar con estas condiciones",
+    restockText: "[Solicitud de aviso de llegada] Centro de equipos usados Hyundai Eumseong / Condiciones deseadas: {conds} — por favor contáctenme por SMS o teléfono cuando llegue una máquina con estas condiciones.",
+    inquiryPrompt: "Desde el Buscador de equipos con IA: busco estas condiciones — {conds}. Por favor indíquenme si tienen una excavadora usada adecuada y revisen los requisitos de accesorios.",
+    optionPrompt: "Desde el Buscador de equipos con IA: condiciones seleccionadas — {conds}. Por favor añadan los requisitos de accesorios (enganche giratorio, pinza, etc.) y muéstrenme las máquinas adecuadas.",
+    cardPrompt: "Por favor muéstrenme los detalles y fotos de esta máquina ({model}, modelo {year}, n.º de serie {serial}).",
+    cardPromptAttach: " Por favor revisen los accesorios: {attach}.",
+    cardPromptAttachLegacy: " Por favor revisen los accesorios: enganche giratorio, pinza, etc.",
+    condEditAria: "{step} — cambiar: {text} (ir al paso {n})",
+    condEditTitle: "{step} — cambiar",
+    resultsVoiceTitle: "🎧 Más guías de voz de Pomi",
+    voiceExtra13: "🔊 Cómo contactarnos: llamada y SMS",
+    voiceExtra14: "🔊 Máquinas nuevas cada mañana",
+    rcLabel: "Máquinas que coinciden",
+    moreBtn: "Ver más · {n} más",
+    badgeVideo: "▶ {n} vídeos",
+    badgePhotos: "📷 {n} fotos",
+    badgeYtThumb: "▶ Vista previa del vídeo",
+    fallbackPreparing: "Foto en preparación · pídela y te la enviamos",
+    fallbackFailed: "No se pudo cargar la foto",
+    photoAlt: "{model} {serial} — foto",
+    ytAlt: "{model} {serial} — vista previa de Shorts",
+    tagCR: "📐 Radio compacto (CR)",
+    tagMT: "🪨 Cantera/terreno duro (MT)",
+    specYear: "Año {year}",
+    specHours: "{h} h",
+    specHoursAsk: "Horas a consultar",
+    specSerial: "Serie {serial}",
+    priceUnit: "M KRW",
+    priceSub: "₩{full}",
+    call: "📞 Llamar",
+    smsBtn: "💬 SMS",
+    morePhotos: "📸 Más fotos",
+    detailPost: "Ver anuncio",
+    ytShorts: "YouTube Shorts",
+    ytShortsN: "YouTube Shorts · {n} vídeos",
+    shortItem: "▶ Vídeo {n}",
+    smsBody: "¡Hola! Me interesa la {model} {year} (n.º de serie {serial}) — Centro de equipos usados Hyundai Eumseong.",
+    blogLink: "Detalles",
+    sitePhoto: "Más fotos",
+    siteYtThumb: "Vista previa de Shorts",
+    siteAll: "Todas las máquinas",
+    detailAll: "Detalles y fotos",
+    video: "Vídeo de funcionamiento",
+    videoN: "Vídeos de funcionamiento · {n}",
+    videoItem: "Vídeo {n}",
+    askCard: "Preguntar por esta máquina",
+    copySummary: "📋 Teléfono, enlaces y texto del mensaje (mantén pulsado para copiar)",
+    copyPhone: "Teléfono",
+    copyAskMsg: "Texto del mensaje",
+    copyBlog: "Anuncio",
+    copySite: "Enlace de fotos",
+    copyVideo: "Enlace del vídeo",
+    visitTitle: "📌 Información de visita y acceso",
+    visitRules: ["Las visitas solo son posibles en días laborables con cita previa.", "Al entrar, deje su documento de identidad y recoja un pase de visitante.", "Una vez recogido el pase, permanezca siempre acompañado por un empleado.", "No se permite la entrada ni las visitas los fines de semana."],
+    visitCta: "Para revisar la máquina con comodidad, reserve por teléfono antes de venir.",
+    visitPhone: "Centro de equipos usados Hyundai Eumseong",
+    searchPlaceholder: "Modelo o serie (HX140, 0892)",
+    searchAria: "Buscar por modelo o los últimos 4 dígitos del número de serie",
+    searchFormAria: "Buscar por modelo · número de serie",
+    searchBtn: "Buscar",
+    searchClearAria: "Borrar búsqueda",
+    searchResultsTitle: "Resultados de búsqueda",
+    searchCount: "{n} máquinas encontradas para «{q}»",
+    searchNone: "No se encontraron máquinas para «{q}». Revisa el modelo (p. ej. HX140) o los últimos 4 dígitos del número de serie (p. ej. 0892).",
+    searchBack: "← Volver al buscador"
+  },
+  ja: {
+    docTitle: "🤖 AI 建機さがし",
+    brand: "ヒョンデ陰城 · KEEC",
+    brandFull: "ヒョンデ陰城 中古建機センター",
+    footAll: "← 建機の写真一覧",
+    pomiLabel: "ポミ · AI建機アドバイザー",
+    greeting: "こんにちは！ヒョンデ陰城 中古建機センターのAIアドバイザー、ポミです 😊",
+    voiceIdle: "🔊 ポミの声",
+    voicePlaying: "⏸️ 再生中...",
+    voiceOn: "🔊 音声オン",
+    voiceOff: "🔇 ミュート",
+    voiceUnavailable: "🔇 Text only",
+    voiceReplay: "🔊 もう一度聞く",
+    voiceFirst: "🔊 聞く",
+    voiceReplayAria: "ポミの声をもう一度聞く",
+    voiceToggleTitle: "ポミの音声をオン／オフ",
+    navAria: "ステップ移動",
+    navBack: "前のステップ",
+    navReset: "最初から",
+    navBackAria: "前のステップに戻る",
+    navResetAria: "最初から選び直す",
+    stepLabels: ["用途", "トン数クラス", "予算", "メーカー", "仕様・オプション"],
+    countUnit: "台",
+    countHtml: function(m, t){ return "<span><b id=\"matchN\">" + m + "</b> / <span id=\"totalN\">" + t + "</span> 台が該当</span>"; },
+    q0: "どんな作業に使うショベルをお探しですか？用途を選ぶと、合うトン数クラスを絞り込みます。",
+    q1All: "すべての在庫をお見せします。どのトン数クラスが必要ですか？",
+    q1: "{name} — いいですね。どのトン数クラスが必要ですか？",
+    q1Follow: "どのトン数クラスが必要ですか？",
+    q2: "ご予算はどれくらいですか？価格帯ごとに残っている台数をお見せします。",
+    q3: "メーカーのご希望はありますか？",
+    q4: "特別な仕様やアタッチメントは必要ですか？軟弱地・採石場向けのMTモデルや、回転リンク・グラップル付きの機体も探せます。",
+    purposes: {
+      farm: {
+        label: "🌱 農場・果樹園向け",
+        name: "農場・果樹園"
+      },
+      urban: {
+        label: "🏙️ 市街地・小規模現場向け",
+        name: "市街地・小規模現場"
+      },
+      civil: {
+        label: "🏗️ 一般土木・積込",
+        name: "一般土木・積込"
+      },
+      quarry: {
+        label: "⛰️ 大型・採石場",
+        name: "大型・採石場"
+      },
+      wheel: {
+        label: "🛞 ホイール式（移動が多い）",
+        name: "ホイール式（移動が多い）"
+      },
+      all: {
+        label: "🔍 すべて見る",
+        name: "すべて見る"
+      }
+    },
+    tons: {
+      mini: "ミニ（1〜3t）",
+      t56: "5〜6tクラス",
+      t15: "13〜18tクラス",
+      t20: "20〜25tクラス",
+      t30: "30tクラス",
+      t40: "35t以上",
+      etc: "ローダー・フォークリフト",
+      any: "こだわらない"
+    },
+    wheelTons: {
+      t56: "5〜6tクラス・ホイール",
+      t15: "13〜15tクラス・ホイール",
+      t20: "20〜25tクラス・ホイール"
+    },
+    budgets: {
+      b1: "2,000万ウォン以下",
+      b2: "2,000〜4,000万ウォン",
+      b3: "4,000〜7,000万ウォン",
+      b4: "7,000万〜1億ウォン",
+      b5: "1億ウォン以上",
+      any: "予算は問わない"
+    },
+    brands: {
+      hyundai: "Hyundai（HX/HW/R）",
+      doosan: "Develon / Doosan（DX）",
+      volvo: "Volvo（EC/EW）",
+      other: "Kubota・Yanmarほか",
+      any: "メーカー不問"
+    },
+    brandHint: "「Kubota・Yanmarほか」にはHitachi（ZX）、Kobelco（SK）、CASE、フォークリフトなどの他メーカーも含まれます。",
+    specs: {
+      mt: {
+        label: "🪨 軟弱地・採石場向け（MTモデル）",
+        short: "MT — 採石場/軟弱地"
+      },
+      cr: {
+        label: "📐 コンパクト半径 — トンネル・狭い現場向け（CRモデル）",
+        short: "コンパクト半径（CR）"
+      },
+      rot: {
+        label: "回転リンク付き",
+        short: "回転リンク"
+      },
+      claw: {
+        label: "グラップル付き",
+        short: "グラップル"
+      },
+      both: {
+        label: "回転リンク＋グラップル",
+        short: "回転リンク＋グラップル"
+      },
+      any: {
+        label: "✅ 標準 / こだわらない",
+        short: "標準/こだわらない"
+      },
+      attach: {
+        label: "アタッチメント（回転リンク・グラップルほか）",
+        short: "アタッチメント"
+      }
+    },
+    specHint: "MTモデルは名前に「MT」が付く軟弱地・採石場仕様（HX60MT、HX65AMT、DX65MT-7など）。CRモデルは名前に「CR」が付くコンパクト半径（Compact Radius）機で、後方の張り出しが少なく、トンネル・市街地・狭い現場に便利です（HX145CR、HX150ACR、HX235CRなど）。アタッチメントはNaverブログauctioneer2020の記事タイトルで確認したもの — 回転リンク {rot} · グラップル {claw} · ブレード {blade}（重複を含む）· 両方 {both}、合計 {attach} 台分を確認。結果画面では複数のボタン（回転リンク · グラップル · ブレード）をオンにして、選んだものをすべて備えた機体だけに絞れます。",
+    specAsk: "アタッチメントを直接問い合わせる",
+    sorts: {
+      new: "新着順",
+      priceAsc: "価格が安い順",
+      priceDesc: "価格が高い順",
+      hoursAsc: "稼働時間が少ない順"
+    },
+    attach: {
+      "회전링크": "回転リンク",
+      "집게": "油圧グラップル",
+      "삽날": "ブレード",
+      "뿌레카": "油圧ブレーカー",
+      "퀵커플러": "クイックカプラー",
+      "스윙링크": "スイングリンク",
+      "일반링크": "標準リンク"
+    },
+    attachTitle: "アタッチメント絞り込み（すべて必須）",
+    attachSub: "複数選ぶと、すべてを備えた機体だけになります",
+    noteAttach: "ブログで確認済みの選択アタッチメント（{names}）をすべて備えた機体だけを表示しています。未確認のものはお問い合わせください。",
+    noteAttachLegacy: "ブログでアタッチメントが確認できた機体だけを表示しています（回転リンク、グラップル、ブレードなど）。未確認のものはお問い合わせください。",
+    noteCr: "名前に「CR」が付くコンパクト半径（Compact Radius）モデルだけを表示しています。後方の張り出しが少なく、トンネル・市街地・狭い現場に向いています。",
+    buckets: {
+      mini: "ミニショベル",
+      t5: "5tクラスショベル",
+      t6: "6tクラスショベル",
+      t15: "13〜18tクラスショベル",
+      t20: "20〜25tクラスショベル",
+      t30: "30tクラスショベル",
+      t40: "35t以上のショベル",
+      etc: "その他の建機"
+    },
+    catWheel: "・ホイール式",
+    catCrawler: "・クローラ式",
+    catForklift: "フォークリフト",
+    catLoader: "ホイールローダー",
+    catOther: "その他の建機",
+    reactPurpose: {
+      farm: "農場・果樹園向けですね！ 🌱 その作業に合う機体を選びます。",
+      urban: "市街地・小規模現場ですね！ 🏙️ 狭い現場で小回りの利く機体を集めました。",
+      civil: "一般土木・積込ですね！ 🏗️ 現場でしっかり働く機体を探します。",
+      quarry: "大型・採石場ですね！ ⛰️ パワフルな機体を集めました。",
+      wheel: "移動の多いホイール作業ですね！ 🛞 公道も走りやすいホイール式ショベルだけに絞ります。",
+      all: "在庫をすべてお見せします！ 🔍"
+    },
+    reactTonnage: "{label}！ 条件に合う機体が現在 {n} 台あります。",
+    reactBudget: {
+      prefix: "{label} — ",
+      any: "予算は柔軟にいきましょう！ 👍",
+      big: "選べる機体がとても多いです！ 👍",
+      mid: "いい候補がかなりあります！ 👍",
+      few: "おすすめが {n} 台あります！ 👍",
+      one: "条件ぴったりの {n} 台です！ 👍"
+    },
+    reactBrandAny: "すべてのメーカーを見ます！ 👍",
+    reactBrand: "{label} で探します！ 👍",
+    reactSpec: {
+      attach: "回転リンクですね！ 🔄",
+      rot: "回転リンクですね！ 🔄",
+      claw: "グラップルですね！",
+      both: "回転リンクとグラップルの両方ですね！ ✨",
+      mt: "軟弱地・採石場向けのMTモデルですね！ 🪨",
+      cr: "後方の張り出しが少ないコンパクト半径（CR）モデルですね！ 📐 トンネルや狭い現場に合う機体を探します。",
+      any: "標準モデルを見ます！ ✅"
+    },
+    resultsFound: "{reaction}条件に合う機体を {n} 台見つけました！ 🎉 下から選んでください。",
+    resultsNone: "ぴったりの機体がありません。予算を少し広げるか、メーカー不問で見てみますか？",
+    relax: {
+      brandAny: "「メーカー不問」を見る",
+      budgetAlt: "予算「{label}」を見る",
+      budgetAny: "「予算は問わない」を見る",
+      tonAny: "すべてのトン数クラス",
+      specAny: "すべての仕様",
+      attachClear: "アタッチメント条件をクリア",
+      purposeAll: "在庫をすべて見る"
+    },
+    notifyChipSms: "🔔 入荷したら通知（SMS）",
+    notifyChip: "🔔 入荷したら通知",
+    askChip: "この条件で問い合わせる",
+    restockText: "【入荷通知の依頼】ヒョンデ陰城 中古建機センター／ご希望の条件：{conds} — この条件に合う機体が入荷しましたら、SMSまたはお電話でご連絡ください。",
+    inquiryPrompt: "AI建機さがしより：次の条件で探しています — {conds}。合う中古ショベルがありましたらお知らせください。アタッチメントの希望もご確認ください。",
+    optionPrompt: "AI建機さがしより：選択した条件 — {conds}。アタッチメントの希望（回転リンク、グラップルなど）を加えて、合う機体をお知らせください。",
+    cardPrompt: "この機体の詳細と写真を見せてください（{model}、{year}年式、シリアルNo. {serial}）。",
+    cardPromptAttach: " アタッチメントも確認してください：{attach}。",
+    cardPromptAttachLegacy: " アタッチメントも確認してください：回転リンク、グラップルなど。",
+    condEditAria: "{step} — 選び直す：{text}（ステップ{n}へ移動）",
+    condEditTitle: "{step} — 選び直す",
+    resultsVoiceTitle: "🎧 ポミの声でもっと聞く",
+    voiceExtra13: "🔊 お問い合わせ：電話・SMS",
+    voiceExtra14: "🔊 毎朝、新しい機体が入荷",
+    rcLabel: "条件に合う機体",
+    moreBtn: "もっと見る · あと {n} 台",
+    badgeVideo: "▶ 動画 {n} 本",
+    badgePhotos: "📷 写真 {n} 枚",
+    badgeYtThumb: "▶ 動画プレビュー",
+    fallbackPreparing: "写真準備中 · お問い合わせでお送りします",
+    fallbackFailed: "写真を読み込めませんでした",
+    photoAlt: "{model} {serial} — 写真",
+    ytAlt: "{model} {serial} — Shortsプレビュー",
+    tagCR: "📐 コンパクト半径（CR）",
+    tagMT: "🪨 採石場/軟弱地（MT）",
+    specYear: "{year}年式",
+    specHours: "稼働 {h}h",
+    specHoursAsk: "稼働時間はお問い合わせ",
+    specSerial: "シリアル {serial}",
+    priceUnit: "百万ウォン",
+    priceSub: "₩{full}",
+    call: "📞 電話",
+    smsBtn: "💬 SMS",
+    morePhotos: "📸 写真をもっと見る",
+    detailPost: "掲載記事を見る",
+    ytShorts: "YouTube Shorts",
+    ytShortsN: "YouTube Shorts · 動画 {n} 本",
+    shortItem: "▶ 動画 {n}",
+    smsBody: "こんにちは、{model} {year}年式（シリアル {serial}）について問い合わせたいです — ヒョンデ陰城 中古建機センター。",
+    blogLink: "詳細",
+    sitePhoto: "写真をもっと見る",
+    siteYtThumb: "Shortsプレビュー",
+    siteAll: "すべての機体",
+    detailAll: "詳細・写真を見る",
+    video: "稼働動画",
+    videoN: "稼働動画 · {n} 本",
+    videoItem: "動画 {n}",
+    askCard: "この機体について問い合わせ",
+    copySummary: "📋 電話番号・リンク・問い合わせ文（長押しでコピー）",
+    copyPhone: "電話",
+    copyAskMsg: "問い合わせ文",
+    copyBlog: "掲載記事",
+    copySite: "写真リンク",
+    copyVideo: "動画リンク",
+    visitTitle: "📌 見学・入場のご案内",
+    visitRules: ["見学は平日のみ、事前予約制です。", "入場時に身分証明書をお預けください。入場証をお渡しします。", "入場証を受け取った後は、係員の同行でのみ移動できます。", "土日祝日は入場・見学できません。"],
+    visitCta: "スムーズな下見のため、お電話で事前にご予約ください。",
+    visitPhone: "ヒョンデ陰城 中古建機センター",
+    searchPlaceholder: "機種または番号（HX140、0892）",
+    searchAria: "機種名またはシリアルの下4桁で検索",
+    searchFormAria: "機種・シリアル番号で検索",
+    searchBtn: "検索",
+    searchClearAria: "検索をクリア",
+    searchResultsTitle: "検索結果",
+    searchCount: "「{q}」の該当：{n} 台",
+    searchNone: "「{q}」に合う機体はありません。機種（例：HX140）またはシリアルの下4桁（例：0892）をご確認ください。",
+    searchBack: "← さがしに戻る"
+  },
+  zh: {
+    docTitle: "🤖 AI 找设备",
+    brand: "现代阴城 · KEEC",
+    brandFull: "现代阴城二手设备中心",
+    footAll: "← 全部设备照片",
+    pomiLabel: "Pomi · AI 设备顾问",
+    greeting: "你好！我是 Pomi —— 现代阴城二手设备中心的 AI 顾问 😊",
+    voiceIdle: "🔊 Pomi 语音",
+    voicePlaying: "⏸️ 正在播放...",
+    voiceOn: "🔊 声音已开",
+    voiceOff: "🔇 已静音",
+    voiceUnavailable: "🔇 Text only",
+    voiceReplay: "🔊 再听一次",
+    voiceFirst: "🔊 收听",
+    voiceReplayAria: "重听 Pomi 的语音",
+    voiceToggleTitle: "打开或关闭 Pomi 语音",
+    navAria: "步骤导航",
+    navBack: "上一步",
+    navReset: "重新开始",
+    navBackAria: "返回上一步",
+    navResetAria: "从第一步重新选择",
+    stepLabels: ["用途", "吨位级别", "预算", "品牌", "规格与属具"],
+    countUnit: "台",
+    countHtml: function(m, t){ return "<span><b id=\"matchN\">" + m + "</b> / <span id=\"totalN\">" + t + "</span> 台符合</span>"; },
+    q0: "这台挖掘机主要用来做什么？选择用途，我来缩小合适的吨位级别。",
+    q1All: "我给您看全部库存。需要哪个吨位级别？",
+    q1: "{name} — 不错的选择。需要哪个吨位级别？",
+    q1Follow: "需要哪个吨位级别？",
+    q2: "您的预算是多少？我会显示每个价位段还剩多少台。",
+    q3: "有偏好的品牌吗？",
+    q4: "需要特殊规格或属具吗？我可以筛选硬土·采石场用的 MT 机型，或带旋转接头、抓钳的机器。",
+    purposes: {
+      farm: {
+        label: "🌱 农场·果园用",
+        name: "农场·果园"
+      },
+      urban: {
+        label: "🏙️ 城区·小型工地",
+        name: "城区·小型工地"
+      },
+      civil: {
+        label: "🏗️ 一般土方·装车",
+        name: "一般土方·装车"
+      },
+      quarry: {
+        label: "⛰️ 大型·采石场",
+        name: "大型·采石场"
+      },
+      wheel: {
+        label: "🛞 轮式（经常转场）",
+        name: "轮式（经常转场）"
+      },
+      all: {
+        label: "🔍 查看全部",
+        name: "查看全部"
+      }
+    },
+    tons: {
+      mini: "微型（1–3 吨）",
+      t56: "5–6 吨级",
+      t15: "13–18 吨级",
+      t20: "20–25 吨级",
+      t30: "30 吨级",
+      t40: "35 吨及以上",
+      etc: "装载机·叉车",
+      any: "无所谓"
+    },
+    wheelTons: {
+      t56: "5–6 吨级 · 轮式",
+      t15: "13–15 吨级 · 轮式",
+      t20: "20–25 吨级 · 轮式"
+    },
+    budgets: {
+      b1: "2,000 万韩元以下",
+      b2: "2,000–4,000 万韩元",
+      b3: "4,000–7,000 万韩元",
+      b4: "7,000 万–1 亿韩元",
+      b5: "1 亿韩元以上",
+      any: "预算不限"
+    },
+    brands: {
+      hyundai: "现代（HX/HW/R）",
+      doosan: "Develon / 斗山（DX）",
+      volvo: "沃尔沃（EC/EW）",
+      other: "久保田、洋马等",
+      any: "品牌不限"
+    },
+    brandHint: "“久保田、洋马等”还包括日立（ZX）、神钢（SK）、CASE 以及叉车等其他品牌。",
+    specs: {
+      mt: {
+        label: "🪨 硬土·采石场（MT 机型）",
+        short: "MT — 采石场/硬土"
+      },
+      cr: {
+        label: "📐 小回转 — 隧道·狭窄工地（CR 机型）",
+        short: "小回转（CR）"
+      },
+      rot: {
+        label: "带旋转接头",
+        short: "旋转接头"
+      },
+      claw: {
+        label: "带抓钳",
+        short: "抓钳"
+      },
+      both: {
+        label: "旋转接头 + 抓钳",
+        short: "旋转接头+抓钳"
+      },
+      any: {
+        label: "✅ 标准 / 不限",
+        short: "标准/不限"
+      },
+      attach: {
+        label: "属具（旋转接头、抓钳等）",
+        short: "属具"
+      }
+    },
+    specHint: "MT 机型是名称中带“MT”的硬土·采石场版本（HX60MT、HX65AMT、DX65MT-7 等）。CR 机型是名称中带“CR”的小回转（Compact Radius）机器，尾部外伸更小，适合隧道、城区和狭窄工地（HX145CR、HX150ACR、HX235CR 等）。属具依据 Naver 博客 auctioneer2020 的帖子标题确认 — 旋转接头 {rot} · 抓钳 {claw} · 推土铲 {blade}（含重复）· 两者都有 {both}，共核实 {attach} 台。结果页面可同时开启多个按钮（旋转接头 · 抓钳 · 推土铲），只保留同时具备所选属具的机器。",
+    specAsk: "直接询问属具",
+    sorts: {
+      new: "最新发布",
+      priceAsc: "价格从低到高",
+      priceDesc: "价格从高到低",
+      hoursAsc: "工作时间最少"
+    },
+    attach: {
+      "회전링크": "旋转接头",
+      "집게": "液压抓钳",
+      "삽날": "推土铲",
+      "뿌레카": "液压破碎锤",
+      "퀵커플러": "快速连接器",
+      "스윙링크": "摆动接头",
+      "일반링크": "普通接头"
+    },
+    attachTitle: "属具筛选（须全部具备）",
+    attachSub: "可开启多项，只显示全部具备的机器",
+    noteAttach: "仅显示在博客中确认具备所选全部属具（{names}）的机器。其余请咨询确认。",
+    noteAttachLegacy: "仅显示博客中确认有属具的机器（旋转接头、抓钳、推土铲等）。其余请咨询确认。",
+    noteCr: "仅显示名称中带“CR”的小回转（Compact Radius）机型。尾部外伸更小，适合隧道、城区和狭窄工地。",
+    buckets: {
+      mini: "微型挖掘机",
+      t5: "5 吨级挖掘机",
+      t6: "6 吨级挖掘机",
+      t15: "13–18 吨级挖掘机",
+      t20: "20–25 吨级挖掘机",
+      t30: "30 吨级挖掘机",
+      t40: "35 吨以上挖掘机",
+      etc: "其他设备"
+    },
+    catWheel: " · 轮式",
+    catCrawler: " · 履带式",
+    catForklift: "叉车",
+    catLoader: "轮式装载机",
+    catOther: "其他设备",
+    reactPurpose: {
+      farm: "很好，农场·果园用！ 🌱 我来挑选适合这种工作的机器。",
+      urban: "城区·小型工地！ 🏙️ 已汇总在狭窄工地灵活机动的机器。",
+      civil: "一般土方·装车！ 🏗️ 我来找在工地上耐用能干的机器。",
+      quarry: "大型·采石场！ ⛰️ 已汇总大功率机器。",
+      wheel: "经常转场的轮式作业！ 🛞 只保留在公路上容易行驶的轮式挖掘机。",
+      all: "我给您看全部库存！ 🔍"
+    },
+    reactTonnage: "{label}！目前有 {n} 台符合您的条件。",
+    reactBudget: {
+      prefix: "{label} — ",
+      any: "预算灵活处理！ 👍",
+      big: "可选非常多！ 👍",
+      mid: "不错的选择挺多！ 👍",
+      few: "有 {n} 台很合适的！ 👍",
+      one: "正好 {n} 台符合条件！ 👍"
+    },
+    reactBrandAny: "查看所有品牌！ 👍",
+    reactBrand: "按 {label} 查找！ 👍",
+    reactSpec: {
+      attach: "需要旋转接头！ 🔄",
+      rot: "需要旋转接头！ 🔄",
+      claw: "需要抓钳！",
+      both: "旋转接头和抓钳都要！ ✨",
+      mt: "硬土·采石场用的 MT 机型！ 🪨",
+      cr: "尾部外伸更小的小回转（CR）机型！ 📐 我来找适合隧道和狭窄工地的机器。",
+      any: "查看标准机型！ ✅"
+    },
+    resultsFound: "{reaction}找到 {n} 台符合您条件的机器！ 🎉 请在下方挑选。",
+    resultsNone: "没有完全匹配的机器。要不要稍微放宽预算，或者查看所有品牌？",
+    relax: {
+      brandAny: "查看“品牌不限”",
+      budgetAlt: "查看预算 {label}",
+      budgetAny: "查看“预算不限”",
+      tonAny: "查看所有吨位级别",
+      specAny: "查看所有规格",
+      attachClear: "清除属具条件",
+      purposeAll: "查看全部库存"
+    },
+    notifyChipSms: "🔔 到货时通知我（短信）",
+    notifyChip: "🔔 到货时通知我",
+    askChip: "按此条件咨询",
+    restockText: "【到货通知申请】现代阴城二手设备中心 / 期望条件：{conds} — 有符合此条件的机器到货时，请通过短信或电话联系我。",
+    inquiryPrompt: "来自 AI 找设备：我在找以下条件 — {conds}。如有合适的二手挖掘机请告知，并请确认属具需求。",
+    optionPrompt: "来自 AI 找设备：已选条件 — {conds}。请补充属具需求（旋转接头、抓钳等）并告知合适的机器。",
+    cardPrompt: "请展示这台机器的详细信息和照片（{model}，{year} 年款，编号 {serial}）。",
+    cardPromptAttach: " 请确认属具：{attach}。",
+    cardPromptAttachLegacy: " 请确认属具：旋转接头、抓钳等。",
+    condEditAria: "{step} — 重新选择：{text}（前往第 {n} 步）",
+    condEditTitle: "{step} — 重新选择",
+    resultsVoiceTitle: "🎧 更多 Pomi 语音讲解",
+    voiceExtra13: "🔊 联系方式：电话与短信",
+    voiceExtra14: "🔊 每天早上都有新机到货",
+    rcLabel: "符合条件的机器",
+    moreBtn: "查看更多 · 还有 {n} 台",
+    badgeVideo: "▶ {n} 个视频",
+    badgePhotos: "📷 {n} 张照片",
+    badgeYtThumb: "▶ 视频预览",
+    fallbackPreparing: "照片准备中 · 咨询即发",
+    fallbackFailed: "照片加载失败",
+    photoAlt: "{model} {serial} — 照片",
+    ytAlt: "{model} {serial} — Shorts 预览",
+    tagCR: "📐 小回转（CR）",
+    tagMT: "🪨 采石场/硬土（MT）",
+    specYear: "{year} 年款",
+    specHours: "{h} 小时",
+    specHoursAsk: "工作时间请咨询",
+    specSerial: "编号 {serial}",
+    priceUnit: "百万韩元",
+    priceSub: "₩{full}",
+    call: "📞 电话",
+    smsBtn: "💬 短信",
+    morePhotos: "📸 更多照片",
+    detailPost: "查看详情帖",
+    ytShorts: "YouTube Shorts",
+    ytShortsN: "YouTube Shorts · {n} 个视频",
+    shortItem: "▶ 视频 {n}",
+    smsBody: "您好，我想了解 {model} {year} 年款（编号 {serial}）— 现代阴城二手设备中心。",
+    blogLink: "详情",
+    sitePhoto: "更多照片",
+    siteYtThumb: "Shorts 预览",
+    siteAll: "全部机器",
+    detailAll: "详情与照片",
+    video: "作业视频",
+    videoN: "作业视频 · {n}",
+    videoItem: "视频 {n}",
+    askCard: "咨询这台机器",
+    copySummary: "📋 电话、链接与咨询文字（长按复制）",
+    copyPhone: "电话",
+    copyAskMsg: "咨询文字",
+    copyBlog: "详情帖",
+    copySite: "照片链接",
+    copyVideo: "视频链接",
+    visitTitle: "📌 参观与入场须知",
+    visitRules: ["参观仅限工作日，需提前预约。", "入场时请留下身份证件并领取访客通行证。", "领取通行证后，须由工作人员陪同参观。", "周末及节假日不可入场参观。"],
+    visitCta: "为方便查看设备，来之前请先电话预约。",
+    visitPhone: "现代阴城二手设备中心",
+    searchPlaceholder: "型号或编号（HX140、0892）",
+    searchAria: "按型号或编号后 4 位搜索",
+    searchFormAria: "按型号 · 编号搜索",
+    searchBtn: "搜索",
+    searchClearAria: "清除搜索",
+    searchResultsTitle: "搜索结果",
+    searchCount: "“{q}” 找到 {n} 台",
+    searchNone: "没有找到“{q}”。请检查型号（如 HX140）或编号后 4 位（如 0892）。",
+    searchBack: "← 返回找设备"
+  },
+  th: {
+    docTitle: "🤖 ค้นหาเครื่องจักรด้วย AI",
+    brand: "Hyundai Eumseong · KEEC",
+    brandFull: "ศูนย์เครื่องจักรกลมือสอง Hyundai Eumseong",
+    footAll: "← รูปเครื่องจักรทั้งหมด",
+    pomiLabel: "Pomi · ที่ปรึกษาเครื่องจักร AI",
+    greeting: "สวัสดีค่ะ! ฉันคือ Pomi ที่ปรึกษา AI ของศูนย์เครื่องจักรกลมือสอง Hyundai Eumseong 😊",
+    voiceIdle: "🔊 เสียง Pomi",
+    voicePlaying: "⏸️ กำลังเล่น...",
+    voiceOn: "🔊 เปิดเสียง",
+    voiceOff: "🔇 ปิดเสียง",
+    voiceUnavailable: "🔇 Text only",
+    voiceReplay: "🔊 ฟังอีกครั้ง",
+    voiceFirst: "🔊 ฟัง",
+    voiceReplayAria: "ฟังเสียง Pomi อีกครั้ง",
+    voiceToggleTitle: "เปิดหรือปิดเสียง Pomi",
+    navAria: "นำทางขั้นตอน",
+    navBack: "ขั้นตอนก่อนหน้า",
+    navReset: "เริ่มใหม่",
+    navBackAria: "กลับไปขั้นตอนก่อนหน้า",
+    navResetAria: "เริ่มเลือกใหม่ตั้งแต่ต้น",
+    stepLabels: ["การใช้งาน", "ขนาดตัน", "งบประมาณ", "แบรนด์", "สเปกและอุปกรณ์"],
+    countUnit: "คัน",
+    countHtml: function(m, t){ return "<span><b id=\"matchN\">" + m + "</b> จาก <span id=\"totalN\">" + t + "</span> คันที่ตรง</span>"; },
+    q0: "คุณจะใช้รถขุดทำงานประเภทไหน? เลือกการใช้งาน แล้วฉันจะคัดขนาดตันที่เหมาะให้",
+    q1All: "ฉันจะแสดงสต็อกทั้งหมด คุณต้องการขนาดตันไหน?",
+    q1: "{name} — เยี่ยมมาก คุณต้องการขนาดตันไหน?",
+    q1Follow: "คุณต้องการขนาดตันไหน?",
+    q2: "งบประมาณของคุณเท่าไหร่? ฉันจะแสดงจำนวนเครื่องที่เหลือในแต่ละช่วงราคา",
+    q3: "มีแบรนด์ที่ชอบไหม?",
+    q4: "ต้องการสเปกหรืออุปกรณ์พิเศษไหม? ฉันหารุ่น MT สำหรับดินแข็งและบ่อหิน หรือเครื่องที่มีหัวหมุน/ปากคีบให้ได้",
+    purposes: {
+      farm: {
+        label: "🌱 ฟาร์มและสวนผลไม้",
+        name: "ฟาร์มและสวนผลไม้"
+      },
+      urban: {
+        label: "🏙️ เมืองและไซต์งานเล็ก",
+        name: "เมืองและไซต์งานเล็ก"
+      },
+      civil: {
+        label: "🏗️ งานดินและขนย้ายทั่วไป",
+        name: "งานดินและขนย้ายทั่วไป"
+      },
+      quarry: {
+        label: "⛰️ งานใหญ่และบ่อหิน",
+        name: "งานใหญ่และบ่อหิน"
+      },
+      wheel: {
+        label: "🛞 แบบล้อ (เคลื่อนย้ายบ่อย)",
+        name: "แบบล้อ (เคลื่อนย้ายบ่อย)"
+      },
+      all: {
+        label: "🔍 ดูทั้งหมด",
+        name: "ดูทั้งหมด"
+      }
+    },
+    tons: {
+      mini: "มินิ (1–3 ตัน)",
+      t56: "คลาส 5–6 ตัน",
+      t15: "คลาส 13–18 ตัน",
+      t20: "คลาส 20–25 ตัน",
+      t30: "คลาส 30 ตัน",
+      t40: "35 ตันขึ้นไป",
+      etc: "รถตักและรถ forklift",
+      any: "ไม่สำคัญ"
+    },
+    wheelTons: {
+      t56: "คลาส 5–6 ตัน · แบบล้อ",
+      t15: "คลาส 13–15 ตัน · แบบล้อ",
+      t20: "คลาส 20–25 ตัน · แบบล้อ"
+    },
+    budgets: {
+      b1: "ไม่เกิน 20 ล้านวอน",
+      b2: "20–40 ล้านวอน",
+      b3: "40–70 ล้านวอน",
+      b4: "70–100 ล้านวอน",
+      b5: "100 ล้านวอนขึ้นไป",
+      any: "งบไม่สำคัญ"
+    },
+    brands: {
+      hyundai: "Hyundai (HX/HW/R)",
+      doosan: "Develon / Doosan (DX)",
+      volvo: "Volvo (EC/EW)",
+      other: "Kubota, Yanmar ฯลฯ",
+      any: "ทุกแบรนด์"
+    },
+    brandHint: "“Kubota, Yanmar ฯลฯ” ยังรวมถึง Hitachi (ZX), Kobelco (SK), CASE และรถ forklift ด้วย",
+    specs: {
+      mt: {
+        label: "🪨 ดินแข็งและบ่อหิน (รุ่น MT)",
+        short: "MT — บ่อหิน/ดินแข็ง"
+      },
+      cr: {
+        label: "📐 รัศมีหมุนเล็ก — อุโมงค์และพื้นที่แคบ (รุ่น CR)",
+        short: "รัศมีเล็ก (CR)"
+      },
+      rot: {
+        label: "มีหัวหมุน",
+        short: "หัวหมุน"
+      },
+      claw: {
+        label: "มีปากคีบ",
+        short: "ปากคีบ"
+      },
+      both: {
+        label: "หัวหมุน + ปากคีบ",
+        short: "หัวหมุน+ปากคีบ"
+      },
+      any: {
+        label: "✅ มาตรฐาน / ไม่สำคัญ",
+        short: "มาตรฐาน/ไม่สำคัญ"
+      },
+      attach: {
+        label: "อุปกรณ์เสริม (หัวหมุน, ปากคีบ ฯลฯ)",
+        short: "อุปกรณ์เสริม"
+      }
+    },
+    specHint: "รุ่น MT คือรุ่นสำหรับดินแข็งและบ่อหินที่มี “MT” ในชื่อ (HX60MT, HX65AMT, DX65MT-7 ฯลฯ) รุ่น CR คือเครื่อง Compact Radius ที่มี “CR” ในชื่อ ส่วนท้ายยื่นน้อยกว่า เหมาะกับอุโมงค์ เมือง และพื้นที่แคบ (HX145CR, HX150ACR, HX235CR ฯลฯ) อุปกรณ์เสริมยืนยันจากหัวข้อโพสต์บล็อก Naver auctioneer2020 — หัวหมุน {rot} · ปากคีบ {claw} · ใบดัน {blade} (รวมรายการซ้ำ) · ทั้งสอง {both} ตรวจทั้งหมด {attach} คัน ในหน้าผลลัพธ์คุณเปิดปุ่มได้หลายปุ่ม (หัวหมุน · ปากคีบ · ใบดัน) เพื่อให้เหลือเฉพาะเครื่องที่มีครบทุกอย่างที่เลือก",
+    specAsk: "สอบถามอุปกรณ์เสริมโดยตรง",
+    sorts: {
+      new: "ใหม่สุดก่อน",
+      priceAsc: "ราคา: ต่ำไปสูง",
+      priceDesc: "ราคา: สูงไปต่ำ",
+      hoursAsc: "ชั่วโมงใช้งานน้อยสุด"
+    },
+    attach: {
+      "회전링크": "หัวหมุน",
+      "집게": "ปากคีบไฮดรอลิก",
+      "삽날": "ใบดัน (blade)",
+      "뿌레카": "เครื่องเจาะไฮดรอลิก",
+      "퀵커플러": "ข้อต่อแบบเร็ว",
+      "스윙링크": "หัวหมุนแบบ swing",
+      "일반링크": "หัวต่อปกติ"
+    },
+    attachTitle: "กรองอุปกรณ์เสริม (ต้องมีครบทุกที่เลือก)",
+    attachSub: "เปิดหลายรายการเพื่อให้เหลือเฉพาะเครื่องที่มีครบ",
+    noteAttach: "แสดงเฉพาะเครื่องที่มีอุปกรณ์เสริมที่เลือกครบทุกอย่าง ({names}) ที่ยืนยันในบล็อก รายการอื่นกรุณาสอบถาม",
+    noteAttachLegacy: "แสดงเฉพาะเครื่องที่มีอุปกรณ์เสริมที่ยืนยันในบล็อก (หัวหมุน, ปากคีบ, ใบดัน ฯลฯ) รายการอื่นกรุณาสอบถาม",
+    noteCr: "แสดงเฉพาะรุ่น Compact Radius ที่มี “CR” ในชื่อ ส่วนท้ายยื่นน้อยกว่า เหมาะกับอุโมงค์ เมือง และพื้นที่แคบ",
+    buckets: {
+      mini: "รถขุดมินิ",
+      t5: "รถขุดคลาส 5 ตัน",
+      t6: "รถขุดคลาส 6 ตัน",
+      t15: "รถขุดคลาส 13–18 ตัน",
+      t20: "รถขุดคลาส 20–25 ตัน",
+      t30: "รถขุดคลาส 30 ตัน",
+      t40: "รถขุด 35 ตันขึ้นไป",
+      etc: "เครื่องอื่น ๆ"
+    },
+    catWheel: " · แบบล้อ",
+    catCrawler: " · แบบตีนตะขาบ",
+    catForklift: "รถ forklift",
+    catLoader: "รถตักล้อ",
+    catOther: "เครื่องอื่น ๆ",
+    reactPurpose: {
+      farm: "เยี่ยม ฟาร์มและสวนผลไม้! 🌱 ฉันจะเลือกเครื่องที่เหมาะกับงานนี้",
+      urban: "เมืองและไซต์งานเล็ก! 🏙️ รวบรวมเครื่องที่คล่องตัวในพื้นที่แคบแล้ว",
+      civil: "งานดินและขนย้ายทั่วไป! 🏗️ ฉันจะหาเครื่องที่ทำงานหนักในไซต์ได้",
+      quarry: "งานใหญ่และบ่อหิน! ⛰️ รวบรวมเครื่องแรง ๆ แล้ว",
+      wheel: "งานแบบล้อที่เคลื่อนย้ายบ่อย! 🛞 เหลือเฉพาะรถขุดแบบล้อที่วิ่งถนนง่าย",
+      all: "ฉันจะแสดงสต็อกทั้งหมด! 🔍"
+    },
+    reactTonnage: "{label}! ตอนนี้มี {n} คันตรงกับเงื่อนไขของคุณ",
+    reactBudget: {
+      prefix: "{label} — ",
+      any: "งบยืดหยุ่นได้! 👍",
+      big: "มีให้เลือกเยอะมาก! 👍",
+      mid: "มีตัวเลือกดี ๆ พอสมควร! 👍",
+      few: "มี {n} คันที่เหมาะมาก! 👍",
+      one: "ตรงเงื่อนไขพอดี {n} คัน! 👍"
+    },
+    reactBrandAny: "ดูทุกแบรนด์! 👍",
+    reactBrand: "หา {label}! 👍",
+    reactSpec: {
+      attach: "ต้องการหัวหมุน! 🔄",
+      rot: "ต้องการหัวหมุน! 🔄",
+      claw: "ต้องการปากคีบ!",
+      both: "ทั้งหัวหมุนและปากคีบ! ✨",
+      mt: "รุ่น MT สำหรับดินแข็งและบ่อหิน! 🪨",
+      cr: "รุ่น Compact Radius (CR) ที่ส่วนท้ายยื่นน้อย! 📐 ฉันจะหาเครื่องที่เหมาะกับอุโมงค์และพื้นที่แคบ",
+      any: "ดูรุ่นมาตรฐาน! ✅"
+    },
+    resultsFound: "{reaction}พบ {n} คันที่ตรงกับเงื่อนไขของคุณ! 🎉 เลือกคันที่ถูกใจด้านล่างได้เลย",
+    resultsNone: "ไม่มีการตรงกันเป๊ะ ๆ จะขยายงบขึ้นหน่อยหรือดูทุกแบรนด์ดีไหม?",
+    relax: {
+      brandAny: "ดู “ทุกแบรนด์”",
+      budgetAlt: "ดูงบ {label}",
+      budgetAny: "ดู “งบไม่สำคัญ”",
+      tonAny: "ดูทุกขนาดตัน",
+      specAny: "ดูทุกสเปก",
+      attachClear: "ล้างเงื่อนไขอุปกรณ์เสริม",
+      purposeAll: "ดูสต็อกทั้งหมด"
+    },
+    notifyChipSms: "🔔 แจ้งเมื่อมีของเข้า (SMS)",
+    notifyChip: "🔔 แจ้งเมื่อมีของเข้า",
+    askChip: "สอบถามตามเงื่อนไขนี้",
+    restockText: "[ขอแจ้งเตือนของเข้า] ศูนย์เครื่องจักรกลมือสอง Hyundai Eumseong / เงื่อนไขที่ต้องการ: {conds} — กรุณาติดต่อกลับทาง SMS หรือโทรศัพท์เมื่อมีเครื่องที่ตรงเงื่อนไขนี้เข้ามา",
+    inquiryPrompt: "จากหน้าค้นหาเครื่องจักรด้วย AI: ฉันกำลังหาเงื่อนไขนี้ — {conds} หากมีรถขุดมือสองที่เหมาะกรุณาแจ้ง และตรวจสอบความต้องการอุปกรณ์เสริมให้ด้วย",
+    optionPrompt: "จากหน้าค้นหาเครื่องจักรด้วย AI: เงื่อนไขที่เลือก — {conds} กรุณาเพิ่มความต้องการอุปกรณ์เสริม (หัวหมุน, ปากคีบ ฯลฯ) และแจ้งเครื่องที่เหมาะสม",
+    cardPrompt: "ขอดูรายละเอียดและรูปของเครื่องนี้ ({model}, ปี {year}, หมายเลข {serial})",
+    cardPromptAttach: " กรุณาตรวจสอบอุปกรณ์เสริม: {attach}",
+    cardPromptAttachLegacy: " กรุณาตรวจสอบอุปกรณ์เสริม: หัวหมุน, ปากคีบ ฯลฯ",
+    condEditAria: "{step} — เลือกใหม่: {text} (ไปที่ขั้นตอน {n})",
+    condEditTitle: "{step} — เลือกใหม่",
+    resultsVoiceTitle: "🎧 คำแนะนำเสียงเพิ่มเติมจาก Pomi",
+    voiceExtra13: "🔊 ช่องทางติดต่อ: โทรและ SMS",
+    voiceExtra14: "🔊 เครื่องใหม่ทุกเช้า",
+    rcLabel: "เครื่องที่ตรงเงื่อนไข",
+    moreBtn: "ดูเพิ่ม · อีก {n} คัน",
+    badgeVideo: "▶ วิดีโอ {n}",
+    badgePhotos: "📷 รูป {n}",
+    badgeYtThumb: "▶ ตัวอย่างวิดีโอ",
+    fallbackPreparing: "กำลังเตรียมรูป · สอบถามแล้วส่งให้",
+    fallbackFailed: "โหลดรูปไม่สำเร็จ",
+    photoAlt: "{model} {serial} — รูป",
+    ytAlt: "{model} {serial} — ตัวอย่าง Shorts",
+    tagCR: "📐 รัศมีเล็ก (CR)",
+    tagMT: "🪨 บ่อหิน/ดินแข็ง (MT)",
+    specYear: "ปี {year}",
+    specHours: "{h} ชม.",
+    specHoursAsk: "ชั่วโมงใช้งาน สอบถาม",
+    specSerial: "หมายเลข {serial}",
+    priceUnit: "ล้านวอน",
+    priceSub: "₩{full}",
+    call: "📞 โทร",
+    smsBtn: "💬 SMS",
+    morePhotos: "📸 ดูรูปเพิ่ม",
+    detailPost: "ดูโพสต์รายละเอียด",
+    ytShorts: "YouTube Shorts",
+    ytShortsN: "YouTube Shorts · {n} วิดีโอ",
+    shortItem: "▶ วิดีโอ {n}",
+    smsBody: "สวัสดี! ฉันสนใจ {model} ปี {year} (หมายเลข {serial}) — ศูนย์เครื่องจักรกลมือสอง Hyundai Eumseong",
+    blogLink: "รายละเอียด",
+    sitePhoto: "ดูรูปเพิ่ม",
+    siteYtThumb: "ตัวอย่าง Shorts",
+    siteAll: "เครื่องทั้งหมด",
+    detailAll: "รายละเอียดและรูป",
+    video: "วิดีโอการทำงาน",
+    videoN: "วิดีโอการทำงาน · {n}",
+    videoItem: "วิดีโอ {n}",
+    askCard: "สอบถามเครื่องนี้",
+    copySummary: "📋 เบอร์โทร ลิงก์ และข้อความสอบถาม (กดค้างเพื่อคัดลอก)",
+    copyPhone: "โทรศัพท์",
+    copyAskMsg: "ข้อความสอบถาม",
+    copyBlog: "โพสต์รายละเอียด",
+    copySite: "ลิงก์รูป",
+    copyVideo: "ลิงก์วิดีโอ",
+    visitTitle: "📌 ข้อมูลการเข้าชมและการเข้าพื้นที่",
+    visitRules: ["เข้าชมได้เฉพาะวันทำการและต้องนัดหมายล่วงหน้า", "ตอนเข้าต้องฝากบัตรประชาชนและรับบัตรผ่าน", "หลังจากรับบัตรผ่านแล้ว ต้องมีเจ้าหน้าที่พาไปเท่านั้น", "วันหยุดสุดสัปดาห์ไม่สามารถเข้าและเข้าชมได้"],
+    visitCta: "เพื่อความสะดวกในการดูเครื่อง กรุณาโทรจองล่วงหน้าก่อนมาชม",
+    visitPhone: "ศูนย์เครื่องจักรกลมือสอง Hyundai Eumseong",
+    searchPlaceholder: "รุ่นหรือหมายเลข (HX140, 0892)",
+    searchAria: "ค้นหารุ่นหรือ 4 หลักสุดท้ายของหมายเลขเครื่อง",
+    searchFormAria: "ค้นหาด้วยรุ่น · หมายเลขเครื่อง",
+    searchBtn: "ค้นหา",
+    searchClearAria: "ล้างคำค้นหา",
+    searchResultsTitle: "ผลการค้นหา",
+    searchCount: "พบ {n} คันสำหรับ “{q}”",
+    searchNone: "ไม่พบเครื่องสำหรับ “{q}” กรุณาตรวจสอบรุ่น (เช่น HX140) หรือ 4 หลักสุดท้ายของหมายเลขเครื่อง (เช่น 0892)",
+    searchBack: "← กลับไปหน้าค้นหา"
+  },
+  ms: {
+    docTitle: "🤖 Pencari peralatan AI",
+    brand: "Hyundai Eumseong · KEEC",
+    brandFull: "Pusat Peralatan Terpakai Hyundai Eumseong",
+    footAll: "← Semua foto peralatan",
+    pomiLabel: "Pomi · Penasihat peralatan AI",
+    greeting: "Hai! Saya Pomi — penasihat AI Pusat Peralatan Terpakai Hyundai Eumseong 😊",
+    voiceIdle: "🔊 Suara Pomi",
+    voicePlaying: "⏸️ Sedang dimainkan...",
+    voiceOn: "🔊 Bunyi hidup",
+    voiceOff: "🔇 Senyap",
+    voiceUnavailable: "🔇 Text only",
+    voiceReplay: "🔊 Dengar semula",
+    voiceFirst: "🔊 Dengar",
+    voiceReplayAria: "Dengar semula suara Pomi",
+    voiceToggleTitle: "Hidupkan atau matikan suara Pomi",
+    navAria: "Navigasi langkah",
+    navBack: "Langkah sebelumnya",
+    navReset: "Mula semula",
+    navBackAria: "Kembali ke langkah sebelumnya",
+    navResetAria: "Mula semula dari awal",
+    stepLabels: ["Kegunaan", "Kelas ton", "Bajet", "Jenama", "Spesifikasi & pilihan"],
+    countUnit: "unit",
+    countHtml: function(m, t){ return "<span><b id=\"matchN\">" + m + "</b> daripada <span id=\"totalN\">" + t + "</span> sepadan</span>"; },
+    q0: "Untuk kerja apa anda perlukan jengkaut? Pilih kegunaan dan saya akan sempitkan kelas ton yang sesuai.",
+    q1All: "Saya akan tunjukkan semua stok. Kelas ton mana yang anda perlukan?",
+    q1: "{name} — pilihan bagus. Kelas ton mana yang anda perlukan?",
+    q1Follow: "Kelas ton mana yang anda perlukan?",
+    q2: "Apakah bajet anda? Saya akan tunjukkan berapa banyak mesin yang tinggal dalam setiap julat harga.",
+    q3: "Ada jenama pilihan?",
+    q4: "Ada spesifikasi atau lampiran khas? Saya boleh cari model MT untuk tanah keras dan kuari, atau mesin dengan pautan berputar atau grapple.",
+    purposes: {
+      farm: {
+        label: "🌱 Untuk ladang & dusun",
+        name: "Ladang & dusun"
+      },
+      urban: {
+        label: "🏙️ Bandar & tapak kecil",
+        name: "Bandar & tapak kecil"
+      },
+      civil: {
+        label: "🏗️ Kerja tanah & memuat umum",
+        name: "Kerja tanah & memuat umum"
+      },
+      quarry: {
+        label: "⛰️ Kerja berat & kuari",
+        name: "Kerja berat & kuari"
+      },
+      wheel: {
+        label: "🛞 Beroda (kerap berpindah)",
+        name: "Beroda (kerap berpindah)"
+      },
+      all: {
+        label: "🔍 Tunjuk semua",
+        name: "Tunjuk semua"
+      }
+    },
+    tons: {
+      mini: "Mini (1–3 t)",
+      t56: "Kelas 5–6 t",
+      t15: "Kelas 13–18 t",
+      t20: "Kelas 20–25 t",
+      t30: "Kelas 30 t",
+      t40: "35 t dan ke atas",
+      etc: "Pemuat & forklift",
+      any: "Tiada keutamaan"
+    },
+    wheelTons: {
+      t56: "Kelas 5–6 t · beroda",
+      t15: "Kelas 13–15 t · beroda",
+      t20: "Kelas 20–25 t · beroda"
+    },
+    budgets: {
+      b1: "Sehingga KRW 20 juta",
+      b2: "KRW 20–40 juta",
+      b3: "KRW 40–70 juta",
+      b4: "KRW 70–100 juta",
+      b5: "KRW 100 juta ke atas",
+      any: "Bajet tidak penting"
+    },
+    brands: {
+      hyundai: "Hyundai (HX/HW/R)",
+      doosan: "Develon / Doosan (DX)",
+      volvo: "Volvo (EC/EW)",
+      other: "Kubota, Yanmar, dll.",
+      any: "Jenama apa pun"
+    },
+    brandHint: "“Kubota, Yanmar, dll.” juga merangkumi jenama lain seperti Hitachi (ZX), Kobelco (SK), CASE dan forklift.",
+    specs: {
+      mt: {
+        label: "🪨 Tanah keras & kuari (model MT)",
+        short: "MT — kuari/tanah keras"
+      },
+      cr: {
+        label: "📐 Radius padat — terowong & tapak sempit (model CR)",
+        short: "Radius padat (CR)"
+      },
+      rot: {
+        label: "Dengan pautan berputar",
+        short: "Pautan berputar"
+      },
+      claw: {
+        label: "Dengan grapple",
+        short: "Grapple"
+      },
+      both: {
+        label: "Pautan berputar + grapple",
+        short: "Pautan berputar+grapple"
+      },
+      any: {
+        label: "✅ Standard / tiada keutamaan",
+        short: "Standard/apa sahaja"
+      },
+      attach: {
+        label: "Lampiran (pautan berputar, grapple, dll.)",
+        short: "Lampiran"
+      }
+    },
+    specHint: "Model MT ialah versi untuk tanah keras dan kuari dengan “MT” pada nama (HX60MT, HX65AMT, DX65MT-7, dll.). Model CR ialah mesin Compact Radius dengan “CR” pada nama — kurang juntai belakang, sesuai di terowong, bandar dan tapak sempit (HX145CR, HX150ACR, HX235CR, dll.). Lampiran berdasarkan tajuk iklan di blog Naver auctioneer2020 — pautan berputar {rot} · grapple {claw} · bilah {blade} (termasuk pendua) · kedua-duanya {both}, jumlah disemak {attach}. Pada skrin keputusan anda boleh hidupkan beberapa butang (pautan berputar · grapple · bilah) untuk simpan hanya mesin yang mempunyai semua yang dipilih.",
+    specAsk: "Tanya terus tentang lampiran",
+    sorts: {
+      new: "Terbaharu dahulu",
+      priceAsc: "Harga: rendah ke tinggi",
+      priceDesc: "Harga: tinggi ke rendah",
+      hoursAsc: "Jam operasi paling sedikit"
+    },
+    attach: {
+      "회전링크": "Pautan berputar",
+      "집게": "Grapple hidraulik",
+      "삽날": "Bilah (blade)",
+      "뿌레카": "Pemecah hidraulik",
+      "퀵커플러": "Gandingan pantas",
+      "스윙링크": "Pautan swing",
+      "일반링크": "Pautan biasa"
+    },
+    attachTitle: "Penapis lampiran (mesti ada semua yang dipilih)",
+    attachSub: "Hidupkan beberapa untuk simpan hanya mesin yang mempunyai semuanya",
+    noteAttach: "Hanya mesin yang mempunyai semua lampiran terpilih ({names}) yang disahkan di blog ditunjukkan. Untuk yang lain, sila tanya.",
+    noteAttachLegacy: "Hanya mesin yang lampirannya disahkan di blog ditunjukkan (pautan berputar, grapple, bilah, dll.). Untuk yang lain, sila tanya.",
+    noteCr: "Hanya model Compact Radius dengan “CR” pada nama ditunjukkan. Juntai belakang yang lebih kecil sesuai untuk terowong, bandar dan tapak sempit.",
+    buckets: {
+      mini: "Jengkaut mini",
+      t5: "Jengkaut kelas 5 t",
+      t6: "Jengkaut kelas 6 t",
+      t15: "Jengkaut kelas 13–18 t",
+      t20: "Jengkaut kelas 20–25 t",
+      t30: "Jengkaut kelas 30 t",
+      t40: "Jengkaut 35 t+",
+      etc: "Peralatan lain"
+    },
+    catWheel: " · beroda",
+    catCrawler: " · berantai",
+    catForklift: "Forklift",
+    catLoader: "Pemuat roda",
+    catOther: "Peralatan lain",
+    reactPurpose: {
+      farm: "Bagus, ladang & dusun! 🌱 Saya akan pilih mesin yang sesuai untuk kerja ini.",
+      urban: "Bandar & tapak kecil! 🏙️ Saya kumpulkan mesin yang mudah bermanuver di tapak sempit.",
+      civil: "Kerja tanah & memuat umum! 🏗️ Saya akan cari mesin yang tahan bekerja di tapak.",
+      quarry: "Kerja berat & kuari! ⛰️ Saya kumpulkan mesin berkuasa.",
+      wheel: "Kerja beroda yang kerap berpindah! 🛞 Saya simpan hanya jengkaut beroda yang mudah bergerak di jalan raya.",
+      all: "Saya akan tunjukkan semua stok! 🔍"
+    },
+    reactTonnage: "{label}! Sekarang ada {n} mesin yang sepadan dengan syarat anda.",
+    reactBudget: {
+      prefix: "{label} — ",
+      any: "Kita kekalkan bajet fleksibel! 👍",
+      big: "Banyak sangat pilihan! 👍",
+      mid: "Ada banyak pilihan bagus! 👍",
+      few: "Ada {n} pilihan hebat! 👍",
+      one: "Tepat {n} sepadan dengan syarat anda! 👍"
+    },
+    reactBrandAny: "Saya lihat semua jenama! 👍",
+    reactBrand: "Saya cari {label}! 👍",
+    reactSpec: {
+      attach: "Perlu pautan berputar! 🔄",
+      rot: "Perlu pautan berputar! 🔄",
+      claw: "Perlu grapple!",
+      both: "Kedua-dua pautan berputar dan grapple! ✨",
+      mt: "Model MT untuk tanah keras dan kuari! 🪨",
+      cr: "Model Compact Radius (CR) dengan juntai belakang kurang! 📐 Saya akan cari mesin untuk terowong dan tapak sempit.",
+      any: "Tengok model standard! ✅"
+    },
+    resultsFound: "{reaction}Saya jumpa {n} mesin yang sepadan dengan syarat anda! 🎉 Pilih yang anda suka di bawah.",
+    resultsNone: "Tiada padanan tepat. Nak luaskan bajet sedikit atau lihat mana-mana jenama?",
+    relax: {
+      brandAny: "Lihat “Jenama apa pun”",
+      budgetAlt: "Lihat bajet {label}",
+      budgetAny: "Lihat “Bajet tidak penting”",
+      tonAny: "Lihat semua kelas ton",
+      specAny: "Lihat semua spesifikasi",
+      attachClear: "Kosongkan syarat lampiran",
+      purposeAll: "Lihat semua stok"
+    },
+    notifyChipSms: "🔔 Beritahu saya bila stok masuk (SMS)",
+    notifyChip: "🔔 Beritahu saya bila stok masuk",
+    askChip: "Tanya dengan syarat ini",
+    restockText: "[Permintaan makluman stok masuk] Pusat Peralatan Terpakai Hyundai Eumseong / Syarat diingini: {conds} — sila hubungi saya melalui SMS atau telefon apabila mesin yang sepadan tiba.",
+    inquiryPrompt: "Daripada Pencari peralatan AI: saya mencari syarat ini — {conds}. Sila maklumkan jika ada jengkaut terpakai yang sesuai, dan semak keperluan lampiran.",
+    optionPrompt: "Daripada Pencari peralatan AI: syarat dipilih — {conds}. Sila tambah keperluan lampiran (pautan berputar, grapple, dll.) dan tunjukkan mesin yang sesuai.",
+    cardPrompt: "Sila tunjukkan butiran dan foto mesin ini ({model}, model {year}, no. siri {serial}).",
+    cardPromptAttach: " Sila semak lampiran: {attach}.",
+    cardPromptAttachLegacy: " Sila semak lampiran: pautan berputar, grapple, dll.",
+    condEditAria: "{step} — tukar: {text} (pergi ke langkah {n})",
+    condEditTitle: "{step} — tukar",
+    resultsVoiceTitle: "🎧 Panduan suara Pomi lagi",
+    voiceExtra13: "🔊 Cara menghubungi: panggilan & SMS",
+    voiceExtra14: "🔊 Mesin baharu setiap pagi",
+    rcLabel: "Mesin yang sepadan",
+    moreBtn: "Tunjuk lagi · {n} lagi",
+    badgeVideo: "▶ {n} video",
+    badgePhotos: "📷 {n} foto",
+    badgeYtThumb: "▶ Pratonton video",
+    fallbackPreparing: "Foto sedang disediakan · minta dan kami hantar",
+    fallbackFailed: "Foto gagal dimuatkan",
+    photoAlt: "{model} {serial} — foto",
+    ytAlt: "{model} {serial} — pratonton Shorts",
+    tagCR: "📐 Radius padat (CR)",
+    tagMT: "🪨 Kuari/tanah keras (MT)",
+    specYear: "Model {year}",
+    specHours: "{h} jam",
+    specHoursAsk: "Jam operasi atas permintaan",
+    specSerial: "Siri {serial}",
+    priceUnit: "juta KRW",
+    priceSub: "₩{full}",
+    call: "📞 Panggil",
+    smsBtn: "💬 SMS",
+    morePhotos: "📸 Lebih banyak foto",
+    detailPost: "Lihat iklan",
+    ytShorts: "YouTube Shorts",
+    ytShortsN: "YouTube Shorts · {n} video",
+    shortItem: "▶ Video {n}",
+    smsBody: "Helo! Saya berminat dengan {model} {year} (no. siri {serial}) — Pusat Peralatan Terpakai Hyundai Eumseong.",
+    blogLink: "Butiran",
+    sitePhoto: "Lebih banyak foto",
+    siteYtThumb: "Pratonton Shorts",
+    siteAll: "Semua mesin",
+    detailAll: "Butiran & foto",
+    video: "Video operasi",
+    videoN: "Video operasi · {n}",
+    videoItem: "Video {n}",
+    askCard: "Tanya tentang mesin ini",
+    copySummary: "📋 Telefon, pautan dan teks mesej (tekan lama untuk salin)",
+    copyPhone: "Telefon",
+    copyAskMsg: "Teks mesej",
+    copyBlog: "Iklan",
+    copySite: "Pautan foto",
+    copyVideo: "Pautan video",
+    visitTitle: "📌 Maklumat lawatan & kemasukan",
+    visitRules: ["Lawatan hanya pada hari bekerja dengan temu janji awal.", "Semasa masuk, tinggalkan kad pengenalan dan ambil pas pelawat.", "Selepas mengambil pas, anda hanya boleh bergerak bersama kakitangan.", "Tiada kemasukan atau lawatan pada hujung minggu."],
+    visitCta: "Untuk pemeriksaan mesin yang lancar, sila tempah melalui telefon sebelum datang.",
+    visitPhone: "Pusat Peralatan Terpakai Hyundai Eumseong",
+    searchPlaceholder: "Model atau no. (HX140, 0892)",
+    searchAria: "Cari mengikut model atau 4 digit terakhir nombor siri",
+    searchFormAria: "Cari mengikut model · nombor siri",
+    searchBtn: "Cari",
+    searchClearAria: "Kosongkan carian",
+    searchResultsTitle: "Hasil carian",
+    searchCount: "{n} mesin dijumpai untuk “{q}”",
+    searchNone: "Tiada mesin dijumpai untuk “{q}”. Semak model (cth. HX140) atau 4 digit terakhir nombor siri (cth. 0892).",
+    searchBack: "← Kembali ke pencari"
+  },
+  sw: {
+    docTitle: "🤖 Kitafuta vifaa vya AI",
+    brand: "Hyundai Eumseong · KEEC",
+    brandFull: "Kituo cha Vifaa Vilivyotumika cha Hyundai Eumseong",
+    footAll: "← Picha zote za vifaa",
+    pomiLabel: "Pomi · Mshauri wa vifaa wa AI",
+    greeting: "Habari! Mimi ni Pomi — mshauri wa AI wa Kituo cha Vifaa Vilivyotumika cha Hyundai Eumseong 😊",
+    voiceIdle: "🔊 Sauti ya Pomi",
+    voicePlaying: "⏸️ Inacheza...",
+    voiceOn: "🔊 Sauti imewaka",
+    voiceOff: "🔇 Kimya",
+    voiceUnavailable: "🔇 Text only",
+    voiceReplay: "🔊 Sikiliza tena",
+    voiceFirst: "🔊 Sikiliza",
+    voiceReplayAria: "Sikiliza tena sauti ya Pomi",
+    voiceToggleTitle: "Washa au zima sauti ya Pomi",
+    navAria: "Urambazaji wa hatua",
+    navBack: "Hatua iliyopita",
+    navReset: "Anza upya",
+    navBackAria: "Rudi kwenye hatua iliyopita",
+    navResetAria: "Anza upya kutoka mwanzo",
+    stepLabels: ["Matumizi", "Kiwango cha tani", "Bajeti", "Chapa", "Vipimo na vifaa"],
+    countUnit: "mitambo",
+    countHtml: function(m, t){ return "<span><b id=\"matchN\">" + m + "</b> / <span id=\"totalN\">" + t + "</span> vinavyolingana</span>"; },
+    q0: "Unahitaji kichimbaji kwa kazi gani? Chagua matumizi na nitapunguza kiwango cha tani kinachofaa.",
+    q1All: "Nitakuonyesha mkusanyiko wote. Unahitaji kiwango gani cha tani?",
+    q1: "{name} — chaguo zuri. Unahitaji kiwango gani cha tani?",
+    q1Follow: "Unahitaji kiwango gani cha tani?",
+    q2: "Bajeti yako ni kiasi gani? Nitakuonyesha ni mashine ngapi zimebaki katika kila kiwango cha bei.",
+    q3: "Una chapa unayopendelea?",
+    q4: "Unahitaji vipimo au vifaa maalum? Ninaweza kutafuta modeli za MT kwa udongo mgumu na machimbo, au mashine zenye kiungo kinachozunguka au makucha.",
+    purposes: {
+      farm: {
+        label: "🌱 Kwa shamba na bustani",
+        name: "Shamba na bustani"
+      },
+      urban: {
+        label: "🏙️ Mjini na maeneo madogo",
+        name: "Mjini na maeneo madogo"
+      },
+      civil: {
+        label: "🏗️ Kazi za udongo na upakiaji",
+        name: "Kazi za udongo na upakiaji"
+      },
+      quarry: {
+        label: "⛰️ Kazi kubwa na machimbo",
+        name: "Kazi kubwa na machimbo"
+      },
+      wheel: {
+        label: "🛞 Zenye magurudumu (kusafiri mara kwa mara)",
+        name: "Zenye magurudumu (kusafiri mara kwa mara)"
+      },
+      all: {
+        label: "🔍 Onyesha zote",
+        name: "Onyesha zote"
+      }
+    },
+    tons: {
+      mini: "Mini (1–3 t)",
+      t56: "Kiwango cha 5–6 t",
+      t15: "Kiwango cha 13–18 t",
+      t20: "Kiwango cha 20–25 t",
+      t30: "Kiwango cha 30 t",
+      t40: "35 t na zaidi",
+      etc: "Vipakiaji na forklift",
+      any: "Hakuna upendeleo"
+    },
+    wheelTons: {
+      t56: "Kiwango cha 5–6 t · magurudumu",
+      t15: "Kiwango cha 13–15 t · magurudumu",
+      t20: "Kiwango cha 20–25 t · magurudumu"
+    },
+    budgets: {
+      b1: "Hadi KRW milioni 20",
+      b2: "KRW milioni 20–40",
+      b3: "KRW milioni 40–70",
+      b4: "KRW milioni 70–100",
+      b5: "KRW milioni 100 na zaidi",
+      any: "Bajeti haijalishi"
+    },
+    brands: {
+      hyundai: "Hyundai (HX/HW/R)",
+      doosan: "Develon / Doosan (DX)",
+      volvo: "Volvo (EC/EW)",
+      other: "Kubota, Yanmar, n.k.",
+      any: "Chapa yoyote"
+    },
+    brandHint: "“Kubota, Yanmar, n.k.” inajumuisha chapa nyingine kama Hitachi (ZX), Kobelco (SK), CASE na forklift.",
+    specs: {
+      mt: {
+        label: "🪨 Udongo mgumu na machimbo (modeli ya MT)",
+        short: "MT — machimbo/udongo mgumu"
+      },
+      cr: {
+        label: "📐 Radius ndogo — njia za chini ya ardhi na maeneo finyu (modeli ya CR)",
+        short: "Radius ndogo (CR)"
+      },
+      rot: {
+        label: "Na kiungo kinachozunguka",
+        short: "Kiungo kinachozunguka"
+      },
+      claw: {
+        label: "Na makucha",
+        short: "Makucha"
+      },
+      both: {
+        label: "Kiungo kinachozunguka + makucha",
+        short: "Kiungo kinachozunguka+makucha"
+      },
+      any: {
+        label: "✅ Kawaida / hakuna upendeleo",
+        short: "Kawaida/yoyote"
+      },
+      attach: {
+        label: "Vifaa vya nyongeza (kiungo kinachozunguka, makucha, n.k.)",
+        short: "Vifaa vya nyongeza"
+      }
+    },
+    specHint: "Modeli za MT ni toleo la udongo mgumu na machimbo lenye “MT” kwenye jina (HX60MT, HX65AMT, DX65MT-7, n.k.). Modeli za CR ni mashine za Compact Radius zenye “CR” kwenye jina — sehemu ya nyuma inayotoka nje ni ndogo, nzuri kwa njia za chini ya ardhi, mjini na maeneo finyu (HX145CR, HX150ACR, HX235CR, n.k.). Vifaa vya nyongeza vinatokana na vichwa vya matangazo kwenye blogu ya Naver auctioneer2020 — kiungo kinachozunguka {rot} · makucha {claw} · panga {blade} (ikiwa na marudio) · vyote viwili {both}, jumla {attach} vimehakikiwa. Kwenye skrini ya matokeo unaweza kuwasha vitufe zaidi ya kimoja (kiungo kinachozunguka · makucha · panga) ili ubaki na mashine zenye kila kitu ulichochagua.",
+    specAsk: "Uliza moja kwa moja kuhusu vifaa vya nyongeza",
+    sorts: {
+      new: "Mpya zaidi kwanza",
+      priceAsc: "Bei: chini hadi juu",
+      priceDesc: "Bei: juu hadi chini",
+      hoursAsc: "Saa chache za kazi"
+    },
+    attach: {
+      "회전링크": "Kiungo kinachozunguka",
+      "집게": "Makucha ya haidroliki",
+      "삽날": "Panga (blade)",
+      "뿌레카": "Nyundo ya haidroliki",
+      "퀵커플러": "Kiunganishi cha haraka",
+      "스윙링크": "Kiungo cha swing",
+      "일반링크": "Kiungo cha kawaida"
+    },
+    attachTitle: "Kichujio cha vifaa vya nyongeza (lazima viwe vyote vilivyochaguliwa)",
+    attachSub: "Washa vingi ili ubaki na mashine zenye vyote",
+    noteAttach: "Zinaonyeshwa tu mashine zenye vifaa vyote vilivyochaguliwa ({names}) vilivyothibitishwa kwenye blogu. Kwa vingine, tafadhali uliza.",
+    noteAttachLegacy: "Zinaonyeshwa tu mashine zenye vifaa vilivyothibitishwa kwenye blogu (kiungo kinachozunguka, makucha, panga, n.k.). Kwa vingine, tafadhali uliza.",
+    noteCr: "Zinaonyeshwa tu modeli za Compact Radius zenye “CR” kwenye jina. Sehemu ndogo ya nyuma inayotoka nje ni nzuri kwa njia za chini ya ardhi, mjini na maeneo finyu.",
+    buckets: {
+      mini: "Kichimbaji kidogo",
+      t5: "Kichimbaji cha tani 5",
+      t6: "Kichimbaji cha tani 6",
+      t15: "Kichimbaji cha tani 13–18",
+      t20: "Kichimbaji cha tani 20–25",
+      t30: "Kichimbaji cha tani 30",
+      t40: "Kichimbaji cha tani 35+",
+      etc: "Vifaa vingine"
+    },
+    catWheel: " · magurudumu",
+    catCrawler: " · nyimbo",
+    catForklift: "Forklift",
+    catLoader: "Kipakiaji cha magurudumu",
+    catOther: "Vifaa vingine",
+    reactPurpose: {
+      farm: "Vizuri, shamba na bustani! 🌱 Nitachagua mashine zinazofaa kazi hii.",
+      urban: "Mjini na maeneo madogo! 🏙️ Nimekusanya mashine zinazonyumbulika vizuri maeneo finyu.",
+      civil: "Kazi za udongo na upakiaji! 🏗️ Nitatafuta mashine zinazofanya kazi kwa nguvu site.",
+      quarry: "Kazi kubwa na machimbo! ⛰️ Nimekusanya mashine zenye nguvu.",
+      wheel: "Kazi ya magurudumu yenye kusafiri mara kwa mara! 🛞 Nitabaki na vichimbaji vya magurudumu vinavyosafiri kirahisi barabarani.",
+      all: "Nitakuonyesha mkusanyiko wote! 🔍"
+    },
+    reactTonnage: "{label}! Kwa sasa kuna mashine {n} zinazokidhi masharti yako.",
+    reactBudget: {
+      prefix: "{label} — ",
+      any: "Tunaacha bajeti ibadilike! 👍",
+      big: "Kuna nyingi sana za kuchagua! 👍",
+      mid: "Kuna chaguo nyingi nzuri! 👍",
+      few: "Kuna chaguo {n} nzuri sana! 👍",
+      one: "Ni mashine {n} zinazokidhi masharti yako! 👍"
+    },
+    reactBrandAny: "Ninaangalia chapa zote! 👍",
+    reactBrand: "Natafuta {label}! 👍",
+    reactSpec: {
+      attach: "Unahitaji kiungo kinachozunguka! 🔄",
+      rot: "Unahitaji kiungo kinachozunguka! 🔄",
+      claw: "Unahitaji makucha!",
+      both: "Kiungo kinachozunguka na makucha! ✨",
+      mt: "Modeli ya MT kwa udongo mgumu na machimbo! 🪨",
+      cr: "Modeli ya Compact Radius (CR) yenye sehemu ndogo ya nyuma! 📐 Nitatafuta mashine za njia za chini ya ardhi na maeneo finyu.",
+      any: "Tunaangalia modeli za kawaida! ✅"
+    },
+    resultsFound: "{reaction}Nimepata mashine {n} zinazokidhi masharti yako! 🎉 Chagua unayopenda hapa chini.",
+    resultsNone: "Hakuna inayolingana kabisa. Tupanue bajeti kidogo au tuangalie chapa yoyote?",
+    relax: {
+      brandAny: "Tazama “Chapa yoyote”",
+      budgetAlt: "Tazama bajeti {label}",
+      budgetAny: "Tazama “Bajeti haijalishi”",
+      tonAny: "Tazama kiwango chochote cha tani",
+      specAny: "Tazama vipimo vyote",
+      attachClear: "Futa masharti ya vifaa",
+      purposeAll: "Tazama mkusanyiko wote"
+    },
+    notifyChipSms: "🔔 Nijulishe zikiingia (SMS)",
+    notifyChip: "🔔 Nijulishe zikiingia",
+    askChip: "Uliza kwa masharti haya",
+    restockText: "[Ombi la taarifa ya kuingia] Kituo cha Vifaa Vilivyotumika cha Hyundai Eumseong / Masharti yanayotakiwa: {conds} — tafadhali wasiliana nami kwa SMS au simu mashine zinazokidhi masharti haya zikiingia.",
+    inquiryPrompt: "Kutoka Kitafuta vifaa vya AI: ninatafuta masharti haya — {conds}. Tafadhali nijulishe kama mna kichimbaji kilichotumika kinachofaa, na hakikisheni mahitaji ya vifaa vya nyongeza.",
+    optionPrompt: "Kutoka Kitafuta vifaa vya AI: masharti yaliyochaguliwa — {conds}. Tafadhali ongeza mahitaji ya vifaa vya nyongeza (kiungo kinachozunguka, makucha, n.k.) na mionyeshe mashine zinazofaa.",
+    cardPrompt: "Tafadhali nionyeshe maelezo na picha za mashine hii ({model}, mwaka {year}, namba ya serial {serial}).",
+    cardPromptAttach: " Tafadhali hakikisha vifaa vya nyongeza: {attach}.",
+    cardPromptAttachLegacy: " Tafadhali hakikisha vifaa vya nyongeza: kiungo kinachozunguka, makucha, n.k.",
+    condEditAria: "{step} — badilisha: {text} (enda hatua {n})",
+    condEditTitle: "{step} — badilisha",
+    resultsVoiceTitle: "🎧 Mwongozo zaidi wa sauti wa Pomi",
+    voiceExtra13: "🔊 Jinsi ya kuwasiliana: simu na SMS",
+    voiceExtra14: "🔊 Mashine mpya kila asubuhi",
+    rcLabel: "Mashine zinazolingana",
+    moreBtn: "Onyesha zaidi · {n} zaidi",
+    badgeVideo: "▶ video {n}",
+    badgePhotos: "📷 picha {n}",
+    badgeYtThumb: "▶ Kionyeshi cha video",
+    fallbackPreparing: "Picha inaandaliwa · omba tutume",
+    fallbackFailed: "Imeshindwa kupakia picha",
+    photoAlt: "{model} {serial} — picha",
+    ytAlt: "{model} {serial} — kionyeshi cha Shorts",
+    tagCR: "📐 Radius ndogo (CR)",
+    tagMT: "🪨 Machimbo/udongo mgumu (MT)",
+    specYear: "Mwaka {year}",
+    specHours: "Saa {h}",
+    specHoursAsk: "Saa za kazi kwa ombi",
+    specSerial: "Serial {serial}",
+    priceUnit: "milioni KRW",
+    priceSub: "₩{full}",
+    call: "📞 Piga simu",
+    smsBtn: "💬 SMS",
+    morePhotos: "📸 Picha zaidi",
+    detailPost: "Tazama tangazo",
+    ytShorts: "YouTube Shorts",
+    ytShortsN: "YouTube Shorts · video {n}",
+    shortItem: "▶ Video {n}",
+    smsBody: "Habari! Ninavutiwa na {model} {year} (namba ya serial {serial}) — Kituo cha Vifaa Vilivyotumika cha Hyundai Eumseong.",
+    blogLink: "Maelezo",
+    sitePhoto: "Picha zaidi",
+    siteYtThumb: "Kionyeshi cha Shorts",
+    siteAll: "Mashine zote",
+    detailAll: "Maelezo na picha",
+    video: "Video ya utendaji",
+    videoN: "Video za utendaji · {n}",
+    videoItem: "Video {n}",
+    askCard: "Uliza kuhusu mashine hii",
+    copySummary: "📋 Simu, viungo na maandishi ya ujumbe (shikilia ili kunakili)",
+    copyPhone: "Simu",
+    copyAskMsg: "Maandishi ya ujumbe",
+    copyBlog: "Tangazo",
+    copySite: "Kiungo cha picha",
+    copyVideo: "Kiungo cha video",
+    visitTitle: "📌 Taarifa za ziara na kuingia",
+    visitRules: ["Ziara inawezekana siku za kazi kwa miadi ya awali tu.", "Wakati wa kuingia achia kitambulisho chako na upokee pasi ya mgeni.", "Baada ya kupata pasi, tembea ukiwa na mfanyakazi tu.", "Kuingia na ziara haziruhusiwi wikendi."],
+    visitCta: "Kwa ukaguzi mzuri wa mashine, tafadhali weka miadi kwa simu kabla ya kuja.",
+    visitPhone: "Kituo cha Vifaa Vilivyotumika cha Hyundai Eumseong",
+    searchPlaceholder: "Modeli au namba (HX140, 0892)",
+    searchAria: "Tafuta kwa modeli au tarakimu 4 za mwisho za namba ya serial",
+    searchFormAria: "Tafuta kwa modeli · namba ya serial",
+    searchBtn: "Tafuta",
+    searchClearAria: "Futa utafutaji",
+    searchResultsTitle: "Matokeo ya utafutaji",
+    searchCount: "Mashine {n} zimepatikana kwa “{q}”",
+    searchNone: "Hakuna mashine iliyopatikana kwa “{q}”. Angalia modeli (mf. HX140) au tarakimu 4 za mwisho za serial (mf. 0892).",
+    searchBack: "← Rudi kwenye kichaguzi"
   }
 };
 
@@ -1125,6 +3757,16 @@ L10N.ru.callShort = 'Позвонить';
 L10N.ar.callShort = 'اتصال';
 L10N.vi.callShort = 'Gọi điện';
 L10N.en.callShort = 'Call';
+L10N.uz.callShort = "Qoʻngʻiroq";
+L10N.ky.callShort = "Чалуу";
+L10N.kk.callShort = "Қоңырау";
+L10N.tg.callShort = "Занг";
+L10N.es.callShort = "Llamar";
+L10N.ja.callShort = "電話";
+L10N.zh.callShort = "电话";
+L10N.th.callShort = "โทร";
+L10N.ms.callShort = "Panggil";
+L10N.sw.callShort = "Piga simu";
 
 /* ---------- 다국어 라벨 도우미 (ko 는 기존 라벨 그대로) ---------- */
 function purposeLabel(p){ const x = Lx(); return (x && p && x.purposes[p.id]) ? x.purposes[p.id].label : (p ? p.label : ''); }
@@ -3357,7 +5999,7 @@ function setLanguage(lang){
 try{ voiceToggleEl = document.getElementById('voiceToggle'); }catch(e){ voiceToggleEl = null; }
 if (voiceToggleEl) voiceToggleEl.addEventListener('click', toggleVoiceMuted);
 applyLangVars();
-/* 언어 선택기 버튼 연결 (ko · ru · ar · vi) */
+/* 언어 선택기 버튼 연결 (15개 국어) */
 try{
   const bar = document.getElementById('langBarIn');
   if (bar && bar.children){
