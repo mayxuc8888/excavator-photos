@@ -599,7 +599,8 @@ window.GA_MEASUREMENT_ID = '';
   };
   var ORDER = ['06_side_full','07_side_profile','08_front_threequarter','02_side_full','03_rear_threequarter','04_rear_full','05_rear_side','01_hours','09_wheel_blade','10_tire_tread','11_dual_wheels','12_wheel_hub','13_bucket_front','14_bucket_side','15_boom_rotator','16_boom_cylinder','17_boom_arm','18_arm_hook','19_boom_closeup','20_boom_cab'];
   var CAPTIONS = ['측면 전체','측면 프로필','전면 3/4','측면 (캡·엔진룸)','후면 3/4','후면 전체','후면 측면','계기판 7,860.0시간','휠 · 블레이드','타이어 트레드','복륜 (듀얼 타이어)','휠 허브','버켓 정면','버켓 측면','붐 · 회전링크','붐 실린더','붐 · 암','암 · 집게 훅','붐 클로즈업','붐 · 캡'];
-  var PHOTOS = ORDER.map(function(n){ return 'images/' + n + '.jpg'; });
+  var IMG_VER = {'03_rear_threequarter':2,'04_rear_full':2,'07_side_profile':2,'11_dual_wheels':2,'15_boom_rotator':2,'18_arm_hook':2};
+  var PHOTOS = ORDER.map(function(n){ return 'images/' + n + '.jpg' + (IMG_VER[n] ? '?v=' + IMG_VER[n] : ''); });
 
   var $ = function(id){ return document.getElementById(id); };
   var toastTimer = null;
