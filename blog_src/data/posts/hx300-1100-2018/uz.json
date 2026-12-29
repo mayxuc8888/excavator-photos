@@ -1,8 +1,8 @@
 {
- "h1": "Ishlatilgan Hyundai HX300, 2018, 16 477 soat — 65 000 000 KRW",
- "seoTitle": "HX300 2018, 16 477 soat — 65 000 000 KRW | 30 tonna",
- "description": "Hyundai HX300 30 tonna zanjirli ekskavator, 2018, 16 477 soat. 65 000 000 KRW. KEEC Koreya. +82-10-2503-5642",
- "summary": "2018 yil, 30 tonnali HX300, 16 477 soat, 65 000 000 KRW — plitasida seriya raqami 1100, 186 kVt va 31 100 kg ish og'irligi yozilgan, standart kovsh bilan. Narxi — 65 000 000 KRW.",
+ "h1": "Ishlatilgan Hyundai HX300, 2018, 16 479 soat — 57 000 000 KRW",
+ "seoTitle": "HX300 2018, 16 479 soat — 57 000 000 KRW | 30 tonna",
+ "description": "Hyundai HX300 30 tonna zanjirli ekskavator, 2018, 16 479 soat. 57 000 000 KRW. KEEC Koreya. +82-10-2503-5642",
+ "summary": "2018 yil, 30 tonnali HX300, 16 479 soat, 57 000 000 KRW — plitasida seriya raqami 1100, 186 kVt va 31 100 kg ish og'irligi yozilgan, standart kovsh bilan. Narxi — 57 000 000 KRW.",
  "badge": "zanjirli ekskavator · 30 tonna · 2018",
  "specRows": [
   [
@@ -15,7 +15,7 @@
   ],
   [
    "Ish soati",
-   "16 477 (16,477)"
+   "16 479 (16,479)"
   ],
   [
    "Shassi raqami",
@@ -47,7 +47,7 @@
   ],
   [
    "Narxi",
-   "65 000 000 KRW"
+   "57 000 000 KRW"
   ],
   [
    "Joylashuv",
@@ -57,7 +57,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "<b>Ishlatilgan Hyundai HX300, 2018, 16 477 soat — 65 000 000 KRW</b>. 2018 yil, 30 tonnali HX300, 16 477 soat, 65 000 000 KRW — plitasida seriya raqami 1100, 186 kVt va 31 100 kg ish og'irligi yozilgan, standart kovsh bilan. Narxi — 65 000 000 KRW."
+   "text": "<b>Ishlatilgan Hyundai HX300, 2018, 16 479 soat — 57 000 000 KRW</b>. 2018 yil, 30 tonnali HX300, 16 479 soat, 57 000 000 KRW — plitasida seriya raqami 1100, 186 kVt va 31 100 kg ish og'irligi yozilgan, standart kovsh bilan. Narxi — 57 000 000 KRW."
   },
   {
    "t": "p",
@@ -77,11 +77,11 @@
   {
    "t": "ul",
    "items": [
-    "<b>2018, 16 477 soat.</b> 30 tonna zanjirli ekskavator, 65 000 000 KRW.",
-    "<b>Hisoblagich suratga olingan.</b> 16,477 — 2026-yil aprel olingan",
+    "<b>2018, 16 479 soat.</b> 30 tonna zanjirli ekskavator, 57 000 000 KRW.",
+    "<b>Hisoblagich 29-dekabr 2026 kuni suratga olingan.</b> 16,479.1 — Naver blog sarlavhasidagi 16,479 soatga mos; aprel 2026 surati (16,477 soat)dan taxminan 2 soat ko'p.",
     "<b>Ishlab chiqaruvchi ma'lumoti.</b> 31,100 kg, 186 kW (253 ps) / 2,000 rpm, 1.27 m³, eng chuqur qazish 7,390 mm · eng uzoq 10,820 mm (ishlab chiqaruvchi ma'lumoti).",
     "<b>zanjir 600 mm, max. 5.6 km/h.</b> standart kovsh",
-    "<b>Suratlarda ko'rinadi</b> — kuzov, yurish qismi, hisoblagich va plita, kabina, dvigatel bo'limi.",
+    "<b>Suratlarda ko'rinadi</b> — tashqi ko'rinish, strela va kovsh, yurish qismi (tishli g'ildirak, zanjir), pastdan yurish ramkasi va hisoblagich. Texnik plita aprel 2026 postida.",
     "<b>Shassi raqami 1100.</b> Shu raqamni aytsangiz, mashinani darhol topamiz."
    ]
   },
@@ -93,17 +93,21 @@
    "t": "ul",
    "items": [
     "Old tomondan ko'rinishi — HX300",
+    "Strela, tutqich va kovsh yaqindan — yopiq omborda",
     "Yon ko'rinish — strela va ustki ramka",
-    "Orqa 3/4 — qarshi og'irlik va model belgisi",
-    "Orqa 3/4 — qarshi og'irlik va model belgisi",
-    "Gidravlik klapan va shlanglar",
-    "Hisoblagich — 16,477 soat",
+    "Orqa 3/4 — qarshi og'irlik va ustki qism",
+    "Orqa 3/4 — qarshi og'irlik va ustki qism, ikkinchi tomon",
     "Tishli g'ildirak va bavol",
-    "Zanjir bog'lamalari yaqindan",
-    "Zanjir — bog'lama va roliklar",
-    "Shassi ramkasidagi 1100 yozuvi",
-    "Texnik plitasi — HX300",
-    "Zanjir — bog'lama va roliklar"
+    "Bavol va zanjir bog'lamalari — yondan",
+    "Kovsh yoni va zanjir bog'lamasi yaqindan",
+    "Zanjir ramkasi — yondan",
+    "Tishli g'ildirak va bavol, ikkinchi tomon",
+    "Shassi ramkasidagi yozuv — qisman o'chgan",
+    "Kovsh ichi — tishlar va ichki devor",
+    "Pastdan yurish qismining markaziy ramkasi",
+    "Tishli g'ildirak tishlari va zanjir bog'lamasi hamda pin yaqindan",
+    "Kovsh tagi — tishlar va linerlar",
+    "Hisoblagich — 16,479 soat"
    ]
   },
   {
@@ -143,9 +147,9 @@
  ],
  "price": {
   "was": "",
-  "now": "65 000 000 KRW",
+  "now": "57 000 000 KRW",
   "save": "",
-  "num": 65000000
+  "num": 57000000
  },
  "quick": [
   [
@@ -154,7 +158,7 @@
   ],
   [
    "Ish soati",
-   "16 477"
+   "16 479"
   ],
   [
    "Shassi raqami",
