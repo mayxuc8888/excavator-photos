@@ -586,8 +586,8 @@ const PHOTO_BASE = IS_WEB ? '../photos/' : 'photos/';
    ITEMS.opts·cat·branch 와 state 값 같은 내부 데이터는 한국어 키를 그대로 두고,
    화면에 보이는 글자만 L10N 으로 번역한다. ko 는 기존 문구·동작을 100% 그대로 유지한다. */
 const LANGS = ['ko', 'en', 'ru', 'ar', 'vi'];
-/* 포미 녹음 음성이 있는 언어 — 영어(en)는 아직 녹음 음성이 없어 텍스트 전용(음성 재생 안 함). */
-const VOICE_LANGS = ['ko', 'ru', 'ar', 'vi'];
+/* 포미 녹음 음성이 있는 언어 — 5개 국어(ko·en·ru·ar·vi) 모두 녹음 음성 21종씩 있음(2026-12-29 영어 추가). */
+const VOICE_LANGS = ['ko', 'en', 'ru', 'ar', 'vi'];
 const LANG_KEY = 'finder.lang';
 function detectLang(){
   try{
@@ -1001,7 +1001,7 @@ const L10N = {
     voiceUnavailable: '🔇 Text only',
     voiceReplay: '🔊 Replay', voiceFirst: '🔊 Listen',
     voiceReplayAria: 'Replay Pomi’s voice',
-    voiceToggleTitle: 'English voice guide is coming soon — text only for now',
+    voiceToggleTitle: 'Turn Pomi’s voice on or off',
     navAria: 'Step navigation', navBack: 'Previous step', navReset: 'Start over',
     navBackAria: 'Go back to the previous step', navResetAria: 'Start over from the beginning',
     stepLabels: ['Purpose', 'Size class', 'Budget', 'Brand', 'Specs & options'],
@@ -2198,7 +2198,7 @@ function applyLangVars(){
   VOICE_REPLAY_LABEL = x ? x.voiceReplay : '🔊 다시 듣기';
   VOICE_REPLAY_FIRST = x ? x.voiceFirst : '🔊 듣기';
 }
-/* 지금 언어에 녹음된 포미 음성이 있는지 — en 은 아직 음성이 없어 재생하지 않고 텍스트로만 안내한다. */
+/* 지금 언어에 녹음된 포미 음성이 있는지 — 5개 국어 모두 음성이 있어 현재는 항상 false. */
 function voiceDisabled(){ return VOICE_LANGS.indexOf(LANG) < 0; }
 /* 클립 번호 매핑(01~14는 pomi-voice-manifest.json 기준, 15~20은 5단계 사양·옵션 리액션):
    intro 인사말 · 01 step1_use(용도 질문) · 02 step2_tonnage · 03 step3_budget · 04 step4_brand · 05 step5_option
@@ -2243,7 +2243,7 @@ function introFollowClips(){
   if (activeIndex() === 0 && activeStepEl && activeStepEl.parentNode) return [1];
   return [];
 }
-/* 피클 미니앱은 폴더에 파일을 80개까지만 담을 수 있어, 음성 84개(ko·vi·ru·ar 각 21개)는
+/* 피클 미니앱은 폴더에 파일을 80개까지만 담을 수 있어, 음성 105개(ko·en·vi·ru·ar 각 21개)는
    photos/pomi-voices-{lang}.js 의 POMI_VOICE_FILES 맵(data URI)에 실어 보낸다(work/excavator-voice-embed.py 생성).
    맵이 있으면(미니앱) 파일명 대신 임베드된 data URI를, 없으면(공개 웹·테스트) 기존 photos/pomi-*.mp3 경로를 쓴다. */
 function pomiVoiceFileName(lang, s){
@@ -2265,7 +2265,7 @@ function pomiClipSrc(n){
   const s = String(n);
   const emb = pomiEmbeddedClip(LANG, (s.length < 2 ? '0' + s : s));
   if (emb) return emb;
-  /* ru·ar·vi 는 pomi-{lang}-00.mp3 ~ pomi-{lang}-20.mp3 슬롯을 참조한다(파일이 없으면 조용히 건너뜀). */
+  /* ru·ar·vi·en 은 pomi-{lang}-00.mp3 ~ pomi-{lang}-20.mp3 슬롯을 참조한다(파일이 없으면 조용히 건너뜀). */
   if (LANG !== 'ko') return PHOTO_BASE + ['pomi', LANG, (s.length < 2 ? '0' + s : s)].join('-') + '.mp3';
   return PHOTO_BASE + 'pomi-' + (s.length < 2 ? '0' + s : s) + '.mp3';
 }
@@ -2372,7 +2372,7 @@ function playNextClip(){
   const id = voiceQueue.shift();
   const src = clipSrcOf(id);
   if (!src){
-    /* 녹음 음성이 없는 언어(영어) — 오류 없이 조용히 텍스트 모드로 돌아간다. */
+    /* 녹음 음성이 없는 언어 — 오류 없이 조용히 텍스트 모드로 돌아간다. */
     voiceDesired = false; voiceOn = false; voiceCurrent = null; voiceQueue = [];
     syncVoiceUI();
     return;
@@ -2451,7 +2451,7 @@ function onFirstUserGesture(ev){
 function updateVoiceToggleUI(){
   if (!voiceToggleEl) return;
   if (voiceDisabled()){
-    /* 영어(en)는 녹음 음성이 없어 텍스트 전용 — 토글을 비활성·음소거 표시로 둔다. */
+    /* 녹음 음성이 없는 언어는 텍스트 전용 — 토글을 비활성·음소거 표시로 둔다. */
     voiceToggleEl.textContent = VOICE_UNAVAILABLE;
     voiceToggleEl.setAttribute('aria-pressed', 'false');
     voiceToggleEl.disabled = true;
