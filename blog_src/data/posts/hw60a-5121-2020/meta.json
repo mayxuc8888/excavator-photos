@@ -1,0 +1,195 @@
+{
+ "slug": "hw60a-5121-2020",
+ "model": "HW60A",
+ "assetKey": "hw60a5121",
+ "brand": "Hyundai",
+ "date": "2026-12-31",
+ "sort": -88,
+ "hero": "01.jpg",
+ "photoNote": {
+  "ko": "2026년 9월 촬영 · 실물 사진",
+  "en": "Photographed September 2026 — actual machine",
+  "uz": "2026-yil sentabrda olingan — haqiqiy texnika",
+  "tg": "Суратгирӣ сентябри 2026 — техникаи воқеӣ",
+  "ky": "2026-жылдын сентябрында тартылган — чыныгы техника",
+  "mn": "2026 оны 9-р сард авсан — бодит техник",
+  "kk": "2026 жылдың қыркүйегінде түсірілген — нақты техника",
+  "ru": "Снято в сентябре 2026 г. — реальная машина",
+  "vi": "Chụp tháng 9/2026 — máy thực tế",
+  "ar": "صُوّرت في سبتمبر 2026 — المعدة نفسها",
+  "es": "Fotografiada en septiembre de 2026 — máquina real",
+  "ur": "ستمبر 2026 میں لی گئی تصاویر — اصل مشین"
+ },
+ "photos": [
+  {
+   "file": "01.jpg",
+   "cap": {
+    "ko": "전방 3/4 — HW60A 전체 모습",
+    "en": "Front three-quarter view of the HW60A",
+    "uz": "Old tomondan ko'rinishi — HW60A",
+    "tg": "Намуди се-чорум аз пеш — HW60A",
+    "ky": "Алды жагынан көрүнүшү — HW60A",
+    "mn": "Урд талаас харагдах байдал — HW60A",
+    "kk": "Алдыңғы жақтан көрінісі — HW60A",
+    "ru": "Вид спереди-сбоку — HW60A",
+    "vi": "Góc trước 3/4 — toàn máy HW60A",
+    "ar": "منظر أمامي جانبي — HW60A",
+    "es": "Vista frontal 3/4 del HW60A",
+    "ur": "HW60A کا سامنے سے 3/4 منظر"
+   }
+  },
+  {
+   "file": "02.jpg",
+   "cap": {
+    "ko": "전방 3/4 — HW60A 전체 모습",
+    "en": "Front three-quarter view of the HW60A",
+    "uz": "Old tomondan ko'rinishi — HW60A",
+    "tg": "Намуди се-чорум аз пеш — HW60A",
+    "ky": "Алды жагынан көрүнүшү — HW60A",
+    "mn": "Урд талаас харагдах байдал — HW60A",
+    "kk": "Алдыңғы жақтан көрінісі — HW60A",
+    "ru": "Вид спереди-сбоку — HW60A",
+    "vi": "Góc trước 3/4 — toàn máy HW60A",
+    "ar": "منظر أمامي جانبي — HW60A",
+    "es": "Vista frontal 3/4 del HW60A",
+    "ur": "HW60A کا سامنے سے 3/4 منظر"
+   }
+  },
+  {
+   "file": "03.jpg",
+   "cap": {
+    "ko": "전방 — 캐빈과 전면 그릴",
+    "en": "Front view — cab and grille",
+    "uz": "Old tomon — kabina va panjara",
+    "tg": "Намуди пеш — кабина ва панҷара",
+    "ky": "Алды — кабина жана тор",
+    "mn": "Урд тал — кабин ба тор",
+    "kk": "Алды — кабина және тор",
+    "ru": "Вид спереди — кабина и решётка",
+    "vi": "Mặt trước — cabin và lưới",
+    "ar": "منظر أمامي — الكابينة والشبك",
+    "es": "Vista frontal: cabina y rejilla",
+    "ur": "سامنے کا منظر: کیبن اور گرل"
+   }
+  },
+  {
+   "file": "04.jpg",
+   "cap": {
+    "ko": "후방 3/4 — 카운터웨이트와 모델명",
+    "en": "Rear three-quarter view — counterweight and model decal",
+    "uz": "Orqa 3/4 — qarshi og'irlik va model belgisi",
+    "tg": "Қафо 3/4 — вазни муқобил ва нави модел",
+    "ky": "Арты 3/4 — каршы салмак жана модель белгиси",
+    "mn": "Ар тал 3/4 — эсрэг жин ба загварын шошго",
+    "kk": "Артқы 3/4 — қарсы салмақ және модель белгісі",
+    "ru": "Вид сзади-сбоку — противовес и шильдик",
+    "vi": "Góc sau 3/4 — đối trọng và tem model",
+    "ar": "منظر خلفي جانبي — الثقل الموازن وملصق الطراز",
+    "es": "Vista trasera 3/4: contrapeso y calcomanía del modelo",
+    "ur": "پیچھے سے 3/4 منظر: کاؤنٹر ویٹ اور ماڈل کا لیبل"
+   }
+  },
+  {
+   "file": "05.jpg",
+   "cap": {
+    "ko": "앞 단륜과 블레이드",
+    "en": "Front wheel and blade",
+    "uz": "Old g'ildirak va pichoq",
+    "tg": "Чархи пеш ва чангал",
+    "ky": "Алдыңкы дөңгөлөк жана бычак",
+    "mn": "Урд дугуй ба ир",
+    "kk": "Алдыңғы дөңгелек және қалақ",
+    "ru": "Переднее колесо и отвал",
+    "vi": "Bánh trước và lưỡi gạt",
+    "ar": "العجلة الأمامية والجفرة",
+    "es": "Rueda delantera y hoja",
+    "ur": "اگلا پہیہ اور بلیڈ"
+   }
+  },
+  {
+   "file": "06.jpg",
+   "cap": {
+    "ko": "뒤 복륜과 머드가드",
+    "en": "Rear twin wheels and mudguard",
+    "uz": "Orqa qo'sh g'ildirak va mudguard",
+    "tg": "Чархҳои қафои ҷуфт ва қанот",
+    "ky": "Арткы кош дөңгөлөк жана калкан",
+    "mn": "Хойд хос дугуй ба хаалт",
+    "kk": "Артқы қос дөңгелек және қалқан",
+    "ru": "Задние сдвоенные колёса и крыло",
+    "vi": "Bánh sau đôi và chắn bùn",
+    "ar": "العجلات الخلفية المزدوجة والواقي",
+    "es": "Ruedas traseras gemelas y guardabarros",
+    "ur": "پچھلے ڈبل ٹائر اور مڈ گارڈ"
+   }
+  },
+  {
+   "file": "07.jpg",
+   "cap": {
+    "ko": "엔진룸 — 엔진과 흡배기 배관",
+    "en": "Engine bay — engine and intake piping",
+    "uz": "Dvigatel bo'limi",
+    "tg": "Хонаи муҳаррик",
+    "ky": "Кыймылдаткыч бөлүмү",
+    "mn": "Хөдөлгүүрийн хэсэг",
+    "kk": "Қозғалтқыш бөлімі",
+    "ru": "Моторный отсек",
+    "vi": "Khoang động cơ",
+    "ar": "حجرة المحرك",
+    "es": "Compartimento del motor: motor y tubería de admisión",
+    "ur": "انجن روم: انجن اور ایئر انٹیک پائپ"
+   }
+  },
+  {
+   "file": "08.jpg",
+   "cap": {
+    "ko": "계기판 — 아워미터 10,041.1시간",
+    "en": "Hour meter at 10,041.1 h",
+    "uz": "Hisoblagich — 10,041.1 soat",
+    "tg": "Ҳисобгар — 10,041.1 соат",
+    "ky": "Эсептегич — 10,041.1 саат",
+    "mn": "Тоолуур — 10,041.1 цаг",
+    "kk": "Санағыш — 10,041.1 сағат",
+    "ru": "Счётчик — 10,041.1 м/ч",
+    "vi": "Đồng hồ — 10,041.1 giờ",
+    "ar": "العدّاد — 10,041.1 ساعة",
+    "es": "Horómetro en 10,041.1 h",
+    "ur": "آور میٹر: 10,041.1 گھنٹے"
+   }
+  },
+  {
+   "file": "09.jpg",
+   "cap": {
+    "ko": "차축과 차동장치 — 구동계 하부",
+    "en": "Axles and differential — driveline",
+    "uz": "O'q va differensial — yuritma qismi",
+    "tg": "Кӯпри ва дифференсиал — қисми ҳаракат",
+    "ky": "Ок жана дифференциал — жүргүч бөлүк",
+    "mn": "Тэнхлэг ба дифференциал — хөтлөх хэсэг",
+    "kk": "Өс және дифференциал — жүргізу бөлігі",
+    "ru": "Мост и дифференциал — ходовая часть",
+    "vi": "Cầu xe và vi sai — hệ truyền động",
+    "ar": "المحوران والترس التفاضلي — نظام الدفع",
+    "es": "Ejes y diferencial: línea de transmisión",
+    "ur": "ایکسل اور ڈیفرینشل: ڈرائیو لائن"
+   }
+  },
+  {
+   "file": "10.jpg",
+   "cap": {
+    "ko": "붐·암 — 실린더와 배관",
+    "en": "Boom and arm — cylinder and piping",
+    "uz": "Strela va cho'p — silindr va quvurlar",
+    "tg": "Тир ва тирча — силиндр ва қубурҳо",
+    "ky": "Стрела жана рычаг — цилиндр",
+    "mn": "Сум ба савар — цилиндр",
+    "kk": "Стрела және рычаг — цилиндр",
+    "ru": "Стрела и рукоять — цилиндр и трубки",
+    "vi": "Cần và tay — xi lanh và đường ống",
+    "ar": "الذراع والوصلة — الأسطوانة والأنابيب",
+    "es": "Pluma y brazo: cilindro y tuberías",
+    "ur": "بوم اور آرم: سلنڈر اور پائپ لائن"
+   }
+  }
+ ]
+}

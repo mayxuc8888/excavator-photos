@@ -1,0 +1,229 @@
+{
+ "slug": "hx60amt-6041-2021",
+ "model": "HX60AMT",
+ "assetKey": "hx60amt6041",
+ "brand": "Hyundai",
+ "date": "2026-12-31",
+ "sort": -87,
+ "hero": "01.jpg",
+ "photoNote": {
+  "ko": "2026년 9월 촬영 · 실물 사진",
+  "en": "Photographed September 2026 — actual machine",
+  "uz": "2026-yil sentabrda olingan — haqiqiy texnika",
+  "tg": "Суратгирӣ сентябри 2026 — техникаи воқеӣ",
+  "ky": "2026-жылдын сентябрында тартылган — чыныгы техника",
+  "mn": "2026 оны 9-р сард авсан — бодит техник",
+  "kk": "2026 жылдың қыркүйегінде түсірілген — нақты техника",
+  "ru": "Снято в сентябре 2026 г. — реальная машина",
+  "vi": "Chụp tháng 9/2026 — máy thực tế",
+  "ar": "صُوّرت في سبتمبر 2026 — المعدة نفسها",
+  "es": "Fotografiada en septiembre de 2026 — máquina real",
+  "ur": "ستمبر 2026 میں لی گئی تصاویر — اصل مشین"
+ },
+ "photos": [
+  {
+   "file": "01.jpg",
+   "cap": {
+    "ko": "전방 3/4 — HX60AMT 전체 모습",
+    "en": "Front three-quarter view of the HX60AMT",
+    "uz": "Old tomondan ko'rinishi — HX60AMT",
+    "tg": "Намуди се-чорум аз пеш — HX60AMT",
+    "ky": "Алды жагынан көрүнүшү — HX60AMT",
+    "mn": "Урд талаас харагдах байдал — HX60AMT",
+    "kk": "Алдыңғы жақтан көрінісі — HX60AMT",
+    "ru": "Вид спереди-сбоку — HX60AMT",
+    "vi": "Góc trước 3/4 — toàn máy HX60AMT",
+    "ar": "منظر أمامي جانبي — HX60AMT",
+    "es": "Vista frontal 3/4 del HX60AMT",
+    "ur": "HX60AMT کا سامنے سے 3/4 منظر"
+   }
+  },
+  {
+   "file": "02.jpg",
+   "cap": {
+    "ko": "전방 3/4 — HX60AMT 전체 모습",
+    "en": "Front three-quarter view of the HX60AMT",
+    "uz": "Old tomondan ko'rinishi — HX60AMT",
+    "tg": "Намуди се-чорум аз пеш — HX60AMT",
+    "ky": "Алды жагынан көрүнүшү — HX60AMT",
+    "mn": "Урд талаас харагдах байдал — HX60AMT",
+    "kk": "Алдыңғы жақтан көрінісі — HX60AMT",
+    "ru": "Вид спереди-сбоку — HX60AMT",
+    "vi": "Góc trước 3/4 — toàn máy HX60AMT",
+    "ar": "منظر أمامي جانبي — HX60AMT",
+    "es": "Vista frontal 3/4 del HX60AMT",
+    "ur": "HX60AMT کا سامنے سے 3/4 منظر"
+   }
+  },
+  {
+   "file": "03.jpg",
+   "cap": {
+    "ko": "측면 — 붐·암과 상부 프레임",
+    "en": "Side view — boom, arm and upper frame",
+    "uz": "Yon ko'rinish — strela va ustki ramka",
+    "tg": "Намуди паҳлӯ — тир ва рӯбари боло",
+    "ky": "Капталы — стрела жана үстүңкү рама",
+    "mn": "Хажуу тал — сум ба дээд хүрээ",
+    "kk": "Бүйірі — стрела және жоғарғы рама",
+    "ru": "Вид сбоку — стрела и верхняя рама",
+    "vi": "Mặt bên — cần, tay và khung trên",
+    "ar": "منظر جانبي — الذراع والإطار العلوي",
+    "es": "Vista lateral: pluma, brazo y bastidor superior",
+    "ur": "سائیڈ سے: بوم، آرم اور اوپری فریم"
+   }
+  },
+  {
+   "file": "04.jpg",
+   "cap": {
+    "ko": "후방 3/4 — 카운터웨이트와 모델명",
+    "en": "Rear three-quarter view — counterweight and model decal",
+    "uz": "Orqa 3/4 — qarshi og'irlik va model belgisi",
+    "tg": "Қафо 3/4 — вазни муқобил ва нави модел",
+    "ky": "Арты 3/4 — каршы салмак жана модель белгиси",
+    "mn": "Ар тал 3/4 — эсрэг жин ба загварын шошго",
+    "kk": "Артқы 3/4 — қарсы салмақ және модель белгісі",
+    "ru": "Вид сзади-сбоку — противовес и шильдик",
+    "vi": "Góc sau 3/4 — đối trọng và tem model",
+    "ar": "منظر خلفي جانبي — الثقل الموازن وملصق الطراز",
+    "es": "Vista trasera 3/4: contrapeso y calcomanía del modelo",
+    "ur": "پیچھے سے 3/4 منظر: کاؤنٹر ویٹ اور ماڈل کا لیبل"
+   }
+  },
+  {
+   "file": "05.jpg",
+   "cap": {
+    "ko": "붐·암 — 실린더와 배관",
+    "en": "Boom and arm — cylinder and piping",
+    "uz": "Strela va cho'p — silindr va quvurlar",
+    "tg": "Тир ва тирча — силиндр ва қубурҳо",
+    "ky": "Стрела жана рычаг — цилиндр",
+    "mn": "Сум ба савар — цилиндр",
+    "kk": "Стрела және рычаг — цилиндр",
+    "ru": "Стрела и рукоять — цилиндр и трубки",
+    "vi": "Cần và tay — xi lanh và đường ống",
+    "ar": "الذراع والوصلة — الأسطوانة والأنابيب",
+    "es": "Pluma y brazo: cilindro y tuberías",
+    "ur": "بوم اور آرم: سلنڈر اور پائپ لائن"
+   }
+  },
+  {
+   "file": "06.jpg",
+   "cap": {
+    "ko": "계기판 — 아워미터 5,728.1시간",
+    "en": "Hour meter at 5,728.1 h",
+    "uz": "Hisoblagich — 5,728.1 soat",
+    "tg": "Ҳисобгар — 5,728.1 соат",
+    "ky": "Эсептегич — 5,728.1 саат",
+    "mn": "Тоолуур — 5,728.1 цаг",
+    "kk": "Санағыш — 5,728.1 сағат",
+    "ru": "Счётчик — 5,728.1 м/ч",
+    "vi": "Đồng hồ — 5,728.1 giờ",
+    "ar": "العدّاد — 5,728.1 ساعة",
+    "es": "Horómetro en 5,728.1 h",
+    "ur": "آور میٹر: 5,728.1 گھنٹے"
+   }
+  },
+  {
+   "file": "07.jpg",
+   "cap": {
+    "ko": "운전실 — 시트와 조작 레버",
+    "en": "Cab — seat and control levers",
+    "uz": "Kabina — o'rindiq va boshqaruv dastaklari",
+    "tg": "Кабина — курсӣ ва дастакҳои идора",
+    "ky": "Кабина — орундук жана башкаруу рычагтары",
+    "mn": "Кабин — суудал ба удирдлагын хөшүүрэг",
+    "kk": "Кабина — орындық және басқару тұтқалары",
+    "ru": "Кабина — сиденье и рычаги управления",
+    "vi": "Cabin — ghế và tay điều khiển",
+    "ar": "الكابينة — المقعد وأذرع التحكم",
+    "es": "Cabina: asiento y palancas de mando",
+    "ur": "کیبن: سیٹ اور کنٹرول لیور"
+   }
+  },
+  {
+   "file": "08.jpg",
+   "cap": {
+    "ko": "스프로킷과 트랙 슈",
+    "en": "Sprocket and track shoes",
+    "uz": "Tishli g'ildirak va bavol",
+    "tg": "Чархи дандонадор ва пойафзор",
+    "ky": "Тиштүү дөңгөлөк жана бут кийим",
+    "mn": "Шүдтэй дугуй ба гинжит шаахай",
+    "kk": "Тісті дөңгелек және табан",
+    "ru": "Ведущее колесо и башмаки",
+    "vi": "Bánh răng và guốc xích",
+    "ar": "الترس وأحذية الجنازير",
+    "es": "Corona y zapatas de oruga",
+    "ur": "سپروکیٹ اور ٹریک شوز"
+   }
+  },
+  {
+   "file": "09.jpg",
+   "cap": {
+    "ko": "모델명 데칼 — HX60AMT",
+    "en": "Model decal — HX60AMT",
+    "uz": "Model belgisi — HX60AMT",
+    "tg": "Нави модел — HX60AMT",
+    "ky": "Модель белгиси — HX60AMT",
+    "mn": "Загварын шошго — HX60AMT",
+    "kk": "Модель белгісі — HX60AMT",
+    "ru": "Шильдик модели — HX60AMT",
+    "vi": "Tem model — HX60AMT",
+    "ar": "ملصق الطراز — HX60AMT",
+    "es": "Calcomanía del modelo — HX60AMT",
+    "ur": "ماڈل کا لیبل — HX60AMT"
+   }
+  },
+  {
+   "file": "10.jpg",
+   "cap": {
+    "ko": "트랙 링크 접사",
+    "en": "Track link close-up",
+    "uz": "Zanjir bog'lamalari yaqindan",
+    "tg": "Пайвандҳои занҷир аз наздик",
+    "ky": "Чынжыр звенолору жакын",
+    "mn": "Гинжит холбоос ойртоос",
+    "kk": "Шынжыр буындары жақын",
+    "ru": "Звенья гусеницы крупным планом",
+    "vi": "Cận cảnh mắt xích",
+    "ar": "لقطة قريبة لوصلات الجنازير",
+    "es": "Primer plano de eslabón de oruga",
+    "ur": "ٹریک لنک کا قریبی منظر"
+   }
+  },
+  {
+   "file": "11.jpg",
+   "cap": {
+    "ko": "차대 프레임 각인 — 6041",
+    "en": "Chassis stamped with 6041",
+    "uz": "Shassi ramkasidagi 6041 yozuvi",
+    "tg": "Нави 6041 дар рама",
+    "ky": "Рамадагы 6041 жазуусу",
+    "mn": "Хүрээн дээрх 6041 сийлбэр",
+    "kk": "Рамадағы 6041 жазуы",
+    "ru": "Маркировка 6041 на раме",
+    "vi": "Số khung đóng trên dầm 6041",
+    "ar": "النقش على الشاسيه — 6041",
+    "es": "Troquel del chasis — 6041",
+    "ur": "چیسس اسٹیمپ — 6041"
+   }
+  },
+  {
+   "file": "12.jpg",
+   "cap": {
+    "ko": "모니터 — 현재고장 '고장 없음' 표시",
+    "en": "Monitor — current faults: no fault shown",
+    "uz": "Monitor — joriy nosozlik: nosozlik yo'q",
+    "tg": "Монитор — нуқсони ҷорӣ: нуқсон нест",
+    "ky": "Монитор — учурдагы бузулуу: жок",
+    "mn": "Монитор — одоогийн гэмтэл: алга",
+    "kk": "Монитор — ағымдағы ақау: жоқ",
+    "ru": "Монитор — текущие неисправности: нет",
+    "vi": "Màn hình — lỗi hiện tại: không có",
+    "ar": "الشاشة — الأعطال الحالية: لا يوجد عطل",
+    "es": "Monitor: averías actuales, sin avería",
+    "ur": "مانیٹر: موجودہ خرابی — کوئی خرابی نہیں"
+   }
+  }
+ ]
+}

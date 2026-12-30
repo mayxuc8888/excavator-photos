@@ -1,0 +1,212 @@
+{
+ "slug": "ec460-5059-2010",
+ "model": "EC460",
+ "assetKey": "ec4605059",
+ "brand": "Volvo",
+ "date": "2026-12-31",
+ "sort": -90,
+ "hero": "01.jpg",
+ "photoNote": {
+  "ko": "2026년 9월 촬영 · 실물 사진",
+  "en": "Photographed September 2026 — actual machine",
+  "uz": "2026-yil sentabrda olingan — haqiqiy texnika",
+  "tg": "Суратгирӣ сентябри 2026 — техникаи воқеӣ",
+  "ky": "2026-жылдын сентябрында тартылган — чыныгы техника",
+  "mn": "2026 оны 9-р сард авсан — бодит техник",
+  "kk": "2026 жылдың қыркүйегінде түсірілген — нақты техника",
+  "ru": "Снято в сентябре 2026 г. — реальная машина",
+  "vi": "Chụp tháng 9/2026 — máy thực tế",
+  "ar": "صُوّرت في سبتمبر 2026 — المعدة نفسها",
+  "es": "Fotografiada en septiembre de 2026 — máquina real",
+  "ur": "ستمبر 2026 میں لی گئی تصاویر — اصل مشین"
+ },
+ "photos": [
+  {
+   "file": "01.jpg",
+   "cap": {
+    "ko": "전방 3/4 — EC460 전체 모습",
+    "en": "Front three-quarter view of the EC460",
+    "uz": "Old tomondan ko'rinishi — EC460",
+    "tg": "Намуди се-чорум аз пеш — EC460",
+    "ky": "Алды жагынан көрүнүшү — EC460",
+    "mn": "Урд талаас харагдах байдал — EC460",
+    "kk": "Алдыңғы жақтан көрінісі — EC460",
+    "ru": "Вид спереди-сбоку — EC460",
+    "vi": "Góc trước 3/4 — toàn máy EC460",
+    "ar": "منظر أمامي جانبي — EC460",
+    "es": "Vista frontal 3/4 de la EC460",
+    "ur": "EC460 کا سامنے سے 3/4 منظر"
+   }
+  },
+  {
+   "file": "02.jpg",
+   "cap": {
+    "ko": "후방 3/4 — 카운터웨이트와 모델명",
+    "en": "Rear three-quarter view — counterweight and model decal",
+    "uz": "Orqa 3/4 — qarshi og'irlik va model belgisi",
+    "tg": "Қафо 3/4 — вазни муқобил ва нави модел",
+    "ky": "Арты 3/4 — каршы салмак жана модель белгиси",
+    "mn": "Ар тал 3/4 — эсрэг жин ба загварын шошго",
+    "kk": "Артқы 3/4 — қарсы салмақ және модель белгісі",
+    "ru": "Вид сзади-сбоку — противовес и шильдик",
+    "vi": "Góc sau 3/4 — đối trọng và tem model",
+    "ar": "منظر خلفي جانبي — الثقل الموازن وملصق الطراز",
+    "es": "Vista trasera 3/4: contrapeso y calcomanía del modelo",
+    "ur": "پیچھے سے 3/4 منظر: کاؤنٹر ویٹ اور ماڈل کا لیبل"
+   }
+  },
+  {
+   "file": "03.jpg",
+   "cap": {
+    "ko": "후방 3/4 — 카운터웨이트와 모델명",
+    "en": "Rear three-quarter view — counterweight and model decal",
+    "uz": "Orqa 3/4 — qarshi og'irlik va model belgisi",
+    "tg": "Қафо 3/4 — вазни муқобил ва нави модел",
+    "ky": "Арты 3/4 — каршы салмак жана модель белгиси",
+    "mn": "Ар тал 3/4 — эсрэг жин ба загварын шошго",
+    "kk": "Артқы 3/4 — қарсы салмақ және модель белгісі",
+    "ru": "Вид сзади-сбоку — противовес и шильдик",
+    "vi": "Góc sau 3/4 — đối trọng và tem model",
+    "ar": "منظر خلفي جانبي — الثقل الموازن وملصق الطراز",
+    "es": "Vista trasera 3/4: contrapeso y calcomanía del modelo",
+    "ur": "پیچھے سے 3/4 منظر: کاؤنٹر ویٹ اور ماڈل کا لیبل"
+   }
+  },
+  {
+   "file": "04.jpg",
+   "cap": {
+    "ko": "궤도 — 트랙 링크와 롤러",
+    "en": "Tracks — links and rollers",
+    "uz": "Zanjir — bog'lama va roliklar",
+    "tg": "Занҷир — пайвандҳо ва роликҳо",
+    "ky": "Чынжыр — звенолор жана роликтер",
+    "mn": "Гинжит — холбоос ба ролик",
+    "kk": "Шынжыр — буындар және роликтер",
+    "ru": "Гусеницы — звенья и катки",
+    "vi": "Xích — mắt xích và con lăn",
+    "ar": "الجنازير — الوصلات والبكرات",
+    "es": "Orugas: eslabones y rodillos",
+    "ur": "جنازیر: لنک اور رولر"
+   }
+  },
+  {
+   "file": "05.jpg",
+   "cap": {
+    "ko": "메인 유압 펌프와 배관",
+    "en": "Main hydraulic pump and hoses",
+    "uz": "Asosiy gidravlik nasos va shlanglar",
+    "tg": "Насоси асосии гидравликӣ ва шлангҳо",
+    "ky": "Негизги гидравликалык насос жана шлангдар",
+    "mn": "Гол гидравлик насос ба хоолой",
+    "kk": "Негізгі гидравликалық сорғы және шлангтар",
+    "ru": "Главный гидронасос и шланги",
+    "vi": "Bơm thủy lực chính và đường ống",
+    "ar": "مضخة الهيدروليك الرئيسية والخراطيم",
+    "es": "Bomba hidráulica principal y tuberías",
+    "ur": "مین ہائیڈرولک پمپ اور پائپ لائن"
+   }
+  },
+  {
+   "file": "06.jpg",
+   "cap": {
+    "ko": "스프로킷과 트랙 슈",
+    "en": "Sprocket and track shoes",
+    "uz": "Tishli g'ildirak va bavol",
+    "tg": "Чархи дандонадор ва пойафзор",
+    "ky": "Тиштүү дөңгөлөк жана бут кийим",
+    "mn": "Шүдтэй дугуй ба гинжит шаахай",
+    "kk": "Тісті дөңгелек және табан",
+    "ru": "Ведущее колесо и башмаки",
+    "vi": "Bánh răng và guốc xích",
+    "ar": "الترس وأحذية الجنازير",
+    "es": "Corona y zapatas de oruga",
+    "ur": "سپروکیٹ اور ٹریک شوز"
+   }
+  },
+  {
+   "file": "07.jpg",
+   "cap": {
+    "ko": "측면 — 붐·암과 상부 프레임",
+    "en": "Side view — boom, arm and upper frame",
+    "uz": "Yon ko'rinish — strela va ustki ramka",
+    "tg": "Намуди паҳлӯ — тир ва рӯбари боло",
+    "ky": "Капталы — стрела жана үстүңкү рама",
+    "mn": "Хажуу тал — сум ба дээд хүрээ",
+    "kk": "Бүйірі — стрела және жоғарғы рама",
+    "ru": "Вид сбоку — стрела и верхняя рама",
+    "vi": "Mặt bên — cần, tay và khung trên",
+    "ar": "منظر جانبي — الذراع والإطار العلوي",
+    "es": "Vista lateral: pluma, brazo y bastidor superior",
+    "ur": "سائیڈ سے: بوم، آرم اور اوپری فریم"
+   }
+  },
+  {
+   "file": "08.jpg",
+   "cap": {
+    "ko": "버켓 — 치수와 마모 상태",
+    "en": "Bucket — teeth and wear",
+    "uz": "Kovsh — tishlari va yeyilishi",
+    "tg": "Белча — дандонҳо ва фарсудаш",
+    "ky": "Ковш — тиштери жана эскирүүсү",
+    "mn": "Шанага — шүд ба элэгдэл",
+    "kk": "Шөміш — тістері және тозуы",
+    "ru": "Ковш — зубья и износ",
+    "vi": "Gầu — răng và độ mòn",
+    "ar": "الدلو — الأسنان والتآكل",
+    "es": "Cucharón: dientes y desgaste",
+    "ur": "بکٹ: دانت اور گھسائی"
+   }
+  },
+  {
+   "file": "09.jpg",
+   "cap": {
+    "ko": "제원 명판 — EC460B",
+    "en": "Specification plate — EC460B",
+    "uz": "Texnik plitasi — EC460B",
+    "tg": "Лавҳаи маълумот — EC460B",
+    "ky": "Техникалык табличка — EC460B",
+    "mn": "Үзүүлэлтийн хавтан — EC460B",
+    "kk": "Сипаттама тақтасы — EC460B",
+    "ru": "Табличка — EC460B",
+    "vi": "Nhãn thông số — EC460B",
+    "ar": "لوحة البيانات — EC460B",
+    "es": "Calcomanía de especificaciones — EC460B",
+    "ur": "اسپیسفیکیشن اسٹیکر — EC460B"
+   }
+  },
+  {
+   "file": "10.jpg",
+   "cap": {
+    "ko": "차대 프레임 각인 — VCE460BV00085059",
+    "en": "Chassis stamped with VCE460BV00085059",
+    "uz": "Shassi ramkasidagi VCE460BV00085059 yozuvi",
+    "tg": "Нави VCE460BV00085059 дар рама",
+    "ky": "Рамадагы VCE460BV00085059 жазуусу",
+    "mn": "Хүрээн дээрх VCE460BV00085059 сийлбэр",
+    "kk": "Рамадағы VCE460BV00085059 жазуы",
+    "ru": "Маркировка VCE460BV00085059 на раме",
+    "vi": "Số khung đóng trên dầm VCE460BV00085059",
+    "ar": "النقش على الشاسيه — VCE460BV00085059",
+    "es": "Troquel del chasis — VCE460BV00085059",
+    "ur": "چیسس اسٹیمپ — VCE460BV00085059"
+   }
+  },
+  {
+   "file": "11.jpg",
+   "cap": {
+    "ko": "붐·암 — 실린더와 배관",
+    "en": "Boom and arm — cylinder and piping",
+    "uz": "Strela va cho'p — silindr va quvurlar",
+    "tg": "Тир ва тирча — силиндр ва қубурҳо",
+    "ky": "Стрела жана рычаг — цилиндр",
+    "mn": "Сум ба савар — цилиндр",
+    "kk": "Стрела және рычаг — цилиндр",
+    "ru": "Стрела и рукоять — цилиндр и трубки",
+    "vi": "Cần và tay — xi lanh và đường ống",
+    "ar": "الذراع والوصلة — الأسطوانة والأنابيب",
+    "es": "Pluma y brazo: cilindro y tuberías",
+    "ur": "بوم اور آرم: سلنڈر اور پائپ لائن"
+   }
+  }
+ ]
+}

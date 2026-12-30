@@ -1,0 +1,195 @@
+{
+ "slug": "hx65amt-0201-2023",
+ "model": "HX65AMT",
+ "assetKey": "hx65amt0201",
+ "brand": "Hyundai",
+ "date": "2026-12-31",
+ "sort": -86,
+ "hero": "01.jpg",
+ "photoNote": {
+  "ko": "2026년 7월 촬영 · 실물 사진",
+  "en": "Photographed July 2026 — actual machine",
+  "uz": "2026-yil iyulda olingan — haqiqiy texnika",
+  "tg": "Суратгирӣ июли 2026 — техникаи воқеӣ",
+  "ky": "2026-жылдын июлунда тартылган — чыныгы техника",
+  "mn": "2026 оны 7-р сард авсан — бодит техник",
+  "kk": "2026 жылдың шілдесінде түсірілген — нақты техника",
+  "ru": "Снято в июле 2026 г. — реальная машина",
+  "vi": "Chụp tháng 7/2026 — máy thực tế",
+  "ar": "صُوّرت في يوليو 2026 — المعدة نفسها",
+  "es": "Fotografiada en julio de 2026 — máquina real",
+  "ur": "جولائی 2026 میں لی گئی تصاویر — اصل مشین"
+ },
+ "photos": [
+  {
+   "file": "01.jpg",
+   "cap": {
+    "ko": "전방 3/4 — HX65AMT 전체 모습",
+    "en": "Front three-quarter view of the HX65AMT",
+    "uz": "Old tomondan ko'rinishi — HX65AMT",
+    "tg": "Намуди се-чорум аз пеш — HX65AMT",
+    "ky": "Алды жагынан көрүнүшү — HX65AMT",
+    "mn": "Урд талаас харагдах байдал — HX65AMT",
+    "kk": "Алдыңғы жақтан көрінісі — HX65AMT",
+    "ru": "Вид спереди-сбоку — HX65AMT",
+    "vi": "Góc trước 3/4 — toàn máy HX65AMT",
+    "ar": "منظر أمامي جانبي — HX65AMT",
+    "es": "Vista frontal 3/4 del HX65AMT",
+    "ur": "HX65AMT کا سامنے سے 3/4 منظر"
+   }
+  },
+  {
+   "file": "02.jpg",
+   "cap": {
+    "ko": "전방 3/4 — HX65AMT 전체 모습",
+    "en": "Front three-quarter view of the HX65AMT",
+    "uz": "Old tomondan ko'rinishi — HX65AMT",
+    "tg": "Намуди се-чорум аз пеш — HX65AMT",
+    "ky": "Алды жагынан көрүнүшү — HX65AMT",
+    "mn": "Урд талаас харагдах байдал — HX65AMT",
+    "kk": "Алдыңғы жақтан көрінісі — HX65AMT",
+    "ru": "Вид спереди-сбоку — HX65AMT",
+    "vi": "Góc trước 3/4 — toàn máy HX65AMT",
+    "ar": "منظر أمامي جانبي — HX65AMT",
+    "es": "Vista frontal 3/4 del HX65AMT",
+    "ur": "HX65AMT کا سامنے سے 3/4 منظر"
+   }
+  },
+  {
+   "file": "03.jpg",
+   "cap": {
+    "ko": "후방 3/4 — 카운터웨이트와 모델명",
+    "en": "Rear three-quarter view — counterweight and model decal",
+    "uz": "Orqa 3/4 — qarshi og'irlik va model belgisi",
+    "tg": "Қафо 3/4 — вазни муқобил ва нави модел",
+    "ky": "Арты 3/4 — каршы салмак жана модель белгиси",
+    "mn": "Ар тал 3/4 — эсрэг жин ба загварын шошго",
+    "kk": "Артқы 3/4 — қарсы салмақ және модель белгісі",
+    "ru": "Вид сзади-сбоку — противовес и шильдик",
+    "vi": "Góc sau 3/4 — đối trọng và tem model",
+    "ar": "منظر خلفي جانبي — الثقل الموازن وملصق الطراز",
+    "es": "Vista trasera 3/4: contrapeso y calcomanía del modelo",
+    "ur": "پیچھے سے 3/4 منظر: کاؤنٹر ویٹ اور ماڈل کا لیبل"
+   }
+  },
+  {
+   "file": "04.jpg",
+   "cap": {
+    "ko": "도저 블레이드(삽날)",
+    "en": "Dozer blade",
+    "uz": "Buldozer pichog'i",
+    "tg": "Теғаи бульдозер",
+    "ky": "Бульдозер бычагы",
+    "mn": "Бульдозерийн ир",
+    "kk": "Бульдозер қалағы",
+    "ru": "Отвал",
+    "vi": "Lưỡi gạt",
+    "ar": "الجفرة الأمامية",
+    "es": "Hoja topadora (cuchilla)",
+    "ur": "ڈوزر بلیڈ (چھری)"
+   }
+  },
+  {
+   "file": "05.jpg",
+   "cap": {
+    "ko": "엔진룸 — 엔진과 흡배기 배관",
+    "en": "Engine bay — engine and intake piping",
+    "uz": "Dvigatel bo'limi",
+    "tg": "Хонаи муҳаррик",
+    "ky": "Кыймылдаткыч бөлүмү",
+    "mn": "Хөдөлгүүрийн хэсэг",
+    "kk": "Қозғалтқыш бөлімі",
+    "ru": "Моторный отсек",
+    "vi": "Khoang động cơ",
+    "ar": "حجرة المحرك",
+    "es": "Compartimento del motor: motor y tubería de admisión",
+    "ur": "انجن روم: انجن اور ایئر انٹیک پائپ"
+   }
+  },
+  {
+   "file": "06.jpg",
+   "cap": {
+    "ko": "스프로킷과 트랙 슈",
+    "en": "Sprocket and track shoes",
+    "uz": "Tishli g'ildirak va bavol",
+    "tg": "Чархи дандонадор ва пойафзор",
+    "ky": "Тиштүү дөңгөлөк жана бут кийим",
+    "mn": "Шүдтэй дугуй ба гинжит шаахай",
+    "kk": "Тісті дөңгелек және табан",
+    "ru": "Ведущее колесо и башмаки",
+    "vi": "Bánh răng và guốc xích",
+    "ar": "الترس وأحذية الجنازير",
+    "es": "Corona y zapatas de oruga",
+    "ur": "سپروکیٹ اور ٹریک شوز"
+   }
+  },
+  {
+   "file": "07.jpg",
+   "cap": {
+    "ko": "계기판 — 아워미터 6,041.8시간",
+    "en": "Hour meter at 6,041.8 h",
+    "uz": "Hisoblagich — 6,041.8 soat",
+    "tg": "Ҳисобгар — 6,041.8 соат",
+    "ky": "Эсептегич — 6,041.8 саат",
+    "mn": "Тоолуур — 6,041.8 цаг",
+    "kk": "Санағыш — 6,041.8 сағат",
+    "ru": "Счётчик — 6,041.8 м/ч",
+    "vi": "Đồng hồ — 6,041.8 giờ",
+    "ar": "العدّاد — 6,041.8 ساعة",
+    "es": "Horómetro en 6,041.8 h",
+    "ur": "آور میٹر: 6,041.8 گھنٹے"
+   }
+  },
+  {
+   "file": "08.jpg",
+   "cap": {
+    "ko": "차대 프레임 각인 — 0201",
+    "en": "Chassis stamped with 0201",
+    "uz": "Shassi ramkasidagi 0201 yozuvi",
+    "tg": "Нави 0201 дар рама",
+    "ky": "Рамадагы 0201 жазуусу",
+    "mn": "Хүрээн дээрх 0201 сийлбэр",
+    "kk": "Рамадағы 0201 жазуы",
+    "ru": "Маркировка 0201 на раме",
+    "vi": "Số khung đóng trên dầm 0201",
+    "ar": "النقش على الشاسيه — 0201",
+    "es": "Troquel del chasis — 0201",
+    "ur": "چیسس اسٹیمپ — 0201"
+   }
+  },
+  {
+   "file": "09.jpg",
+   "cap": {
+    "ko": "제원 명판 — HX65AMT",
+    "en": "Specification plate — HX65AMT",
+    "uz": "Texnik plitasi — HX65AMT",
+    "tg": "Лавҳаи маълумот — HX65AMT",
+    "ky": "Техникалык табличка — HX65AMT",
+    "mn": "Үзүүлэлтийн хавтан — HX65AMT",
+    "kk": "Сипаттама тақтасы — HX65AMT",
+    "ru": "Табличка — HX65AMT",
+    "vi": "Nhãn thông số — HX65AMT",
+    "ar": "لوحة البيانات — HX65AMT",
+    "es": "Placa de especificaciones — HX65AMT",
+    "ur": "اسپیسفیکیشن پلیٹ — HX65AMT"
+   }
+  },
+  {
+   "file": "10.jpg",
+   "cap": {
+    "ko": "붐·암 — 실린더와 배관",
+    "en": "Boom and arm — cylinder and piping",
+    "uz": "Strela va cho'p — silindr va quvurlar",
+    "tg": "Тир ва тирча — силиндр ва қубурҳо",
+    "ky": "Стрела жана рычаг — цилиндр",
+    "mn": "Сум ба савар — цилиндр",
+    "kk": "Стрела және рычаг — цилиндр",
+    "ru": "Стрела и рукоять — цилиндр и трубки",
+    "vi": "Cần và tay — xi lanh và đường ống",
+    "ar": "الذراع والوصلة — الأسطوانة والأنابيب",
+    "es": "Pluma y brazo: cilindro y tuberías",
+    "ur": "بوم اور آرم: سلنڈر اور پائپ لائن"
+   }
+  }
+ ]
+}
