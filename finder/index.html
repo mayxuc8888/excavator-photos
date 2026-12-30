@@ -294,6 +294,21 @@ img,svg{display:block}
 html[dir="rtl"] .visit-guide-title{ letter-spacing:0; }
 .zero{ display:flex; flex-direction:column; gap:8px; }
 
+/* ---------- 🙋 구합니다(입고·가격 인하 알림) 진입 버튼 (2026-12-30) ---------- */
+.wanted-box{
+  display:flex; flex-direction:column; gap:5px;
+  background:var(--card); border:1.5px solid #F2A900; border-radius:18px; padding:13px 14px; min-width:0;
+}
+.wanted-kicker{ font-size:11.5px; font-weight:800; color:#8A5A00; letter-spacing:.01em; }
+@media (prefers-color-scheme: dark){ .wanted-kicker{ color:#F2A900; } }
+.wanted-cta{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:48px; padding:0 14px;
+  border-radius:14px; background:#F2A900; color:#1E2429; font-size:14.5px; font-weight:800;
+  text-decoration:none; text-align:center; letter-spacing:-.01em;
+}
+.wanted-cta:active{ transform:scale(.985); }
+.wanted-sub{ font-size:12px; color:var(--quiet); line-height:1.5; }
+
 /* 매물 카드 */
 .cards{ display:flex; flex-direction:column; gap:12px; }
 .card{ background:var(--card); border-radius:20px; padding:12px 12px 14px; display:flex; flex-direction:column; gap:11px; min-width:0; }
@@ -715,6 +730,8 @@ const L10N = {
     brand: 'Hyundai Ымсон · KEEC',
     brandFull: 'Центр подержанной техники Hyundai Ымсон',
     footAll: '← Все фото техники',
+    wantedCta: '🙋 Ищу технику — уведомления о поступлении и снижении цены',
+    wantedSub: 'Оставьте условия — сообщим по email или WhatsApp о поступлении и снижении цены',
     pomiLabel: 'Поми · AI-консультант по технике',
     greeting: 'Здравствуйте! Я Поми — AI-консультант центра подержанной техники Hyundai в Ымсоне 😊',
     voiceIdle: '🔊 Голос Поми', voicePlaying: '⏸️ Играет...',
@@ -842,6 +859,8 @@ const L10N = {
     brand: 'هيونداي أمسونغ · KEEC',
     brandFull: 'مركز هيونداي للمعدات المستعملة بأمسونغ',
     footAll: '← كل صور المعدات',
+    wantedCta: '🙋 مطلوب — تنبيهات الوصول وانخفاض السعر',
+    wantedSub: 'اترك شروطك وسنبلغك بالبريد أو واتساب عند الوصول أو انخفاض السعر',
     pomiLabel: 'بومي · مستشارة المعدات بالذكاء الاصطناعي',
     greeting: 'مرحبًا! أنا بومي، مستشارة الذكاء الاصطناعي في مركز هيونداي للمعدات المستعملة بأمسونغ 😊',
     voiceIdle: '🔊 صوت بومي', voicePlaying: '⏸️ جارٍ التشغيل...',
@@ -969,6 +988,8 @@ const L10N = {
     brand: 'Hyundai Eumseong · KEEC',
     brandFull: 'Trung tâm máy cũ Hyundai Eumseong',
     footAll: '← Toàn bộ ảnh máy',
+    wantedCta: '🙋 Cần tìm máy — báo hàng mới về & giảm giá',
+    wantedSub: 'Để lại điều kiện, chúng tôi sẽ báo qua email hoặc WhatsApp khi có hàng hoặc giảm giá',
     pomiLabel: 'Pomi · Tư vấn máy bằng AI',
     greeting: 'Xin chào! Tôi là Pomi — trợ lý AI của Trung tâm máy cũ Hyundai Eumseong 😊',
     voiceIdle: '🔊 Giọng Pomi', voicePlaying: '⏸️ Đang phát...',
@@ -1096,6 +1117,8 @@ const L10N = {
     brand: 'Hyundai Eumseong · KEEC',
     brandFull: 'Hyundai Eumseong Used Equipment Center',
     footAll: '← All equipment photos',
+    wantedCta: '🙋 Wanted — arrival & price drop alerts',
+    wantedSub: 'Leave your conditions and we’ll email or WhatsApp you when it arrives or the price drops',
     pomiLabel: 'Pomi · AI equipment advisor',
     greeting: 'Hi there! I’m Pomi — your AI equipment advisor at Hyundai Eumseong Used Equipment Center 😊',
     voiceIdle: '🔊 Pomi voice', voicePlaying: '⏸️ Playing...',
@@ -1224,6 +1247,8 @@ const L10N = {
     brand: "Hyundai Eumseong · KEEC",
     brandFull: "Hyundai Eumseong ikkinchi qoʻl texnika markazi",
     footAll: "← Barcha texnika rasmlari",
+    wantedCta: '🙋 Kerak — yangi qabul va narx pasayishi xabari',
+    wantedSub: 'Shartlaringizni qoldiring; kelganda yoki narx tushganda email yoki WhatsApp orqali xabar beramiz',
     pomiLabel: "Pomi · AI texnika maslahatchisi",
     greeting: "Assalomu alaykum! Men Pomi — Hyundai Eumseong ikkinchi qoʻl texnika markazining AI maslahatchisiman 😊",
     voiceIdle: "🔊 Pomi ovozi",
@@ -1486,6 +1511,8 @@ const L10N = {
     brand: "Hyundai Ымсон · KEEC",
     brandFull: "Hyundai Ымсон эски техника борбору",
     footAll: "← Бардык техника сүрөттөрү",
+    wantedCta: '🙋 Керек — жаңы келүү жана баа төмөндөшү кабары',
+    wantedSub: 'Шарттарыңызды калтырыңыз; келгенде же баа түшкөндө email же WhatsApp аркылуу кабарлайбыз',
     pomiLabel: "Поми · AI техника кеңешчиси",
     greeting: "Саламатсызбы! Мен Поми — Hyundai Ымсон эски техника борборунун AI кеңешчисимин 😊",
     voiceIdle: "🔊 Поми үнү",
@@ -1748,6 +1775,8 @@ const L10N = {
     brand: "Hyundai Ымсон · KEEC",
     brandFull: "Hyundai Ымсон ескі техника орталығы",
     footAll: "← Барлық техника суреттері",
+    wantedCta: '🙋 Керек — жаңа түсім және баға төмендеуі хабары',
+    wantedSub: 'Шарттарыңызды қалдырыңыз; түскенде немесе баға төмендегенде email не WhatsApp арқылы хабарлаймыз',
     pomiLabel: "Поми · AI техника кеңесшісі",
     greeting: "Сәлеметсіз бе! Мен Поми — Hyundai Ымсон ескі техника орталығының AI кеңесшісімін 😊",
     voiceIdle: "🔊 Поми дауысы",
@@ -2010,6 +2039,8 @@ const L10N = {
     brand: "Hyundai Ымсон · KEEC",
     brandFull: "Маркази техникаи кӯҳнаи Hyundai Ымсон",
     footAll: "← Ҳамаи аксҳои техника",
+    wantedCta: '🙋 Лозим — огоҳии воридшавӣ ва пастшавии нарх',
+    wantedSub: 'Шартҳоро гузоред; ворид шавад ё нарх паст шавад — бо email ё WhatsApp хабар медиҳем',
     pomiLabel: "Поми · Машваратчии AI оид ба техника",
     greeting: "Салом! Ман Поми ҳастам — машваратчии AI-и Маркази техникаи кӯҳнаи Hyundai Ымсон 😊",
     voiceIdle: "🔊 Овози Поми",
@@ -2272,6 +2303,8 @@ const L10N = {
     brand: "Hyundai Eumseong · KEEC",
     brandFull: "Centro de equipos usados Hyundai Eumseong",
     footAll: "← Todas las fotos del equipo",
+    wantedCta: '🙋 Busco — avisos de llegada y bajada de precio',
+    wantedSub: 'Deje sus condiciones y le avisamos por email o WhatsApp al llegar o bajar de precio',
     pomiLabel: "Pomi · Asesora de equipos con IA",
     greeting: "¡Hola! Soy Pomi, tu asesora de equipos con IA del Centro de equipos usados Hyundai Eumseong 😊",
     voiceIdle: "🔊 Voz de Pomi",
@@ -2534,6 +2567,8 @@ const L10N = {
     brand: "ヒョンデ陰城 · KEEC",
     brandFull: "ヒョンデ陰城 中古建機センター",
     footAll: "← 建機の写真一覧",
+    wantedCta: '🙋 求む — 新規入荷・値下げお知らせ',
+    wantedSub: '希望条件を残すと、入荷や値下げをメール・WhatsAppでお知らせします',
     pomiLabel: "ポミ · AI建機アドバイザー",
     greeting: "こんにちは！ヒョンデ陰城 中古建機センターのAIアドバイザー、ポミです 😊",
     voiceIdle: "🔊 ポミの声",
@@ -2796,6 +2831,8 @@ const L10N = {
     brand: "现代阴城 · KEEC",
     brandFull: "现代阴城二手设备中心",
     footAll: "← 全部设备照片",
+    wantedCta: '🙋 求购 — 新到货与降价提醒',
+    wantedSub: '留下需求，到货或降价时会通过邮件或 WhatsApp 通知您',
     pomiLabel: "Pomi · AI 设备顾问",
     greeting: "你好！我是 Pomi —— 现代阴城二手设备中心的 AI 顾问 😊",
     voiceIdle: "🔊 Pomi 语音",
@@ -3058,6 +3095,8 @@ const L10N = {
     brand: "Hyundai Eumseong · KEEC",
     brandFull: "ศูนย์เครื่องจักรกลมือสอง Hyundai Eumseong",
     footAll: "← รูปเครื่องจักรทั้งหมด",
+    wantedCta: '🙋 ต้องการซื้อ — แจ้งของเข้าใหม่และราคาลด',
+    wantedSub: 'ฝากเงื่อนไขไว้ เราจะแจ้งทางอีเมลหรือ WhatsApp เมื่อมีของเข้าหรือราคาลด',
     pomiLabel: "Pomi · ที่ปรึกษาเครื่องจักร AI",
     greeting: "สวัสดีค่ะ! ฉันคือ Pomi ที่ปรึกษา AI ของศูนย์เครื่องจักรกลมือสอง Hyundai Eumseong 😊",
     voiceIdle: "🔊 เสียง Pomi",
@@ -3320,6 +3359,8 @@ const L10N = {
     brand: "Hyundai Eumseong · KEEC",
     brandFull: "Pusat Peralatan Terpakai Hyundai Eumseong",
     footAll: "← Semua foto peralatan",
+    wantedCta: '🙋 Dicari — makluman ketibaan & turun harga',
+    wantedSub: 'Tinggalkan syarat anda; kami maklumkan melalui e-mel atau WhatsApp bila tiba atau harga turun',
     pomiLabel: "Pomi · Penasihat peralatan AI",
     greeting: "Hai! Saya Pomi — penasihat AI Pusat Peralatan Terpakai Hyundai Eumseong 😊",
     voiceIdle: "🔊 Suara Pomi",
@@ -3582,6 +3623,8 @@ const L10N = {
     brand: "Hyundai Eumseong · KEEC",
     brandFull: "Kituo cha Vifaa Vilivyotumika cha Hyundai Eumseong",
     footAll: "← Picha zote za vifaa",
+    wantedCta: '🙋 Nahitaji — arifa za mzigo mpya na bei kushuka',
+    wantedSub: 'Acha masharti yako; tutakujulisha kwa barua pepe au WhatsApp ikifika au bei ikishuka',
     pomiLabel: "Pomi · Mshauri wa vifaa wa AI",
     greeting: "Habari! Mimi ni Pomi — mshauri wa AI wa Kituo cha Vifaa Vilivyotumika cha Hyundai Eumseong 😊",
     voiceIdle: "🔊 Sauti ya Pomi",
@@ -4176,6 +4219,45 @@ function glyph(name){ return GLYPH_SVG[name] || ''; }
 function fmtNum(n){ return fmtInt(n); }
 function promptHref(text){ return 'prompt:' + text.replace(/#/g, '%23'); }
 
+/* ---------- 🙋 구합니다(/wanted/) — 입고·가격 인하 알림 신청 링크 ----------
+   공개 웹은 지금 고른 조건(?lang=&model=)을 넘겨 신청 화면에 미리 채운다.
+   피클 미니앱은 페이지에 정적으로 적힌 주소만 열리므로 #staticLinks 의 wanted:base 한 곳을 그대로 쓴다. */
+const WANTED_URL_WEB = '../wanted/';
+const WANTED_URL_ABS = 'https://mayxuc8888.github.io/excavator-photos/wanted/';
+function wantedModelText(){
+  try{
+    if (typeof searchTerm !== 'undefined' && searchTerm) return String(searchTerm).slice(0, 60);
+  }catch(e){}
+  var parts = [];
+  try{ parts = condParts(state) || []; }catch(e){ parts = []; }
+  return parts.join(' · ').slice(0, 100);
+}
+function wantedHref(withModel){
+  var base = IS_WEB ? WANTED_URL_WEB : WANTED_URL_ABS;
+  var q = ['lang=' + encodeURIComponent(LANG || 'ko')];
+  if (withModel !== false){
+    var m = wantedModelText();
+    if (m) q.push('model=' + encodeURIComponent(m));
+  }
+  return base + '?' + q.join('&');
+}
+function wantedBox(withModel, cls){
+  var lx = Lx();
+  var box = document.createElement('div');
+  box.className = 'wanted-box' + (cls ? ' ' + cls : '');
+  box.appendChild(el('div', 'wanted-kicker', 'WANTED · STOCK ALERT'));
+  var a = linkNode('wanted:base', 'wanted-cta', lx ? lx.wantedCta : '🙋 구합니다 — 입고·가격 인하 알림 신청', wantedHref(withModel));
+  /* 공개 웹은 #staticLinks 가 없어 linkNode 가 새 <a> 를 만든다 → 조건이 담긴 주소로 맞춘다.
+     미니앱에서는 정적 주소 그대로 두어야 눌렀을 때 열린다. */
+  if (IS_WEB && a && a.setAttribute) a.setAttribute('href', wantedHref(withModel));
+  box.appendChild(a);
+  var sub = document.createElement('p');
+  sub.className = 'wanted-sub';
+  sub.textContent = lx ? lx.wantedSub : '찾는 조건을 남기면 새 입고·가격 인하를 이메일·WhatsApp으로 알려드려요';
+  box.appendChild(sub);
+  return box;
+}
+
 /* ---------- 정적 링크 저장소 ----------
    피클 미니앱 WebView는 HTML 파일에 literal <a href=…>(기본 href 속성)로 적혀 있는 링크만 연다.
    (스크립트가 만든 <a>는 눌러도 이동하지 않음 → 버튼·전화가 전부 무반응이던 원인)
@@ -4723,6 +4805,7 @@ function renderSearchResults(animate){
   if (!list.length){
     sec.appendChild(el('div', 'search-empty', lx ? tpl(lx.searchNone, { q: q })
       : ("'" + q + "'에 맞는 매물이 없어요. 모델명(HX140)이나 차대번호 4자리(0892)로 다시 검색해 보세요.")));
+    sec.appendChild(wantedBox(true, 'zero'));
   } else {
     const sortRow = el('div', 'sortrow');
     SORTS.forEach(function(s){
@@ -4739,6 +4822,7 @@ function renderSearchResults(animate){
     const cards = el('div', 'cards');
     sec.appendChild(cards);
     const visitEl = makeVisitGuide();
+    const footWanted = wantedBox(false, 'results-foot');
     let shown = PAGE_SIZE;
     let moreBtn = null;
     function paint(){
@@ -4752,6 +4836,8 @@ function renderSearchResults(animate){
         moreBtn.addEventListener('click', function(){ shown += MORE_SIZE; paint(); });
         sec.appendChild(moreBtn);
       }
+      if (footWanted.parentNode) footWanted.parentNode.removeChild(footWanted);
+      sec.appendChild(footWanted);
       if (visitEl.parentNode) visitEl.parentNode.removeChild(visitEl);
       sec.appendChild(visitEl);
     }
@@ -5624,6 +5710,7 @@ function renderResults(animate, reaction){
       lx ? lx.askChip : '조건을 그대로 문의하기',
       IS_WEB ? askSmsHref(inquiryPrompt()) : promptHref(inquiryPrompt())));
     z.appendChild(ro);
+    z.appendChild(wantedBox(true, 'zero'));
     z.appendChild(zeroCopyBox());
     sec.appendChild(z);
     sec.appendChild(extras);
@@ -5677,6 +5764,7 @@ function renderResults(animate, reaction){
     const cards = el('div', 'cards');
     sec.appendChild(cards);
     const visitEl = makeVisitGuide();
+    const footWanted = wantedBox(false, 'results-foot');
     let shown = PAGE_SIZE;
     let moreBtn = null;
     function paint(){
@@ -5692,6 +5780,8 @@ function renderResults(animate, reaction){
       }
       if (extras.parentNode) extras.parentNode.removeChild(extras);
       sec.appendChild(extras);
+      if (footWanted.parentNode) footWanted.parentNode.removeChild(footWanted);
+      sec.appendChild(footWanted);
       if (visitEl.parentNode) visitEl.parentNode.removeChild(visitEl);
       sec.appendChild(visitEl);
     }

@@ -612,6 +612,28 @@ body.pomi-open{ overflow:hidden; }
 .finder-cta-text small{ font-size:12px; color:var(--quiet); font-weight:600; }
 .finder-cta .glyph{ width:18px; height:18px; color:var(--faint); flex:none; }
 
+/* ---------- 🙋 구합니다(입고·가격 인하 알림) 진입 카드 (2026-12-30) ---------- */
+.wanted-cta{
+  display:flex; align-items:center; gap:10px; min-height:56px; padding:8px 14px;
+  background:var(--key-soft); border:1.5px solid var(--accent); border-radius:18px;
+  text-decoration:none; color:var(--text); transition:transform .12s ease-out;
+}
+.wanted-cta:active{ transform:scale(.985); }
+.wanted-cta-badge{
+  flex:none; width:38px; height:38px; border-radius:12px; background:var(--accent); color:#1E2429;
+  display:grid; place-items:center; font-size:19px; line-height:1;
+}
+.wanted-cta-text{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+.wanted-cta-text b{ font-size:14.5px; font-weight:800; letter-spacing:-.01em; }
+.wanted-cta-text small{ font-size:12px; color:var(--quiet); font-weight:600; }
+.wanted-cta .glyph{ width:18px; height:18px; color:var(--quiet); flex:none; }
+.wanted-inline{
+  margin-top:10px; width:100%; min-height:46px; border-radius:14px; border:1.5px solid var(--accent);
+  background:var(--key-soft); color:var(--text); font-size:13.5px; font-weight:800;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; text-decoration:none; padding:8px 12px; text-align:center;
+}
+.wanted-inline:active{ transform:scale(.985); }
+
 /* ---------- 공개 웹: 페이지 안 유튜브 플레이어 ---------- */
 body.player-open{ overflow:hidden; }
 .player-wrap{ position:fixed; inset:0; z-index:90; display:flex; align-items:flex-end; justify-content:center; background:rgb(0 0 0 / .68); }
@@ -727,6 +749,7 @@ window.GA_MEASUREMENT_ID = '';
     if ((a = t.closest('a[href*="qr.kakao.com"]'))){ window.trackEvent('click_kakao', { link_url: a.getAttribute('href') }); return; }
     if ((a = t.closest('a[data-ext="blog"]'))){ window.trackEvent('click_photo_blog', { link_url: a.getAttribute('href'), item_id: itemIdFromHash() }); return; }
     if ((a = t.closest('a.finder-cta, a.pomi-finder-link'))){ window.trackEvent('click_ai_finder', { link_url: a.getAttribute('href'), location: a.classList.contains('finder-cta') ? 'home' : 'pomi' }); return; }
+    if ((a = t.closest('a[data-wanted-cta]'))){ window.trackEvent('click_wanted', { link_url: a.getAttribute('href'), location: a.getAttribute('data-wanted-cta') }); return; }
   }, true);
 })();
 </script>
@@ -782,6 +805,12 @@ window.GA_MEASUREMENT_ID = '';
       <a class="finder-cta" href="finder/">
         <span class="finder-cta-badge" aria-hidden="true">AI</span>
         <span class="finder-cta-text"><b>AI 매물 찾기</b><small>대화로 조건 좁히기</small></span>
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+      </a>
+
+      <a class="wanted-cta" href="wanted/" data-wanted-cta="home">
+        <span class="wanted-cta-badge" aria-hidden="true">🙋</span>
+        <span class="wanted-cta-text"><b>구합니다 · 입고·인하 알림</b><small>찾는 장비, 들어오면 이메일·WhatsApp으로</small></span>
         <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
       </a>
 
@@ -1676,7 +1705,8 @@ function heartBtn(no, cls){
 }
 function emptyHtml(title, desc){
   return '<div class="empty"><svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>'
-    + '<h2>' + esc(title) + '</h2><p>' + esc(desc) + '</p></div>';
+    + '<h2>' + esc(title) + '</h2><p>' + esc(desc) + '</p>'
+    + '<a class="wanted-inline" href="wanted/" data-wanted-cta="empty">🙋 구합니다 — 이 조건 입고·가격 인하 알림 신청</a></div>';
 }
 function lcardHtml(it){
   const soldCls = it.sold ? ' sold-card' : '';
@@ -2019,7 +2049,8 @@ function boot(){
     }).join('');
     $('resList').innerHTML = sorted.length
       ? sorted.map(lcardHtml).join('')
-      : '<div class="empty"><svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg><h2>조건에 맞는 매물이 없어요</h2><p>조건을 조금 넓히거나 다른 메뉴를 눌러 보세요.</p></div>';
+      : '<div class="empty"><svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg><h2>조건에 맞는 매물이 없어요</h2><p>조건을 조금 넓히거나 다른 메뉴를 눌러 보세요.</p>'
+        + '<a class="wanted-inline" href="wanted/" data-wanted-cta="result-empty">🙋 구합니다 — 이 조건 입고·가격 인하 알림 신청</a></div>';
   }
 
   /* --- 홈 --- */
@@ -2070,7 +2101,8 @@ function boot(){
       + (soldN ? '<span class="res-note">판매완료 ' + soldN + ' 포함</span>' : '');
     $('searchList').innerHTML = list.length
       ? list.map(lcardHtml).join('')
-      : '<div class="empty"><svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg><h2>검색 결과가 없어요</h2><p>모델명(예: HX140)이나 차대번호 4자리(예: 0892)로 다시 검색해 보세요.</p></div>';
+      : '<div class="empty"><svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg><h2>검색 결과가 없어요</h2><p>모델명(예: HX140)이나 차대번호 4자리(예: 0892)로 다시 검색해 보세요.</p>'
+        + '<a class="wanted-inline" href="wanted/" data-wanted-cta="search-empty">🙋 구합니다 — 찾는 장비 입고되면 알림 신청</a></div>';
   }
 
   /* --- 필터 --- */
