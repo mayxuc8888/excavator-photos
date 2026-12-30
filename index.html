@@ -633,6 +633,7 @@ body.pomi-open{ overflow:hidden; }
   display:inline-flex; align-items:center; justify-content:center; gap:6px; text-decoration:none; padding:8px 12px; text-align:center;
 }
 .wanted-inline:active{ transform:scale(.985); }
+.wanted-pre{ margin:4px 0 0; font-size:11.5px; font-weight:650; color:var(--quiet); line-height:1.45; word-break:keep-all; }
 
 /* ---------- 공개 웹: 페이지 안 유튜브 플레이어 ---------- */
 body.player-open{ overflow:hidden; }
@@ -808,12 +809,6 @@ window.GA_MEASUREMENT_ID = '';
         <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
       </a>
 
-      <a class="wanted-cta" href="wanted/" data-wanted-cta="home">
-        <span class="wanted-cta-badge" aria-hidden="true">🙋</span>
-        <span class="wanted-cta-text"><b>구합니다 · 입고·인하 알림</b><small>찾는 장비 들어오면 전화·메시지로 알림</small></span>
-        <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
-      </a>
-
       <section class="card quick-card" aria-label="빠른 메뉴">
         <div class="quick" id="quickMenu"></div>
       </section>
@@ -850,6 +845,12 @@ window.GA_MEASUREMENT_ID = '';
       </section>
 
       <p class="home-foot"><a href="tel:01025035642">문의 · 현대음성중고유통센터 010-2503-5642</a></p>
+
+      <a class="wanted-cta" href="wanted/" data-wanted-cta="home">
+        <span class="wanted-cta-badge" aria-hidden="true">🙋</span>
+        <span class="wanted-cta-text"><b>구합니다 · 입고·인하 알림</b><small>찾는 장비 들어오면 전화·메시지로 알림</small></span>
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+      </a>
     </div>
 
     <section id="homeSearchWrap" class="sec" hidden aria-label="검색 결과">
@@ -877,6 +878,16 @@ window.GA_MEASUREMENT_ID = '';
     <div class="fsummary" id="filterSummary" hidden aria-live="polite"></div>
 
     <div class="filter-groups" id="filterGroups"></div>
+
+    <div id="filterZero" hidden>
+      <div class="empty">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
+        <h2>이 조건에 맞는 매물이 없어요</h2>
+        <p>조건을 조금 넓혀 보거나, 이 조건으로 입고·가격 인하 알림을 신청해 보세요.</p>
+        <a class="wanted-inline" id="filterZeroLink" href="wanted/?lang=ko" data-wanted-cta="filter-empty">🙋 구합니다 — 이 조건 입고·가격 인하 알림 신청</a>
+        <p class="wanted-pre" id="filterZeroPre" hidden></p>
+      </div>
+    </div>
 
     <div class="filterbar" id="filterBar" aria-label="필터 적용">
       <button type="button" class="reset-btn" id="filterReset">초기화</button>
@@ -1703,6 +1714,37 @@ function heartBtn(no, cls){
     + ' aria-label="' + (on ? '찜 해제' : '찜하기') + '" aria-pressed="' + (on ? 'true' : 'false') + '">'
     + '<svg class="glyph" aria-hidden="true"><use href="#glyph-heart"></use></svg></button>';
 }
+/* ---------- 🙋 구합니다(/wanted/) — 검색어·조건을 신청 화면에 미리 채워 이동 (0건 결과) ---------- */
+function cleanWantedModel(model){
+  return String(model == null ? '' : model).replace(/\s+/g, ' ').trim().slice(0, 100);
+}
+function wantedHref(model){
+  var m = cleanWantedModel(model);
+  return 'wanted/?lang=ko' + (m ? '&model=' + encodeURIComponent(m) : '');
+}
+function filterWantedModel(f){
+  var out = [];
+  var q = String(f && f.q || '').trim();
+  if (q) out.push(q);
+  FILTER_DEFS.forEach(function(def){
+    if (def.key === 'status') return;
+    var sel = f[def.key];
+    if (sel === 'all') return;
+    var o = def.opts.filter(function(x){ return x.id === sel; })[0];
+    if (o) out.push(o.label);
+  });
+  return out.join(' · ');
+}
+function wantedPreText(model){
+  var m = cleanWantedModel(model);
+  return m.length > 30 ? m.slice(0, 29) + '…' : m;
+}
+function wantedInlineHtml(loc, model, label){
+  var m = cleanWantedModel(model);
+  var pre = wantedPreText(m);
+  return '<a class="wanted-inline" href="' + esc(wantedHref(m)) + '" data-wanted-cta="' + esc(loc) + '">' + label + '</a>'
+    + (pre ? '<p class="wanted-pre">‘' + esc(pre) + '’ 조건이 신청 화면에 미리 채워져요</p>' : '');
+}
 function emptyHtml(title, desc){
   return '<div class="empty"><svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>'
     + '<h2>' + esc(title) + '</h2><p>' + esc(desc) + '</p>'
@@ -2028,8 +2070,8 @@ function boot(){
     updateTabBadge();
     if (!opts || !opts.keepScroll) window.scrollTo(0, 0);
   }
-  function openResults(list, title, sort, backTo, sub){
-    resultsCtx = { items: list, title: title, sort: sort || 'popular', backTo: backTo || (resultsCtx ? resultsCtx.backTo : 'home'), sub: sub || '' };
+  function openResults(list, title, sort, backTo, sub, wantedModel){
+    resultsCtx = { items: list, title: title, sort: sort || 'popular', backTo: backTo || (resultsCtx ? resultsCtx.backTo : 'home'), sub: sub || '', wantedModel: wantedModel || '' };
     document.querySelectorAll('.panel[data-tab-panel]').forEach(function(p){ p.hidden = true; });
     $('screen-results').hidden = false;
     document.body.dataset.screen = 'results';
@@ -2050,7 +2092,7 @@ function boot(){
     $('resList').innerHTML = sorted.length
       ? sorted.map(lcardHtml).join('')
       : '<div class="empty"><svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg><h2>조건에 맞는 매물이 없어요</h2><p>조건을 조금 넓히거나 다른 메뉴를 눌러 보세요.</p>'
-        + '<a class="wanted-inline" href="wanted/" data-wanted-cta="result-empty">🙋 구합니다 — 이 조건 입고·가격 인하 알림 신청</a></div>';
+        + wantedInlineHtml('result-empty', c.wantedModel || c.title, '🙋 구합니다 — 이 조건 입고·가격 인하 알림 신청') + '</div>';
   }
 
   /* --- 홈 --- */
@@ -2102,7 +2144,7 @@ function boot(){
     $('searchList').innerHTML = list.length
       ? list.map(lcardHtml).join('')
       : '<div class="empty"><svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg><h2>검색 결과가 없어요</h2><p>모델명(예: HX140)이나 차대번호 4자리(예: 0892)로 다시 검색해 보세요.</p>'
-        + '<a class="wanted-inline" href="wanted/" data-wanted-cta="search-empty">🙋 구합니다 — 찾는 장비 입고되면 알림 신청</a></div>';
+        + wantedInlineHtml('search-empty', q, '🙋 구합니다 — 찾는 장비 입고되면 알림 신청') + '</div>';
   }
 
   /* --- 필터 --- */
@@ -2153,7 +2195,27 @@ function boot(){
     const go = $('filterGo');
     go.textContent = n + '대 보기';
     if (n === 0) go.setAttribute('aria-disabled', 'true'); else go.removeAttribute('aria-disabled');
+    const fz = $('filterZero');
+    if (fz){
+      fz.hidden = n !== 0;
+      if (n === 0){
+        const wm = filterWantedModel(filterState);
+        const wl = $('filterZeroLink');
+        if (wl) wl.setAttribute('href', wantedHref(wm));
+        const wp = $('filterZeroPre');
+        if (wp){
+          const pt = wantedPreText(wm);
+          wp.textContent = pt ? '‘' + pt + '’ 조건이 신청 화면에 미리 채워져요' : '';
+          wp.hidden = !pt;
+        }
+      }
+    }
     renderFilterSummary(n);
+  }
+  function revealFilterZero(){
+    const fz = $('filterZero');
+    if (!fz || fz.hidden) return;
+    setTimeout(function(){ try{ fz.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){} }, 60);
   }
   /* 적용 중인 조건(기본 판매중 제외)을 검색창 아래 '적용 중' 칩으로 보여 준다 — 누르면 그 조건만 해제 */
   function renderFilterSummary(n){
@@ -2198,7 +2260,7 @@ function boot(){
     const labels = filterActiveLabels(filterState);
     const q = String(filterState.q || '').trim();
     const title = q ? '‘' + q + '’ 조건 검색' : '조건 검색 결과';
-    openResults(filterItems(filterState), title, 'popular', 'filter', labels.length ? labels.join(' · ') : '전체 매물');
+    openResults(filterItems(filterState), title, 'popular', 'filter', labels.length ? labels.join(' · ') : '전체 매물', filterWantedModel(filterState));
   }
 
   /* --- 찜 --- */
@@ -2552,7 +2614,7 @@ function boot(){
     if (qbtn){
       const id = qbtn.getAttribute('data-quick');
       const p = PRESETS[id];
-      if (p) openResults(presetItems(id), p.title, p.sort, 'home', p.sub);
+      if (p) openResults(presetItems(id), p.title, p.sort, 'home', p.sub, p.title);
       return;
     }
     const frow = t.closest('[data-frow]');
@@ -2569,6 +2631,7 @@ function boot(){
     if (chip){
       filterState[chip.getAttribute('data-fkey')] = chip.getAttribute('data-fval');
       updateFilterUI();
+      revealFilterZero();
       return;
     }
     const sortBtn = t.closest('[data-sort]');
