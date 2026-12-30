@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- partner test build: @parkjeongmin765 / 010-3554-2339 (finder, generated from ../../finder/index.html by work/partner-site/build_partner_site.py) -->
+<!-- partner test build: @parkjeongmin765 / 010-3554-2339 (finder, generated from ../../../finder/index.html by work/partner-site/build_partner_site.py) -->
 <html lang="ko" data-wide>
 <head>
 <meta charset="UTF-8">
@@ -683,9 +683,9 @@ const TEL_DISPLAY = '010-3554-2339';
 const PAGE_SIZE = 12;
 const MORE_SIZE = 24;
 /* 공개 웹(mayxuc8888.github.io/excavator-photos/finder/)인지 피클 미니앱인지 구분.
-   공개 웹은 사진이 ../../photos/ 에 있고 전화·문자·사진 더보기 버튼을 보여준다. */
+   공개 웹은 사진이 ../../../photos/ 에 있고 전화·문자·사진 더보기 버튼을 보여준다. */
 const IS_WEB = /(^|\.)github\.io$/i.test((typeof location !== 'undefined' && location.hostname) || '');
-const PHOTO_BASE = IS_WEB ? '../../photos/' : 'photos/';
+const PHOTO_BASE = IS_WEB ? '../../../photos/' : 'photos/';
 
 /* ---------- 다국어 UI (ko·en·ru·ar·vi + 2026-12-29 추가 10개 국어 uz·ky·kk·tg·es·ja·zh·th·ms·sw = 15개 국어) ----------
    ?lang=en|ru|ar|vi|uz|ky|kk|tg|es|ja|zh|th|ms|sw 쿼리 → localStorage(finder.lang) → 기본 ko 순으로 언어를 정한다.
