@@ -805,7 +805,7 @@ window.GA_MEASUREMENT_ID = '';
     </div>
 
     <div id="homeBody" class="panel" style="gap:14px">
-      <a class="finder-cta" href="../../finder/">
+      <a class="finder-cta" href="finder/">
         <span class="finder-cta-badge" aria-hidden="true">AI</span>
         <span class="finder-cta-text"><b>AI 매물 찾기</b><small>대화로 조건 좁히기</small></span>
         <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
@@ -848,7 +848,7 @@ window.GA_MEASUREMENT_ID = '';
 
       <p class="home-foot"><a href="tel:01035542339">문의 · 현대음성중고유통센터 010-3554-2339</a></p>
 
-      <a class="wanted-cta" href="../../wanted/" data-wanted-cta="home">
+      <a class="wanted-cta" href="wanted/" data-wanted-cta="home">
         <span class="wanted-cta-badge" aria-hidden="true">🙋</span>
         <span class="wanted-cta-text"><b>구합니다 · 입고·인하 알림</b><small>찾는 장비 들어오면 메시지로 알림</small></span>
         <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
@@ -886,7 +886,7 @@ window.GA_MEASUREMENT_ID = '';
         <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
         <h2>이 조건에 맞는 매물이 없어요</h2>
         <p>조건을 조금 넓혀 보거나, 이 조건으로 입고·가격 인하 알림을 신청해 보세요.</p>
-        <a class="wanted-inline" id="filterZeroLink" href="../../wanted/?lang=ko" data-wanted-cta="filter-empty">🙋 구합니다 — 이 조건 입고·가격 인하 알림 신청</a>
+        <a class="wanted-inline" id="filterZeroLink" href="wanted/?lang=ko" data-wanted-cta="filter-empty">🙋 구합니다 — 이 조건 입고·가격 인하 알림 신청</a>
         <p class="wanted-pre" id="filterZeroPre" hidden></p>
       </div>
     </div>
@@ -1721,7 +1721,7 @@ function cleanWantedModel(model){
 }
 function wantedHref(model){
   var m = cleanWantedModel(model);
-  return '../../wanted/?lang=ko' + (m ? '&model=' + encodeURIComponent(m) : '');
+  return 'wanted/?lang=ko' + (m ? '&model=' + encodeURIComponent(m) : '');
 }
 function filterWantedModel(f){
   var out = [];
@@ -1749,7 +1749,7 @@ function wantedInlineHtml(loc, model, label){
 function emptyHtml(title, desc){
   return '<div class="empty"><svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>'
     + '<h2>' + esc(title) + '</h2><p>' + esc(desc) + '</p>'
-    + '<a class="wanted-inline" href="../../wanted/" data-wanted-cta="empty">🙋 구합니다 — 이 조건 입고·가격 인하 알림 신청</a></div>';
+    + '<a class="wanted-inline" href="wanted/" data-wanted-cta="empty">🙋 구합니다 — 이 조건 입고·가격 인하 알림 신청</a></div>';
 }
 function lcardHtml(it){
   const soldCls = it.sold ? ' sold-card' : '';
@@ -1980,7 +1980,7 @@ function pomiQuickHtml(pick){
   });
   h += '<div class="pq-result"><span>조건에 맞는 매물 <b>' + n + '대</b></span>'
     + '<button type="button" class="btn primary" data-pomi-go="1"' + (n ? '' : ' aria-disabled="true"') + '>매물 보기</button></div>';
-  h += '<a class="pomi-finder-link" href="../../finder/" rel="noopener noreferrer">대화로 조건 좁히기 · AI 매물 찾기 열기</a>';
+  h += '<a class="pomi-finder-link" href="finder/" rel="noopener noreferrer">대화로 조건 좁히기 · AI 매물 찾기 열기</a>';
   h += '</div>';
   return h;
 }
