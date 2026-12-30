@@ -1308,13 +1308,13 @@ const FILTER_DEFS = [
   { key:'status', name:'판매 상태', opts:[
     { id:'active', label:'판매중 ' + ACTIVE_COUNT }, { id:'sold', label:'판매완료 ' + SOLD_COUNT }, { id:'all', label:'전체 ' + (ACTIVE_COUNT + SOLD_COUNT) }
   ]},
+  { key:'drive', name:'주행 방식', opts:[
+    { id:'all', label:'전체' }, { id:'wheel', label:'타이어식(휠)' }, { id:'crawl', label:'궤도식(크롤러)' }
+  ]},
   { key:'ton', name:'톤급', opts:[
     { id:'all', label:'전체' }, { id:'mini', label:'미니(1~3톤)' }, { id:'t56', label:'5~6톤' },
     { id:'t15', label:'13~18톤' }, { id:'t20', label:'20~25톤' }, { id:'t30', label:'30톤' },
     { id:'t40', label:'35톤 이상' }, { id:'etc', label:'로더·지게차' }
-  ]},
-  { key:'drive', name:'주행 방식', opts:[
-    { id:'all', label:'전체' }, { id:'wheel', label:'타이어식(휠)' }, { id:'crawl', label:'궤도식(크롤러)' }
   ]},
   { key:'brand', name:'브랜드', opts:[
     { id:'all', label:'전체' }, { id:'hyundai', label:'현대' }, { id:'doosan', label:'두산' },
