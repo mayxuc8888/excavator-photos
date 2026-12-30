@@ -104,6 +104,25 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
 .yearcol{display:flex;flex-direction:column;gap:5px;min-width:0;}
 .mini{font-size:12px;font-weight:700;color:var(--quiet);}
 .mini-tag{display:inline-flex;align-items:center;gap:6px;}
+/* ko 전용 순서 재배치: 필수(이름·연락처) 위, 선택 항목은 구분선 아래로 */
+#wantedForm{display:flex;flex-direction:column;}
+.opt-head{display:flex;align-items:center;gap:10px;margin:2px 0 14px;font-size:12.5px;font-weight:800;color:var(--quiet);letter-spacing:-.01em;white-space:nowrap;}
+.opt-head::before,.opt-head::after{content:"";flex:1;height:1px;background:var(--line);}
+.opt-head[hidden]{display:none !important;}
+html:not([lang="ko"]) #fieldEmail{margin-top:-7px;}
+html[lang="ko"] #fieldEmail .email-label{font-size:13.5px;font-weight:800;color:var(--text);line-height:1.35;}
+html[lang="ko"] #fieldName{order:1;}
+html[lang="ko"] #fieldContact{order:2;}
+html[lang="ko"] #optDivider{order:3;}
+html[lang="ko"] #fieldCountry{order:4;}
+html[lang="ko"] #fieldEmail{order:5;}
+html[lang="ko"] #fieldModel{order:6;}
+html[lang="ko"] #fieldYear{order:7;}
+html[lang="ko"] #fieldBudget{order:8;}
+html[lang="ko"] #fieldAlerts{order:9;}
+html[lang="ko"] #fieldNotes{order:10;}
+html[lang="ko"] #consentBox{order:11;}
+html[lang="ko"] #submitBtn{order:12;}
 .tilde{color:var(--quiet);font-weight:800;padding-bottom:12px;}
 
 /* 체크박스 행 */
@@ -216,13 +235,13 @@ body.lang-sheet-open{overflow:hidden;}
     </div>
 
     <form id="wantedForm" novalidate autocomplete="on">
-      <div class="field">
+      <div class="field" id="fieldName">
         <label class="flabel" for="fName"><span data-i="lName">이름 / 회사명</span><span class="tag req" data-i="req">필수</span></label>
         <input id="fName" name="name" type="text" autocomplete="name" maxlength="80" data-ph="phName" placeholder="예) 홍길동 / ○○건설">
         <div class="err" id="err-name"></div>
       </div>
 
-      <div class="field">
+      <div class="field" id="fieldCountry">
         <label class="flabel" for="fCountry"><span data-i="lCountry">국가</span><span class="tag" id="tagCountry" data-i="req">선택</span></label>
         <input id="fCountry" name="country" type="text" list="countryList" autocomplete="country-name" maxlength="60" data-ph="phCountry" placeholder="예) 대한민국 (선택)">
         <datalist id="countryList">
@@ -282,20 +301,23 @@ body.lang-sheet-open{overflow:hidden;}
         <div class="err" id="err-country"></div>
       </div>
 
-      <div class="field">
+      <div class="field" id="fieldContact">
         <div class="flabel"><span data-i="lContact">연락처</span><span class="tag req" data-i="req">필수</span></div>
         <p class="hint" data-i="contactHelp" style="margin:0 0 2px">WhatsApp·전화번호를 적어 주시면 담당자가 직접 연락드려요. 이메일도 적어 주시면 알림이 자동으로 함께 발송돼요. 둘 중 하나만 있어도 됩니다.</p>
         <label class="mini" for="fWa" style="margin-top:4px" data-i="lWhatsapp">WhatsApp / 전화번호</label>
         <input id="fWa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="32" dir="ltr" data-ph="phWhatsapp" placeholder="예) 010-1234-5678 (해외는 +82…)">
         <span class="hint" data-i="hintWa">WhatsApp·전화 — 담당자가 직접 연락드려요</span>
-        <label class="mini mini-tag" for="fEmail" style="margin-top:8px"><span data-i="lEmail">이메일</span><span class="tag" id="tagEmail" style="display:none">선택</span></label>
+        <div class="err" id="err-contact"></div>
+      </div>
+
+      <div class="field" id="fieldEmail">
+        <label class="mini mini-tag email-label" for="fEmail"><span data-i="lEmail">이메일</span><span class="tag" id="tagEmail" style="display:none">선택</span></label>
         <input id="fEmail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" dir="ltr" data-ph="phEmail" placeholder="예) buyer@company.com">
         <span class="hint" data-i="hintEmail">이메일도 적어 주시면 알림이 자동으로 함께 발송돼요</span>
-        <div class="err" id="err-contact"></div>
         <div class="err" id="err-email"></div>
       </div>
 
-      <div class="field">
+      <div class="field" id="fieldModel">
         <label class="flabel" for="fModel"><span data-i="lModel">원하는 모델 · 톤급</span><span class="tag" id="tagModel" data-i="req">선택</span></label>
         <input id="fModel" name="model" type="text" maxlength="120" data-ph="phModel" placeholder="예) HX220, HW145, 14톤 휠, 미니 3~5톤">
         <span class="mini" data-i="chipsLabel">빠른 선택</span>
@@ -312,7 +334,7 @@ body.lang-sheet-open{overflow:hidden;}
         <div class="err" id="err-model"></div>
       </div>
 
-      <div class="field">
+      <div class="field" id="fieldYear">
         <div class="flabel"><span data-i="lYear">희망 연식 구간</span><span class="tag" data-i="opt">선택</span></div>
         <div class="row2">
           <label class="yearcol"><span class="mini" data-i="yearFrom">시작 연식</span><select id="yFrom" name="yearFrom"></select></label>
@@ -322,12 +344,12 @@ body.lang-sheet-open{overflow:hidden;}
         <div class="err" id="err-year"></div>
       </div>
 
-      <div class="field">
+      <div class="field" id="fieldBudget">
         <label class="flabel" for="fBudget"><span data-i="lBudget">희망 예산</span><span class="tag" data-i="opt">선택</span></label>
         <input id="fBudget" name="budget" type="text" maxlength="60" data-ph="phBudget" placeholder="예) 5,000만원 또는 USD 40,000">
       </div>
 
-      <div class="field">
+      <div class="field" id="fieldAlerts">
         <div class="flabel"><span data-i="lAlerts">받을 알림 종류</span><span class="tag req" id="tagAlerts" data-i="req" style="display:none">필수</span></div>
         <label class="check" data-alert-row="1"><input type="checkbox" name="alert" value="신규입고" checked><span class="ct"><b data-i="tNew">신규 입고 알림</b><span data-i="dNew">찾는 모델이 새로 들어오면 안내</span></span></label>
         <label class="check" data-alert-row="1"><input type="checkbox" name="alert" value="가격인하" checked><span class="ct"><b data-i="tDrop">가격 인하 알림</b><span data-i="dDrop">보고 있는 모델의 가격이 내려가면 안내</span></span></label>
@@ -335,10 +357,12 @@ body.lang-sheet-open{overflow:hidden;}
         <div class="err" id="err-alerts"></div>
       </div>
 
-      <div class="field">
+      <div class="field" id="fieldNotes">
         <label class="flabel" for="fNotes"><span data-i="lNotes">추가 요청 메모</span><span class="tag" data-i="opt">선택</span></label>
         <textarea id="fNotes" name="notes" maxlength="600" data-ph="phNotes" placeholder="예) 집게 포함, 회전링크 있으면 좋음, 한국 출항 희망"></textarea>
       </div>
+
+      <div class="opt-head" id="optDivider" hidden><span>선택 입력 (비워 둬도 신청됩니다)</span></div>
 
       <div class="consent-box" id="consentBox">
         <label class="consent-row" for="fConsent">
@@ -457,6 +481,7 @@ function applyLang(code){
   if (tm){ tm.textContent = koMode ? x.opt : x.req; tm.className = "tag" + (koMode ? "" : " req"); }
   if (ta) ta.style.display = koMode ? "none" : "";
   if (te){ te.textContent = x.opt; te.style.display = koMode ? "" : "none"; }
+  var od = $("optDivider"); if (od) od.hidden = !koMode;
   var bn = $("brandName"), bs = $("brandSub"), fb = $("footBrand");
   if (bn && x.brandName) bn.textContent = x.brandName;
   if (bs && x.brandSub) bs.textContent = x.brandSub;
