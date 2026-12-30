@@ -1316,6 +1316,10 @@ const FILTER_DEFS = [
   { key:'drive', name:'주행 방식', opts:[
     { id:'all', label:'전체' }, { id:'wheel', label:'타이어식(휠)' }, { id:'crawl', label:'궤도식(크롤러)' }
   ]},
+  { key:'brand', name:'브랜드', opts:[
+    { id:'all', label:'전체' }, { id:'hyundai', label:'현대' }, { id:'doosan', label:'두산' },
+    { id:'volvo', label:'볼보' }, { id:'other', label:'쿠보타·기타' }
+  ]},
   { key:'year', name:'연식', opts:[
     { id:'all', label:'전체' }, { id:'y21', label:'2021년 이후' }, { id:'y18', label:'2018~2020년' },
     { id:'y15', label:'2015~2017년' }, { id:'y14', label:'2014년 이하' }
@@ -1330,10 +1334,6 @@ const FILTER_DEFS = [
   { key:'attach', name:'어태치먼트', opts:[
     { id:'all', label:'전체' }, { id:'rot', label:'회전링크' }, { id:'claw', label:'집게' },
     { id:'blade', label:'삽날' }, { id:'quick', label:'퀵커플러' }, { id:'both', label:'회전링크+집게' }
-  ]},
-  { key:'brand', name:'브랜드', opts:[
-    { id:'all', label:'전체' }, { id:'hyundai', label:'현대' }, { id:'doosan', label:'두산' },
-    { id:'volvo', label:'볼보' }, { id:'other', label:'쿠보타·기타' }
   ]},
   { key:'feat', name:'특징', opts:[
     { id:'all', label:'전체' }, { id:'cr', label:'소선회(CR)' },
