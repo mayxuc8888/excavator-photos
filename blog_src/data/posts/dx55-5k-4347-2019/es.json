@@ -1,9 +1,9 @@
 {
- "h1": "Excavadora de orugas Doosan DX55-5K usada, 2019, 5,084 h — 31,000,000 KRW",
- "seoTitle": "DX55-5K 2019 usada, 5,084 h — 31,000,000 KRW | 5.5 t",
- "description": "Excavadora de orugas Doosan DX55-5K 5.5 t, 2019, 5,084 h. Pinza, cucharón, hoja topadora. 31,000,000 KRW. KEEC Corea. +82-10-2503-5642",
- "summary": "Año 2019, 5,084 horas: DX55-5K de 5.5 toneladas a KRW 31,000,000 — excavadora de orugas con pinza, un cucharón y hoja topadora delantera; el horómetro marca 5,209.0 h. Precio: 31,000,000 KRW.",
- "badge": "Excavadora de orugas · 5.5 t · 2019",
+ "h1": "Excavadora de orugas Doosan DX55-5K usada, 2019, 5,084 h — 28,000,000 KRW (KRW 3,000,000 de descuento)",
+ "seoTitle": "DX55-5K 2019 usada, 5,084 h — 28,000,000 KRW | 5.5 t",
+ "description": "Excavadora de orugas Doosan DX55-5K 5.5 t, 2019, 5,084 h. Pinza, cucharón, hoja topadora. KRW 28,000,000 (antes KRW 31,000,000). KEEC Corea. +82-10-2503-5642",
+ "summary": "Año 2019, 5,084 horas: DX55-5K de 5.5 toneladas a KRW 28,000,000 — KRW 3,000,000 de descuento sobre KRW 31,000,000. Excavadora de orugas con pinza, un cucharón y hoja topadora delantera; el horómetro marca 5,209.0 h.",
+ "badge": "Descuento · KRW 3,000,000",
  "quick": [
   [
    "Año",
@@ -61,7 +61,7 @@
   ],
   [
    "Precio",
-   "31,000,000 KRW"
+   "KRW 31,000,000 → KRW 28,000,000 (KRW 3,000,000 de descuento)"
   ],
   [
    "Ubicación",
@@ -71,7 +71,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "<b>Excavadora de orugas Doosan DX55-5K usada, 2019, 5,084 h — 31,000,000 KRW</b>. Año 2019, 5,084 horas: DX55-5K de 5.5 toneladas a KRW 31,000,000 — excavadora de orugas con pinza, un cucharón y hoja topadora delantera; el horómetro marca 5,209.0 h. Precio: 31,000,000 KRW."
+   "text": "<b>Excavadora de orugas Doosan DX55-5K usada, 2019, 5,084 h — 28,000,000 KRW (KRW 3,000,000 de descuento)</b>. Año 2019, 5,084 horas: DX55-5K de 5.5 toneladas, rebajada en KRW 3,000,000 de KRW 31,000,000 a <b>KRW 28,000,000</b> — excavadora de orugas con pinza, un cucharón y hoja topadora delantera; el horómetro marca 5,209.0 h."
   },
   {
    "t": "p",
@@ -91,7 +91,7 @@
   {
    "t": "ul",
    "items": [
-    "<b>DX55-5K de 5.5 t, 2019, 5,084 horas, KRW 31,000,000 (calcomanía DEVELON DX55R).</b> El título del blog Naver del 31 de diciembre de 2026 también indica KRW 31,000,000 y 5,084 h, igual que la lista de existencias. (El aviso del 20 de abril de 2026 decía KRW 28,000,000.)",
+    "<b>DX55-5K de 5.5 t, 2019, 5,084 horas, KRW 28,000,000 (calcomanía DEVELON DX55R).</b> KRW 3,000,000 de descuento sobre KRW 31,000,000; excavadora de orugas con pinza, un cucharón y hoja topadora.",
     "<b>Pinza y un cucharón incluidos.</b> Según las opciones del aviso; las fotos muestran el cucharón, el soporte de la pinza y la hoja delantera.",
     "<b>En las fotos se ve una hoja topadora delantera.</b> Para relleno, nivelación y sujetar la máquina en pendientes.",
     "<b>La foto del horómetro marca 5,209.0 h.</b> Unas 125 h más que las 5,084 h publicadas (fotografiada en diciembre de 2026).",
@@ -159,9 +159,9 @@
   "#KEEC"
  ],
  "price": {
-  "was": "",
-  "now": "31,000,000 KRW",
-  "save": "",
-  "num": 31000000
+  "was": "KRW 31,000,000",
+  "now": "KRW 28,000,000",
+  "save": "KRW 3,000,000 de descuento",
+  "num": 28000000
  }
 }

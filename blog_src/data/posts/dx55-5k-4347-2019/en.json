@@ -1,9 +1,9 @@
 {
- "h1": "Used Doosan DX55-5K, 2019, 5,084 Hours — 31,000,000 KRW",
- "seoTitle": "Used DX55-5K 2019, 5,084 h — 31,000,000 KRW | 5.5t",
- "description": "Doosan DX55-5K 5.5-ton crawler excavator, 2019, 5,084 h. grapple, bucket, blade. 31,000,000 KRW. KEEC Korea. +82-10-2503-5642",
- "summary": "A 2019 5.5-ton Doosan DX55-5K, 5,084 hours at KRW 31,000,000 — a 5.5-ton crawler with grapple, one bucket and front dozer blade; the hour meter photo reads 5,209.0 h. The price is 31,000,000 KRW.",
- "badge": "crawler excavator · 5.5-ton · 2019",
+ "h1": "Used Doosan DX55-5K, 2019, 5,084 Hours — 28,000,000 KRW (KRW 3,000,000 off)",
+ "seoTitle": "Used DX55-5K 2019, 5,084 h — 28,000,000 KRW | 5.5t",
+ "description": "Doosan DX55-5K 5.5-ton crawler excavator, 2019, 5,084 h. Grapple, bucket, blade. KRW 28,000,000 (was 31,000,000). KEEC Korea. +82-10-2503-5642",
+ "summary": "A 2019 5.5-ton Doosan DX55-5K, 5,084 hours, now KRW 28,000,000 — KRW 3,000,000 off the previous KRW 31,000,000. A 5.5-ton crawler with grapple, one bucket and front dozer blade; the hour meter photo reads 5,209.0 h.",
+ "badge": "Price cut · KRW 3,000,000 off",
  "specRows": [
   [
    "Model",
@@ -47,7 +47,7 @@
   ],
   [
    "Price",
-   "31,000,000 KRW"
+   "KRW 31,000,000 → KRW 28,000,000 (KRW 3,000,000 off)"
   ],
   [
    "Location",
@@ -57,7 +57,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "<b>Used Doosan DX55-5K, 2019, 5,084 Hours — 31,000,000 KRW</b>. A 2019 5.5-ton Doosan DX55-5K, 5,084 hours at KRW 31,000,000 — a 5.5-ton crawler with grapple, one bucket and front dozer blade; the hour meter photo reads 5,209.0 h. The price is 31,000,000 KRW."
+   "text": "<b>Used Doosan DX55-5K, 2019, 5,084 Hours — 28,000,000 KRW (KRW 3,000,000 off)</b>. A 2019 5.5-ton Doosan DX55-5K, 5,084 hours, reduced by KRW 3,000,000 from KRW 31,000,000 to <b>KRW 28,000,000</b> — a 5.5-ton crawler with grapple, one bucket and front dozer blade; the hour meter photo reads 5,209.0 h."
   },
   {
    "t": "p",
@@ -77,7 +77,7 @@
   {
    "t": "ul",
    "items": [
-    "<b>2019 5.5-ton DX55-5K (body decal DEVELON DX55R), 5,084 hours, KRW 31,000,000.</b> The Naver blog title of 31 Dec 2026 also says KRW 31,000,000 and 5,084 h, matching the stock list. (The posting of 20 Apr 2026 said KRW 28,000,000.)",
+    "<b>2019 5.5-ton DX55-5K (body decal DEVELON DX55R), 5,084 hours. KRW 31,000,000 → KRW 28,000,000, KRW 3,000,000 off.</b> A 5.5-ton crawler excavator that comes with a grapple, one bucket and a front dozer blade.",
     "<b>Grapple and one bucket come with the machine.</b> Per the listing's options; the photos show the bucket, the grapple mount and the front blade.",
     "<b>A front dozer blade is visible in the photos.</b> For backfill, levelling and holding the machine on slopes.",
     "<b>The hour meter photo reads 5,209.0 h.</b> About 125 h above the listed 5,084 h (photographed December 2026).",
@@ -145,10 +145,10 @@
   "#KEEC"
  ],
  "price": {
-  "was": "",
-  "now": "31,000,000 KRW",
-  "save": "",
-  "num": 31000000
+  "was": "KRW 31,000,000",
+  "now": "KRW 28,000,000",
+  "save": "KRW 3,000,000 off",
+  "num": 28000000
  },
  "quick": [
   [

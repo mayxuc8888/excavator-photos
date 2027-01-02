@@ -1,9 +1,9 @@
 {
- "h1": "Máy xúc Doosan DX55-5K đã qua sử dụng, 2019, 5.084 giờ — 31.000.000 KRW",
- "seoTitle": "DX55-5K 2019, 5.084 giờ — 31.000.000 KRW | 5.5 tấn",
- "description": "Doosan DX55-5K 5.5 tấn máy xúc bánh xích, 2019, 5.084 giờ. 31.000.000 KRW. KEEC Hàn Quốc. +82-10-2503-5642",
- "summary": "đời 2019, Doosan DX55-5K 5,5 tấn, 5.084 giờ, 31.000.000 KRW — máy xúc bánh xích 5,5 tấn kèm gầu kẹp, 1 gầu và lưỡi gạt trước; đồng hồ hiển thị 5.209,0 giờ. Giá — 31.000.000 KRW.",
- "badge": "máy xúc bánh xích · 5.5 tấn · 2019",
+ "h1": "Máy xúc Doosan DX55-5K đã qua sử dụng, 2019, 5.084 giờ — 28.000.000 KRW (giảm 3.000.000 KRW)",
+ "seoTitle": "DX55-5K 2019, 5.084 giờ — 28.000.000 KRW | 5.5 tấn",
+ "description": "Doosan DX55-5K 5.5 tấn máy xúc bánh xích, 2019, 5.084 giờ. 28.000.000 KRW (trước 31.000.000 KRW, giảm 3.000.000 KRW). KEEC Hàn Quốc. +82-10-2503-5642",
+ "summary": "đời 2019, Doosan DX55-5K 5,5 tấn, 5.084 giờ, 28.000.000 KRW — giảm 3.000.000 KRW so với 31.000.000 KRW. Máy xúc bánh xích 5,5 tấn kèm gầu kẹp, 1 gầu và lưỡi gạt trước; đồng hồ hiển thị 5.209,0 giờ.",
+ "badge": "Giảm giá · 3.000.000 KRW",
  "specRows": [
   [
    "Model",
@@ -47,7 +47,7 @@
   ],
   [
    "Giá",
-   "31.000.000 KRW"
+   "31.000.000 KRW → 28.000.000 KRW (giảm 3.000.000 KRW)"
   ],
   [
    "Vị trí",
@@ -57,7 +57,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "<b>Máy xúc Doosan DX55-5K đã qua sử dụng, 2019, 5.084 giờ — 31.000.000 KRW</b>. đời 2019, Doosan DX55-5K 5,5 tấn, 5.084 giờ, 31.000.000 KRW — máy xúc bánh xích 5,5 tấn kèm gầu kẹp, 1 gầu và lưỡi gạt trước; đồng hồ hiển thị 5.209,0 giờ. Giá — 31.000.000 KRW."
+   "text": "<b>Máy xúc Doosan DX55-5K đã qua sử dụng, 2019, 5.084 giờ — 28.000.000 KRW (giảm 3.000.000 KRW)</b>. đời 2019, Doosan DX55-5K 5,5 tấn, 5.084 giờ, giảm 3.000.000 KRW từ 31.000.000 KRW còn <b>28.000.000 KRW</b> — máy xúc bánh xích 5,5 tấn kèm gầu kẹp, 1 gầu và lưỡi gạt trước; đồng hồ hiển thị 5.209,0 giờ."
   },
   {
    "t": "p",
@@ -77,7 +77,7 @@
   {
    "t": "ul",
    "items": [
-    "<b>2019, 5.084 giờ.</b> 5.5 tấn máy xúc bánh xích, 31.000.000 KRW.",
+    "<b>2019, 5.084 giờ.</b> 5.5 tấn máy xúc bánh xích, 28.000.000 KRW (giảm 3.000.000 KRW từ 31.000.000 KRW).",
     "<b>Đồng hồ giờ được chụp nguyên trạng.</b> 5,209.0 — ảnh tháng 12/2026",
     "<b>Thông số nhà sản xuất.</b> 5,500 kg, Yanmar 4TNV94L 48.3 ps (36.2 kW) / 2,100 rpm, 0.18 m³, đào sâu tối đa 3,800 mm · tầm với 6,135 mm (theo nhà sản xuất).",
     "<b>xích 380 mm, tối đa 4.3 / 2.4 km/h.</b> gầu kẹp, 1 gầu, lưỡi gạt trước",
@@ -140,10 +140,10 @@
   "#KEEC"
  ],
  "price": {
-  "was": "",
-  "now": "31.000.000 KRW",
-  "save": "",
-  "num": 31000000
+  "was": "31.000.000 KRW",
+  "now": "28.000.000 KRW",
+  "save": "giảm 3.000.000 KRW",
+  "num": 28000000
  },
  "quick": [
   [

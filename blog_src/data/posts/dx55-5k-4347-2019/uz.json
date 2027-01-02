@@ -1,9 +1,9 @@
 {
- "h1": "Ishlatilgan Doosan DX55-5K, 2019, 5 084 soat — 31 000 000 KRW",
- "seoTitle": "DX55-5K 2019, 5 084 soat — 31 000 000 KRW | 5.5 tonna",
- "description": "Doosan DX55-5K 5.5 tonna zanjirli ekskavator, 2019, 5 084 soat. 31 000 000 KRW. KEEC Koreya. +82-10-2503-5642",
- "summary": "2019 yil, 5.5 tonnali Doosan DX55-5K, 5 084 soat, 31 000 000 KRW — qisqich, 1 kovsh va oldingi pichoqli 5.5 tonnali zanjirli ekskavator; hisoblagich 5 209.0 soatni ko'rsatadi. Narxi — 31 000 000 KRW.",
- "badge": "zanjirli ekskavator · 5.5 tonna · 2019",
+ "h1": "Ishlatilgan Doosan DX55-5K, 2019, 5 084 soat — 28 000 000 KRW (3 000 000 KRW chegirma)",
+ "seoTitle": "DX55-5K 2019, 5 084 soat — 28 000 000 KRW | 5.5 tonna",
+ "description": "Doosan DX55-5K 5.5 tonna zanjirli ekskavator, 2019, 5 084 soat. 28 000 000 KRW (avval 31 000 000 KRW, 3 000 000 KRW chegirma). KEEC Koreya. +82-10-2503-5642",
+ "summary": "2019 yil, 5.5 tonnali Doosan DX55-5K, 5 084 soat, 28 000 000 KRW — 31 000 000 KRW dan 3 000 000 KRW chegirma. Qisqich, 1 kovsh va oldingi pichoqli 5.5 tonnali zanjirli ekskavator; hisoblagich 5 209.0 soatni ko'rsatadi.",
+ "badge": "Chegirma · 3 000 000 KRW",
  "specRows": [
   [
    "Model",
@@ -47,7 +47,7 @@
   ],
   [
    "Narxi",
-   "31 000 000 KRW"
+   "31 000 000 KRW → 28 000 000 KRW (3 000 000 KRW chegirma)"
   ],
   [
    "Joylashuv",
@@ -57,7 +57,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "<b>Ishlatilgan Doosan DX55-5K, 2019, 5 084 soat — 31 000 000 KRW</b>. 2019 yil, 5.5 tonnali Doosan DX55-5K, 5 084 soat, 31 000 000 KRW — qisqich, 1 kovsh va oldingi pichoqli 5.5 tonnali zanjirli ekskavator; hisoblagich 5 209.0 soatni ko'rsatadi. Narxi — 31 000 000 KRW."
+   "text": "<b>Ishlatilgan Doosan DX55-5K, 2019, 5 084 soat — 28 000 000 KRW (3 000 000 KRW chegirma)</b>. 2019 yil, 5.5 tonnali Doosan DX55-5K, 5 084 soat, 31 000 000 KRW dan 3 000 000 KRW chegirma bilan <b>28 000 000 KRW</b> — qisqich, 1 kovsh va oldingi pichoqli 5.5 tonnali zanjirli ekskavator; hisoblagich 5 209.0 soatni ko'rsatadi."
   },
   {
    "t": "p",
@@ -77,7 +77,7 @@
   {
    "t": "ul",
    "items": [
-    "<b>2019, 5 084 soat.</b> 5.5 tonna zanjirli ekskavator, 31 000 000 KRW.",
+    "<b>2019, 5 084 soat.</b> 5.5 tonna zanjirli ekskavator, 28 000 000 KRW (31 000 000 KRW dan 3 000 000 KRW chegirma).",
     "<b>Hisoblagich suratga olingan.</b> 5,209.0 — 2026-yil dekabr olingan",
     "<b>Ishlab chiqaruvchi ma'lumoti.</b> 5,500 kg, Yanmar 4TNV94L 48.3 ps (36.2 kW) / 2,100 rpm, 0.18 m³, eng chuqur qazish 3,800 mm · eng uzoq 6,135 mm (ishlab chiqaruvchi ma'lumoti).",
     "<b>zanjir 380 mm, max. 4.3 / 2.4 km/h.</b> qisqich, 1 kovsh, oldingi pichoq",
@@ -140,10 +140,10 @@
   "#KEEC"
  ],
  "price": {
-  "was": "",
-  "now": "31 000 000 KRW",
-  "save": "",
-  "num": 31000000
+  "was": "31 000 000 KRW",
+  "now": "28 000 000 KRW",
+  "save": "3 000 000 KRW chegirma",
+  "num": 28000000
  },
  "quick": [
   [

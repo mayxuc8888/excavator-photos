@@ -1,9 +1,9 @@
 {
- "h1": "Máy xúc Hyundai R520LC đã qua sử dụng, 2012, 26.462 giờ — 70.000.000 KRW",
- "seoTitle": "R520LC 2012, 26.462 giờ — 70.000.000 KRW | 52 tấn",
- "description": "Hyundai R520LC 52 tấn máy xúc bánh xích, 2012, 26.462 giờ. 70.000.000 KRW. KEEC Hàn Quốc. +82-10-2503-5642",
- "summary": "đời 2012, R520LC, máy xúc lớn 52 tấn, 70.000.000 KRW — phân khúc lớn nhất trong kho, phù hợp làm đất quy mô lớn, khai thác mỏ và xuất khẩu. Giá — 70.000.000 KRW.",
- "badge": "máy xúc bánh xích · 52 tấn · 2012",
+ "h1": "Máy xúc Hyundai R520LC đã qua sử dụng, 2012, 26.462 giờ — giá khuyến mãi 45.000.000 KRW",
+ "seoTitle": "R520LC 2012, 26.462 giờ — 45.000.000 KRW | 52 tấn",
+ "description": "Hyundai R520LC 52 tấn máy xúc bánh xích, 2012, 26.462 giờ. Giá khuyến mãi 45.000.000 KRW (trước 70.000.000 KRW). KEEC Hàn Quốc. +82-10-2503-5642",
+ "summary": "đời 2012, R520LC, máy xúc lớn 52 tấn, giá khuyến mãi 45.000.000 KRW — giảm 25.000.000 KRW so với 70.000.000 KRW. Phân khúc lớn nhất trong kho, phù hợp làm đất quy mô lớn, khai thác mỏ và xuất khẩu.",
+ "badge": "Khuyến mãi · giảm 25.000.000 KRW",
  "specRows": [
   [
    "Model",
@@ -47,7 +47,7 @@
   ],
   [
    "Giá",
-   "70.000.000 KRW"
+   "70.000.000 KRW → giá khuyến mãi 45.000.000 KRW"
   ],
   [
    "Vị trí",
@@ -57,7 +57,7 @@
  "blocks": [
   {
    "t": "p",
-   "text": "<b>Máy xúc Hyundai R520LC đã qua sử dụng, 2012, 26.462 giờ — 70.000.000 KRW</b>. đời 2012, R520LC, máy xúc lớn 52 tấn, 70.000.000 KRW — phân khúc lớn nhất trong kho, phù hợp làm đất quy mô lớn, khai thác mỏ và xuất khẩu. Giá — 70.000.000 KRW."
+   "text": "<b>Máy xúc Hyundai R520LC đã qua sử dụng, 2012, 26.462 giờ — giá khuyến mãi 45.000.000 KRW</b>. đời 2012, R520LC, máy xúc lớn 52 tấn, giảm 25.000.000 KRW từ 70.000.000 KRW, còn <b>giá khuyến mãi 45.000.000 KRW</b>. Phân khúc lớn nhất trong kho, phù hợp làm đất quy mô lớn, khai thác mỏ và xuất khẩu."
   },
   {
    "t": "p",
@@ -77,7 +77,7 @@
   {
    "t": "ul",
    "items": [
-    "<b>2012, 26.462 giờ.</b> 52 tấn máy xúc bánh xích, 70.000.000 KRW.",
+    "<b>2012, 26.462 giờ.</b> 52 tấn máy xúc bánh xích, giá khuyến mãi 45.000.000 KRW (trước 70.000.000 KRW).",
     "<b>Đồng hồ giờ được chụp nguyên trạng.</b> 26,455.9 — ảnh tháng 5/2026",
     "<b>Thông số nhà sản xuất.</b> 51,000 kg, Cummins QSM11 265 kW / 356 ps, 2.15 m³, đào sâu tối đa 7,590 mm · tầm với 12,080 mm (theo nhà sản xuất).",
     "<b>xích 600 mm, tối đa 5.0 km/h.</b> gầu tiêu chuẩn",
@@ -140,10 +140,10 @@
   "#KEEC"
  ],
  "price": {
-  "was": "",
-  "now": "70.000.000 KRW",
-  "save": "",
-  "num": 70000000
+  "was": "70.000.000 KRW",
+  "now": "45.000.000 KRW",
+  "save": "giảm 25.000.000 KRW",
+  "num": 45000000
  },
  "quick": [
   [
