@@ -418,7 +418,7 @@ textarea{ resize:vertical; min-height:64px; line-height:1.45; }
   <ol class="howto">
     <li><span class="n">1</span><span>아래에 <b>입찰 희망가</b>와 성함·연락처를 입력합니다. 금액은 원하시는 만큼 자유롭게 입력하실 수 있습니다.</span></li>
     <li><span class="n">2</span><span>입찰가는 <b>다른 바이어에게 공개되지 않습니다.</b> 제출 후 최고가 제시 바이어에게 개별 연락드립니다.</span></li>
-    <li><span class="n">3</span><span>제출하면 <b>입찰가가 바로 접수</b>되고, 접수된 내역이 화면에 정리됩니다. 최고가 제시 바이어에게 개별 연락드립니다.</span></li>
+    <li><span class="n">3</span><span>제출하면 <b>입찰 내역이 화면에 정리</b>됩니다. “입찰 내역 복사하기”로 담당자에게 전달하실 수 있으며, 최종 가격·가능 여부는 확인 후 연락드립니다.</span></li>
   </ol>
 
   <!-- ═══════════ 비공개 입찰 제출 폼 ═══════════ -->
@@ -963,11 +963,11 @@ window.GA_MEASUREMENT_ID = '';
     panel.classList.remove('ok'); panel.classList.add('fallback', 'show');
     $('resultIcon').textContent = '⏳';
     if (reason === 'fail'){
-      $('resultTitle').textContent = '실제 접수 연동 준비 중 · 확인 후 연락';
+      $('resultTitle').textContent = '입찰 내역이 정리되었습니다 · 확인 후 연락';
       $('resultDesc').textContent = '자동 전송이 지연되고 있습니다. 입찰 내역을 복사해 링크를 보내드린 담당자에게 전달해 주시면 확인 후 연락드립니다.';
     } else {
-      $('resultTitle').textContent = '실제 접수 연동 준비 중 · 확인 후 연락';
-      $('resultDesc').textContent = '온라인 자동 접수는 아직 연결 전이라, 아래 내역이 자동으로 전송되지는 않았습니다. "입찰 내역 복사하기"를 눌러 링크를 보내드린 담당자에게 전달해 주시면 확인 후 연락드립니다.';
+      $('resultTitle').textContent = '입찰 내역이 정리되었습니다 · 확인 후 연락';
+      $('resultDesc').textContent = '아래 입찰 내역을 복사해 링크를 보내드린 담당자에게 전달해 주시면 최종 가격·가능 여부를 확인해 연락드립니다.';
     }
     fillSummary(data);
     $('copyHint').textContent = '복사한 입찰 내역을 링크를 보내드린 담당자에게 붙여넣어 전달해 주세요.';
